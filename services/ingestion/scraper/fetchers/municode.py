@@ -432,7 +432,12 @@ class MunicodeFetcher:
                 f"{API_BASE}/Clients/stateAbbr?stateAbbr={state}",
                 cache_suffix=".client.json",
             )
-            client_id = parse_client_id(client_json, city)
+            try:
+                client_id = parse_client_id(client_json, city)
+            except ValueError:
+                if self.product_id is None:
+                    raise
+                client_id = None  # only provenance needs it once the product is known
 
             if self.product_id is not None:
                 product_id = self.product_id
