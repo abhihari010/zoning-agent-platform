@@ -15,7 +15,7 @@ on:
 jobs:
   production-smoke:
     name: Production smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ponytail: Playwright has no chromium build for ubuntu-26.04 yet; unpin when it does
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
