@@ -75,6 +75,11 @@ def _build_fetcher(args: argparse.Namespace, *, raw_dir: Path) -> Fetcher:
             cache_dir=raw_dir,
             request_delay=args.delay,
             max_sections=args.max_sections,
+            impersonate=None
+            if str(args.impersonate).strip().lower() in {"none", "off", ""}
+            else args.impersonate,
+            product_id=args.product_id,
+            code_slug=args.code_slug,
         )
     if args.fetcher == "generic_html":
         if not args.url:
@@ -286,6 +291,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="enCodePlus regulation slug, e.g. loudouncounty-va-zo "
         "(the /regs/{slug}/ path segment). Required for --fetcher encodeplus.",
+    )
+    parser.add_argument(
+        "--product-id",
+        type=int,
+        help="Municode product id (from a pack's scrape_provenance); skips the retired "
+        "/ClientContent lookup. Pair with --code-slug for a dedicated zoning product.",
     )
     parser.add_argument(
         "--impersonate",
