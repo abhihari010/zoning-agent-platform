@@ -404,10 +404,19 @@ class MunicodeFetcher:
         cache_dir: Path | None = None,
         request_delay: float = 1.0,
         max_sections: int | None = None,
+        impersonate: str | None = None,
+        product_id: int | None = None,
+        code_slug: str | None = None,
     ) -> None:
         self.cache_dir = cache_dir
         self.request_delay = request_delay
         self.max_sections = max_sections
+        # Municode sits behind a Cloudflare challenge since 2026-12; plain httpx gets 403.
+        self.impersonate = impersonate
+        # ponytail: Municode retired /ClientContent (404 since 2026-12). A rescrape passes the
+        # manifest's product_id/code_slug instead; new cities need the localapi product route.
+        self.product_id = product_id
+        self.code_slug = code_slug
 
     def fetch(self, *, city: str, state: str) -> FetchResult:
         state = state.upper()
@@ -415,6 +424,7 @@ class MunicodeFetcher:
         config = HttpClientConfig(
             request_delay=self.request_delay,
             cache_dir=self.cache_dir,
+            impersonate=self.impersonate,
         )
 
         with PoliteHttpClient(config) as client:
@@ -424,15 +434,23 @@ class MunicodeFetcher:
             )
             client_id = parse_client_id(client_json, city)
 
-            content_json = client.get_text(
-                f"{API_BASE}/ClientContent/{client_id}",
-                cache_suffix=".clientcontent.json",
-            )
-            product_id, product_name, is_dedicated = select_zoning_product(content_json)
-            # The deep-link slug must match the chosen product's public URL path;
-            # for a combined code that is "code_of_ordinances", for a dedicated
-            # product it is the slugified product name (e.g. "zoning").
-            code_slug = _slugify_product(product_name) if is_dedicated else "code_of_ordinances"
+            if self.product_id is not None:
+                product_id = self.product_id
+                code_slug = self.code_slug or "code_of_ordinances"
+                product_name = code_slug
+                is_dedicated = code_slug != "code_of_ordinances"
+            else:
+                content_json = client.get_text(
+                    f"{API_BASE}/ClientContent/{client_id}",
+                    cache_suffix=".clientcontent.json",
+                )
+                product_id, product_name, is_dedicated = select_zoning_product(content_json)
+                # The deep-link slug must match the chosen product's public URL path;
+                # for a combined code that is "code_of_ordinances", for a dedicated
+                # product it is the slugified product name (e.g. "zoning").
+                code_slug = (
+                    _slugify_product(product_name) if is_dedicated else "code_of_ordinances"
+                )
             deep_link = DeepLinker(state=state, city_slug=city_slug, code_slug=code_slug)
 
             job_json = client.get_text(

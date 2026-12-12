@@ -369,3 +369,44 @@ def test_collect_sections_prefers_the_deepest_breadcrumb(monkeypatch):
 
     assert len(records) == 1
     assert records[0].breadcrumb[-1] == "DIVISION 2. - RURAL RESIDENTIAL 1"
+
+
+def test_fetch_with_known_product_id_skips_retired_client_content(monkeypatch):
+    # Municode retired /ClientContent (404, 2026-12) and fronted the API with a
+    # Cloudflare challenge; a rescrape reuses the manifest's product id instead.
+    from services.ingestion.scraper.fetchers import municode
+
+    seen: dict = {"urls": []}
+
+    class _FakeClient:
+        def __init__(self, config):
+            seen["impersonate"] = config.impersonate
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def get_text(self, url, cache_suffix=None):
+            seen["urls"].append(url)
+            assert "/ClientContent/" not in url
+            if "/Clients/stateAbbr" in url:
+                return json.dumps([{"ClientID": 8130, "ClientName": "Blacksburg"}])
+            if "/Jobs/latest/" in url:
+                return json.dumps({"Id": 9, "PublishDate": "2026-05-12T00:00:00"})
+            return json.dumps(
+                {"Children": [{"Id": "Z", "Heading": "APPENDIX A - ZONING ORDINANCE"}]}
+            )
+
+    monkeypatch.setattr(municode, "PoliteHttpClient", _FakeClient)
+    monkeypatch.setattr(MunicodeFetcher, "_collect_sections", lambda self, **k: [])
+
+    result = MunicodeFetcher(impersonate="chrome", product_id=10159).fetch(
+        city="Blacksburg", state="VA"
+    )
+
+    assert seen["impersonate"] == "chrome"
+    assert any("/Jobs/latest/10159" in u for u in seen["urls"])
+    assert result.provenance["product_id"] == 10159
+    assert result.provenance["code_slug"] == "code_of_ordinances"
