@@ -179,5 +179,57 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "fairfax-county-va-r-1-retail",
+    "address": "3023 Miller Heights Rd, Oakton, VA 22124",
+    "project_description": "Open a general retail store selling clothing and housewares in a new building on the lot; 6 employees, open 10am-8pm daily.",
+    "jurisdiction_id": "fairfax-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Use Table for Residential, Commercial, and Industrial Districts"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-county-va-r-4-restaurant",
+    "address": "5914 Erving St, Springfield, VA 22150",
+    "project_description": "Open a sit-down restaurant with 50 seats in a new building on the lot; 10 employees, open 11am-10pm daily.",
+    "jurisdiction_id": "fairfax-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Use Table for Residential, Commercial, and Industrial Districts"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-county-va-c-8-car-wash",
+    "address": "5707 Seminary Rd, Falls Church, VA 22041",
+    "project_description": "Operate an automated car wash after renovating the existing commercial building; 4 employees, open 7am-9pm daily.",
+    "jurisdiction_id": "fairfax-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Use Table for Residential, Commercial, and Industrial Districts",
+        "4102.5"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

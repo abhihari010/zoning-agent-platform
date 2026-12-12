@@ -197,5 +197,40 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "nashville-davidson-tn-rs7-5-warehouse",
+    "address": "2128 W Richmond Hill Dr, Nashville, TN 37207",
+    "project_description": "Operate a warehouse for storage and distribution of packaged goods in a new building on the lot; 8 employees, open 7am-5pm weekdays.",
+    "jurisdiction_id": "nashville-davidson-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "17.08.030",
+        "17.12.020"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "nashville-davidson-tn-cs-car-wash",
+    "address": "3494 Dickerson Pike, Nashville, TN 37207",
+    "project_description": "Operate an automated car wash after renovating the existing commercial building; 4 employees, open 7am-9pm daily.",
+    "jurisdiction_id": "nashville-davidson-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "17.08.030"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
