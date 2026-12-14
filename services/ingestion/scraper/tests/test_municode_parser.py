@@ -410,3 +410,46 @@ def test_fetch_with_known_product_id_skips_retired_client_content(monkeypatch):
     assert any("/Jobs/latest/10159" in u for u in seen["urls"])
     assert result.provenance["product_id"] == 10159
     assert result.provenance["code_slug"] == "code_of_ordinances"
+
+
+def test_new_city_finds_its_product_by_name_when_client_content_is_gone(monkeypatch):
+    # A new city has no product id to reuse, so it asks /Products/name for each
+    # zoning hint, then the combined Code of Ordinances (Chesterfield, 2026-12).
+    from urllib.error import HTTPError
+
+    from services.ingestion.scraper.fetchers import municode
+
+    asked: list[str] = []
+
+    class _FakeClient:
+        def __init__(self, config):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def get_text(self, url, cache_suffix=None):
+            if "/ClientContent/" in url:
+                raise HTTPError(url, 404, "", {}, None)
+            if "/Clients/stateAbbr" in url:
+                return json.dumps([{"ClientID": 5284, "ClientName": "Chesterfield County"}])
+            if "/Products/name" in url:
+                asked.append(url.split("productName=")[1])
+                if url.endswith("code%20of%20ordinances"):
+                    return json.dumps({"IsSuccess": True, "Model": {"ProductID": 10531, "ProductName": "Code of Ordinances"}})
+                return json.dumps({"IsSuccess": False, "Model": None})
+            if "/Jobs/latest/" in url:
+                return json.dumps({"Id": 9, "PublishDate": "2026-05-12T00:00:00"})
+            return json.dumps({"Children": [{"Id": "Z", "Heading": "Chapter 19.1 - ZONING"}]})
+
+    monkeypatch.setattr(municode, "PoliteHttpClient", _FakeClient)
+    monkeypatch.setattr(MunicodeFetcher, "_collect_sections", lambda self, **k: [])
+
+    result = MunicodeFetcher().fetch(city="Chesterfield County", state="VA")
+
+    assert asked[0] == "unified%20development%20ordinance" and asked[-1] == "code%20of%20ordinances"
+    assert result.provenance["product_id"] == 10531
+    assert result.provenance["code_slug"] == "code_of_ordinances"

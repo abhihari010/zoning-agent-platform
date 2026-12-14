@@ -1,0 +1,59 @@
+"""The daily new-city job tries each queued city once and stops at the first clean draft (#272)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+_SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
+sys.path.insert(0, str(_SCRIPTS))
+_spec = importlib.util.spec_from_file_location("scrape_next_city", _SCRIPTS / "scrape_next_city.py")
+job = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(job)
+
+
+def test_queue_parses_and_ids_are_unique() -> None:
+    from batch_scrape import parse_city_list
+
+    entries = parse_city_list(job.QUEUE)
+    ids = [e["jurisdiction_id"] for e in entries]
+    assert len(ids) == len(set(ids)) and all(i.endswith(("-va", "-tn")) for i in ids)
+
+
+def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) -> None:
+    queue = tmp_path / "queue.json"
+    queue.write_text(json.dumps([
+        {"city": c, "state": "VA", "jurisdiction_id": f"{c}-va"} for c in ("covered", "nope", "good", "later")
+    ]))
+    monkeypatch.setattr(job, "QUEUE", queue)
+    monkeypatch.setattr(job, "covered_ids", lambda: {"covered-va"})
+    calls = []
+
+    def fake_batch(entries, output_root):
+        jid = entries[0]["jurisdiction_id"]
+        calls.append(jid)
+        ok = jid == "good-va"
+        city = SimpleNamespace(jurisdiction_id=jid, status=job.SCRAPE_OK if ok else "blocked", validation_ok=ok,
+                               section_count=9 if ok else 0, error_detail="" if ok else "not on municode",
+                               validation_warnings=0, output_path="x")
+        return SimpleNamespace(cities=[city])
+
+    monkeypatch.setattr(job, "run_batch", fake_batch)
+    monkeypatch.setattr(job, "looks_like_zoning", lambda manifest: True)
+    ledger = tmp_path / "ledger.jsonl"
+    argv = ["--ledger", str(ledger), "--output-root", str(tmp_path), "--no-issue"]
+
+    assert job.main(argv) == 0
+    assert calls == ["nope-va", "good-va"]
+    assert job.main(argv) == 1  # "later" is tried next; the faked scrape fails it
+    assert calls == ["nope-va", "good-va", "later-va"]
+    assert job.main(argv) == 0  # queue exhausted
+    assert len(ledger.read_text().splitlines()) == 3
+
+
+def test_every_live_pack_looks_like_zoning() -> None:
+    packs = sorted((job.ROOT / "apps" / "api" / "app" / "data" / "source_packs").glob("*/*/manifest.json"))
+    assert len(packs) >= 30
+    assert [p.parent.name for p in packs if not job.looks_like_zoning(p)] == []

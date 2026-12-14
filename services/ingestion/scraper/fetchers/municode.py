@@ -37,6 +37,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from ..html_cleaner import clean_html
 from ..http_client import HttpClientConfig, PoliteHttpClient
@@ -189,6 +190,20 @@ def select_zoning_product(client_content_json: str | dict) -> tuple[int, str, bo
             return code["productId"], str(code.get("productName") or ""), False
     first = products[0]
     return first["productId"], str(first.get("productName") or ""), False
+
+
+def _product_by_name(client, client_id: int) -> tuple[int, str, bool]:
+    """``select_zoning_product`` without ``/ClientContent``, which Municode retired.
+
+    ``/Products/name`` only answers an exact product name, so ask for each zoning
+    hint in preference order, then the combined Code of Ordinances.
+    """
+    for name in (*_ZONING_PRODUCT_HINTS, "code of ordinances"):
+        payload = _as_dict(client.get_text(f"{API_BASE}/Products/name?clientId={client_id}&productName={quote(name)}"))
+        model = payload.get("Model") if payload.get("IsSuccess") else None
+        if isinstance(model, dict) and isinstance(model.get("ProductID"), int):
+            return model["ProductID"], str(model.get("ProductName") or name), name != "code of ordinances"
+    raise ValueError(f"Municode client {client_id} has no zoning or Code of Ordinances product.")
 
 
 def parse_job(job_json: str | dict) -> tuple[int, str | None]:
@@ -445,11 +460,14 @@ class MunicodeFetcher:
                 product_name = code_slug
                 is_dedicated = code_slug != "code_of_ordinances"
             else:
-                content_json = client.get_text(
-                    f"{API_BASE}/ClientContent/{client_id}",
-                    cache_suffix=".clientcontent.json",
-                )
-                product_id, product_name, is_dedicated = select_zoning_product(content_json)
+                try:
+                    content_json = client.get_text(
+                        f"{API_BASE}/ClientContent/{client_id}",
+                        cache_suffix=".clientcontent.json",
+                    )
+                    product_id, product_name, is_dedicated = select_zoning_product(content_json)
+                except Exception:  # noqa: BLE001 - retired endpoint (404 since late 2026)
+                    product_id, product_name, is_dedicated = _product_by_name(client, client_id)
                 # The deep-link slug must match the chosen product's public URL path;
                 # for a combined code that is "code_of_ordinances", for a dedicated
                 # product it is the slugified product name (e.g. "zoning").
