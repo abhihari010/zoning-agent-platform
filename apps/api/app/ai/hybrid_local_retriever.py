@@ -563,7 +563,11 @@ def _ensure_use_table_rows(
         # legend chunks filled the reserve and the row answering the question
         # never reached the model. Prefer the chunk whose table has the parcel's
         # district column and a row naming the use.
-        fit = _table_row_fit(request, [chunk for _, chunk in ranked if marker in chunk.uses])
+        fit = _table_row_fit(
+            request,
+            [chunk for _, chunk in ranked if marker in chunk.uses],
+            glossary=[chunk.chunk_text for _, chunk in ranked if marker not in chunk.uses],
+        )
         rows = sorted(
             ((score, chunk) for score, chunk in ranked if marker in chunk.uses and fit(chunk) > (0, 0.0)),
             key=lambda item: fit(item[1]),
@@ -718,20 +722,45 @@ def _stem(token: str) -> str:
     return token[:-1] if token.endswith("s") and not token.endswith("ss") else token
 
 
-def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk]):
+# A numbered use definition: "1. General Medical" on its own line, then its prose.
+_DEFINITION_PATTERN = re.compile(r"^\s*\d+\.\s+([A-Z][^\n.]{2,60})\n((?:(?!\s*\d+\.\s+[A-Z]).*(?:\n|$))+)", re.MULTILINE)
+
+
+def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk], glossary: list[str] = ()):
     """(has the parcel's district column, how well its best row label names the use).
 
     A row's label is its first two cells; it scores the project words it shares,
     each weighted 1/(rows among ``chunks`` carrying it), so "Retail Sales, General"
     beats "Garden Center" for a general retail store in a shopping center. Labels
     only: the header seeded onto every chunk would otherwise match everywhere.
+
+    A table names categories, not businesses: Charlottesville has no "restaurant"
+    or "clinic" row, only "General food and beverage" and "General medical". The
+    ordinance's own definitions bridge that ("General Medical ... examples include
+    medical office or clinic"), so a project word no row label uses pulls in the
+    name of the ``glossary`` definition that mentions it -- if at most three do,
+    which keeps common words like "employees" from dragging in unrelated uses.
     """
     wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3}
     code = _fold(request.district_code) if request.district_code else None
 
-    def rows(chunk: SourceChunk) -> list[set[str]]:
+    def labels(chunk: SourceChunk) -> list[set[str]]:
         lines = (line.strip().strip("|").split("|") for line in chunk.chunk_text.splitlines() if line.count("|") >= 2)
-        return [wanted & {_stem(t) for t in _tokens(" ".join(cells[:2]))} for cells in lines]
+        return [{_stem(t) for t in _tokens(" ".join(cells[:2]))} for cells in lines]
+
+    unlabelled = wanted - {word for chunk in chunks for label in labels(chunk) for word in label}
+    definitions = [
+        ({_stem(t) for t in _tokens(term) if len(t) >= 3}, {_stem(t) for t in _tokens(body)})
+        for text in glossary
+        for term, body in _DEFINITION_PATTERN.findall(text)
+    ]
+    for word in unlabelled:
+        terms = [term for term, body in definitions if word in body]
+        if 0 < len(terms) <= 3:
+            wanted |= set().union(*terms)
+
+    def rows(chunk: SourceChunk) -> list[set[str]]:
+        return [wanted & label for label in labels(chunk)]
 
     df = Counter(word for chunk in chunks for row in rows(chunk) for word in row)
 
