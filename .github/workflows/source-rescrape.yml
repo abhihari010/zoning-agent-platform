@@ -5,10 +5,12 @@ name: Source Rescrape
 # refresh_source_pack.py (curation kept), and open a PR. Merging that PR fires
 # Production Reindex, which now upserts only the changed sources (#264).
 # Non-Municode packs stay manual; Source Freshness still warns at 76 days.
+#
+# NOT SCHEDULED: Municode's Cloudflare challenge 403s GitHub-hosted runners
+# (run 49357131502), so the weekly run is scripts/local_weekly_rescrape.ps1 on
+# the owner's machine (#268). Kept for dispatch in case the block lifts.
 
 on:
-  schedule:
-    - cron: "0 15 * * 1" # an hour after Source Freshness
   workflow_dispatch:
     inputs:
       max_packs:
