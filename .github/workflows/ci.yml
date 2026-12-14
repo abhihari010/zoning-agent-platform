@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch: # the scheduled rescrape dispatches CI on its PR branch
   push:
     branches:
       - main

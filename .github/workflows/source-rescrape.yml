@@ -1,0 +1,93 @@
+name: Source Rescrape
+
+# Keeps live Municode packs inside CI's 90-day freshness limit without a manual
+# session (#266): rescrape the oldest due packs, merge them with
+# refresh_source_pack.py (curation kept), and open a PR. Merging that PR fires
+# Production Reindex, which now upserts only the changed sources (#264).
+# Non-Municode packs stay manual; Source Freshness still warns at 76 days.
+
+on:
+  schedule:
+    - cron: "0 15 * * 1" # an hour after Source Freshness
+  workflow_dispatch:
+    inputs:
+      max_packs:
+        description: "Packs to rescrape this run (oldest first)."
+        type: number
+        default: 4
+      min_age_days:
+        description: "Rescrape packs whose oldest text is at least this old."
+        type: number
+        default: 60
+      max_sections:
+        description: "Smoke test: scrape only N sections per pack and open no PR. Leave blank for a real run."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # dispatch CI on the PR branch (see the last step)
+
+concurrency:
+  group: source-rescrape
+  cancel-in-progress: false
+
+jobs:
+  rescrape:
+    name: Rescrape due packs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        # curl_cffi: Municode sits behind a Cloudflare challenge that plain httpx fails (#241).
+        run: python -m pip install --upgrade pip && python -m pip install "apps/api[dev,scraper-impersonation]"
+
+      - name: Rescrape
+        id: rescrape
+        continue-on-error: true # still open a PR for the packs that did refresh
+        run: >-
+          python scripts/rescrape_due_packs.py
+          --max-packs ${{ inputs.max_packs || 4 }}
+          --min-age-days ${{ inputs.min_age_days || 60 }}
+          ${{ inputs.max_sections && format('--max-sections {0}', inputs.max_sections) || '' }}
+          --summary rescrape-summary.md
+
+      - name: Open a PR
+        if: ${{ !inputs.max_sections }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain apps/api/app/data/source_packs)" ]; then
+            echo "No pack changed."
+            exit 0
+          fi
+          python scripts/validate_source_packs.py
+          branch="data/scheduled-rescrape-$(date -u +%F)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add apps/api/app/data/source_packs
+          git commit -m "data(sources): scheduled rescrape $(date -u +%F)"
+          git push origin "$branch"
+          {
+            cat rescrape-summary.md
+            echo
+            echo "Rescraped by the Source Rescrape workflow and merged with \`refresh_source_pack.py\` (URL-matched, curation kept, \`jurisdictions.json\` untouched). Merging fires Production Reindex."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > pr-body.md
+          gh pr create --base main --head "$branch" --title "data(sources): scheduled rescrape $(date -u +%F)" --body-file pr-body.md
+          # A PR opened with GITHUB_TOKEN triggers no pull_request workflows, but a
+          # dispatch does, and its checks attach to the PR through the head commit.
+          gh workflow run ci.yml --ref "$branch"
+
+      - name: Fail if any pack failed to rescrape
+        if: steps.rescrape.outcome == 'failure'
+        run: |
+          cat rescrape-summary.md 2>/dev/null || true
+          exit 1
