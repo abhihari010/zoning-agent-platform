@@ -1,0 +1,33 @@
+"""The prod reindex only re-upserts source-pack entries that changed (#264)."""
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+from app.ingestion import import_source_packs
+from app.storage import SQLiteStore
+
+_SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "reindex_prod.py"
+_spec = importlib.util.spec_from_file_location("reindex_prod", _SCRIPT)
+reindex_prod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(reindex_prod)
+
+
+def test_only_new_or_changed_sources_are_upserted(tmp_path: Path) -> None:
+    # Real pack entries, so the DB round trip is exercised on the real field shapes.
+    entries = import_source_packs()[:50]
+    store = SQLiteStore(tmp_path / "sources.sqlite3")
+    for entry in entries[:40]:
+        store.upsert_source(entry)
+    stored = {s.source_id: s.model_dump(mode="json") for s in store.list_sources()}
+
+    retitled = entries[0].model_copy(update={"title": entries[0].title + " (amended)"})
+    retagged = entries[1].model_copy(update={"uses": [*entries[1].uses, "principal_uses"]})
+    # Same source checked out somewhere else: only the absolute manifest path moves.
+    moved = entries[2].model_copy(
+        update={"metadata": {**entries[2].metadata, "source_pack_manifest": "/elsewhere/manifest.json"}}
+    )
+    changed = reindex_prod.changed_sources([retitled, retagged, moved, *entries[3:]], stored)
+
+    # A stored source must read back equal, or every run re-imports everything again.
+    assert [e.source_id for e in changed] == [e.source_id for e in [retitled, retagged, *entries[40:]]]

@@ -56,9 +56,9 @@ jobs:
   reindex:
     name: Reindex prod corpus
     runs-on: ubuntu-latest
-    # Import phase alone is ~45 min at ~0.4 s/source upsert over the full
-    # corpus; embedding adds more for large packs. 360 is GitHub's job ceiling,
-    # and --batch needs the headroom: its state file (.batch_reindex) lives on
+    # The import upserts only new/changed sources (#264): seconds for a
+    # one-city change, ~85 min if every source changed. 360 is GitHub's job
+    # ceiling, and --batch needs the headroom: its state file (.batch_reindex) lives on
     # this ephemeral runner, so a timed-out batch run cannot resume the job it
     # already paid for -- the rerun resubmits and pays again.
     timeout-minutes: 360

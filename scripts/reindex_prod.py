@@ -63,6 +63,31 @@ def _log(message: str) -> None:
     print(message, flush=True)
 
 
+def changed_sources(entries: list, stored: dict[str, dict]) -> list:
+    """Entries that are new, or whose whole record differs from the stored one.
+
+    Compares the full serialized record, not ``content_hash``: the hash covers
+    only the body text, so a title/district/use/date change would slip past it.
+    Each upsert is one ~0.44 s round trip to prod, so re-writing all ~11k
+    unchanged sources cost 83 of a run's ~87 minutes (#264).
+
+    ``metadata.source_pack_manifest`` is an absolute path to the checkout, so it
+    is ignored: otherwise a run from any other machine re-imports everything.
+    """
+
+    def comparable(record: dict | None) -> dict | None:
+        if record is None:
+            return None
+        metadata = {k: v for k, v in record.get("metadata", {}).items() if k != "source_pack_manifest"}
+        return {**record, "metadata": metadata}
+
+    return [
+        entry
+        for entry in entries
+        if comparable(stored.get(entry.source_id)) != comparable(entry.model_dump(mode="json"))
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Bulk-load source chunks into production Qdrant.")
     parser.add_argument("--slice", type=int, default=96, help="Chunks per embed/upsert checkpoint.")
@@ -114,14 +139,17 @@ def main() -> int:
             _log("ERROR: import_source_packs() returned 0 sources — the source-pack data "
                  "files were not found (same non-editable-install failure mode). Aborting.")
             raise SystemExit(3)
-        _log(f"importing {len(entries)} source-pack sources into the DB (one upsert each)...")
+        stored = {source.source_id: source.model_dump(mode="json") for source in store.list_sources()}
+        changed = changed_sources(entries, stored)
+        del stored
+        _log(f"{len(entries)} source-pack sources, {len(changed)} new or changed; upserting those...")
         import_started = time.monotonic()
-        for index, entry in enumerate(entries, start=1):
+        for index, entry in enumerate(changed, start=1):
             store.upsert_source(entry)
-            if index % 100 == 0 or index == len(entries):
+            if index % 100 == 0 or index == len(changed):
                 elapsed = time.monotonic() - import_started
-                _log(f"  upserted {index}/{len(entries)} sources  {elapsed:0.0f}s elapsed")
-        _log(f"imported {len(entries)} source-pack sources into the DB.")
+                _log(f"  upserted {index}/{len(changed)} sources  {elapsed:0.0f}s elapsed")
+        _log(f"imported {len(changed)} new/changed source-pack sources into the DB.")
 
     _log("loading sources + building chunks...")
     build_started = time.monotonic()
