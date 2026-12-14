@@ -39,6 +39,27 @@ def test_wrapped_cross_reference_is_not_a_heading():
     assert "A sign as permitted" in records[0].text
 
 
+def test_out_of_order_sample_heading_is_not_a_section():
+    # Charlottesville numbers sections "2.1.1." with no §, and its how-to page
+    # shows a sample district heading long before that district's own page.
+    toc = "".join(f"{n}. {t} ........ 2-{i}\n" for i, (n, t) in enumerate([
+        ("2.1.1", "How to Use this Article"), ("2.1.2", "Applicability"), ("2.2.1", "Summary"),
+        ("2.2.2", "R-A Residential A"), ("2.3.2", "RX-3 Residential Mixed Use 3")]))
+    pages = [
+        toc,
+        "2.1.1. How to Use this Article\nexample:\n2.3.2. RX-3 Residential Mixed Use 3\nend of sample",
+        "2.1.2. Applicability\nbody\n2.2.1. Summary\nx\n2.2.2. R-A Residential A\ny",
+        "2.3.2. RX-3 Residential Mixed Use 3\nthe real one",
+    ]
+
+    records = split_sections(pages, url="u")
+
+    assert [r.node_id for r in records] == ["2.1.1", "2.1.2", "2.2.1", "2.2.2", "2.3.2"]
+    assert "end of sample" in records[0].text
+    assert records[-1].text.endswith("the real one")
+
+
 def test_effective_date_from_cover():
     assert effective_date("Zoning Ordinance\n2026\nEffective June 13, 2026") == "2026-06-13"
+    assert effective_date("ADOPTED | DECEMBER 18, 2023\nAMENDED | FEBRUARY 17, 2026") == "2026-02-17"
     assert effective_date("no date here") is None

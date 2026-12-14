@@ -1,0 +1,178 @@
+[
+  {
+    "id": "charlottesville-va-r-a-single-family",
+    "address": "242 Shamrock Rd, Charlottesville, VA 22903",
+    "project_description": "Build a new detached single-family home on a vacant residential lot; owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-r-b-day-care",
+    "address": "530 Valley Rd, Charlottesville, VA 22903",
+    "project_description": "Open a day care center for 40 children in a converted house; 8 employees, open 7am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-rn-a-retail",
+    "address": "100 Linden St, Charlottesville, VA 22902",
+    "project_description": "Open a retail clothing store of 1,500 square feet; 3 employees, open 10am to 7pm daily, interior renovation of an existing house.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-r-c-lodging",
+    "address": "914 Bing Ln, Charlottesville, VA 22903",
+    "project_description": "Operate a bed and breakfast inn with 6 guest rooms; 2 employees, check-in 3pm to 9pm daily, interior renovation only.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-rx-5-medical-office",
+    "address": "201 14th St NW, Charlottesville, VA 22903",
+    "project_description": "Open a medical clinic of 2,500 square feet; 6 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-cx-3-restaurant",
+    "address": "818 Cherry Ave, Charlottesville, VA 22903",
+    "project_description": "Open a sit-down restaurant of 2,500 square feet with 50 seats; 12 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-dx-hotel",
+    "address": "109 4th St SE, Charlottesville, VA 22902",
+    "project_description": "Build a 60-room hotel; 25 employees, open 24 hours, new construction on an existing lot.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-nx-3-small-brewery",
+    "address": "1800 Monticello Rd, Charlottesville, VA 22902",
+    "project_description": "Open a small brewery with a taproom; 6 employees, open 12pm to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-cx-5-fueling-station",
+    "address": "1700 Jefferson Park Ave, Charlottesville, VA 22903",
+    "project_description": "Operate a fueling station with a convenience store; 5 employees, open 6am to 11pm daily, renovation of an existing building.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "charlottesville-va-nx-8-vehicle-repair",
+    "address": "720 1st St S, Charlottesville, VA 22902",
+    "project_description": "Open a vehicle repair garage on a half-acre lot; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "charlottesville-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.2.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

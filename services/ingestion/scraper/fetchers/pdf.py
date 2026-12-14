@@ -29,11 +29,15 @@ from .base import FetchResult, SectionRecord
 # Running header and footer bands (points from the top / bottom edge).
 _TOP_MARGIN = 60.0
 _BOTTOM_MARGIN = 57.0
-_TOC_ENTRY_RE = re.compile(r"^§\s*(\d+\.\d+)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
-_HEADING_RE = re.compile(r"^§\s*(\d+\.\d+)\.\s+(.+)$")
-_EFFECTIVE_RE = re.compile(r"\bEffective\s+([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})")
+# "§5.6." (Arlington) or "3.2.2." (Charlottesville): the § is optional, so a
+# number only becomes a heading when the TOC lists it with the same title.
+_TOC_ENTRY_RE = re.compile(r"^§?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
+_HEADING_RE = re.compile(r"^§?\s*(\d+\.\d+(?:\.\d+)?)\.\s+(.+)$")
+# "Effective June 13, 2026" (Arlington) or "AMENDED | FEBRUARY 17, 2026" (Charlottesville).
+_EFFECTIVE_RE = re.compile(r"\b(?:Effective|AMENDED\s*\|)\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})")
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july",
            "august", "september", "october", "november", "december"]
+_LOOKAHEAD = 3  # TOC entries a missed heading may skip
 _SNAP = 4.0  # points; table borders are drawn as thin rectangles, i.e. doubled lines
 
 
@@ -213,16 +217,21 @@ def split_sections(pages: list[str], *, url: str) -> list[SectionRecord]:
                 node_id=number,
             ))
 
+    order = {number: i for i, number in enumerate(toc)}
+    expected = 0
     for index, text in enumerate(pages):
         if index in toc_pages:
             continue
         for line in text.splitlines():
             match = _HEADING_RE.match(line.strip())
             # A wrapped cross-reference can also open a line with "§13.13."; only
-            # the heading carries the TOC's own title after it.
+            # the heading carries the TOC's own title after it. A sample heading in
+            # a how-to-read page, or a cross-reference that quotes a title, is out
+            # of TOC order: only the next few entries can open a section.
             if (match and match.group(1) in toc
                     and _squash(match.group(2)).startswith(_squash(toc[match.group(1)])[:12])
-                    and (not current or match.group(1) != current[0])):
+                    and expected <= order[match.group(1)] < expected + _LOOKAHEAD):
+                expected = order[match.group(1)] + 1
                 flush()
                 current = (match.group(1), toc[match.group(1)], index + 1)
                 body = [line.strip()]

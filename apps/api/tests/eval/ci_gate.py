@@ -468,6 +468,11 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # PDF; the use tables are rebuilt from the rotated column labels, and every
     # scenario address is verified against the county's own zoning layer.
     "arlington-county-va": 0.70,
+    # 2026-12-13 (#262): charlottesville-va measured 1.000 (10 of 10) with the single
+    # Permitted Use Table (3.2.2) tagged principal_uses. Its Development Code is a PDF;
+    # the table is rebuilt from the rotated district labels, and every scenario
+    # address is verified against the city's own Current Zoning layer.
+    "charlottesville-va": 0.85,
 }
 # chesapeake-va's use tables rank poorly on keyword score alone, which is why
 # they need a reserved slot rather than a better query. The table refs held
