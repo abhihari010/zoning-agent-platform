@@ -1307,5 +1307,115 @@
     "method": "gis_verified",
     "zoning_code": "M-2",
     "source": "Arlington County Zoning (arlgis.arlingtonva.us/arcgis/rest/services/Open_Data/od_Zoning_Polygons/FeatureServer/0) spatial intersect at lat:38.844866 lon:-77.083465 returning ZN_DESIG='M-2'; address point from Open_Data/od_Address_Points/FeatureServer/0"
+  },
+  {
+    "address_pattern": "242 shamrock rd",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-A",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.025361 lon:-78.50722 returning CurrentZoning='R-A'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "530 valley rd",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-B",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.029084 lon:-78.50653 returning CurrentZoning='R-B'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "100 linden st",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-A",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.022801 lon:-78.491227 returning CurrentZoning='RN-A'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "914 bing ln",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-C",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.020216 lon:-78.507498 returning CurrentZoning='R-C'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "201 14th st nw",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RX-5",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.034811 lon:-78.499275 returning CurrentZoning='RX-5'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "818 cherry ave",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CX-3",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.028354 lon:-78.493027 returning CurrentZoning='CX-3'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "109 4th st se",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "DX",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.029964 lon:-78.479374 returning CurrentZoning='DX'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "1800 monticello rd",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "NX-3",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.015359 lon:-78.473141 returning CurrentZoning='NX-3'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "1700 jefferson park ave",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CX-5",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.030553 lon:-78.50835 returning CurrentZoning='CX-5'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "720 1st st s",
+    "jurisdiction_id": "charlottesville-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "NX-8",
+    "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.025912 lon:-78.484211 returning CurrentZoning='NX-8'; address point from the US Census geocoder"
   }
 ]

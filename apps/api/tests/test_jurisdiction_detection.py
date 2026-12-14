@@ -37,6 +37,18 @@ def test_county_jurisdiction_still_requires_county():
     assert match.jurisdiction_id == "loudoun-county-va"
 
 
+def test_surrounding_county_keeps_its_city_postal_addresses():
+    # Albemarle County addresses carry the postal city "Charlottesville"; the county
+    # component must send them to the county, not the independent city.
+    county = detect_jurisdiction(
+        "1600 Seminole Trl, Charlottesville, VA 22901",
+        _components(locality="Charlottesville", county="Albemarle County"),
+    )
+    assert county.jurisdiction_id == "albemarle-county-va"
+    city = detect_jurisdiction("242 Shamrock Rd, Charlottesville, VA 22903", _components(locality="Charlottesville"))
+    assert city.jurisdiction_id == "charlottesville-va"
+
+
 def test_locality_town_still_resolves():
     match = detect_jurisdiction(
         "400 Clay St SW, Blacksburg, VA 24060",

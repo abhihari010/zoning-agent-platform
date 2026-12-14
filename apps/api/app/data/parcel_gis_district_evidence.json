@@ -86,6 +86,22 @@
   "RA7-16": "layer district name: Apartment Dwelling District",
   "RA8-18": "layer district name: Apartment Dwelling District"
  },
+ "charlottesville-va": {
+  "CX-3": "ordinance heading: \u00a72.4.2. CX-3 Corridor Mixed Use 3",
+  "CX-5": "ordinance heading: \u00a72.4.3. CX-5 Corridor Mixed Use 5",
+  "CX-8": "ordinance heading: \u00a72.4.4. CX-8 Corridor Mixed Use 8",
+  "DX": "ordinance heading: \u00a72.5.6. DX Downtown Mixed Use",
+  "NX-10": "ordinance heading: \u00a72.5.5. NX-10 Node Mixed Use 10",
+  "NX-3": "ordinance heading: \u00a72.5.2. NX-3 Node Mixed Use 3",
+  "NX-5": "ordinance heading: \u00a72.5.3. NX-5 Node Mixed Use 5",
+  "NX-8": "ordinance heading: \u00a72.5.4. NX-8 Node Mixed Use 8",
+  "R-A": "ordinance heading: \u00a72.2.2. R-A Residential A",
+  "R-B": "ordinance heading: \u00a72.2.4. R-B Residential B",
+  "R-C": "ordinance heading: \u00a72.2.5. R-C Residential C",
+  "RN-A": "ordinance heading: \u00a72.2.3. RN-A Residential Core Neighborhood A",
+  "RX-3": "ordinance heading: \u00a72.3.2. RX-3 Residential Mixed Use 3",
+  "RX-5": "ordinance heading: \u00a72.3.3. RX-5 Residential Mixed Use 5"
+ },
  "chesapeake-va": {
   "A-1": "ordinance heading: \u00a7 4-203. - A-1 agricultural district.",
   "B-1": "ordinance heading: \u00a7 4-222. - B-1 neighborhood business district.",

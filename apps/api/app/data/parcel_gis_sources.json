@@ -971,6 +971,28 @@
         "RA7-16": "residential-low-density",
         "RA8-18": "residential-low-density"
       }
+    },
+    "charlottesville-va": {
+      "provider": "arcgis",
+      "url": "https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202",
+      "attribution": "City of Charlottesville, VA current zoning",
+      "zoning_field": "CurrentZoning",
+      "district_categories": {
+        "CX-3": "mixed-use-core",
+        "CX-5": "mixed-use-core",
+        "CX-8": "mixed-use-core",
+        "DX": "mixed-use-core",
+        "NX-10": "mixed-use-core",
+        "NX-3": "mixed-use-core",
+        "NX-5": "mixed-use-core",
+        "NX-8": "mixed-use-core",
+        "R-A": "residential-low-density",
+        "R-B": "residential-low-density",
+        "R-C": "residential-low-density",
+        "RN-A": "residential-low-density",
+        "RX-3": "mixed-use-core",
+        "RX-5": "mixed-use-core"
+      }
     }
   }
 }
