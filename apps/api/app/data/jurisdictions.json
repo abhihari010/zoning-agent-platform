@@ -1230,8 +1230,8 @@
     "county_fips": "540",
     "place_fips": "14968",
     "jurisdiction_type": "independent_city",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "locality_and_county",
     "locality_names": [
       "Charlottesville"
@@ -1252,7 +1252,7 @@
     "planning_contact": {
       "url": "https://www.charlottesville.gov/268/Zoning"
     },
-    "last_verified_at": "2026-12-13",
+    "last_verified_at": "2026-12-14",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]
