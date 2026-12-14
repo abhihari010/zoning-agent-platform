@@ -273,3 +273,35 @@ def test_reserved_row_brings_its_table_key() -> None:
     top = _ensure_use_table_rows([], [(4.0, row), (3.0, key)], request=request)
 
     assert [c.chunk_id for _, c in top] == ["row", "key"]
+
+
+def test_definition_bridges_a_business_word_to_its_category_row() -> None:
+    """Charlottesville's table has no "clinic" row, only "General medical" beside
+    "Medical laboratory"; its live eval answered "unknown" in both runs. The
+    ordinance's own definition ("examples include medical office or clinic")
+    must pick the category row."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+    header = "| Use | RX-5 | CX-3 |\n"
+    lab = _chunk("lab", f"{header}| Medical laboratory (up to 4,000 SF) | - | P |", "3.2.2", tagged)
+    general = _chunk("general", f"{header}| General medical (up to 4,000 SF) | P* | P |", "3.2.2", tagged)
+    glossary = _chunk(
+        "defs",
+        "1. General Medical\nOutpatient health care. Typical examples include medical office or clinic.\n"
+        "2. Medical Laboratory\nA use that conducts medical research or testing.\n",
+        "3.3.4",
+        ["general"],
+    )
+    ranked = [(5.0, glossary), (4.0, lab), (3.9, general)]
+    request = RetrievalProviderRequest(
+        district="mixed-use-core",
+        inferred_use="general",
+        project_description="Open a medical clinic of 2,500 square feet.",
+        jurisdiction_id="testville",
+        district_code="RX-5",
+    )
+
+    top = _ensure_use_table_rows([], ranked, request=request, reserve=1)
+
+    assert top[0][1].chunk_id == "general"
