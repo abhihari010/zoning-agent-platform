@@ -15,6 +15,7 @@ from app.ai.interfaces import (
     RetrievalProviderResult,
 )
 from app.ai.source_registry_retriever import SourceRegistryRetrievalProvider, ensure_source_index_ready
+from app.ai.use_table import column_names, fold as _fold
 from app.models import RetrievalDiagnostics, SourceChunk, SourceCitation
 from app.settings import get_settings
 from app.storage import SQLiteStore, store
@@ -713,25 +714,12 @@ def _tokens(text: str) -> set[str]:
     return set(TOKEN_PATTERN.findall(text.lower()))
 
 
-def _fold(code: str) -> str:
-    """Fold separators so a GIS ``R1`` matches an ordinance ``R-1``, but not ``RM1``."""
-    return "".join(ch for ch in code.upper() if ch.isalnum())
-
-
 def _column_fit(chunk: SourceChunk, code: str | None) -> int:
-    """2 when a cell of the chunk is the parcel's district, 1 when it is its parent.
-
-    A table column can cover a whole family: Knoxville's C-G serves parcels mapped
-    C-G-2, and Chattanooga's U-IX serves U-IX-3 (the number is the height limit).
-    Short parents are ignored -- "P-1" would match every P mark.
-    """
+    """2 when a cell of the chunk is the parcel's district, 1 when it is its parent."""
     if not code:
         return 0
     cells = {_fold(cell) for cell in re.split(r"[|\n]", chunk.chunk_text)}
-    if _fold(code) in cells:
-        return 2
-    parent = _fold(code.rpartition("-")[0])
-    return int(len(parent) >= 2 and parent not in {"SC", "SE", "SZ", "SP", "SU", "CU"} and parent in cells)
+    return next((2 - i for i, name in enumerate(column_names(code)) if name in cells), 0)
 
 
 # A use table's key: "P = permitted", "P—Permitted", '"P" indicates that a use is permitted'.
