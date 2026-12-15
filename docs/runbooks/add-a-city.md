@@ -55,6 +55,10 @@ after a clean scrape. Written from Knoxville (#275/#279); read that PR for a wor
     on another branch or won't fast-forward, the owner is using it: stop and report. Then
     run `python .claude/live_eval.py <jurisdiction_id>` **twice**. The script enforces the
     $5/month cap; if it refuses, stop.
+    A run can outlast the 10-minute command limit, and a killed run still counts against the
+    cap. Start it detached (`nohup ... > .tmp/<id>-live1.log 2>&1 &`) and wait for the
+    scorecard with repeated foreground polls. Copy the report JSON out of
+    `apps/api/tests/eval/reports/` before run 2, which overwrites it.
 11. **Promote** only if both runs pass every gate with decision accuracy of at least 0.80.
     A second PR changes three lines in `jurisdictions.json`: `coverage_status`, `supported`,
     `last_verified_at` (see #278). Merge on green and wait for its reindex. If a run fails,
