@@ -41,6 +41,13 @@ def looks_like_zoning(manifest: Path) -> bool:
     return sum(map(len, texts)) >= 150_000 and sum("district" in t.lower() for t in texts) >= 0.1 * len(texts)
 
 
+def pdf_only_sections(manifest: Path) -> list[str]:
+    """Sections the site serves only as a PDF, so the draft lacks them (#286: all of
+    Chattanooga's downtown code)."""
+    provenance = json.loads(manifest.read_text(encoding="utf-8")).get("scrape_provenance") or {}
+    return provenance.get("pdf_only_sections") or []
+
+
 def covered_ids() -> set[str]:
     data = json.loads(JURISDICTIONS.read_text(encoding="utf-8"))
     items = data["jurisdictions"] if isinstance(data, dict) else data
@@ -79,6 +86,9 @@ def main(argv: list[str] | None = None) -> int:
         ok = result.status == SCRAPE_OK and result.validation_ok
         if ok and not looks_like_zoning(Path(result.output_path)):
             ok, result.status = False, "not_zoning"
+        if ok and (missing := pdf_only_sections(Path(result.output_path))):
+            ok, result.status = False, "incomplete"
+            result.error_detail = f"Published only as a PDF, so not scraped: {'; '.join(missing)}"
         with args.ledger.open("a", encoding="utf-8") as ledger:
             ledger.write(json.dumps({
                 "date": date.today().isoformat(), "jurisdiction_id": result.jurisdiction_id,
@@ -98,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
                 "An unattended session now follows `docs/runbooks/add-a-city.md` to finish it. A second issue "
                 "reports how that went; if none arrives within 6 hours, the computer was turned off or slept."
             )
+            if failures:
+                body += "\n\nTried first, and not usable:\n" + "\n".join(failures)
             notify(f"New city scraped: {entry['city']}, {entry['state']}", body)
         return 0
     print("No city scraped cleanly this run; the next run moves on down the queue.")

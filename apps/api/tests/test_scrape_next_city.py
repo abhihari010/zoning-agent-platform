@@ -42,6 +42,7 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
 
     monkeypatch.setattr(job, "run_batch", fake_batch)
     monkeypatch.setattr(job, "looks_like_zoning", lambda manifest: True)
+    monkeypatch.setattr(job, "pdf_only_sections", lambda manifest: [])
     ledger = tmp_path / "ledger.jsonl"
     argv = ["--ledger", str(ledger), "--output-root", str(tmp_path)]
     sent = []
@@ -54,7 +55,25 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
     assert job.main(argv) == 0  # queue exhausted
     assert len(ledger.read_text().splitlines()) == 3
     assert [title for title, _ in sent] == ["New city scraped: good, VA", "New-city scrape failed: later"]
-    assert "not on municode" in sent[1][1]  # the owner is told why
+    assert "not on municode" in sent[0][1] and "not on municode" in sent[1][1]  # the owner is told why
+
+
+def test_a_draft_missing_a_pdf_only_section_is_not_clean(tmp_path, monkeypatch) -> None:
+    """Chattanooga's downtown code exists only as a PDF; its scrape looked clean (#286)."""
+    queue, manifest = tmp_path / "queue.json", tmp_path / "manifest.json"
+    queue.write_text(json.dumps([{"city": "pdf", "state": "TN", "jurisdiction_id": "pdf-tn"}]))
+    manifest.write_text(json.dumps({"scrape_provenance": {"pdf_only_sections": ["ARTICLE VI. - DOWNTOWN"]}}))
+    city = SimpleNamespace(jurisdiction_id="pdf-tn", status=job.SCRAPE_OK, validation_ok=True, section_count=9,
+                           error_detail="", validation_warnings=0, output_path=str(manifest))
+    sent = []
+    monkeypatch.setattr(job, "QUEUE", queue)
+    monkeypatch.setattr(job, "covered_ids", set)
+    monkeypatch.setattr(job, "run_batch", lambda entries, output_root: SimpleNamespace(cities=[city]))
+    monkeypatch.setattr(job, "looks_like_zoning", lambda manifest: True)
+    monkeypatch.setattr(job, "notify", lambda title, body: sent.append(body))
+
+    assert job.main(["--ledger", str(tmp_path / "ledger.jsonl"), "--output-root", str(tmp_path)]) == 1
+    assert "incomplete" in sent[0] and "ARTICLE VI. - DOWNTOWN" in sent[0]
 
 
 def test_every_live_pack_looks_like_zoning() -> None:

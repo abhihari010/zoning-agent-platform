@@ -249,6 +249,10 @@ def find_zoning_node(toc_root_json: str | dict) -> tuple[str, str]:
     return candidates[0][0], candidates[0][1]
 
 
+# Municode serves these as an uploaded PDF: CodesContent has the title and no text.
+_PDF_DOC_TYPE = 2
+
+
 def parse_toc_children(children_json: str | list) -> list[dict[str, Any]]:
     payload = json.loads(children_json) if isinstance(children_json, str) else children_json
     if not isinstance(payload, list):
@@ -262,6 +266,7 @@ def parse_toc_children(children_json: str | list) -> list[dict[str, Any]]:
                 "id": str(node.get("Id") or ""),
                 "heading": str(node.get("Heading") or ""),
                 "has_children": bool(node.get("HasChildren")),
+                "pdf_only": (node.get("Data") or {}).get("DocType") == _PDF_DOC_TYPE,
             }
         )
     return out
@@ -432,8 +437,10 @@ class MunicodeFetcher:
         # manifest's product_id/code_slug instead; new cities need the localapi product route.
         self.product_id = product_id
         self.code_slug = code_slug
+        self._pdf_only: list[str] = []
 
     def fetch(self, *, city: str, state: str) -> FetchResult:
+        self._pdf_only = []
         state = state.upper()
         city_slug = _slugify_city(city)
         config = HttpClientConfig(
@@ -538,6 +545,7 @@ class MunicodeFetcher:
                 "job_id": job_id,
                 "zoning_node_id": zoning_node_id,
                 "zoning_heading": zoning_heading,
+                "pdf_only_sections": self._pdf_only,
             },
         )
 
@@ -699,6 +707,7 @@ class MunicodeFetcher:
         if not children:
             return []
 
+        self._pdf_only.extend(c["heading"] for c in children if c["pdf_only"])
         leaf_children = [c for c in children if not c["has_children"]]
         result: list[tuple[str, list[str]]] = []
         if leaf_children:
