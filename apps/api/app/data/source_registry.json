@@ -141,26 +141,6 @@
     ]
   },
   {
-    "source_id": "montgomery-county-home-occupation-review-triggers",
-    "title": "Montgomery County Home Occupation Health, Inspections, and Sign Review Triggers",
-    "excerpt": "The Montgomery County home occupation form directs food-preparation businesses to contact the Health Department about a food service permit, directs projects with additions or structural alterations to contact Montgomery County Inspections, and notes that a home occupation sign requires sign-requirement verification with Planning and a separate permit.",
-    "section_ref": "Home Occupations; additional considerations",
-    "jurisdiction_id": "montgomery-county-va",
-    "url": "https://montgomery.municipalcodeonline.com/book?type=ordinances#name=Sec_10-41_Supplemental_District_Regulations",
-    "effective_date": "2021-10",
-    "districts": [
-      "unknown",
-      "residential-low-density",
-      "mixed-use-core",
-      "commercial-employment"
-    ],
-    "uses": [
-      "home-based-food-business",
-      "food-business",
-      "general"
-    ]
-  },
-  {
     "source_id": "montgomery-county-planning-gis-zoning-permit-sequence",
     "title": "Montgomery County Planning and GIS Zoning Permit Review Sequence",
     "excerpt": "Montgomery County Planning and GIS Services administers zoning and subdivision ordinances in unincorporated areas. The county directs applicants to submit zoning permit materials to Planning and GIS Services before applying for a building permit at the Department of Inspections, with Planning and GIS listed for zoning questions and Building Inspections listed for building permit questions.",
