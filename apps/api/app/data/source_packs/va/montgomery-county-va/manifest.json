@@ -12,7 +12,7 @@
     "parent_jurisdiction_id": null,
     "official_source_urls": [
       "https://www.montgomerycountyva.gov/1/departments-services/planning",
-      "https://www.montgomerycountyva.gov/1/departments-services/planning/zoning-permits",
+      "https://montgomery.municipalcodeonline.com/book?type=ordinances#name=Sec_10-41_Supplemental_District_Regulations",
       "https://www.montgomerycountyva.gov/1/departments-services/GIS",
       "https://library.municode.com/va/montgomery_county/codes/code_of_ordinances",
       "https://www.vdh.virginia.gov/new-river/environmental-health/"
@@ -31,9 +31,9 @@
       "source_id": "montgomery-county-home-occupation-zoning",
       "title": "Montgomery County Home Occupation Zoning Guidance",
       "excerpt": "Montgomery County states that home occupations in the unincorporated county are regulated by the zoning ordinance, are permitted in listed residential and agricultural districts, must be secondary to the residence, may not exceed 25% of dwelling floor area, may use an accessory building, and must avoid exterior impacts such as traffic, parking demand, noise, vibration, glare, odors, or electrical interference.",
-      "section_ref": "Home Occupations; revised October 2021",
+      "section_ref": "Sec 10-41 (home occupations)",
       "jurisdiction_id": "montgomery-county-va",
-      "url": "https://www.montgomerycountyva.gov/1/departments-services/planning/zoning-permits",
+      "url": "https://montgomery.municipalcodeonline.com/book?type=ordinances#name=Sec_10-41_Supplemental_District_Regulations",
       "effective_date": "2021-10",
       "retrieved_at": "2026-12-12",
       "districts": [
