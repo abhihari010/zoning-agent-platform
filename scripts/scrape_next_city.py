@@ -95,10 +95,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"The daily new-city job scraped **{entry['city']}, {entry['state']}**: "
                 f"{result.section_count} sections, validation passed "
                 f"({result.validation_warnings} warnings).\n\nDraft: `{result.output_path}` (local to the owner's machine).\n\n"
-                "To add it as `source_indexed`, a session still has to: check the draft really holds the zoning "
-                "ordinance and its use table, add the GIS layer + derived district categories, write a labelled "
-                "eval dataset from addresses verified on the city's own GIS, and pass the offline gate. "
-                "Then promote to `public_supported` only after two passing live evals."
+                "An unattended session now follows `docs/runbooks/add-a-city.md` to finish it. A second issue "
+                "reports how that went; if none arrives within 6 hours, the computer was turned off or slept."
             )
             notify(f"New city scraped: {entry['city']}, {entry['state']}", body)
         return 0
