@@ -1417,5 +1417,148 @@
     "method": "gis_verified",
     "zoning_code": "NX-8",
     "source": "Charlottesville Current Zoning (gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202) spatial intersect at lat:38.025912 lon:-78.484211 returning CurrentZoning='NX-8'; address point from the US Census geocoder"
+  },
+  {
+    "address_pattern": "7011 rockingham dr nw",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-1",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9374612 lon:-84.0257649 returning ZONE1='RN-1', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2017 island home blvd",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-2",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9592253 lon:-83.8864846 returning ZONE1='RN-2', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8307 corteland dr",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-1",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9308586 lon:-84.0536285 returning ZONE1='RN-1', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5819 lyons view pike",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-N",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9269953 lon:-83.9922137 returning ZONE1='C-N', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3131 e magnolia ave",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-G-2",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9953037 lon:-83.8863524 returning ZONE1='C-G-2', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3132 e magnolia ave",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-G-2",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9948729 lon:-83.8857871 returning ZONE1='C-G-2', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5909 clinton hwy",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-H-1",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:36.0072217 lon:-83.9922796 returning ZONE1='C-H-1', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "700 henley st",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "DK-B",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9617399 lon:-83.9212411 returning ZONE1='DK-B', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1320 old weisgarber rd",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "O",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9491429 lon:-84.0192276 returning ZONE1='O', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "6240 enterprise dr",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-G",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.957203 lon:-84.0239875 returning ZONE1='I-G', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1601 third creek rd nw",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-H",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.962988 lon:-83.9932815 returning ZONE1='I-H', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3903 papermill dr",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-MU",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9572158 lon:-83.9741738 returning ZONE1='I-MU', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1708 helmbolt rd nw",
+    "jurisdiction_id": "knoxville-tn",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "AG",
+    "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9578322 lon:-84.0373282 returning ZONE1='AG', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
   }
 ]

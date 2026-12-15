@@ -1,0 +1,231 @@
+[
+  {
+    "id": "knoxville-tn-rn-1-single-family",
+    "address": "7011 Rockingham Dr NW, Knoxville, TN 37909",
+    "project_description": "Build a new detached single-family home on a vacant residential lot; owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-rn-2-duplex",
+    "address": "2017 Island Home Blvd, Knoxville, TN 37920",
+    "project_description": "Build a new two-family dwelling (duplex) on a vacant residential lot; rental units, no employees, no business hours.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-rn-1-restaurant",
+    "address": "8307 Corteland Dr, Knoxville, TN 37909",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-c-n-restaurant",
+    "address": "5819 Lyons View Pike, Knoxville, TN 37919",
+    "project_description": "Open a sit-down restaurant with 40 seats in an existing building; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-c-g-2-retail",
+    "address": "3131 E Magnolia Ave, Knoxville, TN 37914",
+    "project_description": "Open a retail clothing store of 2,000 square feet; 4 employees, open 10am to 7pm daily, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-c-g-2-car-wash",
+    "address": "3132 E Magnolia Ave, Knoxville, TN 37914",
+    "project_description": "Build an automatic car wash; 5 employees, open 7am to 9pm daily, new construction on an existing lot.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-c-h-1-auto-repair",
+    "address": "5909 Clinton Hwy, Knoxville, TN 37912",
+    "project_description": "Open a vehicle repair shop with 4 service bays; 6 employees, open 8am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-dk-b-hotel",
+    "address": "700 Henley St, Knoxville, TN 37902",
+    "project_description": "Build a 90-room hotel; 25 employees, open 24 hours, new construction on an existing lot.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-o-medical-office",
+    "address": "1320 Old Weisgarber Rd, Knoxville, TN 37909",
+    "project_description": "Open a medical clinic of 3,000 square feet; 8 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-i-g-warehouse",
+    "address": "6240 Enterprise Dr, Knoxville, TN 37909",
+    "project_description": "Open a warehouse and distribution facility of 30,000 square feet; 20 employees, open 6am to 8pm weekdays, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-i-h-retail",
+    "address": "1601 Third Creek Rd NW, Knoxville, TN 37921",
+    "project_description": "Open a retail clothing store of 2,000 square feet; 4 employees, open 10am to 7pm daily, interior renovation only.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-i-mu-brewery",
+    "address": "3903 Papermill Dr, Knoxville, TN 37909",
+    "project_description": "Open a micro-brewery with a taproom; 12 employees, open noon to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "knoxville-tn-ag-kennel",
+    "address": "1708 Helmbolt Rd NW, Knoxville, TN 37909",
+    "project_description": "Open a dog boarding kennel for 30 dogs; 4 employees, open 7am to 7pm daily, new construction on an existing lot.",
+    "jurisdiction_id": "knoxville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "9.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

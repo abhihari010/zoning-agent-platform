@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import Counter
 import hashlib
 import json
+import math
 import re
 import time
 
@@ -272,6 +273,7 @@ class HybridLocalRetrievalProvider:
         # third reserve, _ensure_district_definitions, is keyed on the district
         # query's vector hits and has no SQL analogue, so it stays Qdrant-only.)
         top = _ensure_use_table_rows(top, ranked, request=request)
+        top = _ensure_defined_use_row(top, ranked, [c for _, c in ranked if "use_definitions" in c.uses], request)
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
         top = _ensure_dimensional_rows(top, ranked, request)
         return RetrievalProviderResult(
@@ -426,6 +428,11 @@ class HybridLocalRetrievalProvider:
             if chunk.chunk_id not in seen
         ]
         top = _ensure_use_table_rows(top, ranked + tables, request=request)
+        # The definition naming the right row is no likelier to be a hit than the row.
+        definitions = self.source_store.list_source_chunks_filtered(
+            jurisdiction_id=request.jurisdiction_id, use_tag="use_definitions"
+        )
+        top = _ensure_defined_use_row(top, ranked + tables, definitions, request)
         # Guarantee the accessory / additional-standards section that qualifies the
         # use survives too: it is what separates "allowed" from "allowed, but".
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
@@ -772,6 +779,80 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
         return (int(has_code), max(sum(1 / df[w] for w in row) for row in labels))
 
     return fit
+
+
+# "Hotel. A commercial facility ..." -- a definition run in on its own line.
+_RUN_IN_DEFINITION_PATTERN = re.compile(r"^([A-Z][^\n.:]{2,70})[.:]\s+(\S[^\n]{20,})", re.MULTILINE)
+
+
+# How a project runs, not what it is. Left in, "2,000 square feet" made a clothing
+# store a micro-distillery (defined by its square footage) and "open 11am" a park.
+_LOGISTICS_WORDS = frozenset(
+    "and are build building built construction convert converted daily day employee existing feet foot for from "
+    "hour house interior into lot new only open part per renovation room seat site space square staff the two "
+    "use vacant week weekday weekend with within".split()
+)
+
+
+def _ensure_defined_use_row(
+    top: list[tuple[float, "SourceChunk"]],
+    ranked: list[tuple[float, "SourceChunk"]],
+    definitions: list["SourceChunk"],
+    request: "RetrievalProviderRequest",
+) -> list[tuple[float, "SourceChunk"]]:
+    """Add the use-table rows named by the definitions that best describe the project.
+
+    Knoxville's table has no "restaurant" row and ten of its definitions mention
+    restaurants (airports and museums have them), so neither the row labels nor
+    ``_table_row_fit``'s at-most-three bridge finds "Eating and Drinking
+    Establishment". Definitions whose term names a row are scored on the project
+    words they share, weighted by rarity and by how much of the definition they
+    are. ``definitions`` are the chunks tagged ``use_definitions``; a pack without
+    the tag is unaffected, and rows already reserved are never displaced.
+    """
+    tables = [(score, chunk) for score, chunk in ranked if "principal_uses" in chunk.uses]
+
+    def words(text: str) -> Counter[str]:
+        return Counter(_stem(t) for t in TOKEN_PATTERN.findall(text.lower()) if len(t) >= 3)
+
+    labels = {
+        chunk.chunk_id: [
+            set(words(line.strip().strip("|").split("|")[0]))
+            for line in chunk.chunk_text.splitlines()
+            if line.count("|") >= 2
+        ]
+        for _, chunk in tables
+    }
+    entries: dict[frozenset[str], Counter[str]] = {}
+    for chunk in definitions:
+        for pattern in (_DEFINITION_PATTERN, _RUN_IN_DEFINITION_PATTERN):
+            for term, body in pattern.findall(chunk.chunk_text):
+                name = frozenset(words(term))
+                if name and any(name <= label for rows in labels.values() for label in rows):
+                    entries.setdefault(name, words(f"{term} {body}"))
+    df = Counter(word for body in entries.values() for word in body)
+    project = {w for w in words(request.project_description) if w not in _LOGISTICS_WORDS and not w[0].isdigit()}
+
+    def score(name: frozenset[str]) -> float:
+        body = entries[name]
+        return sum(math.log(len(entries) / df[w]) * body[w] for w in project & set(body)) / math.sqrt(sum(body.values()))
+
+    code = _fold(request.district_code) if request.district_code else None
+
+    def has_code(chunk: "SourceChunk") -> bool:
+        return any(_fold(cell) == code for cell in re.split(r"[|\n]", chunk.chunk_text))
+
+    augmented = list(top)
+    existing = {chunk.chunk_id for _, chunk in top}
+    for name in sorted(entries, key=score, reverse=True)[:2]:
+        if score(name) <= 0:
+            break
+        rows = [item for item in tables if any(name <= label for label in labels[item[1].chunk_id])]
+        row = max(rows, key=lambda item: has_code(item[1]))
+        if row[1].chunk_id not in existing:
+            augmented.append(row)
+            existing.add(row[1].chunk_id)
+    return augmented
 
 
 def _code_matches(district_code: str | None, districts: list[str]) -> bool:

@@ -173,7 +173,9 @@ def inline_names(blob: str, code: str) -> dict[str, str]:
     return found
 
 
-ESTABLISHED = re.compile(r"districts?\s+established|establishment\s+of\s+.{0,20}districts?", re.I)
+# Knoxville titles the same table just "3.1 - ZONING DISTRICTS".
+ESTABLISHED = re.compile(
+    r"districts?\s+established|establishment\s+of\s+.{0,20}districts?|^[\d.\s\-–—§]*zoning\s+districts\.?$", re.I)
 GROUP_HEADER = re.compile(
     r"[A-Z][A-Z0-9 ()/&-]{5,60}?(?:SUB-DISTRICTS?|DISTRICTS?|ZONES?)\b"
     # Outline-style tables head each group in mixed case on its own line, ending in a
@@ -208,8 +210,15 @@ def established_table(sources: list[dict], codes: list[str]) -> dict[str, tuple[
             token = re.split(r"[(\s/]", code.strip())[0]
             if not token:
                 continue
-            match = re.search(r"(?<![A-Za-z0-9])" + re.escape(token) + r"(?![A-Za-z0-9-])", text)
-            if not match:
+            # A subdistrict the table doesn't list is its parent's: Knoxville maps C-G-1
+            # and DK-B where the table names "C-G General Commercial", "DK Downtown".
+            parent = re.fullmatch(r"([A-Z]+(?:-[A-Z]+)*)-(?:\d+|[A-Z])", token)
+            for name in filter(None, (token, parent and parent.group(1))):
+                match = re.search(r"(?<![A-Za-z0-9-])" + re.escape(name) + r"(?![A-Za-z0-9-])", text)
+                if match:
+                    token = name
+                    break
+            else:
                 continue
             # A name never runs onto the next line: in an outline-style table that is
             # the NEXT group's heading ("AG, AR2a.\nB.\nResidential Districts:").
@@ -233,15 +242,15 @@ def arcgis(url: str, params: dict[str, str], timeout: float = 90) -> dict:
     return payload
 
 
-def distinct(url: str, *fields: str) -> list[dict]:
+def distinct(url: str, *fields: str, where: str = "1=1") -> list[dict]:
     """Distinct rows for `fields`. groupBy statistics works on layers too old for
     returnDistinctValues, and pulling the column outright covers the rest."""
     stats = json.dumps([{"statisticType": "count", "onStatisticField": fields[0],
                          "outStatisticFieldName": "n"}])
     attempts = (
-        {"where": "1=1", "f": "json", "returnGeometry": "false",
+        {"where": where, "f": "json", "returnGeometry": "false",
          "groupByFieldsForStatistics": ",".join(fields), "outStatistics": stats},
-        {"where": "1=1", "f": "json", "returnGeometry": "false", "outFields": ",".join(fields)},
+        {"where": where, "f": "json", "returnGeometry": "false", "outFields": ",".join(fields)},
     )
     for params in attempts:
         try:
@@ -304,7 +313,11 @@ def derive(jurisdiction_id: str, config: dict) -> tuple[dict[str, str], dict[str
     zoning_field = config["zoning_field"]
     name_field = NAME_FIELDS.get(jurisdiction_id, "")
     fields = [zoning_field] + ([name_field] if name_field and name_field != zoning_field else [])
-    rows = distinct(config["url"], *fields)
+    # A layer shared with the county also holds the county's codes, which can fold onto
+    # the city's (Knox County "CN" / Knoxville "C-N") without meaning the same district.
+    owner = config.get("jurisdiction_field")
+    where = f"{owner}='{config['jurisdiction_value']}'" if owner else "1=1"
+    rows = distinct(config["url"], *fields, where=where)
     codes: dict[str, str] = {}
     for row in rows:
         code = str(row.get(zoning_field) or "").strip()

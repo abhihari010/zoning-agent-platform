@@ -305,3 +305,41 @@ def test_definition_bridges_a_business_word_to_its_category_row() -> None:
     top = _ensure_use_table_rows([], ranked, request=request, reserve=1)
 
     assert top[0][1].chunk_id == "general"
+
+
+def test_defined_use_row_reads_the_tagged_definitions() -> None:
+    """Knoxville has no "restaurant" row and many definitions mention restaurants;
+    the one it is central to names the row. Size and hours must not decide it."""
+    from app.ai.hybrid_local_retriever import _ensure_defined_use_row
+
+    tagged = ["general", "principal_uses"]
+    header = "PRINCIPAL USE | RN-1 | C-N |\n"
+    names = ["Airport", "Micro-Brewery", "Cultural Facility", "Public Park", "Eating and Drinking Establishment"]
+    rows = [_chunk(f"row-{i}", f"{header}{name} | | S |", "9.2", tagged) for i, name in enumerate(names)]
+    definitions = _chunk(
+        "defs",
+        "Airport. Land and structures used for takeoff of aircraft, including terminals, hangars, towers, fuel storage, "
+        "parking areas, car rental counters, retail stores, restaurants and other passenger services.\n"
+        "Micro-Brewery. A facility under 2,000 square feet, open to the public, making beer.\n"
+        "Cultural Facility. A facility providing access to exhibits, including museums, galleries, libraries, "
+        "historical centers, auditoriums, gift shops and restaurants for visitors.\n"
+        "Public Park. Open space with playgrounds, ballfields, trails, pools, picnic shelters and restaurants.\n"
+        "Eating and Drinking Establishment. An establishment serving food. Restaurants and bars are included.\n",
+        "2.3",
+        ["general", "use_definitions"],
+    )
+    request = RetrievalProviderRequest(
+        district="commercial-employment",
+        inferred_use="general",
+        project_description="Open a restaurant of 2,000 square feet; open 11am to 10pm daily.",
+        jurisdiction_id="testville",
+        district_code="C-N",
+    )
+    ranked = [(4.0, row) for row in rows]
+
+    top = _ensure_defined_use_row([ranked[0]], ranked, [definitions], request)
+
+    assert top[0] == ranked[0]  # nothing already reserved is displaced
+    assert top[1][1].chunk_id == "row-4"
+    assert "row-1" not in {chunk.chunk_id for _, chunk in top}
+    assert _ensure_defined_use_row([ranked[0]], ranked, [], request) == [ranked[0]]

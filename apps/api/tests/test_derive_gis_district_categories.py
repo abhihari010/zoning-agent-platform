@@ -34,3 +34,15 @@ def test_outline_table_name_stops_at_the_line_end():
     found = derive.established_table(sources, ["AG", "RS80"])
     assert found["AG"][0] == "agricultural"
     assert found["RS80"][0] == "residential-low-density"
+
+
+def test_plain_zoning_districts_table_outranks_a_lookalike_heading():
+    # Knoxville's I-H (Heavy Industrial) folded onto its "IH Infill Housing Overlay"
+    # heading and came out residential; section 3.1 names it. C-G-1 is not listed
+    # there, so it takes its parent C-G.
+    text = "C-G General Commercial Zoning District\nI-H Heavy Industrial Zoning District\nIH Infill Housing Overlay Zoning District"
+    found = derive.established_table([{"title": "3.1 - ZONING DISTRICTS", "full_text": text}], ["I-H", "C-G-1", "SW-1"])
+    assert found["I-H"][0] == "industrial-zone"
+    assert found["C-G-1"][0] == "commercial-employment"
+    assert "SW-1" not in found
+    assert not derive.ESTABLISHED.search("8.1 - AG GENERAL AGRICULTURAL ZONING DISTRICT")

@@ -569,4 +569,4 @@ def test_normalize_address_rejects_a_satellite_city_parcel_labelled_nashville(
     assert result.is_valid is False
     assert result.support_status == "unsupported"
     assert result.zoning_code == "Satellite City"
-    assert result.jurisdiction_name == "A municipality inside Nashville-Davidson County (Metro), TN"
+    assert result.jurisdiction_name == "Outside Nashville-Davidson County (Metro), TN"

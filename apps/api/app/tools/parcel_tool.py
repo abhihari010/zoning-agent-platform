@@ -44,7 +44,7 @@ class ParcelTool:
                     method="gis_outside_jurisdiction",
                     warnings=[
                         f"The zoning map{attribution} marks this parcel '{gis.zoning_code}': "
-                        "it is zoned by a separate municipality, not this jurisdiction.",
+                        "it is zoned by a separate local government, not this jurisdiction.",
                     ],
                 )
             if gis.district:
