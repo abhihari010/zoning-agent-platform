@@ -251,11 +251,11 @@ def normalize_address(address: str) -> AddressNormalizationResult:
             is_valid=False,
             warnings=[
                 *parcel.warnings,
-                "This tool does not yet support zoning review for that municipality; "
-                "check with its own planning office.",
+                "This tool does not yet support zoning review there; "
+                "check with that local government's planning office.",
             ],
             support_status="unsupported",
-            jurisdiction_name=f"A municipality inside {jurisdiction.jurisdiction_name}",
+            jurisdiction_name=f"Outside {jurisdiction.jurisdiction_name}",
             coverage_status="unsupported",
             zoning_code=parcel.zoning_code,
             parcel_id=parcel.parcel_id,

@@ -473,6 +473,10 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # the table is rebuilt from the rotated district labels, and every scenario
     # address is verified against the city's own Current Zoning layer.
     "charlottesville-va": 0.85,
+    # 2026-12-14 (#275): knoxville-tn measured 1.000 (13 of 13) with the single Use
+    # Matrix (9.2) tagged principal_uses. Every scenario address is verified against
+    # Knoxville-Knox County Planning's own zoning layer.
+    "knoxville-tn": 0.85,
 }
 # chesapeake-va's use tables rank poorly on keyword score alone, which is why
 # they need a reserved slot rather than a better query. The table refs held

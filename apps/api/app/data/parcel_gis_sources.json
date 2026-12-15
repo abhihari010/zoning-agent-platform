@@ -993,6 +993,46 @@
         "RX-3": "mixed-use-core",
         "RX-5": "mixed-use-core"
       }
+    },
+    "knoxville-tn": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/QWaOgwdmpqI9HUzf/arcgis/rest/services/KnoxvilleKnoxCountyZoning/FeatureServer/2",
+      "attribution": "Knoxville-Knox County Planning zoning districts",
+      "zoning_field": "ZONE1",
+      "jurisdiction_field": "ZONE_TYPE",
+      "jurisdiction_value": "City of Knoxville",
+      "outside_jurisdiction_values": [
+        "Knox County"
+      ],
+      "district_categories": {
+        "AG": "agricultural",
+        "C-G-1": "commercial-employment",
+        "C-G-2": "commercial-employment",
+        "C-G-3": "commercial-employment",
+        "C-H-1": "commercial-employment",
+        "C-H-2": "commercial-employment",
+        "C-N": "commercial-employment",
+        "C-R-1": "commercial-employment",
+        "C-R-2": "commercial-employment",
+        "DK-B": "mixed-use-core",
+        "DK-E": "mixed-use-core",
+        "DK-G": "mixed-use-core",
+        "DK-H": "mixed-use-core",
+        "DK-W": "mixed-use-core",
+        "EN": "residential-low-density",
+        "I-G": "industrial-zone",
+        "I-H": "industrial-zone",
+        "I-MU": "mixed-use-core",
+        "O": "commercial-employment",
+        "OP": "commercial-employment",
+        "RN-1": "residential-low-density",
+        "RN-2": "residential-low-density",
+        "RN-3": "residential-low-density",
+        "RN-4": "residential-low-density",
+        "RN-5": "residential-low-density",
+        "RN-6": "residential-low-density",
+        "RN-7": "residential-low-density"
+      }
     }
   }
 }

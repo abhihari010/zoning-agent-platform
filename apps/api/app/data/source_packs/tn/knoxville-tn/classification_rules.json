@@ -1,0 +1,26 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-14 (#275). Tagged Table 9-1 (9.2 Use Matrix) [\"general\", \"principal_uses\"] so _ensure_use_table_rows reserves a retrieval slot for it. Every district defers its uses to that one table except the CU and SW form districts, whose uses sit in Article 7. Tagged 2.3 \"use_definitions\" so _ensure_defined_use_row can read \"restaurant\" as the Eating and Drinking Establishment row.",
+  "rules": [
+    {
+      "title_contains": "USE MATRIX",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "2.3 - DEFINITIONS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}

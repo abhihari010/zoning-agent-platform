@@ -1,6 +1,6 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-13 (#262). Tagged the single Permitted Use Table (3.2.2) [\"general\", \"principal_uses\"] so _ensure_use_table_rows reserves a retrieval slot for it, as in arlington-county-va. Every district page defers its uses to that one table.",
+  "_notes": "Human-authored 2026-12-13 (#262). Tagged the single Permitted Use Table (3.2.2) [\"general\", \"principal_uses\"] so _ensure_use_table_rows reserves a retrieval slot for it, as in arlington-county-va. Every district page defers its uses to that one table. 2026-12-14 (#277): tagged the use categories (3.3.2-3.3.5) \"use_definitions\" so _ensure_defined_use_row can read \"hotel\" as the General Lodging row.",
   "rules": [
     {
       "title_contains": "Permitted Use Table",
@@ -10,6 +10,46 @@
       "uses": [
         "general",
         "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "\u00a73.3.2.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "\u00a73.3.3.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "\u00a73.3.4.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "\u00a73.3.5.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
       ]
     }
   ]
