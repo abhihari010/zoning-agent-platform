@@ -140,7 +140,7 @@ def test_parse_toc_children_shape():
     assert children
     headings = {c["heading"] for c in children}
     assert any("ARTICLE" in h.upper() for h in headings)
-    assert all(set(c) == {"id", "heading", "has_children"} for c in children)
+    assert all(set(c) == {"id", "heading", "has_children", "pdf_only"} for c in children)
 
 
 def test_parse_content_sections_emits_one_per_section_with_real_text():
@@ -453,3 +453,23 @@ def test_new_city_finds_its_product_by_name_when_client_content_is_gone(monkeypa
     assert asked[0] == "unified%20development%20ordinance" and asked[-1] == "code%20of%20ordinances"
     assert result.provenance["product_id"] == 10531
     assert result.provenance["code_slug"] == "code_of_ordinances"
+
+
+def test_walk_records_sections_published_only_as_a_pdf():
+    """Chattanooga's Article VI is an uploaded PDF (DocType 2) with no text (#286)."""
+    import json as _json
+
+    from services.ingestion.scraper.fetchers.municode import MunicodeFetcher
+
+    children = [
+        {"Id": "CH38_ARTI", "Heading": "ARTICLE I. - GENERAL", "HasChildren": False, "Data": {"DocType": 1}},
+        {"Id": "DC", "Heading": "ARTICLE VI. - DOWNTOWN", "HasChildren": False, "Data": {"DocType": 2}},
+    ]
+
+    class _FakeClient:
+        def get_text(self, url, cache_suffix=None):
+            return _json.dumps(children)
+
+    fetcher = MunicodeFetcher()
+    fetcher._find_chunk_group_nodes(_FakeClient(), 1, 2, "CH38", [])
+    assert fetcher._pdf_only == ["ARTICLE VI. - DOWNTOWN"]
