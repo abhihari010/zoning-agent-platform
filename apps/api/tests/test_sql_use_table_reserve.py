@@ -357,3 +357,32 @@ def test_column_fit_accepts_the_parent_district() -> None:
     assert _column_fit(table, "SC-1") == 0  # "SC" is a mark here, not a column
     assert _column_fit(table, "D-CX-6") == 0
     assert _column_fit(table, None) == 0
+
+
+def test_reserve_ignores_how_the_project_runs_and_prefers_the_whole_label() -> None:
+    """Fairfax's live eval (#295): "10 employees" picked "Residence for Manager or
+    Employee", "new building" picked "New Vehicle Storage", and "general" picked
+    "Retail Sales, General" for an office, so the right row never reached the model."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+    labels = [
+        "Residence for Manager or Employee", "New Vehicle Storage", "Retail Sales, General", "Dwelling, Two-Family",
+        "Restaurant", "Restaurant, Carryout", "Restaurant with Drive-Through",
+        "Office", "Office in a Residential District", "Contractor's Office and Shop",
+    ]  # fmt: skip
+    ranked = [(4.0, _chunk(label, f"| Use | C-3 | C-8 |\n| {label} | P | P |", "Use Table", tagged)) for label in labels]
+
+    def first(description: str) -> str:
+        request = RetrievalProviderRequest(
+            district="commercial-employment",
+            inferred_use="general",
+            project_description=description,
+            jurisdiction_id="testville",
+            district_code="C-3",
+        )
+        return _ensure_use_table_rows([], ranked, request=request)[0][1].chunk_id
+
+    assert first("Open a sit-down restaurant in a new building on the lot; 10 employees.") == "Restaurant"
+    assert first("Use an existing building as a general professional office; 30 employees.") == "Office"
+    assert first("Build a new two-family home; no employees.") == "Dwelling, Two-Family"
