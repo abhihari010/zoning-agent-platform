@@ -15,6 +15,14 @@ try {
     if (Test-Path $wt) { git -C $repo worktree remove --force $wt }
     git -C $repo worktree add -q --detach $wt origin/main
     python "$wt\scripts\scrape_next_city.py" --output-root "$repo\.tmp\new_city_drafts" --ledger "$repo\.tmp\new_city_ledger.jsonl"
+    # Exit 1 is "no city scraped", which the script already reported.
+    if ($LASTEXITCODE -gt 1) { throw "scrape_next_city.py exited $LASTEXITCODE" }
+}
+catch {
+    # A crash must reach the owner: see notify-owner.yml.
+    Write-Output "FAILED: $_"
+    gh workflow run notify-owner.yml --repo abhihari010/zoning-agent-platform -f "title=Daily new-city scrape crashed" -f "body=$_ (log: $logDir on the owner's machine)"
+    exit 1
 }
 finally {
     Set-Location $repo

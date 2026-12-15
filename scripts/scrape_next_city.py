@@ -5,8 +5,9 @@ Run daily by ``local_daily_new_city.ps1``. Tries queue entries in order --
 skipping cities already in ``jurisdictions.json`` or already in the ledger --
 until one scrapes and validates or ``--attempts`` runs out. Every attempt is
 appended to the ledger, so a city is never tried twice (delete its line to
-retry). A good draft gets a ``new-city`` issue: the hand-off for the GIS,
-district mapping and labelled eval dataset that a human/Claude session adds.
+retry). A good draft gets a "New city scraped" issue: the hand-off for the GIS,
+district mapping and labelled eval dataset that a human/Claude session adds. A
+run where every attempt fails gets an issue too, naming each reason.
 
 Stops at drafts, like ``batch_scrape.py``: never promotes, commits or reindexes.
 """
@@ -46,6 +47,15 @@ def covered_ids() -> set[str]:
     return {item["jurisdiction_id"] for item in items}
 
 
+def notify(title: str, body: str) -> None:
+    """Open the issue as github-actions[bot]: GitHub doesn't notify you of your own."""
+    subprocess.run(
+        ["gh", "workflow", "run", "notify-owner.yml", "--repo", "abhihari010/zoning-agent-platform",
+         "-f", f"title={title}", "-f", f"body={body}"],
+        check=True,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--attempts", type=int, default=3, help="max cities to try this run")
@@ -63,6 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     args.ledger.parent.mkdir(parents=True, exist_ok=True)
+    failures = []
     for entry in todo[: args.attempts]:
         result = run_batch([entry], output_root=args.output_root).cities[0]
         ok = result.status == SCRAPE_OK and result.validation_ok
@@ -77,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{result.jurisdiction_id}: {result.status}, {result.section_count} sections, "
               f"validation {'ok' if result.validation_ok else 'FAILED'} {result.error_detail[:200]}")
         if not ok:
+            failures.append(f"- **{entry['city']}, {entry['state']}**: {result.status}. {result.error_detail[:300]}")
             continue
         if not args.no_issue:
             body = (
@@ -88,13 +100,15 @@ def main(argv: list[str] | None = None) -> int:
                 "eval dataset from addresses verified on the city's own GIS, and pass the offline gate. "
                 "Then promote to `public_supported` only after two passing live evals."
             )
-            subprocess.run(
-                ["gh", "issue", "create", "--repo", "abhihari010/zoning-agent-platform",
-                 "--title", f"New city scraped: {entry['city']}, {entry['state']}", "--body", body],
-                check=True,
-            )
+            notify(f"New city scraped: {entry['city']}, {entry['state']}", body)
         return 0
     print("No city scraped cleanly this run; the next run moves on down the queue.")
+    if not args.no_issue:
+        notify(
+            f"New-city scrape failed: {', '.join(e['city'] for e in todo[: args.attempts])}",
+            "No city scraped cleanly today. Nothing to do unless you want one retried (delete its line in "
+            "`.tmp/new_city_ledger.jsonl`); tomorrow's run moves on down the queue.\n\n" + "\n".join(failures),
+        )
     return 1
 
 

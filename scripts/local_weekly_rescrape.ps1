@@ -22,7 +22,10 @@ try {
     # A failed pack doesn't stop the others; the summary table records it.
     python "$wt\scripts\rescrape_due_packs.py" --summary "$wt\rescrape-summary.md"
 
+    $failedPacks = $LASTEXITCODE -ne 0
+
     if (-not (git -C $wt status --porcelain apps/api/app/data/source_packs)) {
+        if ($failedPacks) { throw "A pack failed to rescrape and none changed." }
         Write-Output "No pack changed."
         return
     }
@@ -37,6 +40,13 @@ try {
     $body = (Get-Content "$wt\rescrape-summary.md" -Raw) + "`nRescraped by ``scripts/local_weekly_rescrape.ps1`` and merged with ``refresh_source_pack.py`` (URL-matched, curation kept, ``jurisdictions.json`` untouched). Merging fires Production Reindex."
     Set-Content -Path "$wt\pr-body.md" -Value $body -Encoding utf8
     gh pr create --repo abhihari010/zoning-agent-platform --base main --head $branch --title "data(sources): scheduled rescrape $stamp" --body-file "$wt\pr-body.md"
+    if ($failedPacks) { throw "Some packs failed to rescrape; the PR has the rest. See its table." }
+}
+catch {
+    # A crash must reach the owner: see notify-owner.yml.
+    Write-Output "FAILED: $_"
+    gh workflow run notify-owner.yml --repo abhihari010/zoning-agent-platform -f "title=Weekly rescrape failed" -f "body=$_ (log: $logDir on the owner's machine)"
+    exit 1
 }
 finally {
     Set-Location $repo
