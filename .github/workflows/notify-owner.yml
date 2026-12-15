@@ -1,0 +1,29 @@
+name: Notify Owner
+
+# The local scheduled scrapes run as the owner's gh login, and GitHub sends no
+# notification for your own activity. An issue opened by github-actions[bot] and
+# assigned to the owner does notify.
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        required: true
+        type: string
+      body:
+        required: true
+        type: string
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue assigned to the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+        run: gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER"

@@ -43,7 +43,9 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
     monkeypatch.setattr(job, "run_batch", fake_batch)
     monkeypatch.setattr(job, "looks_like_zoning", lambda manifest: True)
     ledger = tmp_path / "ledger.jsonl"
-    argv = ["--ledger", str(ledger), "--output-root", str(tmp_path), "--no-issue"]
+    argv = ["--ledger", str(ledger), "--output-root", str(tmp_path)]
+    sent = []
+    monkeypatch.setattr(job, "notify", lambda title, body: sent.append((title, body)))
 
     assert job.main(argv) == 0
     assert calls == ["nope-va", "good-va"]
@@ -51,6 +53,8 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
     assert calls == ["nope-va", "good-va", "later-va"]
     assert job.main(argv) == 0  # queue exhausted
     assert len(ledger.read_text().splitlines()) == 3
+    assert [title for title, _ in sent] == ["New city scraped: good, VA", "New-city scrape failed: later"]
+    assert "not on municode" in sent[1][1]  # the owner is told why
 
 
 def test_every_live_pack_looks_like_zoning() -> None:
