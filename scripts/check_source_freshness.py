@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import urllib.error
@@ -111,7 +112,7 @@ def check_freshness(
                 (errors if is_public else warnings).append(message)
 
         if check_urls:
-            reachable = _url_reachable(source.url, timeout)
+            reachable = _url_reachable(source.url.split("#")[0], timeout)
             if not reachable:
                 message = f"{source.origin}: {source.source_id} URL did not respond successfully"
                 (errors if is_public else warnings).append(message)
@@ -150,6 +151,7 @@ def _parse_date(value: str | None) -> date | None:
             return None
 
 
+@functools.lru_cache(maxsize=None)  # a pack cites one PDF or page hundreds of times
 def _url_reachable(url: str, timeout: float) -> bool:
     # Norfolk's export has a literal space in a page name ("9_3 Other_Approved...");
     # urlopen rejects that with InvalidURL, which crashed the whole weekly check
@@ -161,7 +163,9 @@ def _url_reachable(url: str, timeout: float) -> bool:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return 200 <= response.status < 400
         except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in {403, 405, 429}:
+            # Charlottesville and Montgomery County answer HEAD with 404 for pages
+            # GET serves, so only a GET can call a link dead (#285).
+            if method == "HEAD":
                 continue
             # 403/429 mean the server responded and the resource is not gone —
             # it is just blocking automated clients (common for WAF-protected
