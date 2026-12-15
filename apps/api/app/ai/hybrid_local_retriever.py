@@ -741,8 +741,10 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     """(how well a column fits the parcel's district, how well its best row label names the use).
 
     A row's label is its first two cells; it scores the project words it shares,
-    each weighted 1/(rows among ``chunks`` carrying it), so "Retail Sales, General"
-    beats "Garden Center" for a general retail store in a shopping center. Labels
+    each weighted 1/sqrt(rows among ``chunks`` carrying it), so "Retail Sales, General"
+    beats "Garden Center" for a general retail store in a shopping center -- times
+    sqrt(the share of the label they cover), so "Office" beats it for a general
+    professional office. Labels
     only: the header seeded onto every chunk would otherwise match everywhere.
 
     A table names categories, not businesses: Charlottesville has no "restaurant"
@@ -752,7 +754,10 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     name of the ``glossary`` definition that mentions it -- if at most three do,
     which keeps common words like "employees" from dragging in unrelated uses.
     """
-    wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3}
+    # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
+    # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
+    wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
+    wanted -= _LOGISTICS_WORDS - {"two", "room"}
     # Rarity counts within the tables covering this district: Chattanooga's eight
     # tables each have a "Hotel" row, which made "hotel" rank below "lot".
     chunks = [chunk for chunk in chunks if _column_fit(chunk, request.district_code)] or chunks
@@ -772,16 +777,18 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
         if 0 < len(terms) <= 3:
             wanted |= set().union(*terms)
 
-    def rows(chunk: SourceChunk) -> list[set[str]]:
-        return [wanted & label for label in labels(chunk)]
+    df = Counter(word for chunk in chunks for label in labels(chunk) for word in wanted & label)
 
-    df = Counter(word for chunk in chunks for row in rows(chunk) for word in row)
+    def score(label: set[str]) -> float:
+        shared = wanted & label
+        words = shared | {w for w in label if len(w) >= 3 and not w[0].isdigit()}
+        return sum(1 / math.sqrt(max(df[w], 1)) for w in shared) * math.sqrt(len(shared) / max(len(words), 1))
 
     def fit(chunk: SourceChunk) -> tuple[int, float]:
-        labels = rows(chunk)
-        if not labels:
+        rows = labels(chunk)
+        if not rows:
             return (0, 0.0)
-        return (_column_fit(chunk, request.district_code), max(sum(1 / max(df[w], 1) for w in row) for row in labels))
+        return (_column_fit(chunk, request.district_code), max(score(label) for label in rows))
 
     return fit
 
