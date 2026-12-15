@@ -1,0 +1,266 @@
+[
+  {
+    "id": "chattanooga-tn-rn-1-6-single-family",
+    "address": "2048 Paris Metz Rd, Chattanooga, TN 37421",
+    "project_description": "Build a new detached single-family home on a vacant residential lot; owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-rn-1-6-restaurant",
+    "address": "3016 Ozark Cir, Chattanooga, TN 37415",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-rn-2-duplex",
+    "address": "921 W Elmwood Dr, Chattanooga, TN 37405",
+    "project_description": "Build a new two-family dwelling (duplex) on a vacant residential lot; rental units, no employees, no business hours.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-rn-2-day-care-home",
+    "address": "107 Jarnigan Ave, Chattanooga, TN 37405",
+    "project_description": "Open a day care home for 10 children in an existing house; 2 employees, open 7am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-c-n-restaurant",
+    "address": "1825 Gunbarrel Rd, Chattanooga, TN 37421",
+    "project_description": "Open a sit-down restaurant with 40 seats in an existing building; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-c-n-car-wash",
+    "address": "1404 McCallie Ave, Chattanooga, TN 37404",
+    "project_description": "Build an automatic car wash; 5 employees, open 7am to 9pm daily, new construction on an existing lot.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-c-c-hotel",
+    "address": "5740 Brainerd Rd, Chattanooga, TN 37411",
+    "project_description": "Build a 90-room hotel; 25 employees, open 24 hours, new construction on an existing lot.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-c-r-car-wash",
+    "address": "2121 Hamilton Place Blvd, Chattanooga, TN 37421",
+    "project_description": "Build an automatic car wash; 5 employees, open 7am to 9pm daily, new construction on an existing lot.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-i-l-warehouse",
+    "address": "801 Signal Mountain Blvd, Chattanooga, TN 37405",
+    "project_description": "Open a warehouse and distribution facility of 30,000 square feet; 20 employees, open 6am to 8pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-i-h-restaurant",
+    "address": "1635 E 25th St, Chattanooga, TN 37404",
+    "project_description": "Open a sit-down restaurant with 40 seats in an existing building; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-41"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-u-cx-4-restaurant",
+    "address": "1600 Broad St, Chattanooga, TN 37408",
+    "project_description": "Open a sit-down restaurant with 40 seats in an existing building; 10 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-725"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-u-ra-3-retail",
+    "address": "104 W 17th St, Chattanooga, TN 37408",
+    "project_description": "Open a retail clothing store of 2,000 square feet; 4 employees, open 10am to 7pm daily, converted house, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-725"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-d-cx-12-hotel",
+    "address": "811 Market St, Chattanooga, TN 37402",
+    "project_description": "Build a 90-room hotel; 25 employees, open 24 hours, new construction on an existing lot.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-706"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-d-sh-8-retail",
+    "address": "432 Market St, Chattanooga, TN 37402",
+    "project_description": "Open a retail clothing store of 2,000 square feet; 4 employees, open 10am to 7pm daily, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-706"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chattanooga-tn-e-cx-3-medical-office",
+    "address": "420 Bell Ave, Chattanooga, TN 37405",
+    "project_description": "Open a medical clinic of 3,000 square feet; 8 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chattanooga-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 38-736"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

@@ -718,6 +718,22 @@ def _fold(code: str) -> str:
     return "".join(ch for ch in code.upper() if ch.isalnum())
 
 
+def _column_fit(chunk: SourceChunk, code: str | None) -> int:
+    """2 when a cell of the chunk is the parcel's district, 1 when it is its parent.
+
+    A table column can cover a whole family: Knoxville's C-G serves parcels mapped
+    C-G-2, and Chattanooga's U-IX serves U-IX-3 (the number is the height limit).
+    Short parents are ignored -- "P-1" would match every P mark.
+    """
+    if not code:
+        return 0
+    cells = {_fold(cell) for cell in re.split(r"[|\n]", chunk.chunk_text)}
+    if _fold(code) in cells:
+        return 2
+    parent = _fold(code.rpartition("-")[0])
+    return int(len(parent) >= 2 and parent not in {"SC", "SE", "SZ", "SP", "SU", "CU"} and parent in cells)
+
+
 # A use table's key: "P = permitted", "P—Permitted", '"P" indicates that a use is permitted'.
 _TABLE_KEY_PATTERN = re.compile(
     r"(?<![A-Za-z])[\"“”]?P[\"“”]?\s*(?:=|—|–|:|\||indicates)\s*(?:that\s+)?(?:a\s+use\s+is\s+)?permitted",
@@ -734,7 +750,7 @@ _DEFINITION_PATTERN = re.compile(r"^\s*\d+\.\s+([A-Z][^\n.]{2,60})\n((?:(?!\s*\d
 
 
 def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk], glossary: list[str] = ()):
-    """(has the parcel's district column, how well its best row label names the use).
+    """(how well a column fits the parcel's district, how well its best row label names the use).
 
     A row's label is its first two cells; it scores the project words it shares,
     each weighted 1/(rows among ``chunks`` carrying it), so "Retail Sales, General"
@@ -749,7 +765,9 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     which keeps common words like "employees" from dragging in unrelated uses.
     """
     wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3}
-    code = _fold(request.district_code) if request.district_code else None
+    # Rarity counts within the tables covering this district: Chattanooga's eight
+    # tables each have a "Hotel" row, which made "hotel" rank below "lot".
+    chunks = [chunk for chunk in chunks if _column_fit(chunk, request.district_code)] or chunks
 
     def labels(chunk: SourceChunk) -> list[set[str]]:
         lines = (line.strip().strip("|").split("|") for line in chunk.chunk_text.splitlines() if line.count("|") >= 2)
@@ -775,8 +793,7 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
         labels = rows(chunk)
         if not labels:
             return (0, 0.0)
-        has_code = bool(code) and any(_fold(cell) == code for line in chunk.chunk_text.splitlines() for cell in line.split("|"))
-        return (int(has_code), max(sum(1 / df[w] for w in row) for row in labels))
+        return (_column_fit(chunk, request.district_code), max(sum(1 / max(df[w], 1) for w in row) for row in labels))
 
     return fit
 
@@ -811,6 +828,8 @@ def _ensure_defined_use_row(
     the tag is unaffected, and rows already reserved are never displaced.
     """
     tables = [(score, chunk) for score, chunk in ranked if "principal_uses" in chunk.uses]
+    # Chattanooga has eight use tables; a row of one without this district's column misleads.
+    tables = [item for item in tables if _column_fit(item[1], request.district_code)] or tables
 
     def words(text: str) -> Counter[str]:
         return Counter(_stem(t) for t in TOKEN_PATTERN.findall(text.lower()) if len(t) >= 3)
@@ -837,18 +856,13 @@ def _ensure_defined_use_row(
         body = entries[name]
         return sum(math.log(len(entries) / df[w]) * body[w] for w in project & set(body)) / math.sqrt(sum(body.values()))
 
-    code = _fold(request.district_code) if request.district_code else None
-
-    def has_code(chunk: "SourceChunk") -> bool:
-        return any(_fold(cell) == code for cell in re.split(r"[|\n]", chunk.chunk_text))
-
     augmented = list(top)
     existing = {chunk.chunk_id for _, chunk in top}
     for name in sorted(entries, key=score, reverse=True)[:2]:
         if score(name) <= 0:
             break
         rows = [item for item in tables if any(name <= label for label in labels[item[1].chunk_id])]
-        row = max(rows, key=lambda item: has_code(item[1]))
+        row = max(rows, key=lambda item: _column_fit(item[1], request.district_code))
         if row[1].chunk_id not in existing:
             augmented.append(row)
             existing.add(row[1].chunk_id)

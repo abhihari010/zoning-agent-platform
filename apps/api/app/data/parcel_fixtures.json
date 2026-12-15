@@ -1560,5 +1560,170 @@
     "method": "gis_verified",
     "zoning_code": "AG",
     "source": "Knoxville-Knox County Planning zoning (KnoxvilleKnoxCountyZoning/FeatureServer/2) spatial intersect at lat:35.9578322 lon:-84.0373282 returning ZONE1='AG', ZONE_TYPE='City of Knoxville'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2048 paris metz rd",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-1-6",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0209655 lon:-85.1281265 returning Zone='RN-1-6'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3016 ozark cir",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-1-6",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.1010967 lon:-85.2893759 returning Zone='RN-1-6'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "921 w elmwood dr",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-2",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0685457 lon:-85.3267486 returning Zone='RN-2'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "107 jarnigan ave",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RN-2",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0624441 lon:-85.3024523 returning Zone='RN-2'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1825 gunbarrel rd",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-N",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0258958 lon:-85.1585047 returning Zone='C-N'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1404 mccallie ave",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-N",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0381725 lon:-85.2812245 returning Zone='C-N'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5740 brainerd rd",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-C",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0114107 lon:-85.2128856 returning Zone='C-C'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2121 hamilton place blvd",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-R",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0390978 lon:-85.1585032 returning Zone='C-R'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "801 signal mountain blvd",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-L",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0999568 lon:-85.3294172 returning Zone='I-L'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1635 e 25th st",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-H",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0180483 lon:-85.29023 returning Zone='I-H'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1600 broad st",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "U-CX-4",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0363357 lon:-85.3114835 returning Zone='U-CX-4'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "104 w 17th st",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "U-RA-3",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0346934 lon:-85.3093924 returning Zone='U-RA-3'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "811 market st",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "D-CX-12",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.04671 lon:-85.3097711 returning Zone='D-CX-12'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "432 market st",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "D-SH-8",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0512717 lon:-85.3093998 returning Zone='D-SH-8'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "420 bell ave",
+    "jurisdiction_id": "chattanooga-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "E-CX-3",
+    "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0679144 lon:-85.3145259 returning Zone='E-CX-3'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
   }
 ]

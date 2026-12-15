@@ -1,0 +1,36 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-15 (#286). principal_uses: the citywide Use Matrix (38-41) and the Downtown Form-Based Code's seven Allowed Uses tables, one per context area. use_definitions: 38-45, which defines every row of the matrix.",
+  "rules": [
+    {
+      "title_contains": "Sec. 38-41. - Use Matrix",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "- Allowed Uses in ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 38-45. - Use Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}
