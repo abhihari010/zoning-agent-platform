@@ -800,6 +800,19 @@ def test_analysis_system_prompt_forbids_restriction_from_silence() -> None:
     assert "mobile or itinerant" in ANALYSIS_SYSTEM_PROMPT
 
 
+def test_analysis_system_prompt_ranks_the_table_over_rules_for_other_zones() -> None:
+    """Chattanooga C-N restaurant (#293): the model read the table's P, then answered
+    'restricted' because a downtown article says "Restaurants are only allowed in
+    Civic Zones as an accessory to the primary use".
+    """
+    from app.ai.openai_compatible import ANALYSIS_SYSTEM_PROMPT
+
+    assert "outranks any sentence elsewhere" in ANALYSIS_SYSTEM_PROMPT
+    # Only when the table permits the use: Brentwood's "only within the C-3 zoning
+    # district" must still restrict a use no table row grants.
+    assert "When the table permits the use in the identified district" in ANALYSIS_SYSTEM_PROMPT
+
+
 def test_failover_logs_the_http_response_body(caplog: pytest.LogCaptureFixture) -> None:
     """A 404's status line does not say WHICH model is gone -- the body does."""
 
