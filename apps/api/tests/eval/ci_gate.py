@@ -477,6 +477,10 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # Matrix (9.2) tagged principal_uses. Every scenario address is verified against
     # Knoxville-Knox County Planning's own zoning layer.
     "knoxville-tn": 0.85,
+    # 2026-12-15 (#286): chattanooga-tn measured 1.000 (15 of 15). Five scenarios are in
+    # the Downtown Form-Based Code, whose seven area tables sit beside the citywide
+    # Use Matrix; each must cite its own area's table.
+    "chattanooga-tn": 0.85,
 }
 # chesapeake-va's use tables rank poorly on keyword score alone, which is why
 # they need a reserved slot rather than a better query. The table refs held

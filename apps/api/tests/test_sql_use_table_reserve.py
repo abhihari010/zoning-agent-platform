@@ -343,3 +343,17 @@ def test_defined_use_row_reads_the_tagged_definitions() -> None:
     assert top[1][1].chunk_id == "row-4"
     assert "row-1" not in {chunk.chunk_id for _, chunk in top}
     assert _ensure_defined_use_row([ranked[0]], ranked, [], request) == [ranked[0]]
+
+
+def test_column_fit_accepts_the_parent_district() -> None:
+    """Chattanooga maps U-IX-3 (three stories); its table's column is U-IX."""
+    from app.ai.hybrid_local_retriever import _column_fit
+
+    table = _chunk("table", "USE | U-IX | R-1 | SC-2 |\nRestaurant | P | SC | -- |", "38-725", ["principal_uses"])
+
+    assert _column_fit(table, "U-IX-3") == 1
+    assert _column_fit(table, "R-1") == 2
+    assert _column_fit(table, "R-10") == 0  # not a child of R-1
+    assert _column_fit(table, "SC-1") == 0  # "SC" is a mark here, not a column
+    assert _column_fit(table, "D-CX-6") == 0
+    assert _column_fit(table, None) == 0
