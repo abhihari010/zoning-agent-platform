@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from app.ai.deterministic_provider import deterministic_feasibility
 from app.ai.interfaces import AnalysisProvider, AnalysisProviderRequest
+from app.ai.use_table import resolve_use_column
 from app.models import ComplianceFinding, ComplianceResult, DecisionType, SourceChunk, SourceCitation
 from app.orchestrator.pipeline_context import PipelineContext
 
@@ -51,21 +52,22 @@ class ComplianceTool:
             )
 
         missing_details = context.intake.missing_details if context.intake else []
+        # `district` is already the analysis-gated district: the orchestrator passes
+        # "unknown" via district_override when it does not trust the guess. Suppressing
+        # the code with it keeps the prompt from being handed a certainty the pipeline
+        # decided it does not have.
+        district_code = context.zoning_code if district != "unknown" else None
         evidence_chunks = evidence_chunks or _chunks_from_citations(citations)
         try:
             provider_output = analysis_provider.generate_analysis(
                 AnalysisProviderRequest(
                     project_description=context.combined_description,
                     district=district,
-                    citation_excerpts=[citation.excerpt for citation in citations],
+                    citation_excerpts=[resolve_use_column(citation.excerpt, district_code) for citation in citations],
                     missing_fields=missing_details,
                     chunks=evidence_chunks,
                     inferred_use=context.intake.inferred_use if context.intake else "general",
-                    # `district` is already the analysis-gated district: the orchestrator
-                    # passes "unknown" via district_override when it does not trust the
-                    # guess. Suppressing the code with it keeps the prompt from being
-                    # handed a certainty the pipeline decided it does not have.
-                    district_code=context.zoning_code if district != "unknown" else None,
+                    district_code=district_code,
                 )
             )
         except Exception as exc:

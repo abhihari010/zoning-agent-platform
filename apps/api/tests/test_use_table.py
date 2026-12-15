@@ -1,0 +1,41 @@
+"""The parcel's use-table column is read in code, not counted by the model (#293)."""
+from __future__ import annotations
+
+from app.ai.use_table import resolve_use_column
+
+
+def test_states_each_rows_entry_for_the_district() -> None:
+    table = "| R-1 | C-N | C-R | Use Standards |\nCar Wash | | | SE | |\nRestaurant | | P | P | 38-42 |"
+    assert resolve_use_column(table, "C-N").split("\n")[1:] == [
+        "Car Wash | | | SE | | [C-N = blank]",
+        "Restaurant | | P | P | 38-42 | [C-N = P]",
+    ]
+
+
+def test_a_parent_column_serves_its_subdistrict() -> None:
+    table = "USE | U-RD | U-RA | U-CX | Standards |\nRetail | -- | -- | P | 38-738 |"
+    assert resolve_use_column(table, "U-RA-3").endswith("[U-RA-3 = --]")
+
+
+def test_two_label_columns() -> None:
+    table = "| Use Category | Specific Use Types | CM | M-1 | Use Standards |\n| Storage | Mini-warehouse | | P | |"
+    assert resolve_use_column(table, "M-1").endswith("[M-1 = P]")
+
+
+def test_a_later_band_without_the_district_is_not_read_with_the_first_bands_columns() -> None:
+    """Manassas: R-1 is in the residential band only."""
+    table = "| A-1 | R-1 | R-2 | |\nDetached | P | P | P | |\n| B-3 | B-4 | I-1 | |\nDetached | P | | | |"
+    assert resolve_use_column(table, "R1").split("\n")[1::2] == ["Detached | P | P | P | | [R1 = P]", "Detached | P | | | |"]
+
+
+def test_leaves_what_it_cannot_read_alone() -> None:
+    header = "USE | R-1 | C-1 | C-2 | Standards |"
+    for row in (
+        "Commercial Uses | | | | |",  # a heading, or a row whose marks were lost
+        "All other warehouses | | | | 12.6 |",
+        "Hotel | P | 38-42 |",  # merged cells shift the columns
+    ):
+        assert resolve_use_column(f"{header}\n{row}", "C-1") == f"{header}\n{row}"
+    for text, code in ((f"{header}\nHotel | | P | | |", None), (f"{header}\nHotel | | P | | |", "I-1"),
+                       ("USE | C | P | R |\nHotel | P | C | |", "C"), ("USE | C-1 | R-1 | C-1 |\nHotel | P | | |", "C-1")):
+        assert resolve_use_column(text, code) == text
