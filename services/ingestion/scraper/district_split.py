@@ -90,6 +90,25 @@ def split_by_part(record: SectionRecord) -> list[SectionRecord]:
     return pieces
 
 
+def name_districts(records: list[SectionRecord]) -> list[SectionRecord]:
+    """Append the district to headings that leave it to the division above them.
+
+    Spotsylvania (#304) titles every list just "Permitted uses." under "DIVISION 17. -
+    COMMERCIAL 1 (C-1) DISTRICT". Ingestion stamps the heading on each chunk, so the
+    later pieces of a long list never said whose they were.
+    """
+    named = []
+    for record in records:
+        parent = record.breadcrumb[-1] if record.breadcrumb else ""
+        name = re.sub(r"^(?:DIVISION|ARTICLE|PART)\s+[\w.]+\s*[-:]\s*", "", parent, flags=re.IGNORECASE).strip()
+        if re.search(r"\bDISTRICT\b", name, re.IGNORECASE) and name.lower() not in record.heading.lower():
+            record = replace(record, heading=f"{record.heading.strip()} - {name}")
+        named.append(record)
+    if named == records:
+        raise ValueError("no section sits directly under a district heading")
+    return named
+
+
 def split_sections(records: list[SectionRecord], target: str) -> list[SectionRecord]:
     """``target`` is one section holding every district ("Sec. 28-35"), or a pattern
     ("6.*") naming sections that each hold one district. Raises if nothing splits."""

@@ -30,7 +30,7 @@ from pathlib import Path
 # as well as a module (``python -m services.ingestion.scraper.run_scrape``).
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-    from services.ingestion.scraper.district_split import split_sections
+    from services.ingestion.scraper.district_split import name_districts, split_sections
     from services.ingestion.scraper.fetchers import (
         AmericanLegalFetcher,
         ECode360Fetcher,
@@ -46,7 +46,7 @@ if __package__ in (None, ""):
     from services.ingestion.scraper.http_client import FetchBlockedError
     from services.ingestion.scraper.manifest_builder import build_manifest, slugify
 else:  # pragma: no cover - exercised via module execution
-    from .district_split import split_sections
+    from .district_split import name_districts, split_sections
     from .fetchers import (
         AmericanLegalFetcher,
         ECode360Fetcher,
@@ -217,6 +217,13 @@ def run(args: argparse.Namespace) -> int:
             print(f"[ws1] --split-districts: {exc}", file=sys.stderr)
             return 1
         provenance["split_districts"] = args.split_districts
+    if args.name_districts:
+        try:
+            result.sections = name_districts(result.sections)
+        except ValueError as exc:
+            print(f"[ws1] --name-districts: {exc}", file=sys.stderr)
+            return 1
+        provenance["name_districts"] = True
     manifest = build_manifest(
         city=args.city,
         state=state,
@@ -356,6 +363,12 @@ def build_parser() -> argparse.ArgumentParser:
         help='Section listing every district\'s uses as prose, e.g. "Sec. 28-35"; '
         "becomes one source per district and subsection. A pattern (\"6.*\") names sections "
         "that each hold one district, split at their numbered parts.",
+    )
+    parser.add_argument(
+        "--name-districts",
+        action="store_true",
+        help="Append the parent district heading to section titles that lack it, for codes "
+        'whose lists are titled only "Permitted uses."',
     )
     parser.add_argument(
         "--max-sections",
