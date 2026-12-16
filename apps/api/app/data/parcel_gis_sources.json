@@ -1132,6 +1132,50 @@
         "SC": "commercial-employment"
       },
       "curated": true
+    },
+    "spotsylvania-county-va": {
+      "provider": "arcgis",
+      "url": "https://gis.spotsylvania.va.us/arcgis/rest/services/GeoHub/GeoHub/MapServer/39",
+      "attribution": "Spotsylvania County, VA GIS zoning layer",
+      "zoning_field": "ZONECLASS",
+      "district_categories": {
+        "A-2": "agricultural",
+        "A-3": "agricultural",
+        "C-1": "commercial-employment",
+        "C-2": "commercial-employment",
+        "C-3": "commercial-employment",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone",
+        "MU-1": "mixed-use-core",
+        "MU-2": "mixed-use-core",
+        "MU-3": "mixed-use-core",
+        "MU-4": "mixed-use-core",
+        "MU-5": "mixed-use-core",
+        "O-1": "commercial-employment",
+        "O-2": "commercial-employment",
+        "PDC": "commercial-employment",
+        "PDH-12": "residential-low-density",
+        "PDH-16": "residential-low-density",
+        "PDH-2": "residential-low-density",
+        "PDH-3": "residential-low-density",
+        "PDH-4": "residential-low-density",
+        "PDH-5": "residential-low-density",
+        "PDH-8": "residential-low-density",
+        "PRR-2": "residential-low-density",
+        "PRR-3": "residential-low-density",
+        "PRR-4": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-12": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-8": "residential-low-density",
+        "R-A": "agricultural",
+        "R-C": "commercial-employment",
+        "R-MHP": "residential-low-density",
+        "R-R": "residential-low-density",
+        "RU": "agricultural"
+      },
+      "curated": true
     }
   }
 }
