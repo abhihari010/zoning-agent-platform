@@ -608,7 +608,11 @@ def _ensure_use_table_rows(
             reverse=True,
         )
         existing = {chunk.chunk_id for _, chunk in top}
-        top = [*top, *(item for item in own[:5] if item[1].chunk_id not in existing)]
+        picked = [*own[:5], *_lines_naming_the_use(request, own[5:]), *_incorporating_lists(request, own[5:])]
+        for item in picked:
+            if item[1].chunk_id not in existing:
+                top = [*top, item]
+                existing.add(item[1].chunk_id)
     present = sum(1 for _, chunk in top if marker in chunk.uses)
     need = reserve - present
     if need <= 0:
@@ -624,6 +628,43 @@ def _ensure_use_table_rows(
         existing.add(chunk.chunk_id)
         need -= 1
     return augmented
+
+
+def _lines_naming_the_use(
+    request: "RetrievalProviderRequest", own: list[tuple[float, "SourceChunk"]], limit: int = 2
+) -> list[tuple[float, "SourceChunk"]]:
+    """The prose lists whose lines best name the project's use, past the best-ranked five.
+
+    Ranking compares whole words, so "Hotels, motels" in a long B-4 list scored nothing
+    for a "hotel" and the line that allows it was cut. Rarer words weigh more.
+    """
+    wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
+    wanted -= _LOGISTICS_WORDS - {"two", "room"}
+    lines = {c.chunk_id: [wanted & {_stem(t) for t in _tokens(x)} for x in c.chunk_text.splitlines()] for _, c in own}
+    df = Counter(word for shared in lines.values() for word in set().union(*shared))
+    fit = {cid: max((sum(1 / df[w] for w in shared) for shared in found), default=0.0) for cid, found in lines.items()}
+    return sorted((item for item in own if fit[item[1].chunk_id] > 0), key=lambda i: fit[i[1].chunk_id], reverse=True)[:limit]
+
+
+# "All uses permitted in the R-3 Medium Density Residential District"
+_INCORPORATES_PATTERN = re.compile(r"\ball (?:uses|special exceptions?(?: uses)?) permitted in\b", re.IGNORECASE)
+
+
+def _incorporating_lists(
+    request: "RetrievalProviderRequest", own: list[tuple[float, "SourceChunk"]], limit: int = 2
+) -> list[tuple[float, "SourceChunk"]]:
+    """The parcel's own lists that take in another district's.
+
+    Without that sentence, R-3's list looks like another district's rules to an R-4
+    parcel. "Own" means the heading names the district: the lists it takes in carry its
+    code too.
+    """
+    code = _fold(request.district_code or "")
+    return [
+        item
+        for item in own
+        if code in {_fold(word) for word in item[1].title.split()} and _INCORPORATES_PATTERN.search(item[1].chunk_text)
+    ][:limit]
 
 
 def _ensure_dimensional_rows(
