@@ -30,7 +30,7 @@ from pathlib import Path
 # as well as a module (``python -m services.ingestion.scraper.run_scrape``).
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-    from services.ingestion.scraper.district_split import split_by_district
+    from services.ingestion.scraper.district_split import split_sections
     from services.ingestion.scraper.fetchers import (
         AmericanLegalFetcher,
         ECode360Fetcher,
@@ -46,7 +46,7 @@ if __package__ in (None, ""):
     from services.ingestion.scraper.http_client import FetchBlockedError
     from services.ingestion.scraper.manifest_builder import build_manifest, slugify
 else:  # pragma: no cover - exercised via module execution
-    from .district_split import split_by_district
+    from .district_split import split_sections
     from .fetchers import (
         AmericanLegalFetcher,
         ECode360Fetcher,
@@ -211,14 +211,11 @@ def run(args: argparse.Namespace) -> int:
 
     provenance = {**result.provenance, "source_home_url": result.source_home_url}
     if args.split_districts:
-        if args.split_districts not in {r.section_ref for r in result.sections}:
-            print(f"[ws1] --split-districts: no section {args.split_districts!r}", file=sys.stderr)
+        try:
+            result.sections = split_sections(result.sections, args.split_districts)
+        except ValueError as exc:
+            print(f"[ws1] --split-districts: {exc}", file=sys.stderr)
             return 1
-        result.sections = [
-            piece
-            for record in result.sections
-            for piece in (split_by_district(record) if record.section_ref == args.split_districts else [record])
-        ]
         provenance["split_districts"] = args.split_districts
     manifest = build_manifest(
         city=args.city,
@@ -357,7 +354,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--split-districts",
         default=None,
         help='Section listing every district\'s uses as prose, e.g. "Sec. 28-35"; '
-        "becomes one source per district and subsection.",
+        "becomes one source per district and subsection. A pattern (\"6.*\") names sections "
+        "that each hold one district, split at their numbered parts.",
     )
     parser.add_argument(
         "--max-sections",

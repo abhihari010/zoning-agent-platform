@@ -1387,5 +1387,39 @@
     },
     "last_verified_at": "2026-12-16",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "johnson-city-tn",
+    "name": "Johnson City, TN",
+    "state": "TN",
+    "state_fips": "47",
+    "county_fips": "179",
+    "place_fips": "38320",
+    "jurisdiction_type": "municipality",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality",
+    "locality_names": [
+      "Johnson City"
+    ],
+    "county_names": [
+      "Washington County",
+      "Carter County",
+      "Sullivan County"
+    ],
+    "state_names": [
+      "TN",
+      "Tennessee"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/tn/johnson_city/codes/zoning",
+      "https://www.johnsoncitytn.org/business/planning/index.php"
+    ],
+    "zoning_map_url": "https://gis.johnsoncitytn.org/arcgis/rest/services/LandUsePlanning/Zoning_and_Overlays/MapServer/1",
+    "planning_contact": {
+      "url": "https://www.johnsoncitytn.org/business/planning/index.php"
+    },
+    "last_verified_at": "2026-12-16",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "johnson-city-tn-r-1-church",
+    "address": "14 Saint Annes Ct, Johnson City, TN 37604",
+    "project_description": "Build a new church with a 150-seat sanctuary; 4 employees, services on Sundays and Wednesday evenings, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.1.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-r-2-single-family",
+    "address": "102 W Maple St, Johnson City, TN 37604",
+    "project_description": "Build a new detached single-family home on a vacant lot; new construction, owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.1.1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-r-2-duplex",
+    "address": "1413 Stoneybrook Dr, Johnson City, TN 37601",
+    "project_description": "Tear down the existing house and build a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.2.1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-r-4-duplex",
+    "address": "710 Lamont St, Johnson City, TN 37604",
+    "project_description": "Replace the existing house with a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.6.1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-r-5-nursing-home",
+    "address": "2508 Browns Mill Rd, Johnson City, TN 37604",
+    "project_description": "Build a new 60-bed nursing home; 40 employees on rotating shifts, open 24 hours a day, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.8.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-ro-1-clinic",
+    "address": "901 Johnson Ave, Johnson City, TN 37604",
+    "project_description": "Open a medical clinic with 4 exam rooms; 8 employees, open 8am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.12.1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-b-1-hotel",
+    "address": "1914 E Fairview Ave, Johnson City, TN 37601",
+    "project_description": "Build a new 60-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.14.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-b-2-hotel",
+    "address": "117 E King St, Johnson City, TN 37601",
+    "project_description": "Build a new 80-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.15.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-b-4-self-storage",
+    "address": "2721 E Oakland Ave, Johnson City, TN 37601",
+    "project_description": "Build a self-service mini warehouse with 200 storage units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.17.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-b-5-hotel",
+    "address": "3207 Peoples St, Johnson City, TN 37604",
+    "project_description": "Build a new 90-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.17.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-i-1-warehouse",
+    "address": "2505 Plymouth Rd, Johnson City, TN 37601",
+    "project_description": "Build a new 40,000 square foot warehouse; 15 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.19.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-i-2-apartments",
+    "address": "2003 S Roan St, Johnson City, TN 37601",
+    "project_description": "Build a new three-story apartment building with 24 rental units; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.20.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "johnson-city-tn-a-1-kennel",
+    "address": "311 Lynn Rd, Johnson City, TN 37604",
+    "project_description": "Open a commercial dog kennel with 30 runs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "johnson-city-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.21.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

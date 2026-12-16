@@ -372,3 +372,20 @@ def test_lookup_names_the_town_where_the_county_layer_is_blank(monkeypatch):
     parcel_gis.clear_cache()
     boundary["features"] = []
     assert parcel_gis.lookup("rockingham-county-va", 38.3821, -78.9767) is None
+
+
+def test_a_blank_spot_inside_the_city_itself_is_not_outside_it(monkeypatch):
+    # "Johnson City, TN" is also the postal name for land the city does not zone.
+    name = {}
+
+    def fake_get(url, params=None, timeout=None, headers=None):
+        features = [{"attributes": {"NAME": name["is"]}}] if "GeopoliticalArea" in url else []
+        return httpx.Response(200, json={"features": features}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    name["is"] = "Johnson City"
+    assert parcel_gis.lookup("johnson-city-tn", 36.3165, -82.353) is None
+    parcel_gis.clear_cache()
+    name["is"] = "Washington County"
+    county = parcel_gis.lookup("johnson-city-tn", 36.22, -82.50)
+    assert county is not None and county.outside_jurisdiction and county.zoning_code == "Washington County"

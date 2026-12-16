@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
+from fnmatch import fnmatchcase
 
 from .fetchers.base import SectionRecord
 from .manifest_builder import _collapse_keeping_lines
@@ -62,3 +63,41 @@ def split_by_district(record: SectionRecord) -> list[SectionRecord]:
                 url=f"{record.url}#{re.sub(r'[^A-Za-z0-9]+', '-', ref).strip('-')}",
             ))
     return [r for r in records if not r.is_empty]
+
+
+def split_by_part(record: SectionRecord) -> list[SectionRecord]:
+    """One record per numbered part of a single-district section (Johnson City, #308).
+
+    "6.17 - B-4 ..." runs 6.17.2 PERMITTED USES, 6.17.3 USES PERMITTED BY ... SPECIAL
+    EXCEPTION, then setbacks. Chunked whole, a special exception reads like a permitted
+    use. A section with no permitted-uses part is left as it is.
+    """
+    lines = _collapse_keeping_lines(record.text).splitlines()
+    cuts: list[int] = []
+    for i, line in enumerate(lines[:-1]):
+        if line.strip().rstrip(".") == f"{record.section_ref}.{len(cuts) + 1}":
+            cuts.append(i)
+    if not any(lines[i + 1].upper().startswith("PERMITTED USES") for i in cuts):
+        return [record]
+    pieces = []
+    for n, (begin, stop) in enumerate(zip([0, *cuts[1:]], [*cuts[1:], len(lines)]), start=1):
+        ref = f"{record.section_ref}.{n}"
+        topic = lines[cuts[n - 1] + 1].strip().rstrip(":.")
+        pieces.append(replace(
+            record, section_ref=ref, heading=f"{record.heading} - {topic}",
+            text="\n".join(lines[begin:stop]), url=f"{record.url}#{ref.replace('.', '-')}",
+        ))
+    return pieces
+
+
+def split_sections(records: list[SectionRecord], target: str) -> list[SectionRecord]:
+    """``target`` is one section holding every district ("Sec. 28-35"), or a pattern
+    ("6.*") naming sections that each hold one district. Raises if nothing splits."""
+    if "*" in target:
+        pieces = [p for r in records for p in (split_by_part(r) if fnmatchcase(r.section_ref, target) else [r])]
+        if len(pieces) == len(records):
+            raise ValueError(f"no section matching {target!r} has a permitted-uses part")
+        return pieces
+    if target not in {r.section_ref for r in records}:
+        raise ValueError(f"no section {target!r}")
+    return [p for r in records for p in (split_by_district(r) if r.section_ref == target else [r])]

@@ -2,7 +2,7 @@
 
 import pytest
 
-from services.ingestion.scraper.district_split import split_by_district
+from services.ingestion.scraper.district_split import split_by_district, split_sections
 from services.ingestion.scraper.fetchers.base import SectionRecord
 
 TEXT = """Table 3.1 sets forth the uses for each district.
@@ -56,3 +56,30 @@ def test_each_list_names_its_district_and_permission_type():
 def test_a_section_without_the_lists_is_refused():
     with pytest.raises(ValueError):
         split_by_district(_record("Short title."))
+
+
+def test_a_pattern_splits_each_district_section_at_its_numbered_parts():
+    text = """6.17.1
+INTENT:
+Highway commercial.
+6.17.2
+PERMITTED USES:
+6.17.2.1
+Hotels;
+6.17.3.
+USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION:
+6.17.3.1
+Light manufacturing."""
+    b4 = SectionRecord(section_ref="6.17", heading="6.17 - B-4 BUSINESS DISTRICT", text=text, url="https://x/?nodeId=B4")
+    overlay = SectionRecord(section_ref="6.28", heading="6.28 - CO OVERLAY", text="6.28.1\nINTENT:\nAesthetics.", url="https://x/?nodeId=CO")
+    pieces = split_sections([b4, overlay], "6.*")
+    assert [(p.section_ref, p.heading) for p in pieces] == [
+        ("6.17.1", "6.17 - B-4 BUSINESS DISTRICT - INTENT"),
+        ("6.17.2", "6.17 - B-4 BUSINESS DISTRICT - PERMITTED USES"),
+        ("6.17.3", "6.17 - B-4 BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION"),
+        ("6.28", "6.28 - CO OVERLAY"),
+    ]
+    assert "\n".join(p.text for p in pieces[:3]) == text  # nothing lost or repeated
+    assert len({p.url for p in pieces}) == len(pieces)
+    with pytest.raises(ValueError):
+        split_sections([overlay], "6.*")
