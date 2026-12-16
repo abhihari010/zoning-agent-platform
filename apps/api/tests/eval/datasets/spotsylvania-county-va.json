@@ -1,0 +1,223 @@
+[
+  {
+    "id": "spotsylvania-county-va-r1-single-family",
+    "address": "11706 Cedar Creek Ct, Spotsylvania, VA 22551",
+    "project_description": "Build a new detached single-family home on a vacant lot; new construction, owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.6.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-r2-child-care-center",
+    "address": "372 Pool Dr, Spotsylvania, VA 22551",
+    "project_description": "Open a child care center for 40 children in an existing house; interior renovation, 8 employees, open weekdays 6am to 6pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.7.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-r12-apartments",
+    "address": "10524 Abberly Village Ln, Fredericksburg, VA 22407",
+    "project_description": "Build a 48-unit multifamily apartment building; new construction, 3 employees for management, office hours weekdays 9am to 5pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.10.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-ru-commercial-kennel",
+    "address": "8309 Canteen Cir, Fredericksburg, VA 22407",
+    "project_description": "Open a commercial dog boarding kennel with 30 runs in a new building; new construction, 4 employees, open daily 7am to 7pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.24.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-mu1-restaurant",
+    "address": "10111 Premier St, Fredericksburg, VA 22408",
+    "project_description": "Open a sit-down restaurant with 50 seats; new construction, 12 employees, open daily 11am to 10pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.28.5"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-mu5-apartments",
+    "address": "9001 John Myer St, Spotsylvania, VA 22553",
+    "project_description": "Build a 40-unit apartment building; new construction, 2 employees for management, office hours weekdays 9am to 5pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.28.5"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-o1-hotel",
+    "address": "1302 Bragg Rd, Fredericksburg, VA 22407",
+    "project_description": "Build a 90-room hotel; new construction, 25 employees, open 24 hours a day.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.15.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-o2-medical-clinic",
+    "address": "1129 Heatherstone Dr, Fredericksburg, VA 22407",
+    "project_description": "Open an outpatient medical clinic with six exam rooms in an existing office building; interior renovation, 10 employees, open weekdays 8am to 5pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.16.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-c1-restaurant",
+    "address": "5830 Harrison Rd, Fredericksburg, VA 22407",
+    "project_description": "Open a sit-down restaurant with 50 seats and no drive-through in an existing building; interior renovation, 12 employees, open daily 11am to 10pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.17.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-c2-car-dealership",
+    "address": "3605 Plank Rd, Fredericksburg, VA 22407",
+    "project_description": "Open a used car dealership with an outdoor display lot for 60 vehicles; renovation of an existing building, 8 employees, open Monday to Saturday 9am to 7pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.18.3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-c3-apartments",
+    "address": "5731 Plank Rd, Fredericksburg, VA 22407",
+    "project_description": "Build a 40-unit multifamily apartment building; new construction, 2 employees for management, office hours weekdays 9am to 5pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.19.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-i1-storage-warehouse",
+    "address": "4908 Trade Center Dr, Fredericksburg, VA 22408",
+    "project_description": "Build a 40,000 square foot storage warehouse; new construction, 15 employees, open weekdays 6am to 8pm.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.21.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spotsylvania-county-va-i2-single-family",
+    "address": "3306 Bourbon St, Fredericksburg, VA 22408",
+    "project_description": "Build a new detached single-family home on a vacant lot; new construction, owner-occupied, no employees, no business hours.",
+    "jurisdiction_id": "spotsylvania-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-6.22.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

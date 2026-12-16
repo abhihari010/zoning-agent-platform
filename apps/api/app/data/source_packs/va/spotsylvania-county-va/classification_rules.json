@@ -1,0 +1,874 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-16 (#304). Article 6 gives each district its own division, whose permitted / secondary / special use lists are prose; each list is principal_uses and carries its family and its own code. Families follow the district names and purpose statements in article 6. PDH-n, PRR-n and MU-n are the county zoning layer's codes for the ordinance's PDH, PRR and MU. MU is the only use table. The Village (V) district has no family and no principal_uses tag: it would share mixed-use-core with MU, whose table would then be read for a Village parcel. Its code is left unmapped in parcel_gis_sources.json for the same reason (the layer holds one V address).",
+  "rules": [
+    {
+      "title_contains": "Sec. 23-2.1.4. - Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 2 (A-2)",
+      "title_contains": "Sec. 23-6.3.2. - Permitted uses.",
+      "districts": [
+        "agricultural",
+        "A-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 2 (A-2)",
+      "title_contains": "Sec. 23-6.3.3. - Special uses.",
+      "districts": [
+        "agricultural",
+        "A-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 2 (A-2)",
+      "districts": [
+        "agricultural",
+        "A-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 3 (A-3)",
+      "title_contains": "Sec. 23-6.4.2. - Permitted uses.",
+      "districts": [
+        "agricultural",
+        "A-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 3 (A-3)",
+      "title_contains": "Sec. 23-6.4.3. - Special uses.",
+      "districts": [
+        "agricultural",
+        "A-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "AGRICULTURAL 3 (A-3)",
+      "districts": [
+        "agricultural",
+        "A-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESORT AGRICULTURAL (R-A)",
+      "title_contains": "Sec. 23-6.5.2. - Permitted uses.",
+      "districts": [
+        "agricultural",
+        "R-A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESORT AGRICULTURAL (R-A)",
+      "title_contains": "Sec. 23-6.5.3. - Special uses.",
+      "districts": [
+        "agricultural",
+        "R-A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESORT AGRICULTURAL (R-A)",
+      "districts": [
+        "agricultural",
+        "R-A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 1 (R-1)",
+      "title_contains": "Sec. 23-6.6.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 1 (R-1)",
+      "title_contains": "Sec. 23-6.6.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 1 (R-1)",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 2 (R-2)",
+      "title_contains": "Sec. 23-6.7.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 2 (R-2)",
+      "title_contains": "Sec. 23-6.7.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 2 (R-2)",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 3 (R-3)",
+      "title_contains": "Sec. 23-6.8.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 3 (R-3)",
+      "title_contains": "Sec. 23-6.8.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 3 (R-3)",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 8 (R-8)",
+      "title_contains": "Sec. 23-6.9.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 8 (R-8)",
+      "title_contains": "Sec. 23-6.9.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 8 (R-8)",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 12 (R-12)",
+      "title_contains": "Sec. 23-6.10.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-12"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 12 (R-12)",
+      "title_contains": "Sec. 23-6.10.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-12"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL 12 (R-12)",
+      "districts": [
+        "residential-low-density",
+        "R-12"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL RESORT (R-R)",
+      "title_contains": "Sec. 23-6.11.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL RESORT (R-R)",
+      "title_contains": "Sec. 23-6.11.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESIDENTIAL RESORT (R-R)",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "PLANNED DEVELOPMENT HOUSING DISTRICT (PDH)",
+      "title_contains": "Sec. 23-6.12.2. - Principal uses permitted.",
+      "districts": [
+        "residential-low-density",
+        "PDH",
+        "PDH-2",
+        "PDH-3",
+        "PDH-4",
+        "PDH-5",
+        "PDH-8",
+        "PDH-12",
+        "PDH-16"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED DEVELOPMENT HOUSING DISTRICT (PDH)",
+      "title_contains": "Sec. 23-6.12.3. - Secondary uses permitted.",
+      "districts": [
+        "residential-low-density",
+        "PDH",
+        "PDH-2",
+        "PDH-3",
+        "PDH-4",
+        "PDH-5",
+        "PDH-8",
+        "PDH-12",
+        "PDH-16"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED DEVELOPMENT HOUSING DISTRICT (PDH)",
+      "districts": [
+        "residential-low-density",
+        "PDH",
+        "PDH-2",
+        "PDH-3",
+        "PDH-4",
+        "PDH-5",
+        "PDH-8",
+        "PDH-12",
+        "PDH-16"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MANUFACTURED HOME PARK (R-MHP)",
+      "title_contains": "Sec. 23-6.13.2. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-MHP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MANUFACTURED HOME PARK (R-MHP)",
+      "title_contains": "Sec. 23-6.13.3. - Special uses.",
+      "districts": [
+        "residential-low-density",
+        "R-MHP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MANUFACTURED HOME PARK (R-MHP)",
+      "districts": [
+        "residential-low-density",
+        "R-MHP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 1 (O-1)",
+      "title_contains": "Sec. 23-6.15.2. - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "O-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 1 (O-1)",
+      "title_contains": "Sec. 23-6.15.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "O-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 1 (O-1)",
+      "districts": [
+        "commercial-employment",
+        "O-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 2 (O-2)",
+      "title_contains": "Sec. 23-6.16.2 - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "O-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 2 (O-2)",
+      "title_contains": "Sec. 23-6.16.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "O-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "OFFICES 2 (O-2)",
+      "districts": [
+        "commercial-employment",
+        "O-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 1 (C-1)",
+      "title_contains": "Sec. 23-6.17.2. - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 1 (C-1)",
+      "title_contains": "Sec. 23-6.17.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 1 (C-1)",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 2 (C-2)",
+      "title_contains": "Sec. 23-6.18.2. - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 2 (C-2)",
+      "title_contains": "Sec. 23-6.18.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 2 (C-2)",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 3 (C-3)",
+      "title_contains": "Sec. 23-6.19.2. - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "C-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 3 (C-3)",
+      "title_contains": "Sec. 23-6.19.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "C-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "COMMERCIAL 3 (C-3)",
+      "districts": [
+        "commercial-employment",
+        "C-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RESORT COMMERCIAL (R-C)",
+      "title_contains": "Sec. 23-6.20.2. - Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "R-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESORT COMMERCIAL (R-C)",
+      "title_contains": "Sec. 23-6.20.3. - Special uses.",
+      "districts": [
+        "commercial-employment",
+        "R-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RESORT COMMERCIAL (R-C)",
+      "districts": [
+        "commercial-employment",
+        "R-C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "(I-1) DISTRICT",
+      "title_contains": "Sec. 23-6.21.2. - Principle uses permitted.",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "(I-1) DISTRICT",
+      "title_contains": "Sec. 23-6.21.3. - Secondary uses permitted.",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "(I-1) DISTRICT",
+      "title_contains": "Sec. 23-6.21.4. - Special uses.",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "(I-1) DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "INDUSTRIAL 2 (I-2)",
+      "title_contains": "Sec. 23-6.22.2. - Principle uses permitted.",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "INDUSTRIAL 2 (I-2)",
+      "title_contains": "Sec. 23-6.22.3. - Secondary uses permitted.",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "INDUSTRIAL 2 (I-2)",
+      "title_contains": "Sec. 23-6.22.4. - Special uses.",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "INDUSTRIAL 2 (I-2)",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "PDC PLANNED DEVELOPMENT COMMERCIAL",
+      "title_contains": "Sec. 23-6.23.2. - Principal uses permitted.",
+      "districts": [
+        "commercial-employment",
+        "PDC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PDC PLANNED DEVELOPMENT COMMERCIAL",
+      "title_contains": "Sec. 23-6.23.3. - Secondary uses permitted.",
+      "districts": [
+        "commercial-employment",
+        "PDC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PDC PLANNED DEVELOPMENT COMMERCIAL",
+      "districts": [
+        "commercial-employment",
+        "PDC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "RURAL (Ru) DISTRICT",
+      "title_contains": "Sec. 23-6.24.2. - Permitted uses.",
+      "districts": [
+        "agricultural",
+        "Ru"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RURAL (Ru) DISTRICT",
+      "title_contains": "Sec. 23-6.24.3. - Special uses.",
+      "districts": [
+        "agricultural",
+        "Ru"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "RURAL (Ru) DISTRICT",
+      "districts": [
+        "agricultural",
+        "Ru"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "PLANNED RESIDENTIAL RURAL (PRR)",
+      "title_contains": "Sec. 23-6.27.3. - Principal uses permitted.",
+      "districts": [
+        "residential-low-density",
+        "PRR",
+        "PRR-2",
+        "PRR-3",
+        "PRR-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED RESIDENTIAL RURAL (PRR)",
+      "title_contains": "Sec. 23-6.27.4. - Secondary uses permitted within the rural preservation area.",
+      "districts": [
+        "residential-low-density",
+        "PRR",
+        "PRR-2",
+        "PRR-3",
+        "PRR-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED RESIDENTIAL RURAL (PRR)",
+      "title_contains": "Sec. 23-6.27.5. - Secondary uses permitted as a special use within the rural preservation area.",
+      "districts": [
+        "residential-low-density",
+        "PRR",
+        "PRR-2",
+        "PRR-3",
+        "PRR-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED RESIDENTIAL RURAL (PRR)",
+      "districts": [
+        "residential-low-density",
+        "PRR",
+        "PRR-2",
+        "PRR-3",
+        "PRR-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "VILLAGE (V) DISTRICT",
+      "districts": [
+        "V"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MIXED USE (MU) DISTRICT",
+      "title_contains": "Sec. 23-6.28.5. - Uses.",
+      "districts": [
+        "mixed-use-core",
+        "MU",
+        "MU-1",
+        "MU-2",
+        "MU-3",
+        "MU-4",
+        "MU-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MIXED USE (MU) DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MU",
+        "MU-1",
+        "MU-2",
+        "MU-3",
+        "MU-4",
+        "MU-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
