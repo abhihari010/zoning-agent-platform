@@ -597,6 +597,18 @@ def _ensure_use_table_rows(
                     augmented.append(item)
                     existing.add(item[1].chunk_id)
             return augmented
+        # No table: each district lists its uses as prose, and the lists differ by a few
+        # words. Vector search returned Stafford's B-1 and SC lists for a B-2 parcel, and
+        # any list counted as present, so the model never saw B-2's. A use missing from a
+        # list is evidence too, so bring the whole of the parcel's own (5 chunks covers
+        # every Stafford district; a longer one keeps its best-ranked 5).
+        own = sorted(
+            (item for item in ranked if marker in item[1].uses and _code_matches(request.district_code, item[1].districts)),
+            key=lambda item: item[0],
+            reverse=True,
+        )
+        existing = {chunk.chunk_id for _, chunk in top}
+        top = [*top, *(item for item in own[:5] if item[1].chunk_id not in existing)]
     present = sum(1 for _, chunk in top if marker in chunk.uses)
     need = reserve - present
     if need <= 0:
