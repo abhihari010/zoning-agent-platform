@@ -730,6 +730,8 @@ _TABLE_KEY_PATTERN = re.compile(
 
 
 def _stem(token: str) -> str:
+    if token.endswith(("ches", "shes", "sses", "xes")):
+        return token[:-2]
     return token[:-1] if token.endswith("s") and not token.endswith("ss") else token
 
 

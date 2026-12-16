@@ -386,3 +386,11 @@ def test_reserve_ignores_how_the_project_runs_and_prefers_the_whole_label() -> N
     assert first("Open a sit-down restaurant in a new building on the lot; 10 employees.") == "Restaurant"
     assert first("Use an existing building as a general professional office; 30 employees.") == "Office"
     assert first("Build a new two-family home; no employees.") == "Dwelling, Two-Family"
+
+
+def test_stem_folds_es_plurals() -> None:
+    """Chesapeake's "Churches" row never matched a project for a "church"."""
+    from app.ai.hybrid_local_retriever import _stem
+
+    assert [_stem(w) for w in ("churches", "businesses", "boxes", "washes")] == ["church", "business", "box", "wash"]
+    assert [_stem(w) for w in ("stores", "uses", "business", "houses")] == ["store", "use", "business", "house"]
