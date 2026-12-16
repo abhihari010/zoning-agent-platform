@@ -1387,5 +1387,40 @@
     },
     "last_verified_at": "2026-12-16",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "rockingham-county-va",
+    "name": "Rockingham County, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "165",
+    "place_fips": null,
+    "jurisdiction_type": "county",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "county",
+    "locality_names": [
+      "McGaheysville",
+      "Penn Laird",
+      "Keezletown",
+      "Massanutten"
+    ],
+    "county_names": [
+      "Rockingham County"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/rockingham_county/codes/code_of_ordinances?nodeId=CH17ZO",
+      "https://www.rockinghamcountyva.gov/920/Zoning"
+    ],
+    "zoning_map_url": "https://rockgisportal.rockinghamcountyva.gov/rockgisserver/rest/services/County_Zoning_____/MapServer/69",
+    "planning_contact": {
+      "url": "https://www.rockinghamcountyva.gov/920/Zoning"
+    },
+    "last_verified_at": "2026-12-16",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

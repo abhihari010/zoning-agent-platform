@@ -352,3 +352,23 @@ def test_lookup_flags_a_town_the_county_layer_names(monkeypatch):
     parcel_gis.clear_cache()
     _stub_get(monkeypatch, _arcgis_payload(ZONECODE="AC", JURISDICTION="SOME OTHER PLACE"))
     assert parcel_gis.lookup("fake-county-va", 38.9012, -77.2653) is None
+
+
+def test_lookup_names_the_town_where_the_county_layer_is_blank(monkeypatch):
+    # Rockingham County's zoning layer stops at each town's edge, and geocoders file a
+    # Bridgewater address under the county.
+    boundary = {"features": [{"attributes": {"OFFICIAL_NAME": "Town of Bridgewater"}}]}
+
+    def fake_get(url, params=None, timeout=None, headers=None):
+        payload = boundary if "Corporate_Boundaries" in url else {"features": []}
+        return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    town = parcel_gis.lookup("rockingham-county-va", 38.3821, -78.9767)
+    assert town is not None and town.outside_jurisdiction and town.zoning_code == "Town of Bridgewater"
+    assert town.district is None
+
+    # Blank and in no town either: still no answer, not "outside".
+    parcel_gis.clear_cache()
+    boundary["features"] = []
+    assert parcel_gis.lookup("rockingham-county-va", 38.3821, -78.9767) is None

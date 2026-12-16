@@ -2011,5 +2011,148 @@
     "method": "gis_verified",
     "zoning_code": "I-2",
     "source": "Spotsylvania County zoning (GeoHub/MapServer/39) spatial intersect at lat:38.28138513 lon:-77.44789452 returning ZONECLASS='I-2'; address point from the county's Address Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3835 mill race ct",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.396328 lon:-78.837119 returning ZONING='R3'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "716 pineville rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.361429 lon:-78.765025 returning ZONING='R1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8124 mcgaheysville rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.363908 lon:-78.764641 returning ZONING='R1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3290 huntington springs dr",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R2",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.381043 lon:-78.872365 returning ZONING='R2'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1487 massanetta springs rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R2",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.388817 lon:-78.838137 returning ZONING='R2'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8345 hawks vw",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A2",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.306879 lon:-78.817939 returning ZONING='A2'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9655 cave hill rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.357653 lon:-78.725472 returning ZONING='A1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "49 log homes dr",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.388469 lon:-78.918903 returning ZONING='B1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "262 cecil wampler rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.376909 lon:-78.925939 returning ZONING='B1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5402 spotswood trl",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B2",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.386215 lon:-78.804055 returning ZONING='B2'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "10291 mcgaheysville rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B2",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.374618 lon:-78.728182 returning ZONING='B2'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5234 berrytown rd",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.352768 lon:-78.671367 returning ZONING='I1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5135 s east side hwy",
+    "jurisdiction_id": "rockingham-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I1",
+    "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.356959 lon:-78.679993 returning ZONING='I1'; address from the county's Structures layer, confirmed by the US Census geocoder"
   }
 ]
