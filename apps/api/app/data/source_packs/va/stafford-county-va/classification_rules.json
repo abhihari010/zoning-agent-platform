@@ -1,14 +1,14 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-15 (#300). Uses are prose lists per district, split by the scraper into one source per district and subsection (--split-districts). Each list is tagged with its family and its own code; the lists (not Requirements) are principal_uses. Table 3.1(a) applies only to projects using transferred development rights, so its lists stay unknown/general and never outrank a district's ordinary ones. Families follow the district names in Sec. 28-33/28-35; PD-1, PD-2 state a planned, mixed use purpose. HI, LC, RDA-1, UD and the overlays are untagged: none names one of the families.",
+  "_notes": "Human-authored 2026-12-15 (#300). Uses are prose lists per district, split by the scraper into one source per district and subsection (--split-districts). Each list is tagged with its family and its own code; the lists (not Requirements) are principal_uses. Table 3.1(a) applies only to projects using transferred development rights, so its lists carry their own district and use tags, without the \"unknown\"/\"general\" wildcards, and a question with a known district never retrieves them: given both lists, the live model called apartments in B-3 permitted by right from the TDR one, even with the table's own scope sentence attached (2026-12-15). A question about a TDR project is answered from article XX (Sec. 28-354 to 28-364) and the ordinary lists. Families follow the district names in Sec. 28-33/28-35; PD-1, PD-2 state a planned, mixed use purpose. HI, LC, RDA-1, UD and the overlays are untagged: none names one of the families.",
   "rules": [
     {
       "title_contains": "Table 3.1(a)",
       "districts": [
-        "unknown"
+        "transfer-of-development-rights"
       ],
       "uses": [
-        "general"
+        "transfer_of_development_rights"
       ]
     },
     {
