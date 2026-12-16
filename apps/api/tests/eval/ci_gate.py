@@ -490,6 +490,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-16 (#306): rockingham-county-va, 13 scenarios, every label read off its cell
     # in Table 17-606.
     "rockingham-county-va": 0.85,
+    # 2026-12-16 (#308): johnson-city-tn, 13 scenarios, each citing the exact list (e.g.
+    # 6.17.3, B-4 special exceptions) that decides it, including lists a district takes from another.
+    "johnson-city-tn": 0.85,
 }
 # chesapeake-va's use tables rank poorly on keyword score alone, which is why
 # they need a reserved slot rather than a better query. The table refs held

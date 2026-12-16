@@ -2154,5 +2154,148 @@
     "method": "gis_verified",
     "zoning_code": "I1",
     "source": "Rockingham County zoning (County_Zoning_____/MapServer/69) spatial intersect at lat:38.356959 lon:-78.679993 returning ZONING='I1'; address from the county's Structures layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "14 saint annes ct",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.318609 lon:-82.424515 returning ZONECLASS='R-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "102 w maple st",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-2",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.314163 lon:-82.348644 returning ZONECLASS='R-2'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1413 stoneybrook dr",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-2",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.32263 lon:-82.322704 returning ZONECLASS='R-2'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "710 lamont st",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-4",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.31188 lon:-82.369839 returning ZONECLASS='R-4'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2508 browns mill rd",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-5",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.347289 lon:-82.383733 returning ZONECLASS='R-5'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "901 johnson ave",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RO-1",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.315641 lon:-82.374879 returning ZONECLASS='RO-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1914 e fairview ave",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-1",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.338912 lon:-82.334007 returning ZONECLASS='B-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "117 e king st",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.320123 lon:-82.352142 returning ZONECLASS='B-2'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2721 e oakland ave",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-4",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.358223 lon:-82.369023 returning ZONECLASS='B-4'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3207 peoples st",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-5",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.347982 lon:-82.39825 returning ZONECLASS='B-5'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2505 plymouth rd",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-1",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.301135 lon:-82.333052 returning ZONECLASS='I-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2003 s roan st",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-2",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.30439 lon:-82.33733 returning ZONECLASS='I-2'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "311 lynn rd",
+    "jurisdiction_id": "johnson-city-tn",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A-1",
+    "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.319821 lon:-82.409748 returning ZONECLASS='A-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
   }
 ]

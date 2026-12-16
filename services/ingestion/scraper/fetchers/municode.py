@@ -96,6 +96,9 @@ _LETTER_OUTLINE_RE = re.compile(r"^\s*([A-Z]{1,2})\.\s*-\s*\S")
 _ARTICLE_NUM_RE = re.compile(
     r"^\s*ARTICLE\s+([0-9]+(?:\.[A-Z]+)?)\s*[.:]", re.IGNORECASE
 )
+_UNSECTIONED_ARTICLE_RE = re.compile(r"^\s*ARTICLE\s+([IVXLC]+|[0-9]+)\b", re.IGNORECASE)
+# Shorter than this is an ordinance-history note or a "see Chapter N" pointer.
+_MIN_ARTICLE_TEXT = 500
 
 
 # ---------------------------------------------------------------------------
@@ -327,6 +330,42 @@ def parse_content_sections(
         records.append(
             SectionRecord(
                 section_ref=section_ref,
+                heading=title,
+                text=text,
+                url=deep_link(node_id),
+                source_type="zoning_ordinance",
+                node_id=node_id,
+                effective_date=effective_date,
+                breadcrumb=list(breadcrumb or []),
+                metadata={"municode_node_id": node_id},
+            )
+        )
+    return records or _unsectioned_articles(docs, deep_link, breadcrumb, effective_date)
+
+
+def _unsectioned_articles(
+    docs: list, deep_link: "DeepLinker", breadcrumb: list[str] | None, effective_date: str | None
+) -> list[SectionRecord]:
+    """Articles whose text sits directly under the heading, with no sections in it.
+
+    Johnson City keeps all its zoning definitions that way, so skipping every article
+    doc as structural dropped them.
+    """
+    records: list[SectionRecord] = []
+    for doc in docs:
+        if not isinstance(doc, dict):
+            continue
+        title = str(doc.get("Title") or "").strip()
+        node_id = str(doc.get("Id") or "").strip()
+        match = _UNSECTIONED_ARTICLE_RE.match(title)
+        if not match or not node_id or _RESERVED_RE.search(title):
+            continue
+        text = clean_html(str(doc.get("Content") or ""))
+        if len(text.strip()) < _MIN_ARTICLE_TEXT:
+            continue
+        records.append(
+            SectionRecord(
+                section_ref=f"Article {match.group(1).upper()}",
                 heading=title,
                 text=text,
                 url=deep_link(node_id),

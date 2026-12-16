@@ -301,6 +301,36 @@ def test_prose_use_lists_of_the_parcels_own_district_are_always_present() -> Non
     assert [c.chunk_id for _, c in top] == ["B-1-by right", "SC-by right", "B-2-conditional", "B-2-by right"]
 
 
+def test_long_prose_lists_keep_the_line_naming_the_use_and_the_incorporating_sentence() -> None:
+    """Johnson City's B-5 takes in "all uses permitted in the B-4 ... District": the model
+    needs both B-4's hotel line and the sentence that makes it apply."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    def part(cid: str, title: str, text: str) -> SourceChunk:
+        chunk = _chunk(cid, text, cid, ["general", "principal_uses"])
+        return chunk.model_copy(update={"districts": ["commercial-employment", "B-4", "B-5"], "title": title})
+
+    b4, b5 = "6.17 - B-4 ARTERIAL BUSINESS - PERMITTED USES", "6.18 - B-5 COMMUNITY BUSINESS - PERMITTED USES"
+    ranked = [(9.0 - i, part(f"filler-{i}", b4, "Bakeries; pharmacies; clinics.")) for i in range(5)]
+    ranked += [
+        (2.0, part("unrelated", b4, "Golf driving range;")),
+        (1.9, part("hotel-line", b4, "Hospitals;\nHotels, motels, and extended stay facilities;")),
+        (1.8, part("other-link", b4, "All uses permitted in the B-3 District;")),
+        (1.7, part("own-link", b5, "All uses permitted in the B-4, Planned Arterial Business District.")),
+    ]
+    request = RetrievalProviderRequest(
+        district="commercial-employment",
+        inferred_use="general",
+        project_description="Build a new 90-room hotel; 25 employees.",
+        jurisdiction_id="testville",
+        district_code="B-5",
+    )
+
+    ids = [c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)]
+
+    assert ids == [*(f"filler-{i}" for i in range(5)), "hotel-line", "own-link"]
+
+
 def test_definition_bridges_a_business_word_to_its_category_row() -> None:
     """Charlottesville's table has no "clinic" row, only "General medical" beside
     "Medical laboratory"; its live eval answered "unknown" in both runs. The

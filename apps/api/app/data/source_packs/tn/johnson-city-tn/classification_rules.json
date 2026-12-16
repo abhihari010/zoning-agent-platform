@@ -1,0 +1,1959 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-16 (#308). Each district section is split at its numbered parts (--split-districts \"6.*\"); its permitted-use and special-exception lists are principal_uses. Many districts incorporate another's list (\"All uses permitted in the R-3 ... District\"), so a list also carries the code of every district that incorporates it, directly or through a chain. MS-1 is tagged unknown beside its code: its intent names none of the families. BP and RTP are commercial-employment (6.22.1 a variety of office, wholesale ... and service uses; 6.23.1 a planned employment district).",
+  "rules": [
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-1",
+        "R-2",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1",
+        "R-2",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.1 - R-1 LOW DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.2 - R-2 LOW DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-2A",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-2A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.3 - R-2A LOW DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-2A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-2B",
+        "R-2C",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-2B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.4 - R-2B LOW DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-2B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-2C",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-2C",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-2C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.5 - R-2C LOW DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-2C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.6 - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-4",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.7 - R-4 MEDIUM DENSITY RESIDENTIAL DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-5",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.8 - R-5 HIGH DENSITY RESIDENTIAL DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.9 - R-6 HIGH DENSITY RESIDENTIAL-UNIVERSITY DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.12 - RO-1 HIGH DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - PERMITTED USES",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.32 - RO-2 MEDIUM DENSITY RESIDENTIAL-PROFESSIONAL OFFICE DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "residential-low-density",
+        "RO-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - INTENT",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - PERMITTED USES",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - SIDEWALK REQUIREMENT",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.13 - MS-1 MEDICAL SERVICES DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "unknown",
+        "MS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.14 - B-1 NEIGHBORHOOD BUSINESS DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.15 - B-2 CENTRAL BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "mixed-use-core",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.15 - B-2 CENTRAL BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "mixed-use-core",
+        "commercial-employment",
+        "B-2",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.15 - B-2 CENTRAL BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "mixed-use-core",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.15 - B-2 CENTRAL BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "mixed-use-core",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - MAXIMUM LOT COVERAGE: Not restricted",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.16 - B-3 SUPPORTING CENTRAL BUSINESS DISTRICT - HEIGHT REGULATIONS: Not restricted",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "B-4",
+        "B-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "B-4",
+        "B-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.17 - B-4 PLANNED ARTERIAL BUSINESS DISTRICT - SUBDIVISION SITE PLAN REQUIRED",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - PROHIBITED USES",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - HEIGHT RESTRICTIONS",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.18 - B-5 PLANNED COMMUNITY BUSINESS DISTRICT - SUBDIVISION SITE PLAN REQUIRED",
+      "districts": [
+        "commercial-employment",
+        "B-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.27 - PB PLANNED BUSINESS DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "PB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.27 - PB PLANNED BUSINESS DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "PB"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.27 - PB PLANNED BUSINESS DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "PB"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.27 - PB PLANNED BUSINESS DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "PB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.27 - PB PLANNED BUSINESS DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "commercial-employment",
+        "PB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - INTENT",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "industrial-zone",
+        "I-1",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "industrial-zone",
+        "I-1",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - MINIMUM STANDARDS",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - PROTECTION FOR SURROUNDING AREAS",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - APPEAL PROCESS",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.19 - I-1 LIGHT INDUSTRIAL DISTRICT - SITE PLAN APPROVAL",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - INTENT",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - MINIMUM STANDARDS",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - PROTECTION FOR SURROUNDING AREAS",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - APPEAL PROCESS",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.20 - I-2 HEAVY INDUSTRIAL DISTRICT - SITE PLAN APPROVAL",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - INTENT",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - PERMITTED USES",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.21 - A-1 AGRICULTURAL DISTRICT - HEIGHT REGULATIONS",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - MINIMUM YARD REQUIREMENTS",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - MAXIMUM BUILDING HEIGHT",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - APPLICATION AND APPROVAL PROCEDURE",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.22 - BP BUSINESS PARK DISTRICT - Development standards shall be subject to the provisions of Subsection 6.17.5",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - INTENT",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - PERMITTED USES",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - MINIMUM YARD REQUIREMENTS",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - MAXIMUM BUILDING HEIGHT",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - MAXIMUM LOT COVERAGE",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - APPLICATION AND APPROVAL PROCEDURE",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - DEVELOPMENT STANDARDS",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - PARKING",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT - CONCEPT PLAN REQUIRED",
+      "districts": [
+        "commercial-employment",
+        "RTP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.24 - MX MIXED USE DISTRICT - INTENT",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.24 - MX MIXED USE DISTRICT - PERMITTED USES",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.24 - MX MIXED USE DISTRICT - USES PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.24 - MX MIXED USE DISTRICT - DEVELOPMENT STANDARDS",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.24 - MX MIXED USE DISTRICT - APPROVAL PROCESS FOR MX ZONING",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.25 - MX-1 MIXED USE NEIGHBORHOOD - INTENT",
+      "districts": [
+        "mixed-use-core",
+        "MX-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.25 - MX-1 MIXED USE NEIGHBORHOOD - PERMITTED USES",
+      "districts": [
+        "mixed-use-core",
+        "MX-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.25 - MX-1 MIXED USE NEIGHBORHOOD - AREA REGULATIONS",
+      "districts": [
+        "mixed-use-core",
+        "MX-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.25 - MX-1 MIXED USE NEIGHBORHOOD - SITE STANDARDS",
+      "districts": [
+        "mixed-use-core",
+        "MX-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.25 - MX-1 MIXED USE NEIGHBORHOOD - APPROVAL PROCESS FOR MX-1 ZONING",
+      "districts": [
+        "mixed-use-core",
+        "MX-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - INTENT",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - PERMITTED USES",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - USE PERMITTED BY APPROVAL AS SPECIAL EXCEPTION",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - AREA REGULATIONS",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - SIGN REGULATIONS",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - PARKING",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - PARKING LOT SCREENING",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - UTILITIES",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - MECHANICAL EQUIPMENT",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - SERVICE, LOADING, AND EQUIPMENT STORAGE AREAS",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - LIGHTING",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.34 - WWD WEST WALNUT STREET DISTRICT - SPECIAL USE PERMIT",
+      "districts": [
+        "mixed-use-core",
+        "WWD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "6.10 - RP-2, RP-3, RP-4, AND RP-5 PLANNED RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "RP-2",
+        "RP-3",
+        "RP-4",
+        "RP-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.11 - RM-3, RM-4, AND RM-5 MANUFACTURED HOME PARK DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "RM-3",
+        "RM-4",
+        "RM-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "ARTICLE II - DEFINITION OF TERMS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}

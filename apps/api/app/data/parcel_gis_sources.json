@@ -1207,6 +1207,51 @@
         "RR1": "residential-low-density"
       },
       "curated": true
+    },
+    "johnson-city-tn": {
+      "provider": "arcgis",
+      "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/LandUsePlanning/Zoning_and_Overlays/MapServer/1",
+      "attribution": "City of Johnson City, TN GIS zoning layer",
+      "zoning_field": "ZONECLASS",
+      "outside_boundary": {
+        "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/AdministrativeArea/GeopoliticalArea/MapServer/0",
+        "name_field": "NAME",
+        "own_name": "Johnson City"
+      },
+      "district_categories": {
+        "A-1": "agricultural",
+        "B-1": "commercial-employment",
+        "B-2": "mixed-use-core",
+        "B-3": "commercial-employment",
+        "B-4": "commercial-employment",
+        "B-5": "commercial-employment",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone",
+        "MX": "mixed-use-core",
+        "MX-1": "mixed-use-core",
+        "PB": "commercial-employment",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-2A": "residential-low-density",
+        "R-2B": "residential-low-density",
+        "R-2C": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-5": "residential-low-density",
+        "R-6": "residential-low-density",
+        "RM-3": "residential-low-density",
+        "RM-4": "residential-low-density",
+        "RM-5": "residential-low-density",
+        "RO-1": "residential-low-density",
+        "RO-2": "residential-low-density",
+        "RP-2": "residential-low-density",
+        "RP-3": "residential-low-density",
+        "RP-4": "residential-low-density",
+        "RP-5": "residential-low-density",
+        "RTP": "commercial-employment",
+        "WWD": "mixed-use-core"
+      },
+      "curated": true
     }
   }
 }

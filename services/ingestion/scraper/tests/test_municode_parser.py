@@ -473,3 +473,18 @@ def test_walk_records_sections_published_only_as_a_pdf():
     fetcher = MunicodeFetcher()
     fetcher._find_chunk_group_nodes(_FakeClient(), 1, 2, "CH38", [])
     assert fetcher._pdf_only == ["ARTICLE VI. - DOWNTOWN"]
+
+
+def test_article_with_no_sections_becomes_one_record():
+    # Johnson City's definitions are 120k characters directly under "ARTICLE II".
+    link = DeepLinker(state="tn", city_slug="johnson_city")
+    body = "<p>" + "DWELLING: a building used for residence. " * 20 + "</p>"
+    article = {"Id": "ARTII", "Title": "ARTICLE II - DEFINITION OF TERMS", "Content": body}
+    records = parse_content_sections({"Docs": [article]}, deep_link=link)
+    assert [r.section_ref for r in records] == ["Article II"]
+
+    # Beside real sections, or as a short pointer, an article doc is still structural.
+    section = {"Id": "S1", "Title": "6.1 - R-1 DISTRICT", "Content": "<p>Uses.</p>"}
+    assert [r.section_ref for r in parse_content_sections({"Docs": [article, section]}, deep_link=link)] == ["6.1"]
+    note = {"Id": "ARTV", "Title": "ARTICLE V - SIGNS", "Content": "<p>See Chapter 9.</p>"}
+    assert parse_content_sections({"Docs": [note]}, deep_link=link) == []
