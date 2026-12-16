@@ -275,6 +275,32 @@ def test_reserved_row_brings_its_table_key() -> None:
     assert [c.chunk_id for _, c in top] == ["row", "key"]
 
 
+def test_prose_use_lists_of_the_parcels_own_district_are_always_present() -> None:
+    """Stafford's live eval (2026-12-15) answered a B-2 auto repair question from the
+    B-1 and SC lists: they were the vector hits, and any use list filled the reserve."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+
+    def use_list(code: str, kind: str) -> SourceChunk:
+        chunk = _chunk(f"{code}-{kind}", f"{kind}: Drug store. Florist.", f"Sec. 1, {code}", tagged)
+        return chunk.model_copy(update={"districts": ["commercial-employment", code]})
+
+    siblings = [(6.0, use_list("B-1", "by right")), (5.9, use_list("SC", "by right"))]
+    own = [(3.1, use_list("B-2", "by right")), (3.2, use_list("B-2", "conditional"))]
+    request = RetrievalProviderRequest(
+        district="commercial-employment",
+        inferred_use="general",
+        project_description="Open an automobile repair shop.",
+        jurisdiction_id="testville",
+        district_code="B2",
+    )
+
+    top = _ensure_use_table_rows(siblings, siblings + own, request=request)
+
+    assert [c.chunk_id for _, c in top] == ["B-1-by right", "SC-by right", "B-2-conditional", "B-2-by right"]
+
+
 def test_definition_bridges_a_business_word_to_its_category_row() -> None:
     """Charlottesville's table has no "clinic" row, only "General medical" beside
     "Medical laboratory"; its live eval answered "unknown" in both runs. The
