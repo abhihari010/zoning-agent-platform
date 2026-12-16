@@ -735,6 +735,26 @@
   "RS20": "ordinance text: RS20 Low Density Residential Single-Family District",
   "RS20 PUD": "same numbered family as RS20 (ordinance text: RS20 Low Density Residential Single-Family District)"
  },
+ "stafford-county-va": {
+  "A1": "ordinance heading: Sec. 28-35 - A-1 Agricultural - Conditional use permit",
+  "A2": "curated: Sec. 28-35 - A-2 Rural Residential",
+  "B1": "ordinance heading: Sec. 28-129. - Types permitted in commercial and office districts (B-1, B-2, B-3, RBC, RC, SC and HI).",
+  "B2": "ordinance heading: Sec. 28-35 - B-2 Urban Commercial - Conditional use permit",
+  "B3": "ordinance heading: Sec. 28-35 - B-3 Office - Conditional use permit",
+  "M1": "ordinance heading: Sec. 28-130. - Types permitted in industrial districts (M-1 and M-2).",
+  "M2": "ordinance heading: Sec. 28-35 - M-2 Industrial, Heavy - Conditional use permit",
+  "PD1": "curated: Sec. 28-35 PD-1: areas \"suitable for a planned, mixed use development with a variety of housing types and commercial uses\"",
+  "PD2": "curated: Sec. 28-35 PD-2: areas \"suitable for a planned, mixed use development with a variety of housing types and commercial uses\"",
+  "PTND": "ordinance heading: Sec. 28-35 - P-TND Planned-Traditional Neighborhood Development - Conditional use permit",
+  "R1": "ordinance heading: Sec. 28-35 - R-1 Suburban Residential - Conditional use permit",
+  "R2": "ordinance heading: Sec. 28-35 - R-2 Urban Residential\u2014Medium Density - Conditional use permit",
+  "R3": "ordinance heading: Sec. 28-35 - R-3 Urban Residential\u2014High Density - Conditional use permit",
+  "R4": "ordinance heading: Sec. 28-35 - R-4 Manufactured Homes - Conditional use permit",
+  "R5": "ordinance heading: Sec. 28-35 - R-5 Age-Restricted Housing - Conditional use permit",
+  "RBC": "ordinance heading: Sec. 28-35 - RBC Recreational Business Campus - Conditional use permit",
+  "RC": "curated: Sec. 28-35 - RC Rural Commercial",
+  "SC": "ordinance heading: Sec. 28-35 - SC Suburban Commercial - Conditional use permit"
+ },
  "staunton-va": {
   "B-1": "ordinance districts-established table: B-1 Local business district B-2 General busi",
   "B-1c": "same numbered family as B-1 (ordinance districts-established table: B-1 Local business district B-2 General busi)",

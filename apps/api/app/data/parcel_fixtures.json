@@ -1725,5 +1725,148 @@
     "method": "gis_verified",
     "zoning_code": "E-CX-3",
     "source": "City of Chattanooga / RPA zoning (CHCRPA/Zoning/MapServer/0) spatial intersect at lat:35.0679144 lon:-85.3145259 returning Zone='E-CX-3'; address point from OpenStreetMap, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "232 bells hill rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4369438 lon:-77.4079675 returning ZONE1='R1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "38 locust st",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.348542 lon:-77.4761865 returning ZONE1='R1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "485 white oak rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.3130059 lon:-77.4154896 returning ZONE1='R1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "114 thresher ln",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4246032 lon:-77.4638832 returning ZONE1='R3'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "126 new hope church rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.3192702 lon:-77.3995392 returning ZONE1='A1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "46 walker way",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A2",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4211816 lon:-77.3747663 returning ZONE1='A2'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "804 telegraph rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.5066448 lon:-77.3707681 returning ZONE1='B1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "392 garrisonville rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4764193 lon:-77.4270473 returning ZONE1='B1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "30 wyche rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B2",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4180168 lon:-77.4196856 returning ZONE1='B2'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "69 wyche rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B2",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4172882 lon:-77.4206306 returning ZONE1='B2'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "122 old potomac church rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B3",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.409832 lon:-77.408037 returning ZONE1='B3'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "102 sanford dr",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M1",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.341029 lon:-77.5022861 returning ZONE1='M1'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "131 wyche rd",
+    "jurisdiction_id": "stafford-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M2",
+    "source": "Stafford County zoning (Zoning/FeatureServer/0) spatial intersect at lat:38.4147478 lon:-77.4206506 returning ZONE1='M2'; address point from the county's Stafford_Address_Points layer, address confirmed by the US Census geocoder"
   }
 ]

@@ -1,0 +1,223 @@
+[
+ {
+  "id": "stafford-county-va-r1-single-family",
+  "address": "232 Bells Hill Rd, Stafford, VA 22554",
+  "project_description": "Build a new detached single-family home on a vacant lot; owner-occupied, no employees, no business hours.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "likely_allowed"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, R-1(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-r1-duplex",
+  "address": "38 Locust St, Fredericksburg, VA 22405",
+  "project_description": "Tear down the existing house and build a new duplex with two rental units; new construction, no employees, no business hours.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "restricted"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, R-1(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-r1-bed-and-breakfast",
+  "address": "485 White Oak Rd, Fredericksburg, VA 22405",
+  "project_description": "Convert an existing house into a bed and breakfast inn with four guest rooms; interior renovation, 2 employees, guests check in daily 3pm to 8pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "conditional"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, R-1(b)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-r3-townhouses",
+  "address": "114 Thresher Ln, Stafford, VA 22554",
+  "project_description": "Build a row of eight townhouses for sale; new construction, no employees, no business hours.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "likely_allowed"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, R-3(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-a1-commercial-kennel",
+  "address": "126 New Hope Church Rd, Fredericksburg, VA 22405",
+  "project_description": "Open a commercial dog boarding kennel with 30 runs in a new building; 4 employees, open daily 7am to 7pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "conditional"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, A-1(b)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-a2-nursing-home",
+  "address": "46 Walker Way, Stafford, VA 22554",
+  "project_description": "Build a 60-bed nursing home; new construction, 40 employees, open 24 hours a day.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "conditional"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, A-2(b)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-b1-restaurant",
+  "address": "804 Telegraph Rd, Stafford, VA 22554",
+  "project_description": "Open a sit-down restaurant with 50 seats and no drive-through in an existing building; interior renovation, 12 employees, open daily 11am to 10pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "likely_allowed"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, B-1(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-b1-child-care-center",
+  "address": "392 Garrisonville Rd, Stafford, VA 22554",
+  "project_description": "Open a child care center for 60 children in an existing commercial suite; interior renovation, 10 employees, open weekdays 6am to 6pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "conditional"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, B-1(b)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-b2-hotel",
+  "address": "30 Wyche Rd, Stafford, VA 22554",
+  "project_description": "Build a 90-room hotel on a vacant commercial lot; new construction, 25 employees, open 24 hours a day.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "likely_allowed"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, B-2(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-b2-automobile-repair",
+  "address": "69 Wyche Rd, Stafford, VA 22554",
+  "project_description": "Open an automobile repair shop with four service bays; new construction, 6 employees, open Monday to Saturday 8am to 6pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "conditional"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, B-2(b)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-b3-apartments",
+  "address": "122 Old Potomac Church Rd, Stafford, VA 22554",
+  "project_description": "Build a 40-unit multifamily apartment building; new construction, 2 employees for management, office hours weekdays 9am to 5pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "restricted"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, B-3(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-m1-storage-warehouse",
+  "address": "102 Sanford Dr, Fredericksburg, VA 22406",
+  "project_description": "Build a 40,000 square foot storage warehouse; new construction, 15 employees, open weekdays 6am to 8pm.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "likely_allowed"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, M-1(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ },
+ {
+  "id": "stafford-county-va-m2-single-family",
+  "address": "131 Wyche Rd, Stafford, VA 22554",
+  "project_description": "Build a new detached single-family home on a vacant lot; owner-occupied, no employees, no business hours.",
+  "jurisdiction_id": "stafford-county-va",
+  "expect": {
+   "decision_in": [
+    "restricted"
+   ],
+   "permit_path_includes": [],
+   "must_cite_section_refs": [
+    "Sec. 28-35, M-2(a)"
+   ],
+   "min_confidence": 0.0,
+   "should_abstain": false
+  }
+ }
+]

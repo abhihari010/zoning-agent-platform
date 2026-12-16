@@ -1,0 +1,679 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-15 (#300). Uses are prose lists per district, split by the scraper into one source per district and subsection (--split-districts). Each list is tagged with its family and its own code; the lists (not Requirements) are principal_uses. Table 3.1(a) applies only to projects using transferred development rights, so its lists stay unknown/general and never outrank a district's ordinary ones. Families follow the district names in Sec. 28-33/28-35; PD-1, PD-2 state a planned, mixed use purpose. HI, LC, RDA-1, UD and the overlays are untagged: none names one of the families.",
+  "rules": [
+    {
+      "title_contains": "Table 3.1(a)",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-1 Agricultural - Uses permitted by right",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-1 Agricultural - Conditional use permit",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-1 Agricultural - Special exception",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-1 Agricultural - Requirements",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-2 Rural Residential - Uses permitted by right",
+      "districts": [
+        "residential-low-density",
+        "A-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-2 Rural Residential - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "A-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-2 Rural Residential - Special exception",
+      "districts": [
+        "residential-low-density",
+        "A-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - A-2 Rural Residential - Requirements",
+      "districts": [
+        "residential-low-density",
+        "A-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-1 Suburban Residential - Uses permitted by right",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-1 Suburban Residential - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-1 Suburban Residential - Special exception",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-1 Suburban Residential - Requirements",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-2 Urban Residential—Medium Density - Uses permitted by right",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-2 Urban Residential—Medium Density - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-2 Urban Residential—Medium Density - Special exception",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-2 Urban Residential—Medium Density - Requirements",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-3 Urban Residential—High Density - Uses permitted by right",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-3 Urban Residential—High Density - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-3 Urban Residential—High Density - Special exception",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-3 Urban Residential—High Density - Requirements",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-4 Manufactured Homes - Uses permitted by right",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-4 Manufactured Homes - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-4 Manufactured Homes - Requirements",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-5 Age-Restricted Housing - Uses permitted by-right",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-5 Age-Restricted Housing - Conditional use permit",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - R-5 Age-Restricted Housing - Requirements",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - P-TND Planned-Traditional Neighborhood Development - Uses permitted by right",
+      "districts": [
+        "mixed-use-core",
+        "P-TND"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - P-TND Planned-Traditional Neighborhood Development - Conditional use permit",
+      "districts": [
+        "mixed-use-core",
+        "P-TND"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - P-TND Planned-Traditional Neighborhood Development - Requirements",
+      "districts": [
+        "mixed-use-core",
+        "P-TND"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-1 Convenience Commercial - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-1 Convenience Commercial - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-1 Convenience Commercial - Requirements",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-2 Urban Commercial - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-2 Urban Commercial - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-2 Urban Commercial - Special exception",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-2 Urban Commercial - Requirements",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-3 Office - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-3 Office - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - B-3 Office - Requirements",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RBC Recreational Business Campus - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "RBC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RBC Recreational Business Campus - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "RBC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RBC Recreational Business Campus - Requirements",
+      "districts": [
+        "commercial-employment",
+        "RBC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RC Rural Commercial - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "RC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RC Rural Commercial - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "RC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - RC Rural Commercial - Requirements",
+      "districts": [
+        "commercial-employment",
+        "RC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - SC Suburban Commercial - Uses permitted by right",
+      "districts": [
+        "commercial-employment",
+        "SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - SC Suburban Commercial - Conditional use permit",
+      "districts": [
+        "commercial-employment",
+        "SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - SC Suburban Commercial - Requirements",
+      "districts": [
+        "commercial-employment",
+        "SC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-1 Industrial Light - Uses permitted by right",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-1 Industrial Light - Conditional use permit",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-1 Industrial Light - Requirements",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-2 Industrial, Heavy - Uses permitted by right",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-2 Industrial, Heavy - Conditional use permit",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - M-2 Industrial, Heavy - Requirements",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-1 Planned Development 1 - Uses permitted by right",
+      "districts": [
+        "mixed-use-core",
+        "PD-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-1 Planned Development 1 - Conditional use permit",
+      "districts": [
+        "mixed-use-core",
+        "PD-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-1 Planned Development 1 - Special exception",
+      "districts": [
+        "mixed-use-core",
+        "PD-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-1 Planned Development 1 - Requirements",
+      "districts": [
+        "mixed-use-core",
+        "PD-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-2 Planned Development 2 - Uses permitted by right",
+      "districts": [
+        "mixed-use-core",
+        "PD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-2 Planned Development 2 - Conditional use permit",
+      "districts": [
+        "mixed-use-core",
+        "PD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-2 Planned Development 2 - Special exception",
+      "districts": [
+        "mixed-use-core",
+        "PD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 28-35 - PD-2 Planned Development 2 - Requirements",
+      "districts": [
+        "mixed-use-core",
+        "PD-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
