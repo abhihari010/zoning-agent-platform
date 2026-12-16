@@ -1,0 +1,26 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-16 (#306). principal_uses: Table 17-606, the only use table, one column per district. use_definitions: Sec. 17-201, which defines its rows.",
+  "rules": [
+    {
+      "title_contains": "Sec. 17-606. - Zoning districts",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 17-201. - Definitions generally",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}

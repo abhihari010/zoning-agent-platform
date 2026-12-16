@@ -1,0 +1,223 @@
+[
+  {
+    "id": "rockingham-county-va-r3-apartments",
+    "address": "3835 Mill Race Ct, Harrisonburg, VA 22801",
+    "project_description": "Tear down the existing house and build a new three-story apartment building with 12 rental units; new construction, 1 part-time manager, no public business hours.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-r1-duplex",
+    "address": "716 Pineville Rd, McGaheysville, VA 22840",
+    "project_description": "Tear down the existing house and build a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-r1-child-daycare",
+    "address": "8124 McGaheysville Rd, McGaheysville, VA 22840",
+    "project_description": "Open a child daycare center for 40 children in a converted house; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-r2-duplex",
+    "address": "3290 Huntington Springs Dr, Harrisonburg, VA 22801",
+    "project_description": "Replace the existing house with a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-r2-restaurant",
+    "address": "1487 Massanetta Springs Rd, Harrisonburg, VA 22801",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-a2-restaurant",
+    "address": "8345 Hawks Vw, Port Republic, VA 24471",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted farmhouse; 10 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-a1-hotel",
+    "address": "9655 Cave Hill Rd, McGaheysville, VA 22840",
+    "project_description": "Build a new 60-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-b1-hotel",
+    "address": "49 Log Homes Dr, Harrisonburg, VA 22801",
+    "project_description": "Build a new 90-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-b1-apartments",
+    "address": "262 Cecil Wampler Rd, Mount Crawford, VA 22841",
+    "project_description": "Build a new three-story apartment building with 24 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-b2-hotel",
+    "address": "5402 Spotswood Trl, Penn Laird, VA 22846",
+    "project_description": "Build a new 40-room motel; 12 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-b2-restaurant",
+    "address": "10291 McGaheysville Rd, McGaheysville, VA 22840",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing retail building; 12 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-i1-light-manufacturing",
+    "address": "5234 Berrytown Rd, Elkton, VA 22827",
+    "project_description": "Open a light manufacturing plant that assembles small electronic parts indoors; 30 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "rockingham-county-va-i1-hotel",
+    "address": "5135 S East Side Hwy, Elkton, VA 22827",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "rockingham-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 17-606"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

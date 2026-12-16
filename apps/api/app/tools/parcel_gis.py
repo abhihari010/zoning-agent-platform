@@ -105,7 +105,7 @@ def _lookup_cached(
         return None
 
     if attributes is None:
-        return None
+        return _lookup_outside_boundary(config, lat, lng, timeout_seconds)
 
     expected = str(config.get("jurisdiction_value", "")).strip().upper()
     jurisdiction_field = str(config.get("jurisdiction_field", "")).strip()
@@ -149,6 +149,40 @@ def _lookup_cached(
         district=district,
         attribution=str(config.get("attribution", "")).strip(),
         outside_jurisdiction=zoning_code in (config.get("outside_jurisdiction_codes") or []),
+    )
+
+
+def _lookup_outside_boundary(
+    config: dict[str, Any],
+    lat: float,
+    lng: float,
+    timeout_seconds: float,
+) -> ParcelGisResult | None:
+    """Name the town a point is in when the zoning layer is blank there.
+
+    Rockingham County's zoning layer stops at each town's edge, and a geocoder files a
+    Bridgewater address under the county. Without this the county's ordinance would
+    answer for a parcel the town zones.
+    """
+
+    boundary = config.get("outside_boundary")
+    if not isinstance(boundary, dict):
+        return None
+    name_field = str(boundary.get("name_field", "")).strip()
+    try:
+        attributes = _query_arcgis({"url": boundary.get("url"), "zoning_field": name_field}, lat, lng, timeout_seconds)
+    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
+        logger.warning("Town boundary lookup failed", exc_info=True)
+        return None
+    name = str((attributes or {}).get(name_field) or "").strip()
+    if not name:
+        return None
+    return ParcelGisResult(
+        parcel_id=None,
+        zoning_code=name,
+        district=None,
+        attribution=str(config.get("attribution", "")).strip(),
+        outside_jurisdiction=True,
     )
 
 

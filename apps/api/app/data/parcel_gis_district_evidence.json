@@ -819,5 +819,25 @@
   "M1": "layer district name: Limited Industrial District",
   "M2": "layer district name: Intensive Industrial District",
   "MR": "layer district name: Medium Density Residential District"
- }
+ },
+  "rockingham-county-va": {
+    "A1": "curated: Sec. 17-302.01: \"preservation of the county's agricultural industry\"",
+    "A2": "curated: Sec. 17-303.01: \"preservation of the county's agricultural industry\"",
+    "B1": "curated: Sec. 17-310.01: \"retail, wholesale, and service businesses\"",
+    "B2": "curated: Sec. 17-311.01: \"small-scale commercial development\"",
+    "BX": "curated: Sec. 17-315.01: \"services to the interstate-travelling public\"",
+    "I1": "curated: Sec. 17-312.01: \"a wide range of industries\"",
+    "MH1": "curated: Sec. 17-309.01: \"residential opportunities in the form of manufactured home parks and mixed home subdivisions\"",
+    "MHP": "curated: Sec. 17-406.01: \"affordable residential opportunities\"",
+    "MXU": "curated: Sec. 17-407.01: \"a mix of land uses and building types\"",
+    "PCD": "curated: Sec. 17-408.01: \"a broad range of retail and office uses\"",
+    "PID": "curated: Sec. 17-410.01: \"a broad range of industrial uses\"",
+    "PMF": "curated: Sec. 17-403.01: \"this district is primarily residential\"",
+    "PSF": "curated: Sec. 17-402.01: \"residential opportunities and common area\"",
+    "R1": "curated: Sec. 17-306.01: \"low-density residential development\"",
+    "R2": "curated: Sec. 17-307.01: \"medium-density residential development\"",
+    "R3": "curated: Sec. 17-308.01: \"medium-density to high-density residential development\"",
+    "R5": "curated: Sec. 17-405.01: \"development of master-planned residential neighborhoods\"",
+    "RR1": "curated: Sec. 17-305.01: \"housing development in rural and mountainous areas\""
+  }
 }

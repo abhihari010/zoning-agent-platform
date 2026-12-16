@@ -484,6 +484,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-15 (#300): stafford-county-va, 13 scenarios, each required citation the
     # exact district list (e.g. B-2(b)) holding the use, not just its section.
     "stafford-county-va": 0.85,
+    # 2026-12-16 (#306): rockingham-county-va, 13 scenarios, every label read off its cell
+    # in Table 17-606.
+    "rockingham-county-va": 0.85,
 }
 # chesapeake-va's use tables rank poorly on keyword score alone, which is why
 # they need a reserved slot rather than a better query. The table refs held
