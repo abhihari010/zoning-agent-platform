@@ -1105,6 +1105,33 @@
         "U-SH-6": "mixed-use-core"
       },
       "curated": true
+    },
+    "stafford-county-va": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/Zoning/FeatureServer/0",
+      "attribution": "Stafford County, VA GIS Office zoning layer",
+      "zoning_field": "ZONE1",
+      "district_categories": {
+        "A1": "agricultural",
+        "A2": "residential-low-density",
+        "B1": "commercial-employment",
+        "B2": "commercial-employment",
+        "B3": "commercial-employment",
+        "M1": "industrial-zone",
+        "M2": "industrial-zone",
+        "PD1": "mixed-use-core",
+        "PD2": "mixed-use-core",
+        "PTND": "mixed-use-core",
+        "R1": "residential-low-density",
+        "R2": "residential-low-density",
+        "R3": "residential-low-density",
+        "R4": "residential-low-density",
+        "R5": "residential-low-density",
+        "RBC": "commercial-employment",
+        "RC": "commercial-employment",
+        "SC": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }

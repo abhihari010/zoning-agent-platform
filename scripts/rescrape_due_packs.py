@@ -64,6 +64,8 @@ def scrape_args(manifest: Path, provenance: dict, output_root: Path, max_section
     ]
     if provenance.get("code_slug"):
         args += ["--code-slug", provenance["code_slug"]]
+    if provenance.get("split_districts"):
+        args += ["--split-districts", provenance["split_districts"]]
     if max_sections:
         args += ["--max-sections", str(max_sections)]
     return args
