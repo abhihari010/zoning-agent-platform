@@ -29,11 +29,31 @@ def _is_header(folded: list[str]) -> bool:
     return len(names) >= 3 and len(set(names)) == len(names) and all(len(n) > 1 and n not in _MARKS for n in names)
 
 
+_CODE = re.compile(r"[A-Z]{1,4}-?\d+[A-Z]?")
+
+
+def _merged_columns(rows: list[list[str]], i: int, name: str) -> tuple[list[int], int]:
+    """(columns, row width) under a merged "MU-4, MU-5" header cell naming ``name`` (#304).
+
+    The cells the header is short of belong to its one merged cell. Which of them is
+    whose is not knowable here, so the caller reads a row only when they all agree.
+    """
+    merged = [k for k, cell in enumerate(rows[i]) if "," in cell and all(_CODE.fullmatch(p.strip()) for p in cell.split(","))]
+    # Two plain codes beside it make the row a header, not a cell that mentions districts.
+    if len(merged) != 1 or sum(bool(_CODE.fullmatch(cell)) for cell in rows[i]) < 2 or name not in {fold(part) for part in rows[i][merged[0]].split(",")}:
+        return [], 0
+    width = next((len(row) for row in rows[i + 1 : i + 4] if len(row) > 3), 0)
+    if width <= len(rows[i]):
+        return [], 0
+    return list(range(merged[0], merged[0] + width - len(rows[i]) + 1)), width
+
+
 def resolve_use_column(excerpt: str, code: str | None) -> str:
     """Append ``[C-N = P]`` to each row under a header naming the parcel's district.
 
     The table itself is left alone. A row is skipped when its cell count differs from
-    the header's (a merged cell would shift the columns) or when no district has a mark
+    the header's (a merged cell would shift the columns), when the columns under a
+    merged header naming the district disagree, or when no district has a mark
     (a heading, or marks lost in extraction), and the whole table when the district
     heads two columns or the code is one character ("C" is also a mark).
     """
@@ -42,20 +62,24 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
     lines = excerpt.split("\n")
     rows = [[cell.strip() for cell in line.split("|")] for line in lines]
     for name in column_names(code):
-        column, districts, width, found = None, [], 0, False
+        columns, districts, width, found = [], [], 0, False
         out = []
-        for line, cells in zip(lines, rows):
+        for i, (line, cells) in enumerate(zip(lines, rows)):
             folded = [fold(cell) for cell in cells]
             if len(cells) > 3 and name in folded[1:]:
                 # A header, possibly of a later band; a repeated column can't be resolved.
-                column = folded.index(name, 1) if folded.count(name) == 1 else None
-                districts = [i for i, c in enumerate(cells) if c and c == c.upper() and "USE" not in c] or [column or 1]
+                columns = [folded.index(name, 1)] if folded.count(name) == 1 else []
+                districts = [k for k, c in enumerate(cells) if c and c == c.upper() and "USE" not in c] or [*columns, 1][:1]
                 width, found = len(cells), True
+            elif (merged := _merged_columns(rows, i, name))[0]:
+                columns, width = merged
+                districts, found = [k for k, c in enumerate(cells) if c and c == c.upper() and "USE" not in c], True
             elif _is_header(folded):
-                column = None
-            elif column is not None and len(cells) == width and any(cells[: districts[0]]) and any(cells[i] for i in districts):
-                value = re.sub(r"\s+", " ", cells[column]) or "blank"
-                line = f"{line.rstrip()} [{code} = {value}]"
+                columns = []
+            elif columns and len(cells) == width and any(cells[: districts[0]]) and any(cells[k] for k in districts):
+                values = {re.sub(r"\s+", " ", cells[k]) or "blank" for k in columns}
+                if len(values) == 1:
+                    line = f"{line.rstrip()} [{code} = {values.pop()}]"
             out.append(line)
         if found:
             return "\n".join(out)
