@@ -450,3 +450,40 @@ def test_stem_folds_es_plurals() -> None:
 
     assert [_stem(w) for w in ("churches", "businesses", "boxes", "washes")] == ["church", "business", "box", "wash"]
     assert [_stem(w) for w in ("stores", "uses", "business", "houses")] == ["store", "use", "business", "house"]
+
+
+def _prose_lists() -> list[SourceChunk]:
+    def use_list(cid: str, code: str, text: str) -> SourceChunk:
+        chunk = _chunk(cid, f"[Sec. 1 - Permitted uses. - {code} DISTRICT] {text}", cid, ["general", "principal_uses"])
+        return chunk.model_copy(update={"districts": [code]})
+
+    return [
+        use_list("c3-list", "C-3", "Retail sales establishment;\nOffices;\nHotel;"),
+        use_list("r8-list", "R-8", "Dwelling, two-family;\nManagement office;"),
+        use_list("mu-list", "MU", "Dwelling, apartment;\nHotel;"),
+    ]
+
+
+def _named_elsewhere(description: str, code: str | None) -> list[str]:
+    from app.ai.hybrid_local_retriever import _ensure_use_named_elsewhere
+
+    request = RetrievalProviderRequest(
+        district="commercial-employment",
+        inferred_use="general",
+        project_description=description,
+        jurisdiction_id="testville",
+        district_code=code,
+    )
+    return [c.chunk_id for _, c in _ensure_use_named_elsewhere([], _prose_lists(), request)]
+
+
+def test_a_use_the_parcels_lists_leave_out_brings_the_list_that_names_it() -> None:
+    """#315: a C-3 parcel saw only commercial lists, so apartments looked unlisted."""
+    assert _named_elsewhere("Build a 40-unit apartment building.", "C-3")[0] == "mu-list"
+    assert _named_elsewhere("Build a duplex.", "C-3")[0] == "r8-list"  # "two-family"
+
+
+def test_nothing_is_added_when_it_would_not_help() -> None:
+    assert _named_elsewhere("Build a 90-room hotel.", "C-3") == []  # its own list names it
+    assert _named_elsewhere("Run a falconry school.", "C-3") == []  # no district names it: stays unknown
+    assert _named_elsewhere("Build a 40-unit apartment building.", "PRR") == []  # no list of its own to compare

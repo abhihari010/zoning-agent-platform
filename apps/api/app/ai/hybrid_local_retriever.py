@@ -429,6 +429,16 @@ class HybridLocalRetrievalProvider:
             if chunk.chunk_id not in seen
         ]
         top = _ensure_use_table_rows(top, ranked + tables, request=request)
+        # ``tables`` holds only the parcel's own district family, so a commercial parcel
+        # never sees that the residential lists name apartments.
+        if request.district_code and not any(_column_fit(chunk, request.district_code) for _, chunk in tables):
+            top = _ensure_use_named_elsewhere(
+                top,
+                self.source_store.list_source_chunks_filtered(
+                    jurisdiction_id=request.jurisdiction_id, use_tag="principal_uses"
+                ),
+                request,
+            )
         # The definition naming the right row is no likelier to be a hit than the row.
         definitions = self.source_store.list_source_chunks_filtered(
             jurisdiction_id=request.jurisdiction_id, use_tag="use_definitions"
@@ -638,8 +648,7 @@ def _lines_naming_the_use(
     Ranking compares whole words, so "Hotels, motels" in a long B-4 list scored nothing
     for a "hotel" and the line that allows it was cut. Rarer words weigh more.
     """
-    wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
-    wanted -= _LOGISTICS_WORDS - {"two", "room"}
+    wanted = _project_words(request)
     lines = {c.chunk_id: [wanted & {_stem(t) for t in _tokens(x)} for x in c.chunk_text.splitlines()] for _, c in own}
     df = Counter(word for shared in lines.values() for word in set().union(*shared))
     fit = {cid: max((sum(1 / df[w] for w in shared) for shared in found), default=0.0) for cid, found in lines.items()}
@@ -665,6 +674,50 @@ def _incorporating_lists(
         for item in own
         if code in {_fold(word) for word in item[1].title.split()} and _INCORPORATES_PATTERN.search(item[1].chunk_text)
     ][:limit]
+
+
+# What ordinances call these: "Two-family and multi-family dwellings".
+_ORDINANCE_NAMES = {"apartment": {"multi", "family", "multifamily", "dwelling"}, "duplex": {"two", "family", "dwelling"}}
+
+
+def _ensure_use_named_elsewhere(
+    top: list[tuple[float, "SourceChunk"]],
+    lists: list["SourceChunk"],
+    request: "RetrievalProviderRequest",
+    limit: int = 2,
+) -> list[tuple[float, "SourceChunk"]]:
+    """Add the other districts' lists that name the use when the parcel's own lists don't.
+
+    A use no excerpt names is ``unknown``, never ``restricted``. Where each district
+    lists its uses as prose, a Spotsylvania C-3 parcel saw only commercial lists, so
+    apartments looked unlisted though the ordinance permits them elsewhere (#315). A
+    use no district names adds nothing that names it, so it stays ``unknown``.
+    """
+    own = {c.chunk_id for c in lists if _code_matches(request.district_code, c.districts)}
+    if not own:
+        return top
+    lines = {
+        c.chunk_id: [{_stem(t) for t in _tokens(x)} for x in _TITLE_PREFIX_PATTERN.sub("", c.chunk_text).splitlines()]
+        for c in lists
+    }
+    wanted = _project_words(request)
+    for word in wanted & _ORDINANCE_NAMES.keys():
+        wanted = wanted | _ORDINANCE_NAMES[word]
+    df = Counter(word for found in lines.values() for line in found for word in wanted & line)
+    # The line must add a word the parcel's lists never use, and fit better than their best:
+    # B-5's "Hotels, motels, and extended stay facilities" already answers a hotel, however
+    # neatly B-2 says "Hotels".
+    missing = wanted.difference(*(line for cid in own for line in lines[cid]))
+    covered = max((_label_score(wanted, line, df) for cid in own for line in lines[cid]), default=0.0)
+
+    def fit(chunk: "SourceChunk") -> float:
+        return max((_label_score(wanted, line, df) for line in lines[chunk.chunk_id] if missing & line), default=0.0)
+
+    best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
+    for chunk in sorted((c for c in lists if fit(c) > covered), key=fit, reverse=True):
+        best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
+    existing = {chunk.chunk_id for _, chunk in top}
+    return [*top, *((0.0, c) for c in list(best.values())[:limit] if c.chunk_id not in existing)]
 
 
 def _ensure_dimensional_rows(
@@ -788,6 +841,24 @@ def _stem(token: str) -> str:
     return token[:-1] if token.endswith("s") and not token.endswith("ss") else token
 
 
+# "[Sec. 23-6.19.2 - Permitted uses. - C-3 DISTRICT] " ahead of each chunk's own text.
+_TITLE_PREFIX_PATTERN = re.compile(r"^\[[^\]]*\]\s*")
+
+
+def _project_words(request: RetrievalProviderRequest) -> set[str]:
+    # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
+    # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
+    words = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
+    return words - (_LOGISTICS_WORDS - {"two", "room"})
+
+
+def _label_score(wanted: set[str], label: set[str], df: Counter[str]) -> float:
+    """Project words the label shares, rarer ones weighing more, times sqrt(the share of it they cover)."""
+    shared = wanted & label
+    words = shared | {w for w in label if len(w) >= 3 and not w[0].isdigit()}
+    return sum(1 / math.sqrt(max(df[w], 1)) for w in shared) * math.sqrt(len(shared) / max(len(words), 1))
+
+
 # A numbered use definition: "1. General Medical" on its own line, then its prose.
 _DEFINITION_PATTERN = re.compile(r"^\s*\d+\.\s+([A-Z][^\n.]{2,60})\n((?:(?!\s*\d+\.\s+[A-Z]).*(?:\n|$))+)", re.MULTILINE)
 
@@ -809,10 +880,7 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     name of the ``glossary`` definition that mentions it -- if at most three do,
     which keeps common words like "employees" from dragging in unrelated uses.
     """
-    # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
-    # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
-    wanted = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
-    wanted -= _LOGISTICS_WORDS - {"two", "room"}
+    wanted = _project_words(request)
     # Rarity counts within the tables covering this district: Chattanooga's eight
     # tables each have a "Hotel" row, which made "hotel" rank below "lot".
     chunks = [chunk for chunk in chunks if _column_fit(chunk, request.district_code)] or chunks
@@ -834,16 +902,11 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
 
     df = Counter(word for chunk in chunks for label in labels(chunk) for word in wanted & label)
 
-    def score(label: set[str]) -> float:
-        shared = wanted & label
-        words = shared | {w for w in label if len(w) >= 3 and not w[0].isdigit()}
-        return sum(1 / math.sqrt(max(df[w], 1)) for w in shared) * math.sqrt(len(shared) / max(len(words), 1))
-
     def fit(chunk: SourceChunk) -> tuple[int, float]:
         rows = labels(chunk)
         if not rows:
             return (0, 0.0)
-        return (_column_fit(chunk, request.district_code), max(score(label) for label in rows))
+        return (_column_fit(chunk, request.district_code), max(_label_score(wanted, label, df) for label in rows))
 
     return fit
 
