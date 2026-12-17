@@ -1456,5 +1456,41 @@
     },
     "last_verified_at": "2026-12-16",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "york-county-va",
+    "name": "York County, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "199",
+    "place_fips": null,
+    "jurisdiction_type": "county",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "county",
+    "locality_names": [
+      "Yorktown",
+      "Grafton",
+      "Seaford",
+      "Tabb",
+      "Lightfoot"
+    ],
+    "county_names": [
+      "York County"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/york_county/codes/code_of_ordinances?nodeId=CD_ORD_CH24.1ZO",
+      "https://www.yorkcounty.gov/2731/Zoning-and-Code-Enforcement"
+    ],
+    "zoning_map_url": "https://maps.yorkcounty.gov/arcgis/rest/services/AGOservices/Landrecords_Service/MapServer/25",
+    "planning_contact": {
+      "url": "https://www.yorkcounty.gov/2731/Zoning-and-Code-Enforcement"
+    },
+    "last_verified_at": "2026-12-17",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

@@ -909,5 +909,20 @@
     "RP-5": "curated: ordinance heading: 6.10 - RP-2, RP-3, RP-4, AND RP-5 PLANNED RESIDENTIAL DISTRICTS",
     "RTP": "curated: ordinance heading: 6.23 - RTP RESEARCH/TECHNOLOGY PARK DISTRICT: \"a planned employment district\"",
     "WWD": "curated: ordinance heading: 6.34 - WWD WEST WALNUT STREET DISTRICT: \"a compact urban corridor with a mixture of commercial, office, and residential uses\""
+  },
+  "york-county-va": {
+    "EO": "curated: Sec. 24.1-340: \"a mix of commercial, tourist-related, and limited industrial uses\"",
+    "GB": "curated: Sec. 24.1-333: \"a broad range of commercial activities\"",
+    "IG": "curated: Sec. 24.1-352: \"a wide variety of industrial activities\"",
+    "IL": "curated: Sec. 24.1-351: \"a wide variety of light manufacturing, fabricating, assembling, processing, wholesale distributing, and warehousing uses\"",
+    "LB": "curated: Sec. 24.1-332: \"commercial activities having a relatively low external impact\"",
+    "NB": "curated: Sec. 24.1-331: \"limited types of commercial activities within or near residential districts\"",
+    "R13": "curated: Sec. 24.1-324: \"single-family residential development generally having a maximum density of 3.0 dwelling units per acre\"",
+    "R20": "curated: Sec. 24.1-323: \"opportunities for medium density single-family residential development\"",
+    "R33": "curated: Sec. 24.1-322.1: \"opportunities for low density single-family residential development\"",
+    "R7": "curated: Sec. 24.1-325: \"high density single-family residential zoning district\"",
+    "RMF": "curated: Sec. 24.1-326: \"areas designated for multifamily/general residential development\"",
+    "RR": "curated: Sec. 24.1-322: \"single-family residential development generally having a maximum density of one dwelling unit per acre\"",
+    "WCI": "curated: Sec. 24.1-334: \"an appropriate and compatible range of commercial and industrial activities\""
   }
 }
