@@ -39,3 +39,19 @@ def test_leaves_what_it_cannot_read_alone() -> None:
     for text, code in ((f"{header}\nHotel | | P | | |", None), (f"{header}\nHotel | | P | | |", "I-1"),
                        ("USE | C | P | R |\nHotel | P | C | |", "C"), ("USE | C-1 | R-1 | C-1 |\nHotel | P | | |", "C-1")):
         assert resolve_use_column(text, code) == text
+
+
+def test_a_merged_header_is_read_only_when_its_columns_agree() -> None:
+    """Spotsylvania (#304): "MU-4, MU-5" heads a ground-story and an upper-stories column."""
+    table = (
+        "| MU-1 | MU-2 | MU-3 | MU-4, MU-5 |\n"
+        "| All Floors | All Floors | All Floors | Ground Story | Upper Stories |\n"
+        "RESIDENTIAL |\n"
+        "Dwelling, apartment | — | — | P | P | P |\n"
+        "Public utility, light | S | S | S | S | — |"
+    )
+    assert resolve_use_column(table, "MU-5").split("\n")[2:] == [
+        "RESIDENTIAL |",
+        "Dwelling, apartment | — | — | P | P | P | [MU-5 = P]",
+        "Public utility, light | S | S | S | S | — |",
+    ]

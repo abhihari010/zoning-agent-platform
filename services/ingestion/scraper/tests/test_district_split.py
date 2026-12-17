@@ -2,7 +2,7 @@
 
 import pytest
 
-from services.ingestion.scraper.district_split import split_by_district, split_sections
+from services.ingestion.scraper.district_split import name_districts, split_by_district, split_sections
 from services.ingestion.scraper.fetchers.base import SectionRecord
 
 TEXT = """Table 3.1 sets forth the uses for each district.
@@ -83,3 +83,18 @@ Light manufacturing."""
     assert len({p.url for p in pieces}) == len(pieces)
     with pytest.raises(ValueError):
         split_sections([overlay], "6.*")
+
+
+def test_titles_take_the_district_from_the_division_above_them():
+    def section(heading: str, *breadcrumb: str) -> SectionRecord:
+        return SectionRecord(section_ref="Sec. 1", heading=heading, text="Text.", url="https://x/", breadcrumb=list(breadcrumb))
+
+    general = section("Sec. 23-6.1.2. - Allowable uses.", "DIVISION 1. - ESTABLISHMENT OF DISTRICTS AND ALLOWABLE USES")
+    c1 = section("Sec. 23-6.17.3. - Special uses.", "ARTICLE 6. - ZONING DISTRICTS", "DIVISION 17. - COMMERCIAL 1 (C-1) DISTRICT")
+    named = name_districts([general, c1])
+    assert [r.heading for r in named] == [
+        "Sec. 23-6.1.2. - Allowable uses.",
+        "Sec. 23-6.17.3. - Special uses. - COMMERCIAL 1 (C-1) DISTRICT",
+    ]
+    with pytest.raises(ValueError):
+        name_districts([general])
