@@ -1,0 +1,223 @@
+[
+  {
+    "id": "york-county-va-r13-duplex",
+    "address": "486 Catesby Ln, Williamsburg, VA 23185",
+    "project_description": "Tear down the existing house and build a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-r20-restaurant",
+    "address": "205 Bolivar Dr, Yorktown, VA 23692",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-rr-child-daycare",
+    "address": "906 Wormley Creek Dr, Yorktown, VA 23692",
+    "project_description": "Open a child daycare center for 40 children in a converted house; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-rr-hotel",
+    "address": "207 Oaktree Rd, Williamsburg, VA 23188",
+    "project_description": "Build a new 60-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-rmf-apartments",
+    "address": "108 Englewood Dr, Yorktown, VA 23692",
+    "project_description": "Build a new three-story apartment building with 12 rental units; new construction, 1 part-time manager, no public business hours.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-lb-office",
+    "address": "501 Hampton Hwy, Yorktown, VA 23693",
+    "project_description": "Open an accounting office in an existing building; 8 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-gb-hotel",
+    "address": "1920 George Washington Memorial Hwy, Yorktown, VA 23693",
+    "project_description": "Build a new 90-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-gb-warehouse",
+    "address": "120 Hyde Ln, Yorktown, VA 23693",
+    "project_description": "Build a new 20,000 square foot warehouse to store household goods for a moving company; 10 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-gb-apartments",
+    "address": "302 Grafton Dr, Yorktown, VA 23692",
+    "project_description": "Build a new three-story apartment building with 24 rental units for tenants of any age and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-eo-restaurant",
+    "address": "5703 Rochambeau Dr, Williamsburg, VA 23188",
+    "project_description": "Open a sit-down restaurant with 80 seats in an existing building; 15 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-il-warehouse",
+    "address": "303 Oriana Rd, Yorktown, VA 23693",
+    "project_description": "Build a new 20,000 square foot warehouse to store household goods for a moving company; 10 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-ig-hotel",
+    "address": "2408 Wolf Trap Rd, Yorktown, VA 23692",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-lb-hotel",
+    "address": "169 Goodwin Neck Rd, Yorktown, VA 23692",
+    "project_description": "Build a new 40-room hotel; 12 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

@@ -2297,5 +2297,148 @@
     "method": "gis_verified",
     "zoning_code": "A-1",
     "source": "Johnson City zoning (Zoning_and_Overlays/MapServer/1) spatial intersect at lat:36.319821 lon:-82.409748 returning ZONECLASS='A-1'; address point from the city's SiteAddressPoints_inCity layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "486 catesby ln",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R13",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.269852 lon:-76.681062 returning ZONING='R13'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "205 bolivar dr",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R20",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.196392 lon:-76.479069 returning ZONING='R20'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "906 wormley creek dr",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RR",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.210798 lon:-76.476862 returning ZONING='RR'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "207 oaktree rd",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RR",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.337875 lon:-76.718903 returning ZONING='RR'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "108 englewood dr",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RMF",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.187353 lon:-76.491347 returning ZONING='RMF'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "501 hampton hwy",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LB",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.120653 lon:-76.450597 returning ZONING='LB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1920 george washington memorial hwy",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "GB",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.111735 lon:-76.454825 returning ZONING='GB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "120 hyde ln",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "GB",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.117995 lon:-76.454417 returning ZONING='GB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "302 grafton dr",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "GB",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.164218 lon:-76.466284 returning ZONING='GB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "5703 rochambeau dr",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "EO",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.353922 lon:-76.735627 returning ZONING='EO'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "303 oriana rd",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "IL",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.144434 lon:-76.492511 returning ZONING='IL'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2408 wolf trap rd",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "IG",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.193336 lon:-76.465102 returning ZONING='IG'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "169 goodwin neck rd",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LB",
+    "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.179706 lon:-76.468617 returning ZONING='LB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
   }
 ]

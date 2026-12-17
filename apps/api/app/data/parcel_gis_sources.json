@@ -1252,6 +1252,29 @@
         "WWD": "mixed-use-core"
       },
       "curated": true
+    },
+    "york-county-va": {
+      "provider": "arcgis",
+      "url": "https://maps.yorkcounty.gov/arcgis/rest/services/AGOservices/Landrecords_Service/MapServer/25",
+      "attribution": "York County, VA GIS zoning layer",
+      "zoning_field": "ZONING",
+      "parcel_id_field": "GPIN",
+      "district_categories": {
+        "EO": "commercial-employment",
+        "GB": "commercial-employment",
+        "IG": "industrial-zone",
+        "IL": "industrial-zone",
+        "LB": "commercial-employment",
+        "NB": "commercial-employment",
+        "R13": "residential-low-density",
+        "R20": "residential-low-density",
+        "R33": "residential-low-density",
+        "R7": "residential-low-density",
+        "RMF": "residential-low-density",
+        "RR": "residential-low-density",
+        "WCI": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }
