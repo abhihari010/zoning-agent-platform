@@ -239,6 +239,16 @@ def _lookup_layer_per_district(
     )
 
 
+def ordinance_code(jurisdiction_id: str, zoning_code: str | None) -> str | None:
+    """The ordinance's own spelling of a map code, where the two differ.
+
+    Danville's map says ``SR`` for the ordinance's S-R, which the model read as SR-R
+    (Sandy River), and ``IM`` for M-I, which no separator folding can match (#322).
+    """
+    config = load_gis_sources().get(jurisdiction_id) or {}
+    return (config.get("ordinance_codes") or {}).get(zoning_code, zoning_code)
+
+
 def _match_category(zoning_code: str, categories: dict[str, Any]) -> str | None:
     normalized = _normalize_code(zoning_code)
     for code, district in categories.items():

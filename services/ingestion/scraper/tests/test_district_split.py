@@ -96,5 +96,8 @@ def test_titles_take_the_district_from_the_division_above_them():
         "Sec. 23-6.1.2. - Allowable uses.",
         "Sec. 23-6.17.3. - Special uses. - COMMERCIAL 1 (C-1) DISTRICT",
     ]
+    # Danville (#322) numbers its districts "ARTICLE 3.C: - ".
+    sr = section("B. - Permitted Uses.", "ARTICLE 3.C: - S-R, SUBURBAN RESIDENTIAL DISTRICT")
+    assert name_districts([sr])[0].heading == "B. - Permitted Uses. - S-R, SUBURBAN RESIDENTIAL DISTRICT"
     with pytest.raises(ValueError):
         name_districts([general])

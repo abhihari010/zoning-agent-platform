@@ -44,7 +44,7 @@
     "project_description": "Keep goats and other livestock in the backyard of a home in the RM Residential Medium Density district.",
     "jurisdiction_id": "suffolk-va",
     "expect": {
-      "decision_in": ["likely_prohibited"],
+      "decision_in": ["restricted"],
       "permit_path_includes": [],
       "must_cite_section_refs": ["SEC. 31-702"],
       "min_confidence": 0.0,

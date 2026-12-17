@@ -227,6 +227,24 @@
         "TOC": "commercial-employment",
         "TR": "residential-low-density",
         "TWC": "commercial-employment"
+      },
+      "ordinance_codes": {
+        "AR": "A-R",
+        "CBC": "CB-C",
+        "HRC": "HR-C",
+        "IM": "M-I",
+        "LEDI": "LED-I",
+        "MHPR": "MHP-R",
+        "MR": "M-R",
+        "NC": "N-C",
+        "NTR": "NT-R",
+        "OTR": "OT-R",
+        "PSC": "PS-C",
+        "SR": "S-R",
+        "SRR": "SR-R",
+        "TOC": "TO-C",
+        "TR": "T-R",
+        "TWC": "TW-C"
       }
     },
     "fairfax-county-va": {

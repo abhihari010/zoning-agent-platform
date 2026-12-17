@@ -100,7 +100,7 @@ def name_districts(records: list[SectionRecord]) -> list[SectionRecord]:
     named = []
     for record in records:
         parent = record.breadcrumb[-1] if record.breadcrumb else ""
-        name = re.sub(r"^(?:DIVISION|ARTICLE|PART)\s+[\w.]+\s*[-:]\s*", "", parent, flags=re.IGNORECASE).strip()
+        name = re.sub(r"^(?:DIVISION|ARTICLE|PART)\s+[\w.]+[\s:-]+", "", parent, flags=re.IGNORECASE).strip()
         if re.search(r"\bDISTRICT\b", name, re.IGNORECASE) and name.lower() not in record.heading.lower():
             record = replace(record, heading=f"{record.heading.strip()} - {name}")
         named.append(record)
