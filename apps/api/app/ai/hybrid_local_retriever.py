@@ -680,6 +680,10 @@ def _incorporating_lists(
 _ORDINANCE_NAMES = {"apartment": {"multi", "family", "multifamily", "dwelling"}, "duplex": {"two", "family", "dwelling"}}
 
 
+def _title_names_district(chunk: "SourceChunk") -> bool:
+    return not {_fold(word) for word in chunk.title.split()}.isdisjoint(_fold(code) for code in chunk.districts)
+
+
 def _ensure_use_named_elsewhere(
     top: list[tuple[float, "SourceChunk"]],
     lists: list["SourceChunk"],
@@ -691,7 +695,9 @@ def _ensure_use_named_elsewhere(
     A use no excerpt names is ``unknown``, never ``restricted``. Where each district
     lists its uses as prose, a Spotsylvania C-3 parcel saw only commercial lists, so
     apartments looked unlisted though the ordinance permits them elsewhere (#315). A
-    use no district names adds nothing that names it, so it stays ``unknown``.
+    use no district names adds nothing that names it, so it stays ``unknown``. Danville
+    titles every list "B. - Permitted Uses.", and one of those could pass for the
+    parcel's own, so a list is only added when its title names its district.
     """
     own = {c.chunk_id for c in lists if _code_matches(request.district_code, c.districts)}
     if not own:
@@ -714,7 +720,7 @@ def _ensure_use_named_elsewhere(
         return max((_label_score(wanted, line, df) for line in lines[chunk.chunk_id] if missing & line), default=0.0)
 
     best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
-    for chunk in sorted((c for c in lists if fit(c) > covered), key=fit, reverse=True):
+    for chunk in sorted((c for c in lists if _title_names_district(c) and fit(c) > covered), key=fit, reverse=True):
         best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
     existing = {chunk.chunk_id for _, chunk in top}
     return [*top, *((0.0, c) for c in list(best.values())[:limit] if c.chunk_id not in existing)]

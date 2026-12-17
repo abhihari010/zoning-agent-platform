@@ -455,7 +455,7 @@ def test_stem_folds_es_plurals() -> None:
 def _prose_lists() -> list[SourceChunk]:
     def use_list(cid: str, code: str, text: str) -> SourceChunk:
         chunk = _chunk(cid, f"[Sec. 1 - Permitted uses. - {code} DISTRICT] {text}", cid, ["general", "principal_uses"])
-        return chunk.model_copy(update={"districts": [code]})
+        return chunk.model_copy(update={"districts": [code], "title": f"Permitted uses. - ({code}) DISTRICT"})
 
     return [
         use_list("c3-list", "C-3", "Retail sales establishment;\nOffices;\nHotel;"),
@@ -487,3 +487,12 @@ def test_nothing_is_added_when_it_would_not_help() -> None:
     assert _named_elsewhere("Build a 90-room hotel.", "C-3") == []  # its own list names it
     assert _named_elsewhere("Run a falconry school.", "C-3") == []  # no district names it: stays unknown
     assert _named_elsewhere("Build a 40-unit apartment building.", "PRR") == []  # no list of its own to compare
+
+
+def test_a_list_whose_title_hides_its_district_is_not_added() -> None:
+    """Danville titles every list "B. - Permitted Uses.": it could pass for the parcel's own."""
+    from app.ai.hybrid_local_retriever import _title_names_district
+
+    chunk = _prose_lists()[2]
+    assert _title_names_district(chunk)
+    assert not _title_names_district(chunk.model_copy(update={"title": "B. - Permitted Uses."}))
