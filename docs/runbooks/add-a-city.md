@@ -54,7 +54,7 @@ after a clean scrape. Written from Knoxville (#275/#279); read that PR for a wor
 10. **Live eval.** The main checkout must be on `main`; `git pull --ff-only` there. If it is
     on another branch or won't fast-forward, the owner is using it: stop and report. Then
     run `python .claude/live_eval.py <jurisdiction_id>` **twice**. The script enforces the
-    $5/month cap; if it refuses, stop.
+    $8/month cap; if it refuses, stop.
     A run can outlast the 10-minute command limit, and a killed run still counts against the
     cap. Start it detached (`nohup ... > .tmp/<id>-live1.log 2>&1 &`) and wait for the
     scorecard with repeated foreground polls. Copy the report JSON out of
