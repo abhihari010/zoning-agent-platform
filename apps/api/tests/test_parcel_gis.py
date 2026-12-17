@@ -389,3 +389,21 @@ def test_a_blank_spot_inside_the_city_itself_is_not_outside_it(monkeypatch):
     name["is"] = "Washington County"
     county = parcel_gis.lookup("johnson-city-tn", 36.22, -82.50)
     assert county is not None and county.outside_jurisdiction and county.zoning_code == "Washington County"
+
+
+def test_danville_map_codes_become_the_ordinances_own():
+    """The map's ``SR`` was read as SR-R, and ``IM`` matched no M-I section (#322)."""
+
+    from app.source_classifier import classify_source, load_classification_rules
+    from app.models import SourceRegistryEntry
+
+    pack = parcel_gis.GIS_SOURCES_PATH.parent / "source_packs" / "va" / "danville-va" / "manifest.json"
+    rules = load_classification_rules(pack)
+    sources = [SourceRegistryEntry(**s) for s in json.loads(pack.read_text(encoding="utf-8"))["sources"]]
+    ordinance = {code for s in sources for code in classify_source(s, rules)[0]}
+    config = parcel_gis.load_gis_sources()["danville-va"]
+
+    assert parcel_gis.ordinance_code("danville-va", "IM") == "M-I"
+    assert parcel_gis.ordinance_code("danville-va", None) is None
+    assert parcel_gis.ordinance_code("norfolk-va", "SF-6") == "SF-6"
+    assert {parcel_gis.ordinance_code("danville-va", c) for c in config["district_categories"]} <= ordinance

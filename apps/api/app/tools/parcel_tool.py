@@ -27,7 +27,7 @@ class ParcelTool:
             return ParcelResult(
                 parcel_id=fixture.get("parcel_id"),
                 zoning_district=fixture.get("zoning_district"),
-                zoning_code=fixture.get("zoning_code"),
+                zoning_code=parcel_gis.ordinance_code(jurisdiction_id, fixture.get("zoning_code")),
                 overlays=list(fixture.get("overlays") or []),
                 confidence=float(fixture.get("confidence", 0.9)),
                 method=str(fixture.get("method", "fixture")),
@@ -51,7 +51,7 @@ class ParcelTool:
                 return ParcelResult(
                     parcel_id=gis.parcel_id,
                     zoning_district=gis.district,
-                    zoning_code=gis.zoning_code,
+                    zoning_code=parcel_gis.ordinance_code(jurisdiction_id, gis.zoning_code),
                     overlays=[],
                     confidence=0.9,
                     method="gis_lookup",

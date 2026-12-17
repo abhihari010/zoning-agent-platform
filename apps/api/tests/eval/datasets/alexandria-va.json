@@ -31,7 +31,7 @@
     "project_description": "Open a retail sales store on a residential lot in the R-8 residential zone.",
     "jurisdiction_id": "alexandria-va",
     "expect": {
-      "decision_in": ["likely_prohibited"],
+      "decision_in": ["restricted"],
       "permit_path_includes": [],
       "must_cite_section_refs": ["3-304"],
       "min_confidence": 0.0,

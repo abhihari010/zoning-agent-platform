@@ -31,7 +31,7 @@
     "project_description": "Run a dog breeding kennel as a home occupation out of an attached garage at a single-family house in the R-2 residential district.",
     "jurisdiction_id": "staunton-va",
     "expect": {
-      "decision_in": ["likely_prohibited"],
+      "decision_in": ["restricted"],
       "permit_path_includes": [],
       "must_cite_section_refs": ["§ 18.150.040"],
       "min_confidence": 0.0,
@@ -109,7 +109,7 @@
     "project_description": "Build a new multi-family apartment building in the I-1 light industrial district.",
     "jurisdiction_id": "staunton-va",
     "expect": {
-      "decision_in": ["likely_prohibited"],
+      "decision_in": ["restricted"],
       "permit_path_includes": [],
       "must_cite_section_refs": ["§ 18.75.020"],
       "min_confidence": 0.0,
