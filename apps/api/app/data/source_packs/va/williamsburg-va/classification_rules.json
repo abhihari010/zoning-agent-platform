@@ -1,0 +1,594 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-18 (#329). Article III gives each district its own division with three prose lists: permitted uses, special exceptions (board of zoning appeals) and special use permits (city council). Each list is principal_uses and carries its family and its own code; --name-districts puts the district in every title. Families follow each district's statement of intent. Colonial Williamsburg (CW), Museum Support (MS), William and Mary (WM) and the planned developments (PDR, PDC, PDU, PDH, PUD) are untagged and their map codes unmapped: CW permits nothing by right, MS and WM serve one institution, and a planned development's uses are set by its own approval.",
+  "rules": [
+    {
+      "title_contains": "Sec. 21-2. - Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-1",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RS-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-1",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RS-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-1",
+      "districts": [
+        "residential-low-density",
+        "RS-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-2",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RS-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-2",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RS-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-2",
+      "districts": [
+        "residential-low-density",
+        "RS-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-3",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RS-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-3",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RS-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "SINGLE-FAMILY DWELLING DISTRICT RS-3",
+      "districts": [
+        "residential-low-density",
+        "RS-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-1",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RM-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-1",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RM-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-1",
+      "districts": [
+        "residential-low-density",
+        "RM-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-2",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RM-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-2",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RM-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MULTIFAMILY DWELLING DISTRICT RM-2",
+      "districts": [
+        "residential-low-density",
+        "RM-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN RESIDENTIAL DISTRICT RDT",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "RDT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN RESIDENTIAL DISTRICT RDT",
+      "title_contains": "uses permitted",
+      "districts": [
+        "residential-low-density",
+        "RDT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN RESIDENTIAL DISTRICT RDT",
+      "districts": [
+        "residential-low-density",
+        "RDT"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS DOWNTOWN DISTRICT LB-1",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "mixed-use-core",
+        "LB-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS DOWNTOWN DISTRICT LB-1",
+      "title_contains": "uses permitted",
+      "districts": [
+        "mixed-use-core",
+        "LB-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS DOWNTOWN DISTRICT LB-1",
+      "districts": [
+        "mixed-use-core",
+        "LB-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS NEIGHBORHOOD DISTRICT LB-2",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "mixed-use-core",
+        "LB-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS NEIGHBORHOOD DISTRICT LB-2",
+      "title_contains": "uses permitted",
+      "districts": [
+        "mixed-use-core",
+        "LB-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS NEIGHBORHOOD DISTRICT LB-2",
+      "districts": [
+        "mixed-use-core",
+        "LB-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS MIXED-USE DISTRICT LB-3",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "mixed-use-core",
+        "LB-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS MIXED-USE DISTRICT LB-3",
+      "title_contains": "uses permitted",
+      "districts": [
+        "mixed-use-core",
+        "LB-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS MIXED-USE DISTRICT LB-3",
+      "districts": [
+        "mixed-use-core",
+        "LB-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS CORRIDOR DISTRICT LB-4",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "LB-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS CORRIDOR DISTRICT LB-4",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "LB-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED BUSINESS CORRIDOR DISTRICT LB-4",
+      "districts": [
+        "commercial-employment",
+        "LB-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN BUSINESS DISTRICT B-1",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN BUSINESS DISTRICT B-1",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "DOWNTOWN BUSINESS DISTRICT B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "CORRIDOR BUSINESS DISTRICT B-2",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "CORRIDOR BUSINESS DISTRICT B-2",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "CORRIDOR BUSINESS DISTRICT B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "CULINARY ARTS AND HOSPITALITY DISTRICT B-4",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "CULINARY ARTS AND HOSPITALITY DISTRICT B-4",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "CULINARY ARTS AND HOSPITALITY DISTRICT B-4",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "URBAN BUSINESS DISTRICT B-3",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "URBAN BUSINESS DISTRICT B-3",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "URBAN BUSINESS DISTRICT B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED-2",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "ED-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED-2",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "ED-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED-2",
+      "districts": [
+        "commercial-employment",
+        "ED-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "ED"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED",
+      "title_contains": "uses permitted",
+      "districts": [
+        "commercial-employment",
+        "ED"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "ECONOMIC DEVELOPMENT DISTRICT ED",
+      "districts": [
+        "commercial-employment",
+        "ED"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "LIMITED INDUSTRIAL DISTRICT I",
+      "title_contains": "permitted uses.",
+      "districts": [
+        "industrial-zone",
+        "I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED INDUSTRIAL DISTRICT I",
+      "title_contains": "uses permitted",
+      "districts": [
+        "industrial-zone",
+        "I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "LIMITED INDUSTRIAL DISTRICT I",
+      "districts": [
+        "industrial-zone",
+        "I"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

@@ -2473,5 +2473,137 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "source": "York County GIS Landrecords_Service/MapServer/25, ZONING='YVA' for every parcel within 25 m of the Census geocode, 2026-12-18"
+  },
+  {
+    "address_pattern": "302 indian springs rd",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-2",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.265509 lon:-76.713857 (city address point) returning B_SubZone='RS-2'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "204 sir thomas lunsford dr",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-1",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.256489 lon:-76.721668 (city address point) returning B_SubZone='RS-1'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "119 woodmere ct",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-1",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.253515 lon:-76.726300 (city address point) returning B_SubZone='RS-1'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "225 woodmere dr",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RM-1",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.252849 lon:-76.728053 (Census geocode) returning B_SubZone='RM-1'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "376 merrimac trl",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RM-2",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.277925 lon:-76.682785 (city address point) returning B_SubZone='RM-2'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "613 scotland st",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LB-1",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.274072 lon:-76.709356 (city address point) returning B_SubZone='LB-1'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1166 jamestown rd",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LB-4",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.254441 lon:-76.730120 (city address point) returning B_SubZone='LB-4'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "315 richmond rd",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-1",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.273370 lon:-76.711631 (city address point) returning B_SubZone='B-1'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "311 second st",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.273377 lon:-76.684082 (city address point) returning B_SubZone='B-2'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "518 york st",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.266382 lon:-76.682879 (city address point) returning B_SubZone='B-2'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3950 battery blvd",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "ED",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.251762 lon:-76.672660 (city address point) returning B_SubZone='ED'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "201 fifth ave",
+    "jurisdiction_id": "williamsburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I",
+    "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.259770 lon:-76.676654 (Census geocode) returning B_SubZone='I'; address from the city's Addresses layer, matched by the US Census geocoder"
   }
 ]

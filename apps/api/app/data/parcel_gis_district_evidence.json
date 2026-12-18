@@ -924,5 +924,24 @@
     "RMF": "curated: Sec. 24.1-326: \"areas designated for multifamily/general residential development\"",
     "RR": "curated: Sec. 24.1-322: \"single-family residential development generally having a maximum density of one dwelling unit per acre\"",
     "WCI": "curated: Sec. 24.1-334: \"an appropriate and compatible range of commercial and industrial activities\""
+  },
+  "williamsburg-va": {
+    "B-1": "curated: Sec. 21-291: \"is established to promote harmonious development and redevelopment in the downtown business areas adjacent to the Colonial Williamsburg district and the College of William and Mary\"",
+    "B-2": "curated: Sec. 21-321: \"is established to provide locations on heavily traveled collector and arterial highways for those commercial and service uses primarily oriented to the automobile\"",
+    "B-3": "curated: Sec. 21-351: \"is established to allow high quality mixed-use development in the Midtown Planning Area for areas designated as Urban Commercial land use\"",
+    "B-4": "curated: Sec. 21-331: \"is established to encourage the location of businesses related to the culinary arts along the Capitol Landing Road corridor between the Colonial Parkway and Merrimac Trail\"",
+    "ED": "curated: Sec. 21-361: \"is established to enhance the city's real property tax base and to allow a mixture of tax-generating commercial\"",
+    "ED-2": "curated: Sec. 21-371: \"is established to enhance the city's real property tax base and to allow a mixture of tax-generating commercial\"",
+    "I": "curated: Sec. 21-381: \"is established to encourage light-intensity industrial uses in low-density\"",
+    "LB-1": "curated: Sec. 21-246: \"is established to allow a mixture of residential\"",
+    "LB-2": "curated: Sec. 21-255.1: \"is established to allow a mixture of office\"",
+    "LB-3": "curated: Sec. 21-256.1: \"is established to allow high quality mixed-use development in the Northeast Triangle Planning Area in areas designated as mixed use land use by the Comprehensive Plan\"",
+    "LB-4": "curated: Sec. 21-257.1: \"is established to allow the location of office and limited commercial uses along the city's major highway corridors in a low-intensity manner that can be employed as a transitional land use between residential neighborhoods and higher intensity uses\"",
+    "RDT": "curated: Sec. 21-236: \"is established to promote harmonious development and redevelopment in the downtown residential areas adjacent to the Colonial Williamsburg district and the College of William and Mary\"",
+    "RM-1": "curated: Sec. 21-186: \"is established as a residential area with a medium population density\"",
+    "RM-2": "curated: Sec. 21-211: \"is established as a residential area with a high population density\"",
+    "RS-1": "curated: Sec. 21-136: \"is established as a single-family residential area with low population density\"",
+    "RS-2": "curated: Sec. 21-161: \"is established as a single-family residential area with low population density\"",
+    "RS-3": "curated: Sec. 21-171: \"is established as a single-family residential area with medium population density\""
   }
 }
