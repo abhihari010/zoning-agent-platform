@@ -498,6 +498,28 @@ def test_a_list_whose_title_hides_its_district_is_not_added() -> None:
     assert not _title_names_district(chunk.model_copy(update={"title": "B. - Permitted Uses."}))
 
 
+def test_a_district_the_table_leaves_out_gets_its_own_prose_list() -> None:
+    """York's table has no YVA column, and its "Restaurant" row for other districts kept
+    YVA's own list out (#327)."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+    table = _chunk("table", "| Use | GB | LB |\n| Restaurant | P | S |", "Use Table", tagged)
+    prose = _chunk("yva", "Permitted uses: gift shops;\nsit-down restaurants;", "YVA", tagged)
+    prose = prose.model_copy(update={"districts": ["mixed-use-core", "YVA"]})
+
+    def picked(code: str) -> list[str]:
+        request = RetrievalProviderRequest(
+            district="mixed-use-core", inferred_use="general", project_description="Open a restaurant.",
+            jurisdiction_id="testville", district_code=code,
+        )  # fmt: skip
+        return [c.chunk_id for _, c in _ensure_use_table_rows([], [(2.0, table), (1.0, prose)], request=request)]
+
+    assert picked("YVA")[0] == "yva"
+    assert picked("GB") == ["table"]
+    assert picked("PD") == ["table"]  # no list of its own: the table is still the best there is
+
+
 def test_another_districts_list_is_labelled_for_the_model() -> None:
     """Danville S-R auto repair (#324): the model saw TW-C's line naming the use and still
     answered 'unknown' (unlisted) or 'conditional' (from S-R's site plan rule)."""
