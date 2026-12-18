@@ -698,6 +698,9 @@ def _ensure_use_named_elsewhere(
     use no district names adds nothing that names it, so it stays ``unknown``. Danville
     titles every list "B. - Permitted Uses.", and one of those could pass for the
     parcel's own, so a list is only added when its title names its district.
+
+    Each is marked ``other_district_list``, so the analysis can say whose list it is:
+    shown TW-C's auto repair line, the model still called the use unlisted (#324).
     """
     own = {c.chunk_id for c in lists if _code_matches(request.district_code, c.districts)}
     if not own:
@@ -722,8 +725,15 @@ def _ensure_use_named_elsewhere(
     best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
     for chunk in sorted((c for c in lists if _title_names_district(c) and fit(c) > covered), key=fit, reverse=True):
         best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
+    picked = {
+        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True}})
+        for c in list(best.values())[:limit]
+    }
     existing = {chunk.chunk_id for _, chunk in top}
-    return [*top, *((0.0, c) for c in list(best.values())[:limit] if c.chunk_id not in existing)]
+    return [
+        *((score, picked.get(chunk.chunk_id, chunk)) for score, chunk in top),
+        *((0.0, chunk) for cid, chunk in picked.items() if cid not in existing),
+    ]
 
 
 def _ensure_dimensional_rows(
