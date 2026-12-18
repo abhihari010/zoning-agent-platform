@@ -1294,6 +1294,32 @@
         "YVA": "mixed-use-core"
       },
       "curated": true
+    },
+    "williamsburg-va": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/96Dq0JXOtjNW10pz/arcgis/rest/services/Zoning/FeatureServer/0",
+      "attribution": "City of Williamsburg, VA zoning districts",
+      "zoning_field": "B_SubZone",
+      "district_categories": {
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "B-4": "commercial-employment",
+        "ED": "commercial-employment",
+        "ED-2": "commercial-employment",
+        "I": "industrial-zone",
+        "LB-1": "mixed-use-core",
+        "LB-2": "mixed-use-core",
+        "LB-3": "mixed-use-core",
+        "LB-4": "commercial-employment",
+        "RDT": "residential-low-density",
+        "RM-1": "residential-low-density",
+        "RM-2": "residential-low-density",
+        "RS-1": "residential-low-density",
+        "RS-2": "residential-low-density",
+        "RS-3": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }

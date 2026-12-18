@@ -1,0 +1,223 @@
+[
+  {
+    "id": "williamsburg-va-rs2-single-family",
+    "address": "302 Indian Springs Rd, Williamsburg, VA 23185",
+    "project_description": "Build a new single-family house on a vacant lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-162"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-rs1-restaurant",
+    "address": "204 Sir Thomas Lunsford Dr, Williamsburg, VA 23185",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, hours 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-137"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-rs1-church",
+    "address": "119 Woodmere Ct, Williamsburg, VA 23185",
+    "project_description": "Build a church with a 150-seat sanctuary; new construction, 3 employees, hours on Sundays and weekday evenings.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-139"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-rm1-duplex",
+    "address": "225 Woodmere Dr, Williamsburg, VA 23185",
+    "project_description": "Build a new duplex with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-187"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-rm2-apartments",
+    "address": "376 Merrimac Trl, Williamsburg, VA 23185",
+    "project_description": "Build a new three-story apartment building with 12 units; new construction, 2 part-time employees, no public business hours.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-212"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-lb1-office",
+    "address": "613 Scotland St, Williamsburg, VA 23185",
+    "project_description": "Open a professional office in an existing 4,000 square foot building; 12 employees, hours 9am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-247"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-lb4-restaurant",
+    "address": "1166 Jamestown Rd, Williamsburg, VA 23185",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing building; 15 employees, hours 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-257.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-b1-restaurant",
+    "address": "315 Richmond Rd, Williamsburg, VA 23185",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing storefront; 15 employees, hours 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-292"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-b2-self-storage",
+    "address": "311 Second St, Williamsburg, VA 23185",
+    "project_description": "Build an indoor self-storage (ministorage) facility with no exterior storage; new construction, 2 employees, hours 7am to 9pm daily.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-324"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-b2-single-family",
+    "address": "518 York St, Williamsburg, VA 23185",
+    "project_description": "Build a new single-family detached house as a private home; new construction, no employees, no business hours.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-322"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-ed-hotel",
+    "address": "3950 Battery Blvd, Williamsburg, VA 23185",
+    "project_description": "Build a new 90-room hotel with meeting rooms; new construction, 25 employees, open 24 hours a day.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-362"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-i-warehouse",
+    "address": "201 Fifth Ave, Williamsburg, VA 23185",
+    "project_description": "Build a 20,000 square foot warehouse and distribution center; new construction, 12 employees, hours 7am to 6pm weekdays.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-382"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "williamsburg-va-i-hotel",
+    "address": "201 Fifth Ave, Williamsburg, VA 23185",
+    "project_description": "Build a new 80-room hotel; new construction, 20 employees, open 24 hours a day.",
+    "jurisdiction_id": "williamsburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 21-382"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
