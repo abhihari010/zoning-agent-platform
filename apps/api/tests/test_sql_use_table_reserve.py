@@ -518,3 +518,33 @@ def test_a_district_the_table_leaves_out_gets_its_own_prose_list() -> None:
     assert picked("YVA")[0] == "yva"
     assert picked("GB") == ["table"]
     assert picked("PD") == ["table"]  # no list of its own: the table is still the best there is
+
+
+def test_another_districts_list_is_labelled_for_the_model() -> None:
+    """Danville S-R auto repair (#324): the model saw TW-C's line naming the use and still
+    answered 'unknown' (unlisted) or 'conditional' (from S-R's site plan rule)."""
+    from app.ai.hybrid_local_retriever import _ensure_use_named_elsewhere
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    request = RetrievalProviderRequest(
+        district="commercial-employment", inferred_use="general", project_description="Build a 40-unit apartment building.",
+        jurisdiction_id="testville", district_code="C-3",
+    )  # fmt: skip
+    own, _, other = _prose_lists()
+    # Ranked already: still labelled, and not added twice.
+    top = [chunk for _, chunk in _ensure_use_named_elsewhere([(1.0, own), (0.5, other)], _prose_lists(), request)]
+    assert [c.chunk_id for c in top][:2] == ["c3-list", "mu-list"] and len({c.chunk_id for c in top}) == len(top)
+
+    citations = [
+        SourceCitation(source_id=c.source_id, title=c.title, excerpt=c.chunk_text, section_ref="1", metadata=c.metadata)
+        for c in top[:2]
+    ]
+    plain = [own.chunk_text, other.chunk_text]
+    sent = _excerpts_for_analysis(citations, "C-3")
+    assert sent[0] == own.chunk_text
+    assert sent[1].endswith("[Another district's list, not C-3's.]")
+    assert sent[2].startswith("[Note on the use lists above: read C-3's own lists first.") and len(sent) == 3
+    assert _excerpts_for_analysis(citations, None) == plain
+    assert _excerpts_for_analysis(citations[:1], "C-3") == plain[:1]  # no other district's list: no note
+    assert not other.metadata.get("other_district_list")  # the stored chunk is untouched
