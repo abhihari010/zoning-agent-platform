@@ -10,6 +10,26 @@ from app.models import ComplianceFinding, ComplianceResult, DecisionType, Source
 from app.orchestrator.pipeline_context import PipelineContext
 
 
+def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) -> list[str]:
+    """The excerpts, with other districts' use lists labelled and a closing rule for them (#324).
+
+    The rule goes last: attached to the list itself, the model passed over it and read
+    S-R's site plan rule for non-residential uses as a path to approval.
+    """
+    excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
+    others = {i for i, citation in enumerate(citations) if citation.metadata.get("other_district_list")}
+    if not code or not others:
+        return excerpts
+    return [
+        *(f"{text}\n[Another district's list, not {code}'s.]" if i in others else text for i, text in enumerate(excerpts)),
+        f"[Note on the use lists above: read {code}'s own lists first. If they name or plainly cover the "
+        f"proposed use, follow them and ignore the other districts' lists. If they do not, and another "
+        f"district's list names it, the use is covered by the ordinance but not permitted in {code}: "
+        f"'restricted', not unlisted. {code}'s site plan, development plan and bulk rules apply only to uses "
+        f"its lists allow, so they do not make a use its lists leave out 'conditional'.]",
+    ]
+
+
 @dataclass
 class ComplianceToolResult:
     decision: DecisionType
@@ -63,7 +83,7 @@ class ComplianceTool:
                 AnalysisProviderRequest(
                     project_description=context.combined_description,
                     district=district,
-                    citation_excerpts=[resolve_use_column(citation.excerpt, district_code) for citation in citations],
+                    citation_excerpts=_excerpts_for_analysis(citations, district_code),
                     missing_fields=missing_details,
                     chunks=evidence_chunks,
                     inferred_use=context.intake.inferred_use if context.intake else "general",
