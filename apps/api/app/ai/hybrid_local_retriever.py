@@ -591,6 +591,15 @@ def _ensure_use_table_rows(
             key=lambda item: fit(item[1]),
             reverse=True,  # stable: ties keep rank order
         )
+        own = sorted(
+            (item for item in ranked if marker in item[1].uses and _code_matches(request.district_code, item[1].districts)),
+            key=lambda item: item[0],
+            reverse=True,
+        )
+        # York's use table has no column for Yorktown village (YVA), whose uses are a prose
+        # list of their own: a row there says nothing about the parcel (#327).
+        if own and not any(fit(chunk)[0] for _, chunk in rows) and not {c.chunk_id for _, c in own} & {c.chunk_id for _, c in rows}:
+            rows = []
         if rows:
             # The row's P/PC/SE mean nothing without the table's key ("P = permitted"),
             # which sits in its own chunk -- bring each reserved row's key along.
@@ -612,11 +621,6 @@ def _ensure_use_table_rows(
         # any list counted as present, so the model never saw B-2's. A use missing from a
         # list is evidence too, so bring the whole of the parcel's own (5 chunks covers
         # every Stafford district; a longer one keeps its best-ranked 5).
-        own = sorted(
-            (item for item in ranked if marker in item[1].uses and _code_matches(request.district_code, item[1].districts)),
-            key=lambda item: item[0],
-            reverse=True,
-        )
         existing = {chunk.chunk_id for _, chunk in top}
         picked = [*own[:5], *_lines_naming_the_use(request, own[5:]), *_incorporating_lists(request, own[5:])]
         for item in picked:

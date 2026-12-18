@@ -1290,7 +1290,8 @@
         "R7": "residential-low-density",
         "RMF": "residential-low-density",
         "RR": "residential-low-density",
-        "WCI": "commercial-employment"
+        "WCI": "commercial-employment",
+        "YVA": "mixed-use-core"
       },
       "curated": true
     }

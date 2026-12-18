@@ -1,7 +1,18 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-17 (#316). principal_uses: Sec. 24.1-306, the use table with one column per district. use_definitions: Sec. 24.1-104. Yorktown village (YVA, Sec. 24.1-327) and the planned developments (PD, Sec. 24.1-361 and 24.1-361.1) have no column in that table, so the GIS map leaves those codes unmapped: a question there would otherwise be answered from a table that never mentions the district.",
+  "_notes": "Human-authored 2026-12-17 (#316). principal_uses: Sec. 24.1-306, the use table with one column per district. use_definitions: Sec. 24.1-104. Yorktown village (YVA) has no column there, so Sec. 24.1-327, its own use list, is tagged for it (2026-12-18, #327). The planned developments (PD, Sec. 24.1-361 and 24.1-361.1) have no column either and stay unmapped: the GIS layer says only PD, not PDR or PDMU, and their rules differ.",
   "rules": [
+    {
+      "title_contains": "Sec. 24.1-327. - YVA",
+      "districts": [
+        "mixed-use-core",
+        "YVA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
     {
       "title_contains": "Sec. 24.1-306. - Table of land uses",
       "districts": [

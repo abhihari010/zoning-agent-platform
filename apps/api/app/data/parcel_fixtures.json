@@ -2440,5 +2440,38 @@
     "method": "gis_verified",
     "zoning_code": "LB",
     "source": "York County zoning (AGOservices/Landrecords_Service/MapServer/25) spatial intersect at lat:37.179706 lon:-76.468617 returning ZONING='LB'; address from the county's Address Points layer, confirmed by the US Census geocoder"
+  },
+  {
+    "address_pattern": "402 main st",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "zoning_code": "YVA",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "source": "York County GIS Landrecords_Service/MapServer/25, ZONING='YVA' for every parcel within 25 m of the Census geocode, 2026-12-18"
+  },
+  {
+    "address_pattern": "503 main st",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "zoning_code": "YVA",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "source": "York County GIS Landrecords_Service/MapServer/25, ZONING='YVA' for every parcel within 25 m of the Census geocode, 2026-12-18"
+  },
+  {
+    "address_pattern": "114 ballard st",
+    "jurisdiction_id": "york-county-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "zoning_code": "YVA",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "source": "York County GIS Landrecords_Service/MapServer/25, ZONING='YVA' for every parcel within 25 m of the Census geocode, 2026-12-18"
   }
 ]

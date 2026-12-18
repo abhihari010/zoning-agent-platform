@@ -219,5 +219,57 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "york-county-va-yva-restaurant",
+    "address": "402 Main St, Yorktown, VA 23690",
+    "project_description": "Open a sit-down restaurant with 40 seats in an existing building; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-327"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-yva-single-family",
+    "address": "503 Main St, Yorktown, VA 23690",
+    "project_description": "Build a new single-family detached home on a vacant residential lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-327"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "york-county-va-yva-warehouse",
+    "address": "114 Ballard St, Yorktown, VA 23690",
+    "project_description": "Build a 20,000 square foot storage warehouse; new construction, 8 employees, open 7am to 5pm weekdays.",
+    "jurisdiction_id": "york-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 24.1-327"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
