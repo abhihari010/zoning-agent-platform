@@ -1,0 +1,56 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-19 (#334). principal_uses: Sec. 98-2.4.4, the one use table, with a column per general district. use_definitions: Sec. 98-10.2.7 to 98-10.2.10, which define the table's use categories. The table's header prints L-1 and H-1 for the districts Sec. 98-2.1 names L-I and H-I, so parcel_gis_sources.json translates those two codes. PUD is unmapped: its uses are set by each development's own code (Sec. 98-3.2.2).",
+  "rules": [
+    {
+      "title_contains": "Sec. 98-2.4.4. - Use categories",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-10.2.7. - Residential use categories",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-10.2.8. - Public and civic use categories",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-10.2.9. - Commercial use categories",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-10.2.10. - Industrial use categories",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}

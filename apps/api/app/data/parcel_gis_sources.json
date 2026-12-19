@@ -1355,6 +1355,33 @@
         "UAE": "residential-low-density"
       },
       "curated": true
+    },
+    "waynesboro-va": {
+      "provider": "arcgis",
+      "url": "https://services3.arcgis.com/mViSwZiWRTlITuys/arcgis/rest/services/EnerGovFeatureService20190911/FeatureServer/15",
+      "attribution": "City of Waynesboro, VA zoning districts",
+      "zoning_field": "ZoneCode",
+      "parcel_id_field": "MMAP",
+      "ordinance_codes": {
+        "L-I": "L-1",
+        "H-I": "H-1"
+      },
+      "district_categories": {
+        "C-B": "mixed-use-core",
+        "H-B": "commercial-employment",
+        "H-I": "industrial-zone",
+        "L-B": "commercial-employment",
+        "L-I": "industrial-zone",
+        "MX-B": "mixed-use-core",
+        "R-MF": "residential-low-density",
+        "R-MX": "residential-low-density",
+        "R-O": "commercial-employment",
+        "RG-5": "residential-low-density",
+        "RS-12": "residential-low-density",
+        "RS-5": "residential-low-density",
+        "RS-7": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }
