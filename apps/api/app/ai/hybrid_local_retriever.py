@@ -659,8 +659,12 @@ def _lines_naming_the_use(
     return sorted((item for item in own if fit[item[1].chunk_id] > 0), key=lambda i: fit[i[1].chunk_id], reverse=True)[:limit]
 
 
-# "All uses permitted in the R-3 Medium Density Residential District"
-_INCORPORATES_PATTERN = re.compile(r"\ball (?:uses|special exceptions?(?: uses)?) permitted in\b", re.IGNORECASE)
+# "All uses permitted in the R-3 Medium Density Residential District", or "Principal uses
+# permitted in the M-1R district are the same as for the M-1 district" (#336)
+_INCORPORATES_PATTERN = re.compile(
+    r"\ball (?:uses|special exceptions?(?: uses)?) permitted in\b|\buses\b[^.\n]*\bthe same as (?:for|in) [^.\n]*\bdistrict",
+    re.IGNORECASE,
+)
 
 
 def _incorporating_lists(

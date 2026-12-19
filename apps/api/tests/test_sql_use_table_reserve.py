@@ -471,6 +471,24 @@ def test_a_warehouse_finds_the_list_that_says_warehousing() -> None:
     assert [_stem(w) for w in ("parking", "housing", "building")] == ["parking", "housing", "building"]
 
 
+def test_a_district_with_the_same_uses_as_another_brings_the_sentence_saying_so() -> None:
+    """Kingsport M-1R (#336): shown M-1's list but not "the same as for the M-1 district",
+    the model answered that nothing permits a warehouse in M-1R."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+    lists = [_chunk(f"m1-{i}", f"({i}) Machine shops;", "114-197", tagged) for i in range(6)]
+    same = _chunk("m1r", "Principal uses permitted in the M-1R district are the same as for the M-1 district.", "114-198", tagged)
+    lists.append(same.model_copy(update={"title": "Sec. 114-198. - M-1R, Light Manufacturing Restricted District."}))
+    ranked = [(9.0 - i, c.model_copy(update={"districts": ["M-1R"]})) for i, c in enumerate(lists)]
+    request = RetrievalProviderRequest(
+        district="industrial-zone", inferred_use="general", project_description="Build a new warehouse.",
+        jurisdiction_id="testville", district_code="M-1R",
+    )  # fmt: skip
+
+    assert "m1r" in {c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)}
+
+
 def _prose_lists() -> list[SourceChunk]:
     def use_list(cid: str, code: str, text: str) -> SourceChunk:
         chunk = _chunk(cid, f"[Sec. 1 - Permitted uses. - {code} DISTRICT] {text}", cid, ["general", "principal_uses"])
