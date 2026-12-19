@@ -1557,5 +1557,37 @@
     },
     "last_verified_at": "2026-12-19",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "waynesboro-va",
+    "name": "Waynesboro, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "820",
+    "place_fips": "83680",
+    "jurisdiction_type": "independent_city",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality_and_county",
+    "locality_names": [
+      "Waynesboro"
+    ],
+    "county_names": [
+      "Waynesboro City",
+      "City of Waynesboro"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/waynesboro/codes/code_of_ordinances?nodeId=PTIICO_CH98ZO"
+    ],
+    "zoning_map_url": "https://services3.arcgis.com/mViSwZiWRTlITuys/arcgis/rest/services/EnerGovFeatureService20190911/FeatureServer/15",
+    "planning_contact": {
+      "url": "https://www.waynesboro.va.us/162/Planning-Department"
+    },
+    "last_verified_at": "2026-12-19",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

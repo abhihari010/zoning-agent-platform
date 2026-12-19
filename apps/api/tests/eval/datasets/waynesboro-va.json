@@ -1,0 +1,223 @@
+[
+  {
+    "id": "waynesboro-va-rs12-single-family",
+    "address": "2101 Forest Dr, Waynesboro, VA 22980",
+    "project_description": "Tear down the existing house and build a new single-family detached house; new construction, no employees, no business hours.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-rs7-restaurant",
+    "address": "500 Edwardian Ln, Waynesboro, VA 22980",
+    "project_description": "Open a sit-down restaurant with a bar and 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-rs5-bed-and-breakfast",
+    "address": "460 Pine Ave, Waynesboro, VA 22980",
+    "project_description": "Open a bed and breakfast with 4 guest rooms in an existing house; 2 employees, check-in from 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-rg5-duplex",
+    "address": "660 N Augusta Ave, Waynesboro, VA 22980",
+    "project_description": "Build a new two-family house (duplex) with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-rmf-apartments",
+    "address": "1220 3rd St, Waynesboro, VA 22980",
+    "project_description": "Build a new three-story apartment building with 12 rental units; new construction, 1 part-time manager, no public business hours.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-lb-gas-station",
+    "address": "1009 W Main St, Waynesboro, VA 22980",
+    "project_description": "Build a convenience store with 4 gas pumps; new construction, 6 employees, open 6am to 11pm daily.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-hb-hotel",
+    "address": "2800 W Main St, Waynesboro, VA 22980",
+    "project_description": "Build a new 90-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-hb-apartments",
+    "address": "2217 W Main St, Waynesboro, VA 22980",
+    "project_description": "Build a new three-story apartment building with 24 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-mxb-hotel",
+    "address": "216 N Commerce Ave, Waynesboro, VA 22980",
+    "project_description": "Build a new 50-room hotel; 15 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-cb-restaurant",
+    "address": "416 W Main St, Waynesboro, VA 22980",
+    "project_description": "Open a sit-down restaurant with a bar and 60 seats in an existing building; 15 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-cb-auto-body-shop",
+    "address": "316 Federal St, Waynesboro, VA 22980",
+    "project_description": "Open an auto body shop that repairs and paints damaged cars in an existing building; 6 employees, open 8am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-li-self-storage",
+    "address": "300 N Winchester Ave, Waynesboro, VA 22980",
+    "project_description": "Build a self-storage facility with 200 rental units; new construction, 2 employees, open 7am to 9pm daily.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "waynesboro-va-hi-hotel",
+    "address": "1400 Hopeman Pkwy, Waynesboro, VA 22980",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "waynesboro-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-2.4.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

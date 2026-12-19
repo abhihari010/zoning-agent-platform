@@ -2715,5 +2715,148 @@
     "method": "gis_verified",
     "zoning_code": "M-1",
     "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.561818 lon:-82.464927 (Census geocode) returning DIST='M-1'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "2101 forest dr",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-12",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.072285 lon:-78.91624 (city address point) returning ZoneCode='RS-12'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "500 edwardian ln",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-7",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.078707 lon:-78.904391 (city address point) returning ZoneCode='RS-7'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "460 pine ave",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-5",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.066041 lon:-78.896466 (city address point) returning ZoneCode='RS-5'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "660 n augusta ave",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RG-5",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.075615 lon:-78.874456 (city address point) returning ZoneCode='RG-5'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1220 3rd st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-MF",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.072944 lon:-78.867168 (city address point) returning ZoneCode='R-MF'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1009 w main st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "L-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.070141 lon:-78.895058 (city address point) returning ZoneCode='L-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2800 w main st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "H-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.081328 lon:-78.929738 (city address point) returning ZoneCode='H-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2217 w main st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "H-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.078593 lon:-78.917263 (city address point) returning ZoneCode='H-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "216 n commerce ave",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "MX-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.067828 lon:-78.876857 (city address point) returning ZoneCode='MX-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "416 w main st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.068461 lon:-78.889195 (city address point) returning ZoneCode='C-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "316 federal st",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-B",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.067349 lon:-78.888198 (city address point) returning ZoneCode='C-B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "300 n winchester ave",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "L-I",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.065187 lon:-78.868487 (city address point) returning ZoneCode='L-I'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1400 hopeman pkwy",
+    "jurisdiction_id": "waynesboro-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "H-I",
+    "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.087471 lon:-78.873733 (city address point) returning ZoneCode='H-I'; address from the city's address layer, matched by the US Census geocoder"
   }
 ]

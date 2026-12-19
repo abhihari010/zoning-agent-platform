@@ -967,5 +967,20 @@
     "R-5": "ordinance heading: Sec. 114-188. - R-5, High Density Apartment District.",
     "TA/C": "curated: Sec. 114-176: \"To provide the traveling public with convenient services adjacent to controlled access highway interchanges\"",
     "UAE": "curated: Sec. 114-175: \"maintaining a living environment of high standard for single family uses\""
+  },
+  "waynesboro-va": {
+    "C-B": "curated: Sec. 98-2.6.2: \"the retail, office and residential core of downtown Waynesboro\"",
+    "H-B": "curated: Sec. 98-2.6.2: \"the development of offices, hotels, service uses and similar businesses\"",
+    "H-I": "curated: Sec. 98-2.6.2: \"major transportation terminals and manufacturing facilities\"",
+    "L-B": "curated: Sec. 98-2.6.2: \"small-scale commercial uses offering primarily convenience shopping and services\"",
+    "L-I": "curated: Sec. 98-2.6.2: \"low-intensity manufacturing and industrial activities\"",
+    "MX-B": "curated: Sec. 98-2.6.2: \"It allows for a range of residential and commercial uses, as well as industrial uses\"",
+    "R-MF": "curated: Sec. 98-2.5.2: \"established to accommodate multifamily living in a higher density residential environment\"",
+    "R-MX": "curated: Sec. 98-2.5.2: \"the R-MX district primarily accommodates residential uses\"",
+    "R-O": "curated: Sec. 98-2.6.2: \"intended to provide areas suitable for professional services\"",
+    "RG-5": "curated: Sec. 98-2.5.2: \"the establishment of higher density residential uses\"",
+    "RS-12": "curated: Sec. 98-2.5.2: \"established to accommodate single-family detached residential neighborhoods on individual lots\"",
+    "RS-5": "curated: Sec. 98-2.5.2: \"established to accommodate traditional, small lot neighborhoods primarily characterized by single-family detached dwellings\"",
+    "RS-7": "curated: Sec. 98-2.5.2: \"established to accommodate single-family detached residential neighborhoods on individual lots\""
   }
 }
