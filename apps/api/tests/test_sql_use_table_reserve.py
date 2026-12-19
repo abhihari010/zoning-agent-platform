@@ -452,6 +452,25 @@ def test_stem_folds_es_plurals() -> None:
     assert [_stem(w) for w in ("stores", "uses", "business", "houses")] == ["store", "use", "business", "house"]
 
 
+def test_a_warehouse_finds_the_list_that_says_warehousing() -> None:
+    """Kingsport M-1R (#336): "wholesaling, warehousing" sat past the best-ranked five, so
+    the line allowing a warehouse was cut and the answer was 'restricted'."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows, _stem
+
+    tagged = ["general", "principal_uses"]
+    lists = [_chunk(f"list-{i}", f"({i}) Machine shops;", f"114-19{i}", tagged) for i in range(6)]
+    lists.append(_chunk("allows", "(3) Wholesaling, warehousing;", "114-197", tagged))
+    ranked = [(9.0 - i, c.model_copy(update={"districts": ["M-1R"]})) for i, c in enumerate(lists)]
+    request = RetrievalProviderRequest(
+        district="industrial-zone", inferred_use="general", project_description="Build a new warehouse.",
+        jurisdiction_id="testville", district_code="M-1R",
+    )  # fmt: skip
+
+    assert "allows" in {c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)}
+    # Not every -ing word: a parking lot is not a park, nor housing a house.
+    assert [_stem(w) for w in ("parking", "housing", "building")] == ["parking", "housing", "building"]
+
+
 def _prose_lists() -> list[SourceChunk]:
     def use_list(cid: str, code: str, text: str) -> SourceChunk:
         chunk = _chunk(cid, f"[Sec. 1 - Permitted uses. - {code} DISTRICT] {text}", cid, ["general", "principal_uses"])

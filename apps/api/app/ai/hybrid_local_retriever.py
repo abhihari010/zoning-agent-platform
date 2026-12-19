@@ -855,7 +855,14 @@ _TABLE_KEY_PATTERN = re.compile(
 )
 
 
+# Ordinances list the activity, projects name the building. Only these two: folding every
+# "-ing" would make parking a park and housing a house.
+_ACTIVITY_WORDS = {"warehousing": "warehouse", "wholesaling": "wholesale"}
+
+
 def _stem(token: str) -> str:
+    if token in _ACTIVITY_WORDS:
+        return _ACTIVITY_WORDS[token]
     if token.endswith(("ches", "shes", "sses", "xes")):
         return token[:-2]
     return token[:-1] if token.endswith("s") and not token.endswith("ss") else token
