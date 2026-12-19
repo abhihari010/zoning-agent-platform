@@ -943,5 +943,29 @@
     "RS-1": "curated: Sec. 21-136: \"is established as a single-family residential area with low population density\"",
     "RS-2": "curated: Sec. 21-161: \"is established as a single-family residential area with low population density\"",
     "RS-3": "curated: Sec. 21-171: \"is established as a single-family residential area with medium population density\""
+  },
+  "kingsport-tn": {
+    "A-1": "ordinance heading: Sec. 114-181. - A-1, Agricultural District.",
+    "B-1": "ordinance heading: Sec. 114-193. - B-1, Neighborhood Business District.",
+    "B-2": "ordinance heading: Sec. 114-194. - B-2, Central Business District.",
+    "B-2E": "ordinance heading: Sec. 114-203. - B-2E, Central Business Edge District.",
+    "B-3": "ordinance heading: Sec. 114-195. - B-3, Highway Oriented Business District.",
+    "B-4P": "ordinance heading: DIVISION 3. - PLANNED BUSINESS DISTRICT (B-4P)",
+    "BC": "ordinance heading: DIVISION 9. - BUSINESS CONFERENCE CENTER DISTRICT (BC)",
+    "GC": "curated: Sec. 114-175: \"has been established to permit residential development in areas developed integrally with a new and/or existing golf course\"",
+    "M-1": "ordinance heading: Sec. 114-197. - M-1, Light Manufacturing District.",
+    "M-1R": "ordinance heading: Sec. 114-198. - M-1R, Light Manufacturing Restricted District.",
+    "M-2": "ordinance heading: Sec. 114-199. - M-2, General Manufacturing District.",
+    "MX": "ordinance heading: DIVISION 8. - MIXED-USE DISTRICT (MX)",
+    "P-1": "ordinance heading: Sec. 114-191. - P-1, Professional Offices District.",
+    "R-1A": "ordinance heading: Sec. 114-182. - R-1A, Residential District.",
+    "R-1B": "ordinance heading: Sec. 114-183. - R-1B, Residential District.",
+    "R-1C": "ordinance heading: Sec. 114-184. - R-1C, Residential District.",
+    "R-2": "ordinance heading: Sec. 114-185. - R-2, Two-Family Residential District.",
+    "R-3": "ordinance heading: Sec. 114-186. - R-3, Low Density Apartment District.",
+    "R-4": "ordinance heading: Sec. 114-187. - R-4, Medium Density Apartment District.",
+    "R-5": "ordinance heading: Sec. 114-188. - R-5, High Density Apartment District.",
+    "TA/C": "curated: Sec. 114-176: \"To provide the traveling public with convenient services adjacent to controlled access highway interchanges\"",
+    "UAE": "curated: Sec. 114-175: \"maintaining a living environment of high standard for single family uses\""
   }
 }

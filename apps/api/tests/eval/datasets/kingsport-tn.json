@@ -1,0 +1,172 @@
+[
+  {
+    "id": "kingsport-tn-r-1b-single-family",
+    "address": "605 Bell Ridge Rd, Kingsport, TN 37665",
+    "project_description": "Build a new single-family detached house on a vacant lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-182"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-r-1b-church",
+    "address": "733 Blakley Dr, Kingsport, TN 37664",
+    "project_description": "Build a church with a 150-seat sanctuary; new construction, 3 employees, hours on Sundays and Wednesday evenings.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-182"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-r-3-apartments",
+    "address": "464 Virgil Ave, Kingsport, TN 37665",
+    "project_description": "Build a new two-story multifamily apartment building with 8 units; new construction, 1 part-time employee, no public business hours.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-186"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-r-3-retail-store",
+    "address": "290 Kerns St, Kingsport, TN 37665",
+    "project_description": "Open a retail clothing store; 4 employees, hours 10am to 7pm daily, interior renovation of the existing building.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-186"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-p-1-law-office",
+    "address": "902 Riverside Ave, Kingsport, TN 37660",
+    "project_description": "Open a law office in an existing building; 8 employees, hours 9am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-191"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-p-1-animal-hospital",
+    "address": "1105 W Stone Dr, Kingsport, TN 37660",
+    "project_description": "Open a veterinary office and animal hospital in an existing building; 9 employees, hours 8am to 6pm Monday to Saturday, interior renovation.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-191"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-b-3-hotel",
+    "address": "1049 Lynn Garden Dr, Kingsport, TN 37665",
+    "project_description": "Build a new 80-room hotel; new construction, 20 employees, open 24 hours a day.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-195"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-b-2-single-family",
+    "address": "200 E Church Cir, Kingsport, TN 37660",
+    "project_description": "Build a new single-family detached house as a private home; new construction, no employees, no business hours.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-194"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-m-1r-warehouse",
+    "address": "1828 Ryder Dr, Kingsport, TN 37664",
+    "project_description": "Build a 20,000 square foot warehouse for wholesale distribution; new construction, 12 employees, hours 7am to 6pm weekdays.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-197"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "kingsport-tn-m-1-apartments",
+    "address": "3196 E Stone Dr, Kingsport, TN 37660",
+    "project_description": "Build a new three-story residential apartment building with 24 units; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "kingsport-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 114-197"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

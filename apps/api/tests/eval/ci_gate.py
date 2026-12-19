@@ -496,6 +496,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-18 (#329): williamsburg-va, 13 scenarios, each citing the parcel district's own
     # permitted or special use permit list (Chapter 21, Article III).
     "williamsburg-va": 0.85,
+    # 2026-12-19 (#332): kingsport-tn, 10 scenarios, each citing the principal, special exception
+    # or prohibited list (Sec. 114-182 to 114-197) that decides it, including a list taken from another district.
+    "kingsport-tn": 0.85,
     # 2026-12-16 (#308): johnson-city-tn, 13 scenarios, each citing the exact list (e.g.
     # 6.17.3, B-4 special exceptions) that decides it, including lists a district takes from another.
     "johnson-city-tn": 0.85,
