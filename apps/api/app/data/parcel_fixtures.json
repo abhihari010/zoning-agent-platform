@@ -2605,5 +2605,115 @@
     "method": "gis_verified",
     "zoning_code": "I",
     "source": "City of Williamsburg Zoning/FeatureServer/0 intersect at lat:37.259770 lon:-76.676654 (Census geocode) returning B_SubZone='I'; address from the city's Addresses layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "605 bell ridge rd",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1B",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.587793 lon:-82.582192 (Census geocode) returning DIST='R-1B'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "733 blakley dr",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1B",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.466784 lon:-82.563131 (Census geocode) returning DIST='R-1B'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "464 virgil ave",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-3",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.572395 lon:-82.576705 (Census geocode) returning DIST='R-3'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "290 kerns st",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-3",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.586188 lon:-82.574907 (Census geocode) returning DIST='R-3'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "902 riverside ave",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "P-1",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.558762 lon:-82.578518 (Census geocode) returning DIST='P-1'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "1105 w stone dr",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "P-1",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.558974 lon:-82.571701 (Census geocode) returning DIST='P-1'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "1049 lynn garden dr",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-3",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.573512 lon:-82.566499 (Census geocode) returning DIST='B-3'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "200 e church cir",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.549032 lon:-82.557571 (Census geocode) returning DIST='B-2'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "1828 ryder dr",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1R",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.542322 lon:-82.518913 (Census geocode) returning DIST='M-1R'; address from the city's 911 address layer, whose own point returns the same district"
+  },
+  {
+    "address_pattern": "3196 e stone dr",
+    "jurisdiction_id": "kingsport-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Kingsport Planning_Department_Public_Layers/MapServer/5 intersect at lat:36.561818 lon:-82.464927 (Census geocode) returning DIST='M-1'; address from the city's 911 address layer, whose own point returns the same district"
   }
 ]

@@ -1,0 +1,401 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-19 (#332). Sec. 114-181 to 114-203 each hold one district: principal uses, accessory uses, special exceptions (board of zoning appeals) and prohibited uses, in prose; B-4P, R-1MP, MX and BC have a division each. Those lists are principal_uses. Where a district takes in another list (\"The same as for R-3 districts\") that section also carries its code, directly or through a chain. P-1 takes in only the R-5 special exceptions, so the R sections, which also hold principal uses, do not carry P-1. Families follow Sec. 114-173 to 114-178: GC and UAE are listed there as residential. PD and PVD are untagged and their map codes unmapped: their uses are set by an approved development plan.",
+  "rules": [
+    {
+      "title_contains": "Sec. 114-1. - Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-181. - A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-182. - R-1A",
+      "districts": [
+        "residential-low-density",
+        "R-1A",
+        "R-1B",
+        "R-1C",
+        "R-2",
+        "R-3",
+        "R-4",
+        "R-5",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-183. - R-1B",
+      "districts": [
+        "residential-low-density",
+        "R-1B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-184. - R-1C",
+      "districts": [
+        "residential-low-density",
+        "R-1C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-185. - R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-3",
+        "R-4",
+        "R-5",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-186. - R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3",
+        "R-4",
+        "R-5",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-187. - R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-188. - R-5",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-191. - P-1",
+      "districts": [
+        "commercial-employment",
+        "P-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-192. - TA/C",
+      "districts": [
+        "commercial-employment",
+        "TA/C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-193. - B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-194. - B-2",
+      "districts": [
+        "mixed-use-core",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-195. - B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-197. - M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1",
+        "M-1R",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-198. - M-1R",
+      "districts": [
+        "industrial-zone",
+        "M-1R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-199. - M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-201. - Golf",
+      "districts": [
+        "residential-low-density",
+        "GC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-202. - UAE",
+      "districts": [
+        "residential-low-density",
+        "UAE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-203. - B-2E",
+      "districts": [
+        "mixed-use-core",
+        "B-2E"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED BUSINESS DISTRICT (B-4P)",
+      "title_contains": "Permitted uses.",
+      "districts": [
+        "commercial-employment",
+        "B-4P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED BUSINESS DISTRICT (B-4P)",
+      "title_contains": "Special exceptions.",
+      "districts": [
+        "commercial-employment",
+        "B-4P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED BUSINESS DISTRICT (B-4P)",
+      "title_contains": "Prohibited uses.",
+      "districts": [
+        "commercial-employment",
+        "B-4P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "PLANNED BUSINESS DISTRICT (B-4P)",
+      "districts": [
+        "commercial-employment",
+        "B-4P"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MOBILE HOME PARK DISTRICT (R-1MP)",
+      "title_contains": "Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "R-1MP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MOBILE HOME PARK DISTRICT (R-1MP)",
+      "title_contains": "Conditional uses.",
+      "districts": [
+        "residential-low-density",
+        "R-1MP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MOBILE HOME PARK DISTRICT (R-1MP)",
+      "districts": [
+        "residential-low-density",
+        "R-1MP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "MIXED-USE DISTRICT (MX)",
+      "title_contains": "Permitted uses.",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MIXED-USE DISTRICT (MX)",
+      "title_contains": "Prohibited uses.",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "MIXED-USE DISTRICT (MX)",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "BUSINESS CONFERENCE CENTER DISTRICT (BC)",
+      "title_contains": "Permitted principal uses.",
+      "districts": [
+        "commercial-employment",
+        "BC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "BUSINESS CONFERENCE CENTER DISTRICT (BC)",
+      "title_contains": "Special exceptions.",
+      "districts": [
+        "commercial-employment",
+        "BC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "BUSINESS CONFERENCE CENTER DISTRICT (BC)",
+      "title_contains": "Prohibited uses.",
+      "districts": [
+        "commercial-employment",
+        "BC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "BUSINESS CONFERENCE CENTER DISTRICT (BC)",
+      "districts": [
+        "commercial-employment",
+        "BC"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

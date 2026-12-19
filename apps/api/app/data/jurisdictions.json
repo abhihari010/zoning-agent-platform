@@ -1524,5 +1524,38 @@
     },
     "last_verified_at": "2026-12-18",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "kingsport-tn",
+    "name": "Kingsport, TN",
+    "state": "TN",
+    "state_fips": "47",
+    "county_fips": "163",
+    "place_fips": "39560",
+    "jurisdiction_type": "municipality",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality",
+    "locality_names": [
+      "Kingsport"
+    ],
+    "county_names": [
+      "Sullivan County",
+      "Hawkins County"
+    ],
+    "state_names": [
+      "TN",
+      "Tennessee"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/tn/kingsport/codes/code_of_ordinances",
+      "https://www.kingsporttn.gov/city-services/planning-zoning/"
+    ],
+    "zoning_map_url": "https://arcgis.kingsporttn.gov/server/rest/services/Planning_Department_Public_Layers/MapServer/5",
+    "planning_contact": {
+      "url": "https://www.kingsporttn.gov/city-services/planning-zoning/"
+    },
+    "last_verified_at": "2026-12-19",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

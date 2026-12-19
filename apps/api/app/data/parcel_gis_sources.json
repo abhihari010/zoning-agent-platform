@@ -1320,6 +1320,41 @@
         "RS-3": "residential-low-density"
       },
       "curated": true
+    },
+    "kingsport-tn": {
+      "provider": "arcgis",
+      "url": "https://arcgis.kingsporttn.gov/server/rest/services/Planning_Department_Public_Layers/MapServer/5",
+      "attribution": "City of Kingsport, TN zoning layer",
+      "zoning_field": "DIST",
+      "outside_boundary": {
+        "url": "https://services2.arcgis.com/nf3p7v7Zy4fTOh6M/arcgis/rest/services/Administrative_Boundaries_Prod_Data/FeatureServer/7",
+        "name_field": "CTNAME"
+      },
+      "district_categories": {
+        "A-1": "agricultural",
+        "B-1": "commercial-employment",
+        "B-2": "mixed-use-core",
+        "B-2E": "mixed-use-core",
+        "B-3": "commercial-employment",
+        "B-4P": "commercial-employment",
+        "BC": "commercial-employment",
+        "GC": "residential-low-density",
+        "M-1": "industrial-zone",
+        "M-1R": "industrial-zone",
+        "M-2": "industrial-zone",
+        "MX": "mixed-use-core",
+        "P-1": "commercial-employment",
+        "R-1A": "residential-low-density",
+        "R-1B": "residential-low-density",
+        "R-1C": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-5": "residential-low-density",
+        "TA/C": "commercial-employment",
+        "UAE": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }
