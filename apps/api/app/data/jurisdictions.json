@@ -1566,8 +1566,8 @@
     "county_fips": "820",
     "place_fips": "83680",
     "jurisdiction_type": "independent_city",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "locality_and_county",
     "locality_names": [
       "Waynesboro"
