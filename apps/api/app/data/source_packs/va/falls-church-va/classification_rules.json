@@ -1,0 +1,431 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-19 (#346). Each district has a division in Article IV with a by-right list, a special use permit list and, in B-1, B-2 and B-3, special exceptions granted by council; those are principal_uses, as are the R-TH intent (townhouses only) and the M-1 prohibited list. Where a district takes in another list (R-1B takes in R-1A, M-1 takes in B-3) that section also carries its code. R-C takes in only the R-1A by-right list. Unmapped: O-D, whose uses follow an adopted plan and differ between its municipal and historic areas, which the map gives one code; and C-D, which the map shows but the ordinance does not define.",
+  "rules": [
+    {
+      "title_contains": "Sec. 48-2. - Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-235. - Principal uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-1A",
+        "R-1B",
+        "R-C",
+        "R-M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-236. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-1A",
+        "R-1B",
+        "R-M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-260. - Principal uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-1B",
+        "R-M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-261. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-1B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-295. - Principal uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-296. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-330. - Intent.",
+      "districts": [
+        "residential-low-density",
+        "R-TH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-331. - Principal uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-TH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-332. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-TH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-362. - Principal uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-363. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-393. - Principal uses permitted by right.",
+      "districts": [
+        "mixed-use-core",
+        "T-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-394. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "mixed-use-core",
+        "T-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-423. - Principal uses permitted by right.",
+      "districts": [
+        "commercial-employment",
+        "T-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-424. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "commercial-employment",
+        "T-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-453. - Principal uses permitted by right.",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-454. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-455. - Special exceptions.",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-486. - Principal uses permitted by right.",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-487. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-488. - Special exceptions.",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-521. - Principal uses permitted by right.",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-3",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-522. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-523. - Special exceptions.",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-546. - Principal uses permitted by right.",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-547. - Conditional uses permitted by special use permit.",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 48-553. - Prohibited uses.",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "division_contains": "R-1A, LOW DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "R-1B, MEDIUM DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-1B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "R-C, CLUSTER RESIDENCE DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "R-TH, TOWNHOUSE RESIDENCE DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-TH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "R-M, MULTIFAMILY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-M"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "T-1, TRANSITIONAL DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "T-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "T-2, TRANSITIONAL DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "T-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "B-1, LIMITED BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "B-2, CENTRAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "B-3, GENERAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "division_contains": "M-1, LIGHT INDUSTRY DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

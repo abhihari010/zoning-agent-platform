@@ -1382,6 +1382,27 @@
         "RS-7": "residential-low-density"
       },
       "curated": true
+    },
+    "falls-church-va": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/2hmXRAz4ofcdQP6p/arcgis/rest/services/Zoning_public/FeatureServer/11",
+      "attribution": "City of Falls Church, VA zoned parcels",
+      "zoning_field": "ZN_CODE",
+      "parcel_id_field": "RPC",
+      "district_categories": {
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "M-1": "industrial-zone",
+        "R-1A": "residential-low-density",
+        "R-1B": "residential-low-density",
+        "R-C": "residential-low-density",
+        "R-M": "residential-low-density",
+        "R-TH": "residential-low-density",
+        "T-1": "mixed-use-core",
+        "T-2": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }

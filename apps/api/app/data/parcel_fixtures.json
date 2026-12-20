@@ -2858,5 +2858,148 @@
     "method": "gis_verified",
     "zoning_code": "H-I",
     "source": "City of Waynesboro EnerGovFeatureService20190911/FeatureServer/15 intersect at lat:38.087471 lon:-78.873733 (city address point) returning ZoneCode='H-I'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1011 fowler st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1A",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.889131 lon:-77.191657 (city address point) returning ZN_CODE='R-1A'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1218 ellison st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1A",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.891152 lon:-77.188805 (city address point) returning ZN_CODE='R-1A'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "610 n oak st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1B",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.894316 lon:-77.179209 (city address point) returning ZN_CODE='R-1B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "400 n oak st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1B",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.890944 lon:-77.176817 (city address point) returning ZN_CODE='R-1B'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "420 park ave",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-TH",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.887235 lon:-77.17595 (city address point) returning ZN_CODE='R-TH'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "440 james ct",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-M",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.885183 lon:-77.17782 (city address point) returning ZN_CODE='R-M'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "330 n washington st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "T-1",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.884092 lon:-77.167464 (city address point) returning ZN_CODE='T-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "131 great falls st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "T-2",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.884798 lon:-77.169772 (city address point) returning ZN_CODE='T-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "444 w broad st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-1",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.886264 lon:-77.176882 (city address point) returning ZN_CODE='B-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "150 s washington st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.881467 lon:-77.172252 (city address point) returning ZN_CODE='B-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1000 e broad st",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-3",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.873886 lon:-77.158402 (city address point) returning ZN_CODE='B-3'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "410 roosevelt blvd",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.874483 lon:-77.152082 (city address point) returning ZN_CODE='M-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "400 roosevelt blvd",
+    "jurisdiction_id": "falls-church-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.874073 lon:-77.151982 (city address point) returning ZN_CODE='M-1'; address from the city's address layer, matched by the US Census geocoder"
   }
 ]
