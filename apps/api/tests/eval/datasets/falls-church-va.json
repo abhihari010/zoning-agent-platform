@@ -1,0 +1,223 @@
+[
+  {
+    "id": "falls-church-va-r1a-single-family",
+    "address": "1011 Fowler St, Falls Church, VA 22046",
+    "project_description": "Tear down the existing house and build a new single-family detached house; new construction, no employees, no business hours.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-235"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-r1a-nursing-home",
+    "address": "1218 Ellison St, Falls Church, VA 22046",
+    "project_description": "Open a nursing home for 12 residents in an existing house; 8 employees, staffed 24 hours a day, interior renovation.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-236"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-r1b-duplex",
+    "address": "610 N Oak St, Falls Church, VA 22046",
+    "project_description": "Build a new two-family dwelling (duplex) with two rental units on an 18,000 square foot lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-260"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-r1b-restaurant",
+    "address": "400 N Oak St, Falls Church, VA 22046",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-260"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-rth-dental-office",
+    "address": "420 Park Ave, Falls Church, VA 22046",
+    "project_description": "Convert a townhouse into a dental office with 4 exam rooms; 6 employees, open 8am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-331"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-rm-apartments",
+    "address": "440 James Ct, Falls Church, VA 22046",
+    "project_description": "Build a new three-story apartment building with 30 rental units; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-362"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-t1-bakery",
+    "address": "330 N Washington St, Falls Church, VA 22046",
+    "project_description": "Open a 1,500 square foot bakery selling bread and pastries baked on site in an existing building; 5 employees, open 7am to 6pm daily, interior renovation only.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-393"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-t2-restaurant",
+    "address": "131 Great Falls St, Falls Church, VA 22046",
+    "project_description": "Open a sit-down restaurant with 50 seats in an existing building; 12 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-423"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-b1-dry-cleaner",
+    "address": "444 W Broad St, Falls Church, VA 22046",
+    "project_description": "Open a dry cleaning plant that cleans clothes on site, not just a drop-off counter, in an existing building; 5 employees, open 7am to 7pm Monday to Saturday, interior renovation.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-454"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-b2-hotel",
+    "address": "150 S Washington St, Falls Church, VA 22046",
+    "project_description": "Build a new 80-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-486"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-b3-drive-through-restaurant",
+    "address": "1000 E Broad St, Falls Church, VA 22042",
+    "project_description": "Build a fast food restaurant with a drive-through window; 20 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-522"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-m1-research-lab",
+    "address": "410 Roosevelt Blvd, Falls Church, VA 22044",
+    "project_description": "Open a life sciences research laboratory with offices in an existing building; 20 employees, open 8am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-546"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "falls-church-va-m1-apartments",
+    "address": "400 Roosevelt Blvd, Falls Church, VA 22044",
+    "project_description": "Build a new four-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "falls-church-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 48-553"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

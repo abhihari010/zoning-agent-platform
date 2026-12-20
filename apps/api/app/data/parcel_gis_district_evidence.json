@@ -982,5 +982,18 @@
     "RS-12": "curated: Sec. 98-2.5.2: \"established to accommodate single-family detached residential neighborhoods on individual lots\"",
     "RS-5": "curated: Sec. 98-2.5.2: \"established to accommodate traditional, small lot neighborhoods primarily characterized by single-family detached dwellings\"",
     "RS-7": "curated: Sec. 98-2.5.2: \"established to accommodate single-family detached residential neighborhoods on individual lots\""
+  },
+  "falls-church-va": {
+    "B-1": "curated: Sec. 48-453: \"Principal uses permitted by right in the B-1, limited business district\"",
+    "B-2": "curated: Sec. 48-485: \"a downtown business area which will provide a range of commercial activities\"",
+    "B-3": "curated: Sec. 48-521: \"Principal uses permitted by right in the B-3, general business district\"",
+    "M-1": "curated: Sec. 48-546: \"Principal uses permitted by right in the M-1, light industry district\"",
+    "R-1A": "curated: Sec. 48-234: \"maintaining the single-family residential character of the city\"",
+    "R-1B": "curated: Sec. 48-259: \"designated for medium density residential use on the adopted master plan\"",
+    "R-C": "curated: Sec. 48-294: \"improving the residential character of the city and meeting the residential needs of the population\"",
+    "R-M": "curated: Sec. 48-361: \"designated for general residential use on the adopted master plan\"",
+    "R-TH": "curated: Sec. 48-330: \"shall be designated exclusively for townhouse dwellings\"",
+    "T-1": "curated: Sec. 48-392: \"neighborhood serving commercial uses and a diversity of residential types and unit sizes\"",
+    "T-2": "curated: Sec. 48-423: \"Professional offices, including medical and dental.\""
   }
 }
