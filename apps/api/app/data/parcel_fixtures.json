@@ -3001,5 +3001,148 @@
     "method": "gis_verified",
     "zoning_code": "M-1",
     "source": "City of Falls Church Zoning_public/FeatureServer/11 intersect at lat:38.874073 lon:-77.151982 (city address point) returning ZN_CODE='M-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "909 circle dr",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.446627 lon:-78.890858 (city address point) returning MAP_ZONING='R-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1801 manor dr",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.415865 lon:-78.877761 (city address point) returning MAP_ZONING='R-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "711 circle dr",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.443886 lon:-78.892278 (city address point) returning MAP_ZONING='R-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1926 lynne pl",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-2",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.427193 lon:-78.896688 (city address point) returning MAP_ZONING='R-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1957 willow hill dr",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-2",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.427803 lon:-78.898946 (city address point) returning MAP_ZONING='R-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "450 s mason st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "U-R",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.444545 lon:-78.867673 (city address point) returning MAP_ZONING='U-R'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "268 n main st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.452007 lon:-78.867658 (city address point) returning MAP_ZONING='B-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "380 n mason st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.452729 lon:-78.865085 (city address point) returning MAP_ZONING='B-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1241 n main st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.462616 lon:-78.853773 (city address point) returning MAP_ZONING='B-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3335 s main st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.404185 lon:-78.91029 (city address point) returning MAP_ZONING='B-2'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1560 red oak st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.473547 lon:-78.867386 (city address point) returning MAP_ZONING='M-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1620 s main st",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.428118 lon:-78.885437 (city address point) returning MAP_ZONING='M-1'; address from the city's address layer, matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3900 early rd",
+    "jurisdiction_id": "harrisonburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Harrisonburg CommunityDevelopment/ZoningDesignations/FeatureServer/9 intersect at lat:38.395778 lon:-78.909874 (city address point) returning MAP_ZONING='M-1'; address from the city's address layer, matched by the US Census geocoder"
   }
 ]

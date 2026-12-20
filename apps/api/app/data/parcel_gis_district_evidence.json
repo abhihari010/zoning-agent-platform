@@ -995,5 +995,17 @@
     "R-TH": "curated: Sec. 48-330: \"shall be designated exclusively for townhouse dwellings\"",
     "T-1": "curated: Sec. 48-392: \"neighborhood serving commercial uses and a diversity of residential types and unit sizes\"",
     "T-2": "curated: Sec. 48-423: \"Professional offices, including medical and dental.\""
+  },
+  "harrisonburg-va": {
+    "B-1": "curated: Sec. 10-3-83: \"both transient and nontransient housing facilities are permitted\"",
+    "B-2": "curated: Sec. 10-3-89: \"a wide variety of retail shopping, commercial, automotive, and miscellaneous recreational and service activities\"",
+    "M-1": "curated: Sec. 10-3-95: \"intended primarily for manufacturing, processing, storage and distribution activities\"",
+    "R-1": "curated: Sec. 10-3-32: \"low-density, relatively spacious single-family residential development\"",
+    "R-2": "curated: Sec. 10-3-38: \"medium-density, single-family and duplex residential development\"",
+    "R-4": "curated: Sec. 10-3-50: \"development of planned residential neighborhoods\"",
+    "R-5": "curated: Sec. 10-3-55.2: \"medium to high density residential development\"",
+    "R-6": "curated: Sec. 10-3-56.2: \"planned residential communities offering a mix of large and small-lot single-family detached dwellings\"",
+    "R-8": "curated: Sec. 10-3-59.2: \"medium- to high-density residential\"",
+    "U-R": "curated: Sec. 10-3-178: \"medium-density and single-family development that is of an historic nature\""
   }
 }
