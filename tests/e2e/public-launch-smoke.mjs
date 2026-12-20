@@ -425,6 +425,7 @@ async function expectBodyIncludes(...expectedItems) {
 
 async function runWorkspaceFlow() {
   await expectBodyIncludes("Run feasibility review", "Property address");
+  await page.getByRole("link", { name: "2 jurisdictions supported in VA" }).waitFor({ timeout: 10_000 });
 
   const sourceAdmin = page.getByRole("button", { name: "Source admin" });
   if (await sourceAdmin.isVisible().catch(() => false)) {
