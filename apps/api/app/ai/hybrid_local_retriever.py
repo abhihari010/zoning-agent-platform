@@ -660,9 +660,12 @@ def _lines_naming_the_use(
 
 
 # "All uses permitted in the R-3 Medium Density Residential District", or "Principal uses
-# permitted in the M-1R district are the same as for the M-1 district" (#336)
+# permitted in the M-1R district are the same as for the M-1 district" (#336), or "Any
+# principal use permitted in the R-1A district" (#348)
 _INCORPORATES_PATTERN = re.compile(
-    r"\ball (?:uses|special exceptions?(?: uses)?) permitted in\b|\buses\b[^.\n]*\bthe same as (?:for|in) [^.\n]*\bdistrict",
+    r"\ball (?:uses|special exceptions?(?: uses)?) permitted in\b"
+    r"|\bany (?:(?:principal|conditional) )?use permitted (?:and as regulated )?in\b"
+    r"|\buses\b[^.\n]*\bthe same as (?:for|in) [^.\n]*\bdistrict",
     re.IGNORECASE,
 )
 
@@ -673,14 +676,15 @@ def _incorporating_lists(
     """The parcel's own lists that take in another district's.
 
     Without that sentence, R-3's list looks like another district's rules to an R-4
-    parcel. "Own" means the heading names the district: the lists it takes in carry its
-    code too.
+    parcel. "Own" means the heading or the list names the district: the lists it takes in
+    carry its code too, but do not name it.
     """
     code = _fold(request.district_code or "")
     return [
         item
         for item in own
-        if code in {_fold(word) for word in item[1].title.split()} and _INCORPORATES_PATTERN.search(item[1].chunk_text)
+        if code in {_fold(word) for word in f"{item[1].title} {item[1].chunk_text}".split()}
+        and _INCORPORATES_PATTERN.search(item[1].chunk_text)
     ][:limit]
 
 

@@ -489,6 +489,24 @@ def test_a_district_with_the_same_uses_as_another_brings_the_sentence_saying_so(
     assert "m1r" in {c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)}
 
 
+def test_a_districts_own_list_is_found_when_only_its_text_names_the_district() -> None:
+    """Falls Church R-1B (#348): R-1A's lists filled the slots and R-1B's own was cut."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+    lists = [_chunk(f"r1a-{i}", f"({i}) Any conditional use permitted in the R-1A district;", "48-236", tagged) for i in range(7)]
+    text = "Principal uses permitted by right in the R-1B, medium density district:\n(1)\nAny principal use permitted in the R-1A district."
+    lists.append(_chunk("r1b", text, "48-260", tagged))
+    ranked = [(9.0 - i, c.model_copy(update={"districts": ["R-1A", "R-1B"]})) for i, c in enumerate(lists)]
+    request = RetrievalProviderRequest(
+        district="residential-low-density", inferred_use="general", project_description="Open a restaurant.",
+        jurisdiction_id="testville", district_code="R-1B",
+    )  # fmt: skip
+
+    found = {c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)}
+    assert "r1b" in found and "r1a-6" not in found
+
+
 def _prose_lists() -> list[SourceChunk]:
     def use_list(cid: str, code: str, text: str) -> SourceChunk:
         chunk = _chunk(cid, f"[Sec. 1 - Permitted uses. - {code} DISTRICT] {text}", cid, ["general", "principal_uses"])
