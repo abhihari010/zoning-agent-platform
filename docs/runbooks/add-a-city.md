@@ -24,6 +24,8 @@ after a clean scrape. Written from Knoxville (#275/#279); read that PR for a wor
 2. **Check the draft** named in the prompt. It must hold the whole zoning ordinance, with
    its districts and its use table intact (a real header row of district codes, and P/S
    marks in the right columns). If the uses are missing or in an unreadable image, stop.
+   If each district lists its uses in prose under a bare heading ("Permitted uses."), scrape
+   with `--name-districts`: without the name the model reads a list as another district's.
 3. **Pack.** Copy `manifest.json` in and fill the `jurisdiction` block (look up the FIPS
    codes). In `classification_rules.json` tag only the principal use table(s)
    `["general","principal_uses"]` with districts `["unknown"]`, and the zoning definitions

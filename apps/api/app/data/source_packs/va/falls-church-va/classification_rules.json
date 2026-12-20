@@ -13,7 +13,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-235. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-235. - Principal uses permitted by right. - R-1A, LOW DENSITY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-1A",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-236. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-236. - Conditional uses permitted by special use permit. - R-1A, LOW DENSITY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-1A",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-260. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-260. - Principal uses permitted by right. - R-1B, MEDIUM DENSITY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-1B",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-261. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-261. - Conditional uses permitted by special use permit. - R-1B, MEDIUM DENSITY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-1B"
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-295. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-295. - Principal uses permitted by right. - R-C, CLUSTER RESIDENCE DISTRICT",
       "districts": [
         "residential-low-density",
         "R-C"
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-296. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-296. - Conditional uses permitted by special use permit. - R-C, CLUSTER RESIDENCE DISTRICT",
       "districts": [
         "residential-low-density",
         "R-C"
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-330. - Intent.",
+      "title_contains": "Sec. 48-330. - Intent. - R-TH, TOWNHOUSE RESIDENCE DISTRICT",
       "districts": [
         "residential-low-density",
         "R-TH"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-331. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-331. - Principal uses permitted by right. - R-TH, TOWNHOUSE RESIDENCE DISTRICT",
       "districts": [
         "residential-low-density",
         "R-TH"
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-332. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-332. - Conditional uses permitted by special use permit. - R-TH, TOWNHOUSE RESIDENCE DISTRICT",
       "districts": [
         "residential-low-density",
         "R-TH"
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-362. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-362. - Principal uses permitted by right. - R-M, MULTIFAMILY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-M"
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-363. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-363. - Conditional uses permitted by special use permit. - R-M, MULTIFAMILY RESIDENTIAL DISTRICT",
       "districts": [
         "residential-low-density",
         "R-M"
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-393. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-393. - Principal uses permitted by right. - T-1, TRANSITIONAL DISTRICT",
       "districts": [
         "mixed-use-core",
         "T-1"
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-394. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-394. - Conditional uses permitted by special use permit. - T-1, TRANSITIONAL DISTRICT",
       "districts": [
         "mixed-use-core",
         "T-1"
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-423. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-423. - Principal uses permitted by right. - T-2, TRANSITIONAL DISTRICT",
       "districts": [
         "commercial-employment",
         "T-2"
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-424. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-424. - Conditional uses permitted by special use permit. - T-2, TRANSITIONAL DISTRICT",
       "districts": [
         "commercial-employment",
         "T-2"
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-453. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-453. - Principal uses permitted by right. - B-1, LIMITED BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-1"
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-454. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-454. - Conditional uses permitted by special use permit. - B-1, LIMITED BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-1"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-455. - Special exceptions.",
+      "title_contains": "Sec. 48-455. - Special exceptions. - B-1, LIMITED BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-1"
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-486. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-486. - Principal uses permitted by right. - B-2, CENTRAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-2"
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-487. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-487. - Conditional uses permitted by special use permit. - B-2, CENTRAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-2"
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-488. - Special exceptions.",
+      "title_contains": "Sec. 48-488. - Special exceptions. - B-2, CENTRAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-2"
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-521. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-521. - Principal uses permitted by right. - B-3, GENERAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "industrial-zone",
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-522. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-522. - Conditional uses permitted by special use permit. - B-3, GENERAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-3"
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-523. - Special exceptions.",
+      "title_contains": "Sec. 48-523. - Special exceptions. - B-3, GENERAL BUSINESS DISTRICT",
       "districts": [
         "commercial-employment",
         "B-3"
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-546. - Principal uses permitted by right.",
+      "title_contains": "Sec. 48-546. - Principal uses permitted by right. - M-1, LIGHT INDUSTRY DISTRICT",
       "districts": [
         "industrial-zone",
         "M-1"
@@ -296,7 +296,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-547. - Conditional uses permitted by special use permit.",
+      "title_contains": "Sec. 48-547. - Conditional uses permitted by special use permit. - M-1, LIGHT INDUSTRY DISTRICT",
       "districts": [
         "industrial-zone",
         "M-1"
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "title_contains": "Sec. 48-553. - Prohibited uses.",
+      "title_contains": "Sec. 48-553. - Prohibited uses. - M-1, LIGHT INDUSTRY DISTRICT",
       "districts": [
         "industrial-zone",
         "M-1"
