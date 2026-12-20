@@ -333,13 +333,13 @@ def test_citation_tool_rejects_wrong_jurisdiction() -> None:
 def test_citation_tool_looks_up_only_the_cited_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def entry(source_id: str) -> SourceRegistryEntry:
         return SourceRegistryEntry(
-            source_id=source_id, title="Rule", excerpt="Text.", section_ref="Sec 1", jurisdiction_id="blacksburg-va",
+            source_id=source_id, title="Rule", excerpt="Offices are permitted.", section_ref="Sec 1", jurisdiction_id="blacksburg-va",
             districts=["mixed-use-core"], uses=["general"],
         )  # fmt: skip
 
     def cite(*source_ids: str):
         citations = [
-            services.SourceCitation(source_id=i, title="Rule", excerpt="Text.", section_ref="Sec 1", jurisdiction_id="blacksburg-va")
+            services.SourceCitation(source_id=i, title="Rule", excerpt="Offices are permitted.", section_ref="Sec 1", jurisdiction_id="blacksburg-va")
             for i in source_ids
         ]
         return CitationTool(source_store).validate(citations=citations, jurisdiction_id="blacksburg-va")
