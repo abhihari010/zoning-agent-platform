@@ -493,6 +493,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-17 (#316): york-county-va, 13 scenarios, every label read off its cell in
     # the Sec. 24.1-306 use table.
     "york-county-va": 0.85,
+    # 2026-12-20 (#355): harrisonburg-va, 13 scenarios, each citing the parcel district's own list
+    # (Title 10, Chapter 3).
+    "harrisonburg-va": 0.85,
     # 2026-12-19 (#346): falls-church-va, 13 scenarios, each citing the parcel district's own list
     # (Chapter 48, Article IV).
     "falls-church-va": 0.85,

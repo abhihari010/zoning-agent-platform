@@ -1,0 +1,566 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-20 (#355). Title 10, Chapter 3 gives each district an article with a by-right list and a special use permit list; those are principal_uses. Where a district takes in another's by-right list (R-2, R-4 and U-R take in R-1; R-4 takes in R-2) that list also carries its code. Unmapped in parcel_gis_sources.json: R-3, because the ordinance has two R-3 districts with different uses (apartments by right in one, by special use permit in the other) and the map gives both one code; R-7, whose uses follow an adopted plan and whose section titles do not name it; codes ending in C, whose proffers can narrow the uses; and codes with an overlay (institutional, R-P, technology). The R-P and I-1 overlay lists are left untagged so they are not read as a base district's. MX-U, MH-1, MH-2 and B-1A are in the ordinance but not on the map.",
+  "rules": [
+    {
+      "title_contains": "Sec. 10-3-24. - Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-33. - Uses permitted by right. - R-1 SINGLE-FAMILY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-1",
+        "R-2",
+        "R-3",
+        "R-4",
+        "UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-34. - Uses permitted only by special use permit. - R-1 SINGLE-FAMILY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-39. - Uses permitted by right. - R-2 RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-3",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-40. - Uses permitted only by special use permit. - R-2 RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-45. - Uses permitted by right. - R-3 MULTIPLE DWELLING RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-46. - Uses permitted only by special use permit. - R-3 MULTIPLE DWELLING RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-48.3. - Uses permitted by right. - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-48.4. - Uses permitted only by special use permit. - R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-51. - Uses permitted by right. - R-4 PLANNED UNIT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-52. - Uses permitted only by special use permit. - R-4 PLANNED UNIT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-55.3. - Uses permitted by right. - R-5 HIGH DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-55.4. - Uses permitted by special use permit. - R-5 HIGH DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-56.3. - Uses permitted by right. - R-6 LOW DENSITY MIXED RESIDENTIAL PLANNED COMMUNITY DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-56.4. - Uses permitted only by special use permit. - R-6 LOW DENSITY MIXED RESIDENTIAL PLANNED COMMUNITY DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-57.3. - Uses permitted by right.",
+      "districts": [
+        "residential-low-density",
+        "R-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-57.4. - Uses permitted only by special use permit.",
+      "districts": [
+        "residential-low-density",
+        "R-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-58.3. - Uses permitted by right. - MX-U MIXED USE PLANNED COMMUNITY DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MX-U"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-58.4. - Uses permitted only by special use permit. - MX-U MIXED USE PLANNED COMMUNITY DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MX-U"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-59.3. - Uses permitted by right. - R-8 SMALL LOT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-59.4. - Uses permitted only by special use permit. - R-8 SMALL LOT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-62. - Uses permitted by right. - MH-1 MANUFACTURED HOME PARK DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-63. - Uses permitted only by special use permit. - MH-1 MANUFACTURED HOME PARK DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-70. - Uses permitted by right. - MH-2 MANUFACTURED HOME SUBDIVISION DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-71. - Uses permitted only by special use permit. - MH-2 MANUFACTURED HOME SUBDIVISION DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-78. - Uses permitted by right. - B-1A LOCAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-79. - Uses permitted only by special use permit. - B-1A LOCAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-84. - Uses permitted by right. - B-1 CENTRAL BUSINESS DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-85. - Uses permitted only by special use permit. - B-1 CENTRAL BUSINESS DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-90. - Uses permitted by right. - B-2 GENERAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-91. - Uses permitted only by special use permit. - B-2 GENERAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-96. - Uses permitted by right. - M-1 GENERAL INDUSTRIAL DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-97. - Uses permitted by special use permit. - M-1 GENERAL INDUSTRIAL DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-179. - Uses permitted by right. - UR-URBAN RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 10-3-180. - Uses permitted only by special use permit. - UR-URBAN RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "article_contains": "R-1 SINGLE-FAMILY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-2 RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-3 MULTIPLE DWELLING RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-3 MEDIUM DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-4 PLANNED UNIT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-5 HIGH DENSITY RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-6 LOW DENSITY MIXED RESIDENTIAL PLANNED COMMUNITY DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-7 MEDIUM DENSITY MIXED RESIDENTIAL PLANNED COMMUNITY",
+      "districts": [
+        "residential-low-density",
+        "R-7"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "MX-U MIXED USE PLANNED COMMUNITY DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MX-U"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "R-8 SMALL LOT RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "MH-1 MANUFACTURED HOME PARK DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "MH-2 MANUFACTURED HOME SUBDIVISION DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "MH-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "B-1A LOCAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-1A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "B-1 CENTRAL BUSINESS DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "B-2 GENERAL BUSINESS DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "M-1 GENERAL INDUSTRIAL DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "UR-URBAN RESIDENTIAL DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

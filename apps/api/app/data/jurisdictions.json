@@ -1621,5 +1621,37 @@
     },
     "last_verified_at": "2026-12-19",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "harrisonburg-va",
+    "name": "Harrisonburg, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "660",
+    "place_fips": "35624",
+    "jurisdiction_type": "independent_city",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality_and_county",
+    "locality_names": [
+      "Harrisonburg"
+    ],
+    "county_names": [
+      "Harrisonburg City",
+      "City of Harrisonburg"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/harrisonburg/codes/code_of_ordinances?nodeId=PTIITHCOGEOR_TIT10PLDE_CH3ZO"
+    ],
+    "zoning_map_url": "https://gis.harrisonburgva.gov/arcgis/rest/services/CommunityDevelopment/ZoningDesignations/FeatureServer/9",
+    "planning_contact": {
+      "url": "https://www.harrisonburgva.gov/zoning"
+    },
+    "last_verified_at": "2026-12-20",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

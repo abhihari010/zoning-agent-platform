@@ -1,0 +1,223 @@
+[
+  {
+    "id": "harrisonburg-va-r1-single-family",
+    "address": "909 Circle Dr, Harrisonburg, VA 22801",
+    "project_description": "Build a new single-family detached house for the owner to live in on a vacant one-acre lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-33"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-r1-child-day-care",
+    "address": "1801 Manor Dr, Harrisonburg, VA 22801",
+    "project_description": "Open a child day care center for 40 children in an existing house; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-34"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-r1-restaurant",
+    "address": "711 Circle Dr, Harrisonburg, VA 22801",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-33"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-r2-duplex",
+    "address": "1926 Lynne Pl, Harrisonburg, VA 22801",
+    "project_description": "Build a new duplex with two dwelling units on a 19,000 square foot lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-39"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-r2-dental-office",
+    "address": "1957 Willow Hill Dr, Harrisonburg, VA 22801",
+    "project_description": "Convert a house into a dental office with 4 exam rooms, with nobody living there; 6 employees, open 8am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-39"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-ur-adult-day-care",
+    "address": "450 S Mason St, Harrisonburg, VA 22801",
+    "project_description": "Open an adult day care center for 20 older adults in an existing house; 6 employees, open 8am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-180"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-b1-restaurant",
+    "address": "268 N Main St, Harrisonburg, VA 22802",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing storefront; 15 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-84"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-b1-auto-repair",
+    "address": "380 N Mason St, Harrisonburg, VA 22802",
+    "project_description": "Open a car repair shop with 4 service bays, with all work and vehicle storage inside an existing building; 5 employees, open 8am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-85"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-b2-insurance-office",
+    "address": "1241 N Main St, Harrisonburg, VA 22802",
+    "project_description": "Open an insurance agency office in an existing building; 8 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-90"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-b2-apartments",
+    "address": "3335 S Main St, Harrisonburg, VA 22801",
+    "project_description": "Build a new three-story apartment building with 36 rental units; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-91"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-m1-warehouse",
+    "address": "1560 Red Oak St, Harrisonburg, VA 22802",
+    "project_description": "Build a new 40,000 square foot warehouse for storing packaged household goods; 15 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-96"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-m1-restaurant",
+    "address": "1620 S Main St, Harrisonburg, VA 22801",
+    "project_description": "Open a sit-down restaurant with 50 seats in an existing building; 12 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-97"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "harrisonburg-va-m1-apartments",
+    "address": "3900 Early Rd, Harrisonburg, VA 22801",
+    "project_description": "Build a new four-story apartment building with 40 rental units and no commercial or recreational space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "harrisonburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 10-3-96"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
