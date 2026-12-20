@@ -1,5 +1,6 @@
 import {
   Fragment,
+  useEffect,
   useRef,
   useState,
   type FormEvent,
@@ -49,13 +50,16 @@ export function Home() {
   const [heroAddress, setHeroAddress] = useState("");
   const pageRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const { publicSupportedCoverage } = useCoverage();
+  const { publicSupportedCoverage, supportedStates } = useCoverage();
   const liveCount = publicSupportedCoverage.length;
-  // ponytail: derive the states from coverage -- this badge said "Virginia"
-  // while three TN jurisdictions were already live.
-  const liveStates = [
-    ...new Set(publicSupportedCoverage.map((item) => item.state).filter(Boolean)),
-  ].sort();
+
+  // Opened at /#coverage (the review form links there), the browser looks for the
+  // section before React has rendered it.
+  useEffect(() => {
+    if (window.location.hash === "#coverage") {
+      document.getElementById("coverage")?.scrollIntoView();
+    }
+  }, []);
 
   // GSAP scroll-scrub layer — reserved for effects Framer can't cleanly do:
   // hero parallax, staggered feature slide-in, and the scale-up preview. All
@@ -147,7 +151,7 @@ export function Home() {
                     Live
                   </span>
                   {liveCount > 0
-                    ? `${liveCount} jurisdictions · ${liveStates.join(", ")}`
+                    ? `${liveCount} jurisdictions · ${supportedStates.join(", ")}`
                     : "Jurisdictions"}
                   <span className="text-dusk-faint transition-transform duration-fast ease-out group-hover:translate-x-0.5">
                     →

@@ -32,6 +32,11 @@ export function useCoverage() {
     () => coverage.filter((item) => item.coverageStatus === "public_supported"),
     [coverage],
   );
+  // Derived from coverage: a hardcoded "Virginia" was wrong once TN went live.
+  const supportedStates = useMemo(
+    () => [...new Set(publicSupportedCoverage.flatMap((item) => item.state || []))].sort(),
+    [publicSupportedCoverage],
+  );
   const indexedCoverage = useMemo(
     () => coverage.filter((item) => item.coverageStatus === "source_indexed"),
     [coverage],
@@ -49,6 +54,7 @@ export function useCoverage() {
     coverage,
     coverageMessage,
     publicSupportedCoverage,
+    supportedStates,
     indexedCoverage,
     coverageByJurisdictionId,
     coverageByJurisdictionName,

@@ -83,7 +83,7 @@ export function App() {
     coverage,
     coverageMessage,
     publicSupportedCoverage,
-    indexedCoverage,
+    supportedStates,
     coverageByJurisdictionId,
     coverageByJurisdictionName,
   } = useCoverage();
@@ -635,8 +635,8 @@ export function App() {
                 activeSuggestionIndex={activeSuggestionIndex}
                 suggestionLoading={suggestionLoading}
                 addressSectionRef={addressSectionRef}
-                publicSupportedCoverage={publicSupportedCoverage}
-                indexedCoverage={indexedCoverage}
+                supportedCount={publicSupportedCoverage.length}
+                supportedStates={supportedStates}
                 canSubmit={canSubmit}
                 error={error}
                 dailyLimitReached={dailyLimitReached}

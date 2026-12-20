@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Dispatch, ReactNode, RefObject, SetStateAction, KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { authMode, type IntakeResponse, type JurisdictionCoverage } from "../../api";
+import { authMode, type IntakeResponse } from "../../api";
 import type { IntakeFacts, Phase } from "../../types/app";
 import { coverageLabel } from "../../utils/resultLabels";
 
@@ -26,8 +26,8 @@ export function ProjectIntakePanel({
   activeSuggestionIndex,
   suggestionLoading,
   addressSectionRef,
-  publicSupportedCoverage,
-  indexedCoverage,
+  supportedCount,
+  supportedStates,
   canSubmit,
   error,
   dailyLimitReached,
@@ -56,8 +56,8 @@ export function ProjectIntakePanel({
   activeSuggestionIndex: number;
   suggestionLoading: boolean;
   addressSectionRef: RefObject<HTMLDivElement>;
-  publicSupportedCoverage: JurisdictionCoverage[];
-  indexedCoverage: JurisdictionCoverage[];
+  supportedCount: number;
+  supportedStates: string[];
   canSubmit: boolean;
   error: string | null;
   /** True when the error above is the daily-limit 429 — shows the upgrade CTA. */
@@ -170,18 +170,18 @@ export function ProjectIntakePanel({
               ? "Looking up addresses…"
               : "US addresses only. Determinations require public ordinance coverage."}
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {publicSupportedCoverage.slice(0, 4).map((item) => (
-              <span key={item.jurisdictionId} className="tag tag-ok">
-                {item.name}
-              </span>
-            ))}
-            {indexedCoverage.slice(0, 3).map((item) => (
-              <span key={item.jurisdictionId} className="tag tag-neutral">
-                {item.name} · indexing
-              </span>
-            ))}
-          </div>
+          {supportedCount > 0 && (
+            // New tab, so a half-filled form survives.
+            <a
+              href="/#coverage"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-block text-xs font-medium leading-5 text-spruce underline-offset-2 hover:underline"
+            >
+              {supportedCount} {supportedCount === 1 ? "jurisdiction" : "jurisdictions"} supported in{" "}
+              {new Intl.ListFormat("en").format(supportedStates)}. See the full list
+            </a>
+          )}
         </div>
 
         <div>
