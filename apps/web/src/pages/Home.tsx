@@ -54,10 +54,11 @@ export function Home() {
   const liveCount = publicSupportedCoverage.length;
 
   // Opened at /#coverage (the review form links there), the browser looks for the
-  // section before React has rendered it.
+  // section before React has rendered it. Instant, because Chrome can cut
+  // a smooth scroll short while the page is still loading.
   useEffect(() => {
     if (window.location.hash === "#coverage") {
-      document.getElementById("coverage")?.scrollIntoView();
+      document.getElementById("coverage")?.scrollIntoView({ behavior: "instant" });
     }
   }, []);
 
