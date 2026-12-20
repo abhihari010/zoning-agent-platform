@@ -330,6 +330,30 @@ def test_citation_tool_rejects_wrong_jurisdiction() -> None:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 
+def test_citation_tool_looks_up_only_the_cited_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def entry(source_id: str) -> SourceRegistryEntry:
+        return SourceRegistryEntry(
+            source_id=source_id, title="Rule", excerpt="Text.", section_ref="Sec 1", jurisdiction_id="blacksburg-va",
+            districts=["mixed-use-core"], uses=["general"],
+        )  # fmt: skip
+
+    def cite(*source_ids: str):
+        citations = [
+            services.SourceCitation(source_id=i, title="Rule", excerpt="Text.", section_ref="Sec 1", jurisdiction_id="blacksburg-va")
+            for i in source_ids
+        ]
+        return CitationTool(source_store).validate(citations=citations, jurisdiction_id="blacksburg-va")
+
+    source_store = SQLiteStore(tmp_path / "sources.sqlite3")
+    monkeypatch.setattr(source_store, "list_sources", lambda **_: pytest.fail("loaded every source"))
+    assert cite("made-up").valid is True  # an empty registry has nothing to check against
+
+    source_store.upsert_source(entry("real"))
+    assert cite("real").valid is True
+    assert cite("real", "made-up").invalid_citation_ids == ["made-up"]
+    assert cite("made-up").invalid_citation_ids == ["made-up"]
+
+
 def test_analyze_project_runs_with_offline_default_providers(monkeypatch: pytest.MonkeyPatch) -> None:
     _clear_external_provider_env(monkeypatch)
     store.reset()

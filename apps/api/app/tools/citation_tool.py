@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.models import CitationValidationResult, SourceCitation
+from app.models import CitationValidationResult, SourceCitation, SourceRegistryEntry
 from app.jurisdictions import source_applies_to_jurisdiction
 from app.repositories import StoreRepository
 
@@ -22,12 +22,14 @@ class CitationTool:
         if not citations:
             unsupported_claims.append("No retrieved source chunks are available for this analysis.")
 
-        known_sources = self._known_sources()
+        known_sources = self._known_sources(citations)
+        # An empty registry has nothing to check against, so it flags nothing.
+        has_registry = bool(known_sources) or bool(self.source_store and self.source_store.get_source_count())
         for citation in citations:
             if not citation.source_id:
                 invalid_ids.append("<missing>")
                 continue
-            if known_sources and citation.source_id not in known_sources:
+            if has_registry and citation.source_id not in known_sources:
                 invalid_ids.append(citation.source_id)
                 unsupported_claims.append(f"{citation.source_id} was not found in the local source registry.")
             source = known_sources.get(citation.source_id)
@@ -62,10 +64,10 @@ class CitationTool:
             jurisdiction_id=jurisdiction_id,
         )
 
-    def _known_sources(self):
+    def _known_sources(self, citations: list[SourceCitation]) -> dict[str, SourceRegistryEntry]:
+        """The cited sources only: loading all of them read every ordinance's full text per question."""
         if not self.source_store:
             return {}
-        return {
-            source.source_id: source
-            for source in self.source_store.list_sources()
-        }
+        cited = dict.fromkeys(citation.source_id for citation in citations if citation.source_id)
+        found = (self.source_store.get_source(source_id) for source_id in cited)
+        return {source.source_id: source for source in found if source}
