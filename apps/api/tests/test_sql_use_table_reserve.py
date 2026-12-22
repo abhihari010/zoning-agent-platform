@@ -603,3 +603,40 @@ def test_another_districts_list_is_labelled_for_the_model() -> None:
     assert _excerpts_for_analysis(citations, None) == plain
     assert _excerpts_for_analysis(citations[:1], "C-3") == plain[:1]  # no other district's list: no note
     assert not other.metadata.get("other_district_list")  # the stored chunk is untouched
+
+
+def test_unknown_with_another_districts_list_is_restricted() -> None:
+    """Danville S-R auto repair (#324): about 1 live run in 4 the model still answered
+    'unknown' though TW-C's list named the use. Retrieval adds such a list only when the
+    parcel's own lists leave the use out, so that answer is 'restricted'."""
+    from app.ai.interfaces import AnalysisProviderResult
+    from app.models import SourceCitation
+    from app.orchestrator.pipeline_context import PipelineContext
+    from app.tools.compliance_tool import ComplianceTool
+
+    class Model:
+        name = "groq"
+
+        def __init__(self, decision: str) -> None:
+            self.decision = decision
+
+        def generate_analysis(self, request):  # noqa: ANN001
+            return AnalysisProviderResult(decision=self.decision, summary="No excerpt names the use.")
+
+    own = SourceCitation(chunk_id="sr", jurisdiction_id="danville-va", url="https://x.test", source_id="danville", title="S-R uses", excerpt="B. - Permitted Uses. Dwellings.", section_ref="3.C.B")
+    other = SourceCitation(
+        chunk_id="twc", jurisdiction_id="danville-va", url="https://x.test", source_id="danville", title="TW-C uses", excerpt="Automobile and light vehicle repair establishments.",
+        section_ref="3.L.B", metadata={"other_district_list": True},
+    )  # fmt: skip
+    context = PipelineContext(
+        project_description="Auto repair shop", combined_description="Auto repair shop", district="residential",
+        zoning_code="S-R",
+    )  # fmt: skip
+
+    result = ComplianceTool().analyze(context, Model("unknown"), [own, other])
+    assert result.decision == "restricted" and result.compliance.feasibility != "unknown"
+    assert "3.L.B" in result.summary
+    # Left alone: an answer that isn't unknown, no other district's list, or no trusted district code.
+    assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
+    assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"
+    assert ComplianceTool().analyze(context, Model("unknown"), [own, other], district_override="unknown").decision == "unknown"

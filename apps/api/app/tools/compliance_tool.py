@@ -117,8 +117,27 @@ class ComplianceTool:
             citations=citations,
         )
         compliance = _validate_compliance_citations(compliance, citations)
+        decision = provider_output.decision
+        others = [c for c in citations if c.metadata.get("other_district_list")]
+        if decision == "unknown" and district_code and others:
+            # Retrieval adds another district's list only when the parcel's own lists don't
+            # name the use and that list does, so the ordinance covers the use but not here.
+            # The model still answered "unknown" for Danville S-R auto repair about 1 run in 4
+            # after the closing note (#324), so the rule is applied here, not only asked for.
+            decision = "restricted"
+            refs = ", ".join(dict.fromkeys(c.section_ref or c.title for c in others))
+            compliance = _legacy_compliance_result(
+                decision=decision,
+                summary=(
+                    f"{district_code}'s use lists do not include this use, but another district's list does "
+                    f"({refs}), so the ordinance does not permit it in {district_code}."
+                ),
+                required_permits=[],
+                warnings=[*compliance.warnings, "Decided from the use lists: the model's answer was unknown."],
+                citations=citations,
+            )
         return ComplianceToolResult(
-            decision=provider_output.decision,
+            decision=decision,
             summary=compliance.summary or provider_output.summary,
             permits_override=compliance.required_permits,
             follow_up_questions=list(provider_output.follow_up_questions),
