@@ -17,6 +17,12 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     S-R's site plan rule for non-residential uses as a path to approval.
     """
     excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
+    if code:
+        excerpts = [
+            f"{text}\n[This list applies to {code} too: {code}'s uses take it in by the ordinance's own words, \"{quote}\"]"
+            if (quote := citation.metadata.get("taken_in_by")) else text
+            for text, citation in zip(excerpts, citations)
+        ]
     others = {i for i, citation in enumerate(citations) if citation.metadata.get("other_district_list")}
     if not code or not others:
         return excerpts
