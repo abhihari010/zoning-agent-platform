@@ -99,6 +99,12 @@ def _lookup_cached(
     try:
         if provider == "arcgis_layer_per_district":
             return _lookup_layer_per_district(config, lat, lng, timeout_seconds)
+        # Hanover County's layer also draws the Town of Ashland, which has its own ordinance,
+        # so ask the town boundary first. If that fails, no answer beats the county's.
+        if (config.get("outside_boundary") or {}).get("check_first"):
+            town = _town_at(config, lat, lng, timeout_seconds)
+            if town:
+                return town
         attributes = _query_arcgis(config, lat, lng, timeout_seconds)
     except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
         logger.warning("Parcel GIS lookup failed for %s", jurisdiction_id, exc_info=True)
@@ -165,15 +171,19 @@ def _lookup_outside_boundary(
     answer for a parcel the town zones.
     """
 
+    try:
+        return _town_at(config, lat, lng, timeout_seconds)
+    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
+        logger.warning("Town boundary lookup failed", exc_info=True)
+        return None
+
+
+def _town_at(config: dict[str, Any], lat: float, lng: float, timeout_seconds: float) -> ParcelGisResult | None:
     boundary = config.get("outside_boundary")
     if not isinstance(boundary, dict):
         return None
     name_field = str(boundary.get("name_field", "")).strip()
-    try:
-        attributes = _query_arcgis({"url": boundary.get("url"), "zoning_field": name_field}, lat, lng, timeout_seconds)
-    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
-        logger.warning("Town boundary lookup failed", exc_info=True)
-        return None
+    attributes = _query_arcgis({"url": boundary.get("url"), "zoning_field": name_field}, lat, lng, timeout_seconds)
     name = str((attributes or {}).get(name_field) or "").strip()
     # A road or other unzoned gap inside the jurisdiction itself is not "outside" it.
     if not name or name == boundary.get("own_name"):

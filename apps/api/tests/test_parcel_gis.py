@@ -385,6 +385,30 @@ def test_a_boundary_layer_without_a_name_column_uses_the_configured_name(monkeyp
     assert town.outside_jurisdiction and town.zoning_code == "Town of Culpeper"
 
 
+def test_a_town_the_county_layer_also_draws_is_checked_first(monkeypatch):
+    # Hanover County's zoning layer covers the Town of Ashland, which has its own ordinance.
+    town = {"rows": [{"attributes": {"GlobalID": "x"}}]}
+
+    def fake_get(url, **kwargs):
+        if "Ashland_Boundary" in url and town["rows"] is None:
+            raise httpx.ConnectTimeout("down")
+        rows = town["rows"] if "Ashland_Boundary" in url else [{"attributes": {"CLASS": "B-1"}}]
+        return httpx.Response(200, json={"features": rows}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    found = parcel_gis.lookup("hanover-county-va", 37.7590, -77.4797)
+    assert found.outside_jurisdiction and found.zoning_code == "Town of Ashland"
+
+    parcel_gis.clear_cache()
+    town["rows"] = []
+    assert parcel_gis.lookup("hanover-county-va", 37.7590, -77.4797).zoning_code == "B-1"
+
+    # Can't tell whether it is in the town: no answer beats the county's.
+    parcel_gis.clear_cache()
+    town["rows"] = None
+    assert parcel_gis.lookup("hanover-county-va", 37.7590, -77.4797) is None
+
+
 def test_a_blank_spot_inside_the_city_itself_is_not_outside_it(monkeypatch):
     # "Johnson City, TN" is also the postal name for land the city does not zone.
     name = {}

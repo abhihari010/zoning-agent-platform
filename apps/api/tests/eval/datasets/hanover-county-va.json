@@ -1,0 +1,325 @@
+[
+  {
+    "id": "hanover-county-va-a1-livestock-auction",
+    "address": "20230 Pony Farm Rd, Maidens, VA 23102",
+    "project_description": "Open a livestock auction market with a sale barn and pens; 10 employees, open 8am to 6pm on sale days, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-20"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-ar6-restaurant",
+    "address": "11465 Pinhook Rd, Rockville, VA 23146",
+    "project_description": "Open a sit-down restaurant with 60 seats in a new building; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-33"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-rs-attached-homes",
+    "address": "11282 Rocky Ridge Rd, Glen Allen, VA 23059",
+    "project_description": "Build two attached single-family homes that share one wall, each with its own front door; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-57"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-rm-apartments",
+    "address": "8061 Ellendale Dr, Mechanicsville, VA 23116",
+    "project_description": "Build a new apartment building with 24 rental units on public water and sewer; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-70"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-bo-medical-office",
+    "address": "9376 Atlee Station Rd, Mechanicsville, VA 23116",
+    "project_description": "Open a medical office for two doctors in an existing office building; 8 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-98"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-bo-hotel",
+    "address": "9316 Chamberlayne Rd, Mechanicsville, VA 23116",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-100"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-b1-craft-brewery",
+    "address": "9001 Dickey Dr, Mechanicsville, VA 23116",
+    "project_description": "Open a craft brewery that makes beer on site and has a small tasting room, with no restaurant; 8 employees, open noon to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-110"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-b2-retail-bakery",
+    "address": "9137 Chamberlayne Rd, Mechanicsville, VA 23116",
+    "project_description": "Open a retail bakery that sells bread and cakes to walk-in customers, with no drive-through; 6 employees, open 7am to 6pm daily, interior renovation only.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-107"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-b3-used-car-dealer",
+    "address": "15422 Pouncey Tract Rd, Rockville, VA 23146",
+    "project_description": "Open a used car dealership with 40 vehicles on display; 6 employees, open 9am to 7pm Monday to Saturday, renovation of an existing building.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-130"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-os-bowling-alley",
+    "address": "7240 Bell Creek Rd, Mechanicsville, VA 23111",
+    "project_description": "Open a 16-lane bowling alley entirely inside an existing building; 12 employees, open noon to 11pm daily, interior renovation only.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-140"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-m1-apartments",
+    "address": "9120 Lockwood Blvd, Mechanicsville, VA 23116",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-163"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-m2-auto-repair",
+    "address": "11086 Cobbs Rd, Glen Allen, VA 23059",
+    "project_description": "Open a general car and truck repair garage in an existing building; 6 employees, open 8am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-172"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-m3-junkyard",
+    "address": "16401 International St, Doswell, VA 23047",
+    "project_description": "Open a junkyard for scrap metal and old machinery with open storage; 10 employees, open 8am to 5pm weekdays, new construction of a small office.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 26-183"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-ar1-dog-kennel",
+    "address": "9334 Greywood Dr, Mechanicsville, VA 23116",
+    "project_description": "Open a commercial dog kennel that boards 30 dogs; 3 employees, open 7am to 7pm daily, new construction of a kennel building.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 1.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r1-restaurant",
+    "address": "10169 Ambys Ln, Ashland, VA 23005",
+    "project_description": "Open a sit-down restaurant with 60 seats in a new building; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 3.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r2-medical-office",
+    "address": "10930 Emerald Rock Ln, Mechanicsville, VA 23116",
+    "project_description": "Open a medical office for two doctors in a new building; 8 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 4.5"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r3-golf-course",
+    "address": "8414 Sherrington Dr, Mechanicsville, VA 23111",
+    "project_description": "Build an 18-hole golf course on 150 acres, not lighted for night play, with a golf shop and locker room 300 feet from any property line; 15 employees, open 7am to sunset daily, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 5.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r4-attached-homes",
+    "address": "9459 Dogwood Garth Ln, Mechanicsville, VA 23116",
+    "project_description": "Build two attached single-family homes that share one wall, each with its own front door; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 6.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r5-apartments",
+    "address": "9281 Hanover Crossings Dr, Mechanicsville, VA 23116",
+    "project_description": "Build a new apartment building with 24 rental units on public water and sewer; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 7.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
