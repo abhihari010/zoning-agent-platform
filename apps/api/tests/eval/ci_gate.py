@@ -496,6 +496,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-24 (#365): prince-george-county-va, 13 scenarios, each citing the parcel district's own list
     # (Chapter 90).
     "prince-george-county-va": 0.85,
+    # 2026-12-24 (#362): culpeper-county-va, 13 scenarios, each citing the parcel district's own list
+    # (Appendix A).
+    "culpeper-county-va": 0.85,
     # 2026-12-20 (#355): harrisonburg-va, 13 scenarios, each citing the parcel district's own list
     # (Title 10, Chapter 3).
     "harrisonburg-va": 0.85,

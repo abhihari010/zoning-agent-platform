@@ -1020,5 +1020,19 @@
     "R-A": "curated: Sec. 90-101: \"devoted predominantly to various open uses, such as farms and forests\"",
     "R-E": "curated: Sec. 90-151: \"single-family detached dwellings at a density not to exceed one dwelling unit per one acre\"",
     "R-TH": "curated: Sec. 90-591: \"composed of primarily townhouses uses\""
+  },
+  "culpeper-county-va": {
+    "A1": "curated: 3-1: \"conserving, protecting and encouraging (i) the commercial production of food and other agricultural and forestal products\"",
+    "CC": "curated: 6.1A-1: \"limited convenience commercial uses\"",
+    "CS": "curated: 6.1C-1: \"These are intense commercial uses\"",
+    "HI": "curated: 7.1B-1: \"the principal use of land is for heavy commercial and industrial operations\"",
+    "LI": "curated: 7.1A-1: \"light industry, research and development and related uses\"",
+    "R1": "curated: 5-1: \"quiet, low-density residential areas\"",
+    "R2": "curated: 5A-1: \"Single-family detached dwellings are the principal permitted structures\"",
+    "R3": "curated: 5B-1: \"single-family and low-density multifamily dwelling units\"",
+    "R4": "curated: 5C-1: \"high-density, multifamily uses\"",
+    "RA": "curated: 4-1: \"a transition between prime commercial agriculture, forestal production, open space and conservation uses\"",
+    "RR": "curated: 4A-1: \"rural low-density residential areas\"",
+    "VC": "curated: 6.1B-1: \"neighborhood commercial areas\""
   }
 }

@@ -3287,5 +3287,148 @@
     "method": "gis_verified",
     "zoning_code": "M-2",
     "source": "Prince George County PGGISImport/Mapviewer/MapServer/77 intersect at lat:37.164785 lon:-77.289551 (OpenStreetMap address point) returning MAP_ZONING='M-2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9597 blackbird loop",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.429043 lon:-78.07295 (county address point) returning ZONING='R1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "7264 oak dr",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.456495 lon:-78.108433 (county address point) returning ZONING='R1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "12315 waverly pl",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R2",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.443304 lon:-78.019585 (county address point) returning ZONING='R2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "12332 osprey ln",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.44958 lon:-78.02781 (county address point) returning ZONING='R3'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "16373 glen ella rd",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "A1",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.481902 lon:-77.921112 (county address point) returning ZONING='A1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "10238 thomasson ln",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RA",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.587691 lon:-78.055997 (county address point) returning ZONING='RA'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "10096 james monroe hwy",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CS",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.455143 lon:-78.061534 (county address point) returning ZONING='CS'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "19417 brandy rd",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CS",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.502002 lon:-77.893831 (county address point) returning ZONING='CS'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "7418 james monroe hwy",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CS",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.452306 lon:-78.103965 (county address point) returning ZONING='CS'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "21060 germanna hwy",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LI",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.437461 lon:-77.872438 (county address point) returning ZONING='LI'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "13242 willow run dr",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LI",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.517972 lon:-77.853725 (county address point) returning ZONING='LI'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "15400 normans ln",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LI",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.486302 lon:-77.944922 (county address point) returning ZONING='LI'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "16142 brandy rd",
+    "jurisdiction_id": "culpeper-county-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "HI",
+    "source": "Culpeper County CulpeperCo_GIS_View/FeatureServer/57 intersect at lat:38.486257 lon:-77.955022 (county address point) returning ZONING='HI'; address matched by the US Census geocoder"
   }
 ]

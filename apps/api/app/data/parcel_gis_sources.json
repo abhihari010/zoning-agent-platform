@@ -1446,6 +1446,40 @@
         "R-TH": "residential-low-density"
       },
       "curated": true
+    },
+    "culpeper-county-va": {
+      "provider": "arcgis",
+      "url": "https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/CulpeperCo_GIS_View/FeatureServer/57",
+      "attribution": "Culpeper County, VA GIS zoning layer",
+      "zoning_field": "ZONING",
+      "outside_boundary": {
+        "url": "https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/TownofCulpeper/FeatureServer/0",
+        "name_field": "Title",
+        "name": "Town of Culpeper"
+      },
+      "ordinance_codes": {
+        "A1": "A-1",
+        "R1": "R-1",
+        "R2": "R-2",
+        "R3": "R-3",
+        "R4": "R-4",
+        "CC": "C-C"
+      },
+      "district_categories": {
+        "A1": "agricultural",
+        "CC": "commercial-employment",
+        "CS": "commercial-employment",
+        "HI": "industrial-zone",
+        "LI": "industrial-zone",
+        "R1": "residential-low-density",
+        "R2": "residential-low-density",
+        "R3": "residential-low-density",
+        "R4": "residential-low-density",
+        "RA": "agricultural",
+        "RR": "residential-low-density",
+        "VC": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }
