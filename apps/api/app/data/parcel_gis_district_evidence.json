@@ -1007,5 +1007,18 @@
     "R-6": "curated: Sec. 10-3-56.2: \"planned residential communities offering a mix of large and small-lot single-family detached dwellings\"",
     "R-8": "curated: Sec. 10-3-59.2: \"medium- to high-density residential\"",
     "U-R": "curated: Sec. 10-3-178: \"medium-density and single-family development that is of an historic nature\""
+  },
+  "prince-george-county-va": {
+    "A-1": "curated: Sec. 90-51: \"devoted predominantly to farms and forests\"",
+    "B-1": "curated: Sec. 90-391: \"intended for the conduct of general business\"",
+    "M-1": "curated: Sec. 90-441: \"to permit certain industries\"",
+    "M-2": "curated: Sec. 90-491: \"the principal use of land is for commercial and industrial operations\"",
+    "M-3": "curated: Sec. 90-541: \"the principal use of land is for heavy industrial operations\"",
+    "R-1": "curated: Sec. 90-201: \"quiet, low-density residential areas\"",
+    "R-2": "curated: Sec. 90-241: \"quiet, low-density and medium-density residential areas\"",
+    "R-3": "curated: Sec. 90-291: \"low-density, medium-density, and high density residential uses\"",
+    "R-A": "curated: Sec. 90-101: \"devoted predominantly to various open uses, such as farms and forests\"",
+    "R-E": "curated: Sec. 90-151: \"single-family detached dwellings at a density not to exceed one dwelling unit per one acre\"",
+    "R-TH": "curated: Sec. 90-591: \"composed of primarily townhouses uses\""
   }
 }
