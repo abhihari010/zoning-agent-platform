@@ -593,12 +593,16 @@ def _ensure_use_table_rows(
         )
         own = sorted(
             (item for item in ranked if marker in item[1].uses and _code_matches(request.district_code, item[1].districts)),
-            key=lambda item: item[0],
+            # The lists it takes in carry its code too, and Hanover's M-1 takes in enough of
+            # them to crowd out its own (#376): the list titled for the district comes first.
+            key=lambda item: (_fold(request.district_code or "") in _title_districts(item[1]), item[0]),
             reverse=True,
         )
         # York's use table has no column for Yorktown village (YVA), whose uses are a prose
-        # list of their own: a row there says nothing about the parcel (#327).
-        if own and not any(fit(chunk)[0] for _, chunk in rows) and not {c.chunk_id for _, c in own} & {c.chunk_id for _, c in rows}:
+        # list of their own: a row there says nothing about the parcel (#327). Nor does the
+        # buffer table in the B-1 list that Hanover's M-1 takes in (#376).
+        titled = [item for item in own if _fold(request.district_code or "") in _title_districts(item[1])] or own
+        if titled and not any(fit(chunk)[0] for _, chunk in rows) and not {c.chunk_id for _, c in titled} & {c.chunk_id for _, c in rows}:
             rows = []
         if rows:
             # The row's P/PC/SE mean nothing without the table's key ("P = permitted"),

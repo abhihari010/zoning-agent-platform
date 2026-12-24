@@ -219,5 +219,107 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "hanover-county-va-ar1-dog-kennel",
+    "address": "9334 Greywood Dr, Mechanicsville, VA 23116",
+    "project_description": "Open a commercial dog kennel that boards 30 dogs; 3 employees, open 7am to 7pm daily, new construction of a kennel building.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 1.4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r1-restaurant",
+    "address": "10169 Ambys Ln, Ashland, VA 23005",
+    "project_description": "Open a sit-down restaurant with 60 seats in a new building; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 3.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r2-medical-office",
+    "address": "10930 Emerald Rock Ln, Mechanicsville, VA 23116",
+    "project_description": "Open a medical office for two doctors in a new building; 8 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 4.5"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r3-golf-course",
+    "address": "8414 Sherrington Dr, Mechanicsville, VA 23111",
+    "project_description": "Build an 18-hole golf course on 150 acres, not lighted for night play, with a golf shop and locker room 300 feet from any property line; 15 employees, open 7am to sunset daily, new construction.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 5.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r4-attached-homes",
+    "address": "9459 Dogwood Garth Ln, Mechanicsville, VA 23116",
+    "project_description": "Build two attached single-family homes that share one wall, each with its own front door; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 6.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hanover-county-va-r5-apartments",
+    "address": "9281 Hanover Crossings Dr, Mechanicsville, VA 23116",
+    "project_description": "Build a new apartment building with 24 rental units on public water and sewer; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "hanover-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "RZD § 7.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

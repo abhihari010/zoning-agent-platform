@@ -1037,6 +1037,8 @@
   },
   "hanover-county-va": {
     "A-1": "curated: Sec. 26-17: \"provide for a full range of agricultural activities and to protect agricultural land\"",
+    "AR-1": "curated: RZD § 1.1: \"limited residential development in rural areas\"",
+    "AR-2": "curated: RZD § 2.1: \"limited residential development in rural areas\"",
     "AR-6": "curated: Sec. 26-32: \"to provide for spacious residential development\"",
     "B-1": "curated: Sec. 26-106: \"retail shopping and personal service uses\"",
     "B-2": "curated: Sec. 26-116: \"a variety of commercial and miscellaneous community service activities\"",
@@ -1047,6 +1049,12 @@
     "M-3": "curated: Sec. 26-180: \"a variety of industrial operations\"",
     "MX": "curated: Sec. 26-86: \"encourage large-scale developments as a means of creating a quality living environment\"",
     "O-S": "curated: Sec. 26-136: \"a variety of office, retail, service, and limited industrial uses\"",
+    "R-1": "curated: RZD § 3.1: \"low-density single-family residential development\"",
+    "R-2": "curated: RZD § 4.1: \"low-medium density single-family residential development\"",
+    "R-3": "curated: RZD § 5.1: \"low-medium density single-family residential development\"",
+    "R-4": "curated: RZD § 6.1: \"a variety of housing types and arrangements\"",
+    "R-5": "curated: RZD § 7.1: \"encourage variety in housing types\"",
+    "R-6": "curated: RZD § 8.1: \"well-designed mobile home parks\"",
     "RC": "curated: Sec. 26-42: \"low-density, single-family residential development within the rural areas\"",
     "RM": "curated: Sec. 26-69: \"higher density residential development\"",
     "RS": "curated: Sec. 26-55: \"high-quality residential development\""

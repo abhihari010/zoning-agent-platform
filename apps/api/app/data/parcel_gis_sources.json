@@ -1497,6 +1497,8 @@
       },
       "district_categories": {
         "A-1": "agricultural",
+        "AR-1": "residential-low-density",
+        "AR-2": "residential-low-density",
         "AR-6": "residential-low-density",
         "B-1": "commercial-employment",
         "B-2": "commercial-employment",
@@ -1507,6 +1509,12 @@
         "M-3": "industrial-zone",
         "MX": "mixed-use-core",
         "O-S": "commercial-employment",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-5": "residential-low-density",
+        "R-6": "residential-low-density",
         "RC": "residential-low-density",
         "RM": "residential-low-density",
         "RS": "residential-low-density"

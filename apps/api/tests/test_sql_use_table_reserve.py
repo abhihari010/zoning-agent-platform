@@ -328,7 +328,8 @@ def test_long_prose_lists_keep_the_line_naming_the_use_and_the_incorporating_sen
 
     ids = [c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)]
 
-    assert ids == [*(f"filler-{i}" for i in range(5)), "hotel-line", "own-link"]
+    # B-5's own list comes first (#376), then the best-ranked of the lists it takes in.
+    assert ids == ["own-link", *(f"filler-{i}" for i in range(4)), "hotel-line"]
 
 
 def test_definition_bridges_a_business_word_to_its_category_row() -> None:
@@ -573,6 +574,28 @@ def test_a_district_the_table_leaves_out_gets_its_own_prose_list() -> None:
     assert picked("YVA")[0] == "yva"
     assert picked("GB") == ["table"]
     assert picked("PD") == ["table"]  # no list of its own: the table is still the best there is
+
+
+def test_the_districts_own_list_is_not_crowded_out_by_the_lists_it_takes_in() -> None:
+    """Hanover's M-1 takes in every B-1 and A-1 list, all tagged M-1: they filled the reserve,
+    and a landscaping buffer table inside one passed for M-1's use table (#376)."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+
+    tagged = ["general", "principal_uses"]
+
+    def listed(name: str, text: str, title: str) -> SourceChunk:
+        return _chunk(name, text, title, tagged).model_copy(update={"districts": ["industrial-zone", "M-1", "B-1"]})
+
+    own = listed("m1", "Dwellings for resident watchmen.", "Permitted uses. - M-1, Limited Industrial District.")
+    taken_in = [listed(f"b1-{i}", "Bakery, retail.", "Permitted uses. - B-1 Neighborhood Business District.") for i in range(6)]
+    buffer = listed("buffer", "| Apartment building buffer | 40 feet |", "Permitted uses. - B-1 Neighborhood Business District.")
+    request = RetrievalProviderRequest(
+        district="industrial-zone", inferred_use="general", project_description="Build an apartment building.",
+        jurisdiction_id="testville", district_code="M-1",
+    )  # fmt: skip
+    for lists in (taken_in, [buffer, *taken_in]):
+        ranked = [*((2.0, chunk) for chunk in lists), (1.0, own)]
+        assert "m1" in [c.chunk_id for _, c in _ensure_use_table_rows([], ranked, request=request)]
 
 
 def test_another_districts_list_is_labelled_for_the_model() -> None:

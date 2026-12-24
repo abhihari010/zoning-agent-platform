@@ -1,6 +1,6 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-24 (#376). Article 3 gives each district a division with its own Permitted uses, Conditional uses and Special exceptions sections; those lists are principal_uses. Business and industrial districts take in each other's lists (B-2 takes in B-1, M-3 takes in M-2), so a list also carries the codes that take it in. OS and MX take in some by-right lists as conditional uses only. Unmapped in parcel_gis_sources.json: AR-1, AR-2 and R-1 to R-6, which the county repealed for new zoning but keeps in effect in a separate PDF not in this pack. The map's other codes are the Town of Ashland's.",
+  "_notes": "Human-authored 2026-12-24 (#376). Article 3 gives each district a division with its own Permitted uses, Conditional uses and Special exceptions sections; those lists are principal_uses. Business and industrial districts take in each other's lists (B-2 takes in B-1, M-3 takes in M-2), so a list also carries the codes that take it in. OS and MX take in some by-right lists as conditional uses only. AR-1, AR-2 and R-1 to R-6 are repealed for new zoning, but the county's Ordinances page (hanovercounty.gov/357) says all their provisions are in effect. It publishes them only as a scanned PDF, read by OCR and checked against the page images; those are the 'RZD' sections, and a rescrape of Municode does not refresh them. Ordinance-history notes are left out, and the lot and yard tables were typed from the images (3.7 prints lot width and depth one column to the left). The map's other codes are the Town of Ashland's.",
   "rules": [
     {
       "title_contains": "Section 26-6. - Definitions.",
@@ -28,10 +28,12 @@
       "districts": [
         "agricultural",
         "industrial-zone",
+        "residential-low-density",
         "A-1",
         "M-1",
         "M-2",
-        "M-3"
+        "M-3",
+        "R-4"
       ],
       "uses": [
         "general",
@@ -157,7 +159,8 @@
         "residential-low-density",
         "mixed-use-core",
         "RS",
-        "MX"
+        "MX",
+        "R-4"
       ],
       "uses": [
         "general",
@@ -170,7 +173,8 @@
         "residential-low-density",
         "mixed-use-core",
         "RS",
-        "MX"
+        "MX",
+        "R-4"
       ],
       "uses": [
         "general",
@@ -181,7 +185,8 @@
       "title_contains": "Section 26-60. - Special exceptions. - RS, Single-Family Residential District.",
       "districts": [
         "residential-low-density",
-        "RS"
+        "RS",
+        "R-4"
       ],
       "uses": [
         "general",
@@ -644,6 +649,240 @@
       ]
     },
     {
+      "title_contains": "RZD § 1.2. Permitted uses. - AR-1 Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 1.4. Uses permitted as special exceptions. - AR-1 Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 2.2. Permitted uses. - AR-2 Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 2.4. Uses permitted as special exceptions. - AR-2 Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 3.2. Permitted uses. - R-1 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 3.5. Conditional uses. - R-1 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 3.6. Uses permitted as special exceptions. - R-1 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 4.2. Permitted uses. - R-2 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 4.5. Conditional uses. - R-2 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 4.6. Uses permitted as special exceptions. - R-2 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-2",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 5.2. Permitted uses. - R-3 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 5.5. Conditional uses. - R-3 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 5.6. Uses permitted as special exceptions. - R-3 Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 6.2. Permitted uses. - R-4 Residential Cluster Development District.",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 6.18. Conditional uses. - R-4 Residential Cluster Development District.",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 7.2. Permitted uses. - R-5 Multiple-Family Residential Districts.",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 7.5. Conditional uses. - R-5 Multiple-Family Residential Districts.",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 7.6. Uses permitted as special exceptions. - R-5 Multiple-Family Residential Districts.",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 8.2. Permitted uses. - R-6 Residential Mobile Homes District.",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 8.5. Conditional uses. - R-6 Residential Mobile Homes District.",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RZD § 8.6. Uses permitted as special exceptions. - R-6 Residential Mobile Homes District.",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
       "title_contains": "A-1 Agricultural District",
       "districts": [
         "agricultural",
@@ -798,6 +1037,86 @@
       "districts": [
         "industrial-zone",
         "M-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "AR-1 Agricultural Residential District",
+      "districts": [
+        "residential-low-density",
+        "AR-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "AR-2 Agricultural Residential District",
+      "districts": [
+        "residential-low-density",
+        "AR-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-1 Single-Family Residential District",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-2 Single-Family Residential District",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-3 Single-Family Residential District",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-4 Residential Cluster Development District",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-5 Multiple-Family Residential Districts",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "R-6 Residential Mobile Homes District",
+      "districts": [
+        "residential-low-density",
+        "R-6"
       ],
       "uses": [
         "general"

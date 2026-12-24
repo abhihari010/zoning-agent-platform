@@ -13,6 +13,7 @@
     "county_name": "Hanover",
     "official_source_urls": [
       "https://library.municode.com/va/hanover_county/codes/code_of_ordinances?nodeId=COCO_CH26ZOOR",
+      "https://www.hanovercounty.gov/357/Ordinances",
       "https://www.hanovercounty.gov/194/Planning"
     ],
     "zoning_map_url": "https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Zoning/FeatureServer/0",
@@ -11498,6 +11499,2301 @@
         "breadcrumb": [
           "Chapter 26 - ZONING ORDINANCE",
           "ARTICLE 2. - General District Provisions."
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-1",
+      "title": "RZD § 1.1. Purpose of the district. - AR-1 Agricultural Residential District.",
+      "excerpt": "The purpose of the district is to provide for limited residential development in rural areas where such development will be: 1. Ancillary to agriculturally zoned property and agricultural operations. 2. Where properties are not suitable for agricultural use because of soil conditions, topography, location or other natural features. 3. Where development will not be in conflict with adjacent agricultural uses.",
+      "full_text": "The purpose of the district is to provide for limited residential development in rural areas where such development will be:\n1. Ancillary to agriculturally zoned property and agricultural operations.\n2. Where properties are not suitable for agricultural use because of soil conditions, topography, location or other natural features.\n3. Where development will not be in conflict with adjacent agricultural uses.",
+      "section_ref": "RZD § 1.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=2",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-2",
+      "title": "RZD § 1.2. Permitted uses. - AR-1 Agricultural Residential District.",
+      "excerpt": "A building or land shall be used for the following purposes: 1. Detached single-family dwellings. 2. Reserved. 3. Golf courses, not lighted for night play and not including miniature golf courses, putting greens, driving ranges, and similar activities operated as a business, but including a building for a golf shop, locker room, and snack bar as an accessory use to a permitted golf course; providing no such building is located closer than one hundred (100) feet to adjoining property lines. Pract",
+      "full_text": "A building or land shall be used for the following purposes:\n1. Detached single-family dwellings.\n2. Reserved.\n3. Golf courses, not lighted for night play and not including miniature golf courses, putting greens, driving ranges, and similar activities operated as a business, but including a building for a golf shop, locker room, and snack bar as an accessory use to a permitted golf course; providing no such building is located closer than one hundred (100) feet to adjoining property lines. Practice greens and tees may accompany a standard nine (9) hole or eighteen (18) hole golf course occupying at least seventy-five (75) acres.\n4. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, telephone booths, and the like for normal electrical power distribution or communication service, and pipelines or conduits for electrical buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are permitted as conditional uses.\n5. Military bases and appurtenances and parks operated by the United States Government or agencies of the Commonwealth of Virginia.\n6. Public and private forests, wildlife reservations, similar conservation projects.\n7. Railroad rights-of-way, including a strip of land with tracks and auxiliary faculties for track operations, but not including passenger stations, freight terminals, switching and classification yards, repair shops, round houses, power houses, interlocking towers, and fueling, sanding and watering stations.",
+      "section_ref": "RZD § 1.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=2",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-3",
+      "title": "RZD § 1.3. Accessory uses. - AR-1 Agricultural Residential District.",
+      "excerpt": "1. Garages, guest houses, servants' quarters or domestic storage and storage buildings. 2. Recreational facilities for the use of residents. 3. Temporary mobile office trailer not to exceed one year. 4. Temporary mobile home if dwelling has been destroyed, not to exceed ninety (90) days. 5. Temporary buildings, the uses of which are incidental to construction operations during construction operation conducted on site or on an adjacent tract and which shall be removed upon completion of the proje",
+      "full_text": "1. Garages, guest houses, servants' quarters or domestic storage and storage buildings.\n2. Recreational facilities for the use of residents.\n3. Temporary mobile office trailer not to exceed one year.\n4. Temporary mobile home if dwelling has been destroyed, not to exceed ninety (90) days.\n5. Temporary buildings, the uses of which are incidental to construction operations during construction operation conducted on site or on an adjacent tract and which shall be removed upon completion of the project or within three (3) years whichever occurs first.\n6. Home occupations in a main building except for home craft shops and retail sales businesses.\n7. Storage of a boat trailer or camp trailer or a boat not exceeding thirty-two (32) feet in length.\n8. Foster care and adult family care.",
+      "section_ref": "RZD § 1.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=2",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-4",
+      "title": "RZD § 1.4. Uses permitted as special exceptions. - AR-1 Agricultural Residential District.",
+      "excerpt": "1. Archery ranges. 2. Commercial dog kennels. 3. Rifle or pistol ranges, trap or skeet ranges. 4. Sawmill for cutting timber grown off the premises. 5. Private garage for more than four (4) automobiles. 6. Cemeteries (other than private). 7. Commercial greenhouses. 8. Convalescent homes, nursing homes, or homes for the aged. 9. Day nurseries or child or adult day care centers. 10. Frog or fish farm. 11. Home occupations in an accessory building except for home craft shops and retail sales busine",
+      "full_text": "1. Archery ranges.\n2. Commercial dog kennels.\n3. Rifle or pistol ranges, trap or skeet ranges.\n4. Sawmill for cutting timber grown off the premises.\n5. Private garage for more than four (4) automobiles.\n6. Cemeteries (other than private).\n7. Commercial greenhouses.\n8. Convalescent homes, nursing homes, or homes for the aged.\n9. Day nurseries or child or adult day care centers.\n10. Frog or fish farm.\n11. Home occupations in an accessory building except for home craft shops and retail sales businesses.\n12. Public or governmental buildings and uses, including schools and fire stations.",
+      "section_ref": "RZD § 1.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=3",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-5",
+      "title": "RZD § 1.5. Signs. - AR-1 Agricultural Residential District.",
+      "excerpt": "Signs are permitted as regulated in article 7, section 3.",
+      "full_text": "Signs are permitted as regulated in article 7, section 3.",
+      "section_ref": "RZD § 1.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=3",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-6",
+      "title": "RZD § 1.6. Lot size requirements. - AR-1 Agricultural Residential District.",
+      "excerpt": "| Use | Minimum area | Minimum average | Minimum lot width (ft.) | Minimum lot depth (ft.) | | Single-family dwelling on the following proposed rights-of-way | 30,000 s.f. | 1 ac. | | | | (a) 160 ft. rights-of-way | | | 300 | 250 | | (b) 80 ft. rights-of-way | | | 250 | 250 | | (c) 60 ft. rights-of-way | | | 175 | 200 | | (d) 50 ft. rights-of-way | | | 125 | 200 | | All other uses | 3 ac. | 3 ac. | 300 | 300 | Lot width is measured at any point between the front property line and the building se",
+      "full_text": "| Use | Minimum area | Minimum average | Minimum lot width (ft.) | Minimum lot depth (ft.) |\n| Single-family dwelling on the following proposed rights-of-way | 30,000 s.f. | 1 ac. |  |  |\n| (a) 160 ft. rights-of-way |  |  | 300 | 250 |\n| (b) 80 ft. rights-of-way |  |  | 250 | 250 |\n| (c) 60 ft. rights-of-way |  |  | 175 | 200 |\n| (d) 50 ft. rights-of-way |  |  | 125 | 200 |\n| All other uses | 3 ac. | 3 ac. | 300 | 300 |\nLot width is measured at any point between the front property line and the building setback lines.\nMinimum street frontage is twenty (20) feet.\nAveraging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in accordance with the requirements specified in title II, section 5-5-1-A. Not more than fifteen (15) percent of the lots may be less than the required average lot area.\nProposed rights-of-way are those designated by the Major Thoroughfare Plan.",
+      "section_ref": "RZD § 1.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=3",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-7",
+      "title": "RZD § 1.7. Yard requirements. - AR-1 Agricultural Residential District.",
+      "excerpt": "| All structures, unless otherwise specified, on the following proposed rights-of-way | Front yard (ft.) | Side yard (ft.) | Rear yard (ft.) | | (a) 160 ft. rights-of-way | 100 | 25 | 40 | | (b) 80 ft. rights-of-way | 80 | 25 | 40 | | (c) 60 ft. rights-of-way | 60 | 15 | 40 | | (d) 50 ft. rights-of-way | 50 | 15 | 40 | Setbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan.",
+      "full_text": "| All structures, unless otherwise specified, on the following proposed rights-of-way | Front yard (ft.) | Side yard (ft.) | Rear yard (ft.) |\n| (a) 160 ft. rights-of-way | 100 | 25 | 40 |\n| (b) 80 ft. rights-of-way | 80 | 25 | 40 |\n| (c) 60 ft. rights-of-way | 60 | 15 | 40 |\n| (d) 50 ft. rights-of-way | 50 | 15 | 40 |\nSetbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan.",
+      "section_ref": "RZD § 1.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=4",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-8",
+      "title": "RZD § 1.8. Height requirements. - AR-1 Agricultural Residential District.",
+      "excerpt": "All structures unless otherwise specified: Maximum height 2 1/2 stories, but not to exceed 35' at the eave line.",
+      "full_text": "All structures unless otherwise specified: Maximum height 2 1/2 stories, but not to exceed 35' at the eave line.",
+      "section_ref": "RZD § 1.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=4",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-1-9",
+      "title": "RZD § 1.9. Off-street parking and loading requirements. - AR-1 Agricultural Residential District.",
+      "excerpt": "Off-street parking and loading requirements as contained in article 7.",
+      "full_text": "Off-street parking and loading requirements as contained in article 7.",
+      "section_ref": "RZD § 1.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=4",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-1 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-2-1",
+      "title": "RZD § 2.1. Purpose of the district. - AR-2 Agricultural Residential District.",
+      "excerpt": "The purpose of the district is to provide for limited residential development in rural areas where such development will be: 1. Ancillary to agriculturally zoned property and agricultural operations. 2. Where properties are not suitable for agricultural use because of soil conditions, topography, location or other natural features. 3. Where development will not be in conflict with adjacent agricultural uses.",
+      "full_text": "The purpose of the district is to provide for limited residential development in rural areas where such development will be:\n1. Ancillary to agriculturally zoned property and agricultural operations.\n2. Where properties are not suitable for agricultural use because of soil conditions, topography, location or other natural features.\n3. Where development will not be in conflict with adjacent agricultural uses.",
+      "section_ref": "RZD § 2.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=4",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-2 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-2-2",
+      "title": "RZD § 2.2. Permitted uses. - AR-2 Agricultural Residential District.",
+      "excerpt": "A building or land shall be used for the following purposes: 1. Detached single-family dwellings. 2. Agricultural operations, including horticultural, chemical, or general farming, truck gardens, cultivation of crops, raising and keeping of livestock or small animals, or similar agricultural operations. (a) Any sawmill, grain dryer, commercial feed lot or hog raising operation shall be located at least three hundred (300) feet from any property line. (b) Commercial slaughtering and processing of",
+      "full_text": "A building or land shall be used for the following purposes:\n1. Detached single-family dwellings.\n2. Agricultural operations, including horticultural, chemical, or general farming, truck gardens, cultivation of crops, raising and keeping of livestock or small animals, or similar agricultural operations.\n(a) Any sawmill, grain dryer, commercial feed lot or hog raising operation shall be located at least three hundred (300) feet from any property line.\n(b) Commercial slaughtering and processing of large animals such as horses, cows, pigs, etc., shall not be conducted on the premises.\n3. Reserved.\n4. Noncommercial kennels; provided that any place for keeping more than five (5) adult dogs be at least two hundred (200) feet from any property line.\n5. Golf courses, not lighted for night play and not including miniature golf courses, putting greens, driving ranges and similar activities operated as a business, but including pro shop, snack bar, locker room, driving facilities as an accessory use to a permitted golf course, provided no such building is located closer than two hundred (200) feet from any property line.\n6. Utility structures, but not including buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are allowed as special exceptions.\n7. Military bases and appurtenances and parks operated by the United States Government or agencies of the Commonwealth of Virginia.\n8. Public and private forests, wildlife reservations, similar conservation projects.\n9. Railroad rights-of-way, including a strip of land with tracks and auxiliary facilities for track operation, but not including passenger stations, freight terminals, switching and classification yards, repair shops and other similar uses.\n10. Commercial stables, provided any building is located at least three hundred (300) feet from any property line.",
+      "section_ref": "RZD § 2.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=5",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-2 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-2-3",
+      "title": "RZD § 2.3. Accessory uses. - AR-2 Agricultural Residential District.",
+      "excerpt": "1. Accessory uses as follows on a farm of greater than ten (10) acres. (a) Accessory structures for storage of farm equipment or sale or processing of farm products raised on premises; accessory farm buildings, including barns, tool rooms, storage and maintenance facilities, silos and other similar structures. (b) Dwellings for persons employed on the premises. 2. Garages, guest houses, servants' quarters or domestic storage and storage buildings. 3. Recreational facilities for the use of reside",
+      "full_text": "1. Accessory uses as follows on a farm of greater than ten (10) acres.\n(a) Accessory structures for storage of farm equipment or sale or processing of farm products raised on premises; accessory farm buildings, including barns, tool rooms, storage and maintenance facilities, silos and other similar structures.\n(b) Dwellings for persons employed on the premises.\n2. Garages, guest houses, servants' quarters or domestic storage and storage buildings.\n3. Recreational facilities for the use of residents.\n4. Temporary mobile office trailer not to exceed one (1) year.\n5. Temporary mobile home, if main dwelling has been destroyed, not to exceed ninety (90) days.\n6. Temporary buildings, the uses of which are incidental to construction operations during construction operation conducted on site or on an adjacent tract and which shall be removed upon completion of the project or within three (3) years, whichever occurs first.\n7. Home occupations in a main building except for home craft shops and retail sales businesses.\n8. Storage of a boat trailer or camp trailer or a boat not exceeding thirty-two (32) feet in length.\n9. Foster care and adult family care.",
+      "section_ref": "RZD § 2.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=5",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-2 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-2-4",
+      "title": "RZD § 2.4. Uses permitted as special exceptions. - AR-2 Agricultural Residential District.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors: 1. Archery ranges. 2. Commercial dog kennels. 3. Rifle or pistol ranges, trap or skeet ranges. 4. Sawmill for cutting timber grown off the premises. 5. Private garage for more than four (4) automobiles. 6. Cemeteries (other than private). 7. Commercial greenhouses. 8. Convalescent homes, nursing homes, or homes for the aged. 9. Day nurseries or child or adult day care centers. 10. Frog or fish farm",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors:\n1. Archery ranges.\n2. Commercial dog kennels.\n3. Rifle or pistol ranges, trap or skeet ranges.\n4. Sawmill for cutting timber grown off the premises.\n5. Private garage for more than four (4) automobiles.\n6. Cemeteries (other than private).\n7. Commercial greenhouses.\n8. Convalescent homes, nursing homes, or homes for the aged.\n9. Day nurseries or child or adult day care centers.\n10. Frog or fish farms.\n11. Home occupations in an accessory building except for home craft shops and retail sales businesses.",
+      "section_ref": "RZD § 2.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=6",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "AR-2 Agricultural Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-1",
+      "title": "RZD § 3.1. Purpose of the district. - R-1 Single-Family Residential District.",
+      "excerpt": "The purpose of this district is to provide for low-density single-family residential development, together with such churches, recreational facilities and accessory uses as may be necessary or are normally compatible with residential surroundings and, at the same time, to permit agricultural uses and preserve open spaces. These districts are located to protect existing development and contain vacant land considered appropriate for development in the future but for which only limited public servi",
+      "full_text": "The purpose of this district is to provide for low-density single-family residential development, together with such churches, recreational facilities and accessory uses as may be necessary or are normally compatible with residential surroundings and, at the same time, to permit agricultural uses and preserve open spaces. These districts are located to protect existing development and contain vacant land considered appropriate for development in the future but for which only limited public services are available or planned.",
+      "section_ref": "RZD § 3.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=6",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-2",
+      "title": "RZD § 3.2. Permitted uses. - R-1 Single-Family Residential District.",
+      "excerpt": "A building or land shall be used for the following purposes only: 1. Detached single-family dwellings. 2. Farm, truck garden, orchard, or nursery for growing or propagation of plants, trees, and shrubs, including temporary stands for seasonal sales of products raised on the premises, and cutting of trees grown on the premises, but not including sawmills and not including the raising of large animals, such as pigs, cows, horses, sheep, on a lot of less than three (3) acres, and not including the ",
+      "full_text": "A building or land shall be used for the following purposes only:\n1. Detached single-family dwellings.\n2. Farm, truck garden, orchard, or nursery for growing or propagation of plants, trees, and shrubs, including temporary stands for seasonal sales of products raised on the premises, and cutting of trees grown on the premises, but not including sawmills and not including the raising of large animals, such as pigs, cows, horses, sheep, on a lot of less than three (3) acres, and not including the raising for sale of birds, bees, fish, rabbits, or other animals, to such an extent as to be objectionable to surrounding residences by reason of odor, dust, noise, or other factors, and provided no retail or wholesale business, office, or store is permanently maintained on the premises.\n3. Reserved.\n4. Golf courses, not lighted for night play and not including miniature golf courses, putting greens, driving ranges and similar activities operated as a business, but including a building for a golf shop, locker room, and snack bar as an accessory use to a permitted golf course, providing no such building is located closer than one hundred (100) feet to adjoining property lines. Practice greens and tees may accompany a standard nine (9) hole or eighteen (18) hole golf course occupying at least seventy-five (75) acres.\n5. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, telephone booths, and the like for normal electrical power distribution or communication service, and pipelines or conduits for electrical buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are permitted as conditional uses.\n6. Military bases and appurtenances and parks operated by the United States Government or agencies of the Commonwealth of Virginia.\n7. Public and private forests, wildlife reservations, similar conservation projects.\n8. Railroad rights-of-way, including a strip of land with tracks and auxiliary facilities for track operations, but not including passenger stations, freight terminals, switching and classification yards, repair shops, round houses, power houses, interlocking towers, and fueling, sanding and watering stations.",
+      "section_ref": "RZD § 3.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=7",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-3",
+      "title": "RZD § 3.3. Permitted accessory uses. - R-1 Single-Family Residential District.",
+      "excerpt": "1. Accessory uses as follows on a farm of ten (10) acres or more: (a) Accessory structures for sale or processing of farm products raised on the premises. (b) Accessory, open or enclosed storage of farm materials, products or equipment. (c) Accessory farm buildings, including barns, stables, sheds, tool rooms, shops, bins, tanks and silos. (d) Dwellings for persons permanently employed on the premises. 2. Domestic storage in main building or in an accessory building. 3. Garage, private. 4. Guest",
+      "full_text": "1. Accessory uses as follows on a farm of ten (10) acres or more:\n(a) Accessory structures for sale or processing of farm products raised on the premises.\n(b) Accessory, open or enclosed storage of farm materials, products or equipment.\n(c) Accessory farm buildings, including barns, stables, sheds, tool rooms, shops, bins, tanks and silos.\n(d) Dwellings for persons permanently employed on the premises.\n2. Domestic storage in main building or in an accessory building.\n3. Garage, private.\n4. Guest houses.\n5. Home occupations in a main building except for retail sales businesses.\n6. Keeping of small animals, insects, reptiles, fish or birds, but only for personal enjoyment or household use, and not as a business.\n7. Servants' quarters.\n8. Storage of a boat trailer or camp trailer or a boat not exceeding thirty-two (32) feet in length, but not in a front yard.\n9. Swimming pool and game courts, lighted or unlighted, for use of occupants or their guests.\n10. Signs as regulated in article 7, section 3.\n11. Temporary buildings, the uses of which are incidental to construction operations during development being conducted on the same or adjoining tract or subdivision and which shall be removed upon completion or abandonment of such construction, or the expiration of a period of two (2) years of the time of erection of such temporary buildings, whichever is sooner.\n12. Accessory off-street parking and loading spaces. Open or enclosed space for parking one commercial vehicle of not more than one ton capacity and used by the occupant of a dwelling shall be permitted as accessory.\n13. The location of office or construction trailers for a period not to exceed one year.\n14. Foster care and adult family care.\n15. Telecommunications arrays, located on an existing structure, in accordance with the requirements in article 5, section 1.3-17.",
+      "section_ref": "RZD § 3.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=7",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-5",
+      "title": "RZD § 3.5. Conditional uses. - R-1 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 7 and 10: 1. Airports and landing fields, provided they shall comply with the recommendations of the Federal Aviation Agency. 2. Camps, day or boarding, private or commercial. 3. Cemetery, including a crematorium. 4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavati",
+      "full_text": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 7 and 10:\n1. Airports and landing fields, provided they shall comply with the recommendations of the Federal Aviation Agency.\n2. Camps, day or boarding, private or commercial.\n3. Cemetery, including a crematorium.\n4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in connection with a street, subdivision, or planned residential development.\n5. Heliport or helistop.\n6. Hospitals and sanitariums, but not animal hospitals.\n7. Institutions, educational or philanthropic, including museums, art galleries and libraries.\n8. Private clubs.\n9. Public or governmental buildings and uses, including schools, fire stations (volunteer or otherwise), parks, parkways and playgrounds, all including accessory food sales during the hours of operation.\n10. Public utilities or public service uses, buildings, generating or treatment plants, pumping or regulator stations, substations, and transmission lines.\n11. Recreation facility, private or commercially operated, such as fishing or boating lake, picnic grounds, or dude ranch, and accessory facilities, including sale of food, beverages, bait, supplies and equipment.\n12. Swimming or tennis club, private, nonprofit, or commercially operated.\n13. Radio or television broadcasting station or tower more than one hundred twenty-five (125) feet in height, provided construction and safety features are approved by the Administrator in accordance with applicable regulations and provided no hazard is created in an Airport Approach Zone.\n14. Churches, rectories, parish houses, convents and monasteries, temples, and synagogues, or the expansion of any existing church, temple, or synagogue by more than fifty (50) percent of its floor area.",
+      "section_ref": "RZD § 3.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=8",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-6",
+      "title": "RZD § 3.6. Uses permitted as special exceptions. - R-1 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of article 9: 1. Temporary and conditional permits for a period of two (2) years or less for the following uses: (a) Archery ranges. (b) Nonaccessory tents for special purposes. (c) Outdoor displays or promotional activities. (d) Pony rings. (e) Raising for sale of birds, bees, fish, rabbits and other small animals. (f) Riding academies, public",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of article 9:\n1. Temporary and conditional permits for a period of two (2) years or less for the following uses:\n(a) Archery ranges.\n(b) Nonaccessory tents for special purposes.\n(c) Outdoor displays or promotional activities.\n(d) Pony rings.\n(e) Raising for sale of birds, bees, fish, rabbits and other small animals.\n(f) Riding academies, public stables, private stables.\n(g) Rifle or pistol ranges, trap or skeet shooting.\n(h) Sawmill for cutting timber not grown on the premises.\n(i) Temporary buildings for use as a sales or rental office for an approved real estate development or subdivision.\n2. Other special use exception as follows:\n(a) A private garage for more than four (4) automobiles.\n(b) Cemetery for pets.\n(c) Commercial greenhouses, wholesale or retail.\n(d) Convalescent homes, nursing homes, or homes for the aged.\n(e) Day nurseries or child or adult day care centers.\n(f) Nurseries for growing of plants, trees, and shrubs, including a building for sale of products produced on the premises.\n(g) Home occupations in an accessory building except for home craft shops and retail sales businesses.",
+      "section_ref": "RZD § 3.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=9",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-7",
+      "title": "RZD § 3.7. Lot size requirements. - R-1 Single-Family Residential District.",
+      "excerpt": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) | | Single-family dwelling, with or without sewer, on the following proposed rights-of-way | 20,000 | 18,000 | | | | (a) 160 ft. rights-of-way | | | 250 | 150 | | (b) 80 ft. rights-of-way | | | 200 | 150 | | (c) 60 ft. rights-of-way | | | 125 | 125 | | (d) 50 ft. rights-of-way | | | 100 | 125 | | Churches, rectories, parish houses, convents and monasteries, temples and syna",
+      "full_text": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) |\n| Single-family dwelling, with or without sewer, on the following proposed rights-of-way | 20,000 | 18,000 |  |  |\n| (a) 160 ft. rights-of-way |  |  | 250 | 150 |\n| (b) 80 ft. rights-of-way |  |  | 200 | 150 |\n| (c) 60 ft. rights-of-way |  |  | 125 | 125 |\n| (d) 50 ft. rights-of-way |  |  | 100 | 125 |\n| Churches, rectories, parish houses, convents and monasteries, temples and synagogues |  | 1 acre | 200 | 200 |\nAveraging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in accordance with the requirements specified in title II, section 5-5-1-A. Not more than fifteen (15) percent of the lots may be less than the required average lot area,\nLot width is measured at the building line.\nMinimum street frontage is twenty (20) feet.\nProposed rights-of-way are those designated by the Major Thoroughfare Plan.",
+      "section_ref": "RZD § 3.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=10",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-8",
+      "title": "RZD § 3.8. Yard requirements. - R-1 Single-Family Residential District.",
+      "excerpt": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) | | (a) 160 ft. rights-of-way | 80 | 20 | 50 | 25 | | (b) 80 ft. rights-of-way | 75 | 20 | 50 | 25 | | (c) 60 ft. rights-of-way | 60 | 10 | 25 | 25 | | (d) 50 ft. rights-of-way | 45 | 10 | 25 | 25 | Setbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan. 2. Other structures same or as requ",
+      "full_text": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) |\n| (a) 160 ft. rights-of-way | 80 | 20 | 50 | 25 |\n| (b) 80 ft. rights-of-way | 75 | 20 | 50 | 25 |\n| (c) 60 ft. rights-of-way | 60 | 10 | 25 | 25 |\n| (d) 50 ft. rights-of-way | 45 | 10 | 25 | 25 |\nSetbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan.\n2. Other structures same or as required in district regulations.",
+      "section_ref": "RZD § 3.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=11",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-9",
+      "title": "RZD § 3.9. Height requirements. - R-1 Single-Family Residential District.",
+      "excerpt": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 2 1/2 stories, but not to exceed 35 feet.",
+      "full_text": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 2 1/2 stories, but not to exceed 35 feet.",
+      "section_ref": "RZD § 3.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=11",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-3-10",
+      "title": "RZD § 3.10. Off-street parking and loading requirements. - R-1 Single-Family Residential District.",
+      "excerpt": "Off-street parking and loading requirements are contained in article 7.",
+      "full_text": "Off-street parking and loading requirements are contained in article 7.",
+      "section_ref": "RZD § 3.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=11",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-1 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-1",
+      "title": "RZD § 4.1. Purpose of the district. - R-2 Single-Family Residential District.",
+      "excerpt": "The purpose of this district is to provide for low-medium density single-family residential development on smaller lots where water and sewer utilities are provided, together with such churches, recreational facilities, and accessory uses as may be necessary or are normally compatible with residential surroundings. Agricultural and open uses are permitted, but generally the district is located where urbanization and full utilities and public services are planned for the reasonably near future.",
+      "full_text": "The purpose of this district is to provide for low-medium density single-family residential development on smaller lots where water and sewer utilities are provided, together with such churches, recreational facilities, and accessory uses as may be necessary or are normally compatible with residential surroundings. Agricultural and open uses are permitted, but generally the district is located where urbanization and full utilities and public services are planned for the reasonably near future.",
+      "section_ref": "RZD § 4.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=11",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-2",
+      "title": "RZD § 4.2. Permitted uses. - R-2 Single-Family Residential District.",
+      "excerpt": "A building or land shall be used only for the following purposes: 1. Detached single-family dwellings. 2. Farm, truck garden, orchard, or nursery for growing or propagation of plants, trees, and shrubs, including temporary stands for seasonal sales of products raised on the premises and cutting of trees grown on the premises, but not including sawmills and not including the raising of large animals, such as pigs, cows, horses, sheep, or goats, on a lot of less than three (3) acres and not includ",
+      "full_text": "A building or land shall be used only for the following purposes:\n1. Detached single-family dwellings.\n2. Farm, truck garden, orchard, or nursery for growing or propagation of plants, trees, and shrubs, including temporary stands for seasonal sales of products raised on the premises and cutting of trees grown on the premises, but not including sawmills and not including the raising of large animals, such as pigs, cows, horses, sheep, or goats, on a lot of less than three (3) acres and not including the raising for sale of birds, bees, fish, rabbits, or other animals to such an extent as to be objectionable to surrounding residences by reason of odor, dust, noise, or other factors, and provided no retail or wholesale business office or store is permanently maintained on the premises.\n3. Reserved.\n4. Golf courses, not lighted for night play and not including miniature golf courses, putting greens, driving ranges, and similar activities operated as a business, but including a building for a golf shop, locker room, and snack bar as an accessory use to a permitted golf course, providing no such building is located closer than one hundred (100) feet to adjoining property lines. Practice greens and tees may accompany a standard nine (9) hole or eighteen (18) hole golf course occupying at least seventy-five (75) acres.\n5. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, telephone booths, and the like for normal electrical power distribution or communication service, and pipelines or conduits for electrical, gas, sewer, or water service, but not including buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are permitted as conditional uses.\n6. Military bases and appurtenances and parks operated by the United States Government or agencies of the Commonwealth of Virginia.\n7. Public or private forests, wildlife reservations, similar conservation projects.\n8. Railroad rights-of-way, including a strip of land with tracks and auxiliary facilities for track operations, but not including passenger stations, freight terminals, switching and classification yards, repair shops, round houses, power houses, interlocking towers, and fueling, sanding and watering stations.",
+      "section_ref": "RZD § 4.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=11",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-3",
+      "title": "RZD § 4.3. Permitted accessory uses. - R-2 Single-Family Residential District.",
+      "excerpt": "1. Accessory uses as follows on a farm of ten (10) acres or more: (a) Accessory structures for sale or processing of farm products raised on the premises. (b) Accessory, open or enclosed storage of farm materials, products, or equipment. (c) Accessory farm buildings, including barns, stables, sheds, tool rooms, shops, bins, tanks, and silos. (d) Dwellings for persons permanently employed on the premises. 2. Domestic storage in main building or in an accessory building. 3. Garage, private. 4. Gue",
+      "full_text": "1. Accessory uses as follows on a farm of ten (10) acres or more:\n(a) Accessory structures for sale or processing of farm products raised on the premises.\n(b) Accessory, open or enclosed storage of farm materials, products, or equipment.\n(c) Accessory farm buildings, including barns, stables, sheds, tool rooms, shops, bins, tanks, and silos.\n(d) Dwellings for persons permanently employed on the premises.\n2. Domestic storage in main building or in an accessory building.\n3. Garage, private.\n4. Guest houses.\n5. Home occupations in a main building except for retail sales businesses.\n6. Keeping of small animals, insects, reptiles, fish, or birds, but only for personal enjoyment or household use and not as a business.\n7. Servants' quarters.\n8. Storage of a boat trailer or camp trailer or a boat not exceeding thirty-two (32) feet in length but not in a front yard.\n9. Swimming pool and game courts, lighted or unlighted, for use of occupants or their guests.\n10. Signs as regulated in article 7, section 3.\n11. Temporary buildings, the uses of which are incidental to construction operations during development being conducted on the same or adjoining tract or subdivision and which shall be removed upon completion or abandonment of such construction, or upon the expiration of a period of two (2) years of time of such temporary buildings, whichever is sooner.\n12. Accessory off-street parking and loading spaces. Open or enclosed space for parking one commercial vehicle of not more than one ton capacity and used by the occupant of a dwelling shall be permitted as accessory.\n13. The location of office or construction trailers for a period not to exceed one year.\n14. Foster care and adult family care.\n15. Telecommunications arrays, located on an existing structure, in accordance with the requirements in article 5, section 1.3-17.",
+      "section_ref": "RZD § 4.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=12",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-5",
+      "title": "RZD § 4.5. Conditional uses. - R-2 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides, and standards of article 7 and 10: 1. Camps, day or boarding, private or commercial. 2. Cemetery, including a crematorium. 3. Clinic or medical office building. 4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildi",
+      "full_text": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides, and standards of article 7 and 10:\n1. Camps, day or boarding, private or commercial.\n2. Cemetery, including a crematorium.\n3. Clinic or medical office building.\n4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in connection with a street, subdivision, or planned residential development.\n5. Heliport or helistop.\n6. Hospitals and sanitariums, but not animal hospitals.\n7. Institutions, educational or philanthropic, including museums, art galleries and libraries.\n8. Private clubs.\n9. Public or governmental buildings and uses, including schools, fire stations (volunteer or otherwise), parks, parkways, and playgrounds, all including accessory food sales during the hours of operation.\n10. Public utilities or public service uses, buildings, generating or treatment plants, pumping or regulator stations, substations, and transmission lines.\n11. Recreation facility, privately or commercially operated, such as fishing or boating lake, picnic grounds, or dude ranch, and accessory facilities, including sale of food, beverages, bait, supplies and equipment.\n12. Swimming or tennis club, private, nonprofit, or commercially operated.\n13. Radio or television broadcasting station or tower more than one hundred twenty-five (125) feet in height, provided construction and safety features are approved by the Administrator in accordance with applicable regulations and provided no hazard is created in an Airport Approach Zone.\n14. Churches, rectories, parish houses, convents and monasteries, temples, and synagogues, or the expansion of any existing church, temple, or synagogue by more than fifty (50) percent of its floor area.",
+      "section_ref": "RZD § 4.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=13",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-6",
+      "title": "RZD § 4.6. Uses permitted as special exceptions. - R-2 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 9: 1. Temporary and conditional permits for a period of two (2) years or less for the following uses: (a) Archery ranges. (b) Nonaccessory tents for special purposes. (c) Outdoor displays or promotional activities. (d) Pony rings. (e) Raising for sale of birds, bees, fish, rabbits and other small animals. (f) Riding academies, public",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 9:\n1. Temporary and conditional permits for a period of two (2) years or less for the following uses:\n(a) Archery ranges.\n(b) Nonaccessory tents for special purposes.\n(c) Outdoor displays or promotional activities.\n(d) Pony rings.\n(e) Raising for sale of birds, bees, fish, rabbits and other small animals.\n(f) Riding academies, public stables or private stables.\n(g) Rifle or pistol ranges, trap or skeet shooting.\n(h) Sawmill for cutting timber grown on the premises.\n(i) Temporary buildings for use as a sales or rental office for an approved real estate development or subdivision.\n2. Other special use exceptions as follows:\n(a) A private garage for more than four (4) automobiles.\n(b) Cemetery for pets.\n(c) Commercial greenhouses, wholesale or retail.\n(d) Convalescent homes, nursing homes, or homes for the aged.\n(e) Day nurseries or child or adult day care centers.\n(f) Nurseries for growing of plants, trees, and shrubs, including a building for sale of products produced on the premises.\n(g) Home occupations in an accessory building except for home craft shops and retail sales businesses.",
+      "section_ref": "RZD § 4.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=14",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-7",
+      "title": "RZD § 4.7. Lot size requirements. - R-2 Single-Family Residential District.",
+      "excerpt": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) | | Single-family dwelling, with public water and public sewerage, on the following proposed rights-of-way | 15,000 | 13,000 | | | | (a) 160 ft. rights-of-way | | | 225 | 125 | | (b) 80 ft. rights-of-way | | | 200 | 125 | | (c) 60 ft. rights-of-way | | | 100 | 100 | | (d) 50 ft. rights-of-way | | | 80 | 100 | | Churches, rectories, parish houses, convents and monasteries, t",
+      "full_text": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) |\n| Single-family dwelling, with public water and public sewerage, on the following proposed rights-of-way | 15,000 | 13,000 |  |  |\n| (a) 160 ft. rights-of-way |  |  | 225 | 125 |\n| (b) 80 ft. rights-of-way |  |  | 200 | 125 |\n| (c) 60 ft. rights-of-way |  |  | 100 | 100 |\n| (d) 50 ft. rights-of-way |  |  | 80 | 100 |\n| Churches, rectories, parish houses, convents and monasteries, temples and synagogues |  | 1 acre | 200 | 200 |\nAveraging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in accordance with requirements specified in title II, section 5-5-1-A. Not more than fifteen (15) percent of the lots may be less than the required average lot area.\nLot width is measured at the building line. Minimum street frontage is 20 feet.\nProposed rights-of-way are those designated by the Major Thoroughfare Plan.",
+      "section_ref": "RZD § 4.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=15",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-8",
+      "title": "RZD § 4.8. Yard requirements. - R-2 Single-Family Residential District.",
+      "excerpt": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) | | (a) 160 ft. rights-of-way | 70 | 20 | 50 | 25 | | (b) 80 ft. rights-of-way | 60 | 20 | 50 | 25 | | (c) 60 ft. rights-of-way | 45 | 10 | 25 | 25 | | (d) 50 ft. rights-of-way | 35 | 10 | 25 | 25 | Setbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan. 2. Other structures same or as requ",
+      "full_text": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) |\n| (a) 160 ft. rights-of-way | 70 | 20 | 50 | 25 |\n| (b) 80 ft. rights-of-way | 60 | 20 | 50 | 25 |\n| (c) 60 ft. rights-of-way | 45 | 10 | 25 | 25 |\n| (d) 50 ft. rights-of-way | 35 | 10 | 25 | 25 |\nSetbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan.\n2. Other structures same or as required in district regulations.",
+      "section_ref": "RZD § 4.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=15",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-9",
+      "title": "RZD § 4.9. Height requirements. - R-2 Single-Family Residential District.",
+      "excerpt": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 2 1/2 stories but not to exceed 35 feet.",
+      "full_text": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 2 1/2 stories but not to exceed 35 feet.",
+      "section_ref": "RZD § 4.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-4-10",
+      "title": "RZD § 4.10. Off-street parking and loading requirements. - R-2 Single-Family Residential District.",
+      "excerpt": "Off-street parking and loading requirements are contained in article 7.",
+      "full_text": "Off-street parking and loading requirements are contained in article 7.",
+      "section_ref": "RZD § 4.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-2 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-1",
+      "title": "RZD § 5.1. Purpose of the district. - R-3 Single-Family Residential District.",
+      "excerpt": "The purpose of this district is to provide for low-medium density single-family residential development on smaller lots where water and sewer utilities are provided, together with such churches, recreational facilities, and accessory uses as may be necessary or are normally compatible with residential surroundings. Agricultural and open uses are permitted, but generally the district is located where urbanization and full utilities and public services are planned for the reasonably near future.",
+      "full_text": "The purpose of this district is to provide for low-medium density single-family residential development on smaller lots where water and sewer utilities are provided, together with such churches, recreational facilities, and accessory uses as may be necessary or are normally compatible with residential surroundings. Agricultural and open uses are permitted, but generally the district is located where urbanization and full utilities and public services are planned for the reasonably near future.",
+      "section_ref": "RZD § 5.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-2",
+      "title": "RZD § 5.2. Permitted uses. - R-3 Single-Family Residential District.",
+      "excerpt": "A building or land shall be used only for the following purposes: 1. Detached single-family dwellings. 2. Any use permitted in the R-2 Single-Family Residential District.",
+      "full_text": "A building or land shall be used only for the following purposes:\n1. Detached single-family dwellings.\n2. Any use permitted in the R-2 Single-Family Residential District.",
+      "section_ref": "RZD § 5.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-3",
+      "title": "RZD § 5.3. Permitted accessory uses. - R-3 Single-Family Residential District.",
+      "excerpt": "1. Any accessory use permitted in the R-2 Single-Family Residential District.",
+      "full_text": "1. Any accessory use permitted in the R-2 Single-Family Residential District.",
+      "section_ref": "RZD § 5.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-4",
+      "title": "RZD § 5.4. Signs. - R-3 Single-Family Residential District.",
+      "excerpt": "Signs are permitted as regulated in article 7, section 3.",
+      "full_text": "Signs are permitted as regulated in article 7, section 3.",
+      "section_ref": "RZD § 5.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-5",
+      "title": "RZD § 5.5. Conditional uses. - R-3 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 7 and 10: 1. Business or professional office buildings. 2. Clinic or medical office buildings. 3. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in conne",
+      "full_text": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 7 and 10:\n1. Business or professional office buildings.\n2. Clinic or medical office buildings.\n3. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in connection with a street, subdivision, or planned residential development.\n4. Heliport or helistop.\n5. Hospitals and sanitariums, but not animal hospitals.\n6. Institutions, educational or philanthropic, including museums, art galleries and libraries.\n7. Private clubs.\n8. Public or governmental buildings and uses, including schools, fire stations (volunteer or otherwise), parks, parkways, and playgrounds, all including accessory food sales during the hours of operation.\n9. Public utilities or public service uses, buildings, generating or treatment plants, pumping or regulator stations, substations and transmission lines.\n10. Swimming or tennis club, private, nonprofit, or commercially operated.\n11. Radio or television broadcasting station or tower more than one hundred twenty-five (125) feet in height, provided construction and safety features are approved by the Administrator in accordance with applicable regulations and provided no hazard is created in an Airport Approach Zone.\n12. Churches, rectories, parish houses, convents and monasteries, temples, and synagogues, or the expansion of any existing church, temple, or synagogue by more than fifty (50) percent of its floor area.",
+      "section_ref": "RZD § 5.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=16",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-6",
+      "title": "RZD § 5.6. Uses permitted as special exceptions. - R-3 Single-Family Residential District.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 9: 1. Nonaccessory tents for special purposes. 2. Outdoor displays or promotional activities. 3. Raising for sale of birds, bees, fish, rabbits, and other small animals. 4. Buildings for use as a sales or rental office for an approved real estate development or subdivision. 5. A private garage for no more than four (4) automobiles. 6",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the Board of Supervisors in accordance with the procedures, guides and standards of article 9:\n1. Nonaccessory tents for special purposes.\n2. Outdoor displays or promotional activities.\n3. Raising for sale of birds, bees, fish, rabbits, and other small animals.\n4. Buildings for use as a sales or rental office for an approved real estate development or subdivision.\n5. A private garage for no more than four (4) automobiles.\n6. Day nurseries or child or adult day care centers.\n7. Nurseries for growing of plants, trees, and shrubs, including a building for sale of products produced on the premises.\n8. Home occupations in an accessory building except for home craft shops and retail sales businesses.",
+      "section_ref": "RZD § 5.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=17",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-7",
+      "title": "RZD § 5.7. Lot size requirements. - R-3 Single-Family Residential District.",
+      "excerpt": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) | | Single-family dwelling, with public water and public sewerage, on the following proposed rights-of-way | 10,000 | 8,000 | | | | (a) 160 ft. rights-of-way | | | 175 | 175 | | (b) 80 ft. rights-of-way | | | 150 | 125 | | (c) 60 ft. rights-of-way | | | 100 | 100 | | (d) 50 ft. rights-of-way | | | 80 | 100 | Averaging lot area for single-family dwellings is permitted only i",
+      "full_text": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) |\n| Single-family dwelling, with public water and public sewerage, on the following proposed rights-of-way | 10,000 | 8,000 |  |  |\n| (a) 160 ft. rights-of-way |  |  | 175 | 175 |\n| (b) 80 ft. rights-of-way |  |  | 150 | 125 |\n| (c) 60 ft. rights-of-way |  |  | 100 | 100 |\n| (d) 50 ft. rights-of-way |  |  | 80 | 100 |\nAveraging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in accordance with the requirements specified in title II, section 5-5-1-A. Not more than fifteen (15) percent of the lots may be less than the required average lot area.\nLot width is measured at the building line.\nMinimum street frontage is twenty (20) feet.\nProposed rights-of-way are those designated by the Major Thoroughfare Plan.\n2. Churches, rectories, parish houses, convents and monasteries, temples and synagogues: Minimum lot area, one acre; minimum lot width, two hundred (200) feet; minimum lot depth, two hundred (200) feet.",
+      "section_ref": "RZD § 5.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=18",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-8",
+      "title": "RZD § 5.8. Yard requirements. - R-3 Single-Family Residential District.",
+      "excerpt": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) | | (a) 160 ft. rights-of-way | 65 | 15 | 40 | 25 | | (b) 80 ft. rights-of-way | 55 | 15 | 40 | 25 | | (c) 60 ft. rights-of-way | 40 | 10 | 25 | 25 | | (d) 50 ft. rights-of-way | 30 | 10 | 25 | 25 | 2. Other structures same or as required in district regulations. Setbacks shall be measured from the highway right-of-way line as designated on",
+      "full_text": "| Single-family dwelling on the following proposed rights-of-way | Front yard (ft.) | Side yard, minimum (ft.) | Side yard, aggregate (ft.) | Rear yard (ft.) |\n| (a) 160 ft. rights-of-way | 65 | 15 | 40 | 25 |\n| (b) 80 ft. rights-of-way | 55 | 15 | 40 | 25 |\n| (c) 60 ft. rights-of-way | 40 | 10 | 25 | 25 |\n| (d) 50 ft. rights-of-way | 30 | 10 | 25 | 25 |\n2. Other structures same or as required in district regulations.\nSetbacks shall be measured from the highway right-of-way line as designated on the Major Thoroughfare Plan.",
+      "section_ref": "RZD § 5.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=18",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-9",
+      "title": "RZD § 5.9. Height requirements. - R-3 Single-Family Residential District.",
+      "excerpt": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 3 stories but not to exceed 35 feet.",
+      "full_text": "Single-family dwellings and all other structures not specifically exempted in article 7: Maximum height 3 stories but not to exceed 35 feet.",
+      "section_ref": "RZD § 5.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=19",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-10",
+      "title": "RZD § 5.10. Off-street parking and loading requirements. - R-3 Single-Family Residential District.",
+      "excerpt": "Off-street parking and loading requirements are contained in article 7.",
+      "full_text": "Off-street parking and loading requirements are contained in article 7.",
+      "section_ref": "RZD § 5.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=19",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-11",
+      "title": "RZD § 5.11. Provisions for increase in density. - R-3 Single-Family Residential District.",
+      "excerpt": "The number of dwelling units permitted may be increased in accordance with the following schedule up to a maximum total increase of twenty-five (25) percent, if the Planning Commission finds that the character of the development and the amenities incorporated in the development warrant such increases. Percentages of increase are to be applied individually and treated as additive, not compounded. This increase applies only to lot area. Maximum percentage increase by design element: 2% Excellence ",
+      "full_text": "The number of dwelling units permitted may be increased in accordance with the following schedule up to a maximum total increase of twenty-five (25) percent, if the Planning Commission finds that the character of the development and the amenities incorporated in the development warrant such increases. Percentages of increase are to be applied individually and treated as additive, not compounded. This increase applies only to lot area.\nMaximum percentage increase by design element:\n2% Excellence in use of existing topography and/or land recontouring.\n2% Excellence in siting buildings and building groupings.\n2% Provision in design for courtyards, gardens and patios.\n1% Excellence in pedestrian way treatment.\n4% Excellence in quality and amount of tree and shrub planting, including peripheral and interior screen planting and fencing, landscaping in parking lots, and use of existing trees in the landscape plan.\n3% Lakes and water features.\n4% Use of sculpture, fountains, reflecting pools and similar features in design.\n15% Recreational facilities, not to exceed five (5) percent each for swimming pools, tennis courts and community center building or club.\nThe Planning Commission may permit increases in number of dwelling units comparable to the schedule above and in appropriate cases for dedication of public sites for such facilities as schools, parks and public buildings where such sites are located in accordance with the Comprehensive Plan.",
+      "section_ref": "RZD § 5.11",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=19",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-5-12",
+      "title": "RZD § 5.12. Site plan review. - R-3 Single-Family Residential District.",
+      "excerpt": "A site plan review shall be required as set forth in article 7.",
+      "full_text": "A site plan review shall be required as set forth in article 7.",
+      "section_ref": "RZD § 5.12",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=19",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-3 Single-Family Residential District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-1",
+      "title": "RZD § 6.1. Statement of intent. - R-4 Residential Cluster Development District.",
+      "excerpt": "It is the purpose of this district to encourage a variety of housing types and arrangements, to insure a suitable environment for family life and recreation, and to provide for higher residential densities as might be appropriate for areas served by public water and sewer systems.",
+      "full_text": "It is the purpose of this district to encourage a variety of housing types and arrangements, to insure a suitable environment for family life and recreation, and to provide for higher residential densities as might be appropriate for areas served by public water and sewer systems.",
+      "section_ref": "RZD § 6.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=20",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-2",
+      "title": "RZD § 6.2. Permitted uses. - R-4 Residential Cluster Development District.",
+      "excerpt": "A building or land shall be used only for the following purposes: 1. Dwellings, both attached and detached. 2. Any other use as regulated in the RS District.",
+      "full_text": "A building or land shall be used only for the following purposes:\n1. Dwellings, both attached and detached.\n2. Any other use as regulated in the RS District.",
+      "section_ref": "RZD § 6.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=20",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-3",
+      "title": "RZD § 6.3. Accessory uses permitted. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. Swimming pools, recreational and athletic facilities, community buildings and other similar related improvements for the common use of occupants of the development and their guests. 2. Other accessory uses, not otherwise prohibited, customarily accessory and incidental to any permitted use. 3. The location of office or construction trailers for a period not to exceed one year. 4. Foster care and adult family care. 5. Telecommunications arrays, located on an existing structure, in accordance w",
+      "full_text": "1. Swimming pools, recreational and athletic facilities, community buildings and other similar related improvements for the common use of occupants of the development and their guests.\n2. Other accessory uses, not otherwise prohibited, customarily accessory and incidental to any permitted use.\n3. The location of office or construction trailers for a period not to exceed one year.\n4. Foster care and adult family care.\n5. Telecommunications arrays, located on an existing structure, in accordance with the requirements in article 5, section 1.3-17.\n6. Family day homes.",
+      "section_ref": "RZD § 6.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=20",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-4",
+      "title": "RZD § 6.4. Density of cluster lots. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. Density of cluster lots shall not be more than eight (8) lots per net acre, with no more than twenty-five (25) percent coverage of net acreage. 2. The number of dwelling units permitted may be increased in accordance with the following schedule up to a maximum total increase of twenty-five (25) percent, if the Planning Commission finds that the character of the development and the amenities incorporated in the development warrant such increases. Percentages of increase are to be applied indiv",
+      "full_text": "1. Density of cluster lots shall not be more than eight (8) lots per net acre, with no more than twenty-five (25) percent coverage of net acreage.\n2. The number of dwelling units permitted may be increased in accordance with the following schedule up to a maximum total increase of twenty-five (25) percent, if the Planning Commission finds that the character of the development and the amenities incorporated in the development warrant such increases. Percentages of increase are to be applied individually and treated as additive, not compounded. (Apply to density and coverage)\nMaximum percentage increase by design element:\n2% Excellence in uses of existing topography and/or land recontouring.\n2% Excellence in siting buildings and building groupings.\n2% Provision in design for courtyards, gardens and patios.\n1% Excellence in pedestrian way treatment.\n4% Excellence in quality and amount of tree and shrub planting, including peripheral and interior screen planting and fencing, landscaping in parking lots, and use of existing trees in the landscape plan.\n3% Lakes and water features.\n4% Use of sculpture, fountains, reflecting pools and similar feature in design.\n15% Recreational facilities, not to exceed five (5) percent each for swimming pools, tennis courts and community center building or club.\nThe Planning Commission may permit increases in number of dwelling units comparable to the schedule above and in appropriate cases for dedication of public sites for such facilities as schools, parks and public buildings where such sites are located in accordance with the Comprehensive Plan.",
+      "section_ref": "RZD § 6.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=20",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-5",
+      "title": "RZD § 6.5. Minimum lot size. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. Each townhouse lot shall have a minimum width of twenty (20) feet. 2. Each townhouse lot shall have a minimum lot area of eight hundred (800) square feet. 3. For a public building or facility, the minimum lot area shall be the area necessary to accommodate the use, any accessory use, and any required buffers, screening or access to the public building or facility.",
+      "full_text": "1. Each townhouse lot shall have a minimum width of twenty (20) feet.\n2. Each townhouse lot shall have a minimum lot area of eight hundred (800) square feet.\n3. For a public building or facility, the minimum lot area shall be the area necessary to accommodate the use, any accessory use, and any required buffers, screening or access to the public building or facility.",
+      "section_ref": "RZD § 6.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=21",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-6",
+      "title": "RZD § 6.6. Setback requirements. - R-4 Residential Cluster Development District.",
+      "excerpt": "The minimum setback for any building shall be as follows: (a) From a public street with a right-of-way of fifty (50) feet or greater: (1) Thirty-five (35) feet from an existing public street, where the street is not an integral part of the internal road network of the project; or (2) Fifteen (15) feet from any other such public street. (b) From a public street with a right-of-way of less than fifty (50) feet: (1) Eighty (80) feet measured from the center line of an existing road, where the stree",
+      "full_text": "The minimum setback for any building shall be as follows:\n(a) From a public street with a right-of-way of fifty (50) feet or greater:\n(1) Thirty-five (35) feet from an existing public street, where the street is not an integral part of the internal road network of the project; or\n(2) Fifteen (15) feet from any other such public street.\n(b) From a public street with a right-of-way of less than fifty (50) feet:\n(1) Eighty (80) feet measured from the center line of an existing road, where the street is not an integral part of the internal road network of the project; or\n(2) Forty (40) feet measured from the center line of the road for any other such public street.\n(c) From a private road constructed to state standards:\n(1) Fifteen (15) feet from the nearest boundary of the right-of-way, provided the right-of-way is sufficient in size to permit construction of the private road and to locate any appurtenant drainage, utility, or other feature required to provide safe and adequate public access and to permit maintenance of such features, or\n(2) In all other cases, forty (40) feet measured from the center line of the private road.",
+      "section_ref": "RZD § 6.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=21",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-7",
+      "title": "RZD § 6.7. Yard area requirements. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. Each townhouse unit shall have a minimum private yard area of at least eight hundred (800) square feet, at least six hundred (600) square feet of which must be contiguous. 2. The minimum separation between adjacent buildings shall be thirty (30) feet. 3. The minimum distance from any property line shall be fifteen (15) feet.",
+      "full_text": "1. Each townhouse unit shall have a minimum private yard area of at least eight hundred (800) square feet, at least six hundred (600) square feet of which must be contiguous.\n2. The minimum separation between adjacent buildings shall be thirty (30) feet.\n3. The minimum distance from any property line shall be fifteen (15) feet.",
+      "section_ref": "RZD § 6.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-8",
+      "title": "RZD § 6.8. Building height. - R-4 Residential Cluster Development District.",
+      "excerpt": "Townhouses may have a minimum building height of thirty-five (35) feet.",
+      "full_text": "Townhouses may have a minimum building height of thirty-five (35) feet.",
+      "section_ref": "RZD § 6.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-9",
+      "title": "RZD § 6.9. Architectural treatment. - R-4 Residential Cluster Development District.",
+      "excerpt": "[1.] Not more than ten (10) townhouse dwelling units may be continuously connected with an overall average of not more than eight (8) units continuously connected. [2.] Not more than three (3) abutting townhouses may have the same or essentially the same architectural facades and treatment of facing materials. Variations may be achieved by material textures or sculptural effects. In addition, a variation in setbacks of not less than two (2) feet for each three (3) units shall be required.",
+      "full_text": "[1.] Not more than ten (10) townhouse dwelling units may be continuously connected with an overall average of not more than eight (8) units continuously connected.\n[2.] Not more than three (3) abutting townhouses may have the same or essentially the same architectural facades and treatment of facing materials. Variations may be achieved by material textures or sculptural effects. In addition, a variation in setbacks of not less than two (2) feet for each three (3) units shall be required.",
+      "section_ref": "RZD § 6.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-10",
+      "title": "RZD § 6.10. Party wall. - R-4 Residential Cluster Development District.",
+      "excerpt": "A party wall shall separate each townhouse unit.",
+      "full_text": "A party wall shall separate each townhouse unit.",
+      "section_ref": "RZD § 6.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-11",
+      "title": "RZD § 6.11. Utilities. - R-4 Residential Cluster Development District.",
+      "excerpt": "Townhouses may be constructed only on properties served by central sewerage and water systems.",
+      "full_text": "Townhouses may be constructed only on properties served by central sewerage and water systems.",
+      "section_ref": "RZD § 6.11",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-12",
+      "title": "RZD § 6.12. Parking. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. A minimum of two (2) parking spaces per townhouse shall be provided either on the individual lots or within group parking area. 2. A minimum of one parking space per three (3) townhouses shall be provided in a lighted parking area for the storage of boats, utility trailers, campers and similar vehicles. Such parking area shall be surface treated and be served by the water system.",
+      "full_text": "1. A minimum of two (2) parking spaces per townhouse shall be provided either on the individual lots or within group parking area.\n2. A minimum of one parking space per three (3) townhouses shall be provided in a lighted parking area for the storage of boats, utility trailers, campers and similar vehicles. Such parking area shall be surface treated and be served by the water system.",
+      "section_ref": "RZD § 6.12",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-13",
+      "title": "RZD § 6.13. Accessory buildings. - R-4 Residential Cluster Development District.",
+      "excerpt": "1. Attached carports and attached garages not to exceed one story may be provided in the rear or front yard or in the group parking area. Other accessory buildings shall be attached to the main unit and located in the rear yard only. 2. Total area of all accessory buildings shall not exceed twenty-five (25) percent of the private yard area.",
+      "full_text": "1. Attached carports and attached garages not to exceed one story may be provided in the rear or front yard or in the group parking area. Other accessory buildings shall be attached to the main unit and located in the rear yard only.\n2. Total area of all accessory buildings shall not exceed twenty-five (25) percent of the private yard area.",
+      "section_ref": "RZD § 6.13",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=22",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-14",
+      "title": "RZD § 6.14. Pedestrian ways and public access easements. - R-4 Residential Cluster Development District.",
+      "excerpt": "Pedestrian ways on public access easements shall be located in the common area.",
+      "full_text": "Pedestrian ways on public access easements shall be located in the common area.",
+      "section_ref": "RZD § 6.14",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=23",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-15",
+      "title": "RZD § 6.15. Common areas. - R-4 Residential Cluster Development District.",
+      "excerpt": "Common areas shall be maintained by, and be the sole responsibility of, the developer/owner of the townhouse development until such time as the developer/owner conveys such common area to a nonprofit corporate owner whose members shall be all of the individual owners of townhouses in the townhouse development. Said land shall be conveyed to, and be held by, said nonprofit corporate owner solely for recreational and parking purposes of the individual townhouse lots in the townhouse development. I",
+      "full_text": "Common areas shall be maintained by, and be the sole responsibility of, the developer/owner of the townhouse development until such time as the developer/owner conveys such common area to a nonprofit corporate owner whose members shall be all of the individual owners of townhouses in the townhouse development. Said land shall be conveyed to, and be held by, said nonprofit corporate owner solely for recreational and parking purposes of the individual townhouse lots in the townhouse development. In the event of such conveyance by the developer/owner to a nonprofit corporate owner, deed restrictions and covenants, in form and substance satisfactory to the County Attorney for the County of Hanover, Virginia, shall be adhered to without exception, and shall provide that any assessments, charges, and cost of the maintenance of such common areas shall constitute a pro rata lien upon the individual townhouse lots, inferior in lien and dignity only to taxes and bona fide duly recorded first deeds of trust upon each townhouse lot.",
+      "section_ref": "RZD § 6.15",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=23",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-16",
+      "title": "RZD § 6.16. Recreation area. - R-4 Residential Cluster Development District.",
+      "excerpt": "Recreation areas shall be provided in all townhouse developments in proportion to the scale of development at the rate of five hundred (500) square feet of developed recreation area per unit for the first two hundred (200) units and all thereafter at the rate of two hundred fifty (250) square feet of developed recreation area per each additional unit.",
+      "full_text": "Recreation areas shall be provided in all townhouse developments in proportion to the scale of development at the rate of five hundred (500) square feet of developed recreation area per unit for the first two hundred (200) units and all thereafter at the rate of two hundred fifty (250) square feet of developed recreation area per each additional unit.",
+      "section_ref": "RZD § 6.16",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=23",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-17",
+      "title": "RZD § 6.17. Development standards and procedures. - R-4 Residential Cluster Development District.",
+      "excerpt": "The following requirements and procedures shall apply within the R-4 District: 1. Conceptual plan. The property shall be developed and improvements including landscaping installed in substantial conformity with a conceptual plan (the \"plan\") approved by the board of supervisors as part of the approval of the district. The plan shall be on sheets no larger than twenty-four (24) inches by thirty-six (36) inches in size and shall include the following information: a. The proposed title of the proje",
+      "full_text": "The following requirements and procedures shall apply within the R-4 District:\n1. Conceptual plan. The property shall be developed and improvements including landscaping installed in substantial conformity with a conceptual plan (the \"plan\") approved by the board of supervisors as part of the approval of the district. The plan shall be on sheets no larger than twenty-four (24) inches by thirty-six (36) inches in size and shall include the following information:\na. The proposed title of the project and the name of the engineer, architect, designer, and/or landscape architect, and the owner and/or developer.\nb. The northpoint, scale, and date. The scale of the plan shall be as follows:\n(1) For projects containing more than two hundred (200) acres, not more than two hundred (200) feet to one inch.\n(2) For projects containing fifty (50) to two hundred (200) acres, not more than one hundred (100) feet to one inch.\n(3) For projects containing less than fifty (50) acres, not more than fifty (50) feet to one inch.\nc. Zoning and zoning district boundaries, both existing and proposed.\nd. Vicinity sketch, at a scale no greater than 1\":2000'.\ne. Proposed lot lines.\nf. Topography, at an interval of two (2) feet.\ng. Proposed elevations for all structures shall be provided.\nh. Public and private roads and trails, utility and other easements and rights-of-way, pedestrian paths, public land, land protected under conservation easements, buildings, utilities, drainage ditches, and other man-made improvements.\ni. Aquifer recharge areas, based on available published information (from USGS maps or other sources approved by the county).\nj. The location of ponds, streams, and natural drainage swales, and one hundred-year floodplains, as well as all resource protection areas as defined under the Chesapeake Bay Preservation requirements and slopes of thirty-five (35) percent or greater.\nk. Locations of all historic structures, features, and sites on the tract, such as, but not limited to, those identified in the Hanover County Historic Site Survey (including those on any contiguous tract), abandoned roads, cemeteries, and military earthworks. All features to be preserved shall be shown and so noted on the plan.\nl. Location and description of all proposed improvements. The descriptions shall include, in the case of structures, elevations with specification of materials, height and other dimensions.\nm. Existing natural features on the property, including tree masses, based on available published information (from County GIS maps or other sources approved by the County), and a depiction of any proposed alterations.\n2. Site plan review. Where individual lots are not being created for each residential unit, site plan review shall be required as set forth in article 7.",
+      "section_ref": "RZD § 6.17",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=23",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-6-18",
+      "title": "RZD § 6.18. Conditional uses. - R-4 Residential Cluster Development District.",
+      "excerpt": "Any conditional use permitted in the A-1 Agricultural District, except home craft shops.",
+      "full_text": "Any conditional use permitted in the A-1 Agricultural District, except home craft shops.",
+      "section_ref": "RZD § 6.18",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=24",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-4 Residential Cluster Development District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-1",
+      "title": "RZD § 7.1. Purpose of the district. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "The purpose of this district is to encourage variety in housing types and provide for residential densities as might be appropriate for relatively spacious garden apartment or townhouse developments in areas appropriately located for such use, which areas are served by sanitary sewers and public water systems and which are well located with respect to major thoroughfares, shopping facilities, and centers of employment. Population density and height of buildings are low enough to be generally com",
+      "full_text": "The purpose of this district is to encourage variety in housing types and provide for residential densities as might be appropriate for relatively spacious garden apartment or townhouse developments in areas appropriately located for such use, which areas are served by sanitary sewers and public water systems and which are well located with respect to major thoroughfares, shopping facilities, and centers of employment.\nPopulation density and height of buildings are low enough to be generally compatible with single-family residential development in the same general neighborhood. Permitted community facilities are the same as for the single-family residential districts.",
+      "section_ref": "RZD § 7.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=24",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-2",
+      "title": "RZD § 7.2. Permitted uses. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "A building or land shall be used only for the following: 1. Multiple-family dwellings. 2. Telecommunications towers and related facilities that do not exceed fifty (50) feet in height, in accordance with the standards set forth in article 7, section 14. 3. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, utility cabinets and pedestals, and the like for normal electrical power distribution or communication service, pipelines or conduits for ",
+      "full_text": "A building or land shall be used only for the following:\n1. Multiple-family dwellings.\n2. Telecommunications towers and related facilities that do not exceed fifty (50) feet in height, in accordance with the standards set forth in article 7, section 14.\n3. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, utility cabinets and pedestals, and the like for normal electrical power distribution or communication service, pipelines or conduits for electrical buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are permitted as conditional uses, and pipelines, conduits and transmission lines located within the Suburban Service Area as depicted on the Phased Suburban Development Plan in the Hanover County Comprehensive Plan and used to connect to the public water and sewer system owned by the County.\nWhere a utility cabinet or pedestal is located above ground and outside the public right-of-way, it shall be (1) located so that it does not interfere with the normal flow of pedestrian and motor vehicle traffic, and (2) screened from view from residences and public rights-of-way with evergreen plant material that is at least the height of the utility cabinet or pedestal. Screening shall not be required for (a) single stand-alone utility cabinets or pedestals that do not exceed four feet in height and do not have a footprint area in excess of six square feet, and (b) a single means of access to a utility cabinet or pedestal, provided the means of access is located so as to minimize visibility of the utility cabinet or pedestal from residences and public rights-of way.",
+      "section_ref": "RZD § 7.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=24",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-3",
+      "title": "RZD § 7.3. Permitted accessory uses. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "1. Any accessory use permitted in the R-4 Single-Family Residential District. 2. Office located in a main building for administration of a multi-family development containing ten (10) or more dwelling units. 3. A laundry room(s) for use of occupants of a multiple-family dwelling development. 4. Coin-operated vending machines for candy, tobacco, ice, soft drinks, and sundries, inside a building(s) with ten (10) or more dwelling units and for the use of occupants of a multiple-family dwelling deve",
+      "full_text": "1. Any accessory use permitted in the R-4 Single-Family Residential District.\n2. Office located in a main building for administration of a multi-family development containing ten (10) or more dwelling units.\n3. A laundry room(s) for use of occupants of a multiple-family dwelling development.\n4. Coin-operated vending machines for candy, tobacco, ice, soft drinks, and sundries, inside a building(s) with ten (10) or more dwelling units and for the use of occupants of a multiple-family dwelling development.\n5. The location of office or construction trailers for a period not to exceed one year.",
+      "section_ref": "RZD § 7.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=25",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-4",
+      "title": "RZD § 7.4. Signs. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "Signs are permitted as regulated in article 7, section 3.",
+      "full_text": "Signs are permitted as regulated in article 7, section 3.",
+      "section_ref": "RZD § 7.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=25",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-5",
+      "title": "RZD § 7.5. Conditional uses. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "1. Bus terminals (waiting area only). 2. Business or professional office buildings. 3. Clinic or medical office buildings. 4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in connection with a street, subdivision, or planned residential development. 5. Heliport and helistop. 6. Hospitals and sanitariums, but not a",
+      "full_text": "1. Bus terminals (waiting area only).\n2. Business or professional office buildings.\n3. Clinic or medical office buildings.\n4. Excavation or filling, borrow pits; stripping of top soil (but not including stripping of sod), and other major excavations, other than for construction of swimming pools and foundations for buildings and other than those approved in connection with a street, subdivision, or planned residential development.\n5. Heliport and helistop.\n6. Hospitals and sanitariums, but not animal hospitals.\n7. Institutions, educational or philanthropic, including museums, art galleries and libraries.\n8. Private clubs.\n9. Public or governmental buildings and uses, including schools, fire stations (volunteer or otherwise), parks, parkways, and playgrounds, all including accessory food sales during the hours of operation.\n10. Public utilities or public service uses, buildings, generating or treatment plants, pumping or regulator stations, substations, and transmission lines not otherwise allowed as a permitted accessory use.\n11. Store for sale of food, tobacco, and sundries not exceeding one thousand (1,000) square feet of total floor area inside a multiple-family dwelling and primarily for the convenience of residents of a multiple-family development containing one hundred (100) or more dwelling units.\n12. Swimming or tennis club, private, nonprofit, or commercially operated.\n13. Radio or television broadcasting station or tower more than one hundred twenty-five (125) feet in height, provided construction and safety features are approved by the Administrator in accordance with applicable regulations and provided no hazard is created in an Airport Approach Zone.",
+      "section_ref": "RZD § 7.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=25",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-6",
+      "title": "RZD § 7.6. Uses permitted as special exceptions. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of articles 7 and 9: 1. Nonaccessory tents for special purposes. 2. Outdoor displays or promotional activities. 3. Raising for sale of birds, bees, fish, rabbits, and other small animals. 4. Buildings for use as a sales or rental office for an approved real estate development or subdivision. 5. A private garage for more than four (4) automobile",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of articles 7 and 9:\n1. Nonaccessory tents for special purposes.\n2. Outdoor displays or promotional activities.\n3. Raising for sale of birds, bees, fish, rabbits, and other small animals.\n4. Buildings for use as a sales or rental office for an approved real estate development or subdivision.\n5. A private garage for more than four (4) automobiles.\n6. Convalescent homes, nursing homes, or homes for the aged.\n7. Day nurseries or child or adult day care centers.\n8. Nurseries for growing of plants, trees, and shrubs, including a building for sale of products produced on the premises.\n9. Telecommunications towers and related facilities that exceed fifty (50) feet but do not exceed one hundred (100) feet in height, in accordance with the standards set forth in article 7, section 14.",
+      "section_ref": "RZD § 7.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=26",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-7",
+      "title": "RZD § 7.7. Lot size requirements. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) | | Two-family dwelling with central water and central sewerage | 8,000 | 5,000 | 65 | 100 | | With central water system and individual sewerage | 15,000 | 15,000 | 100 | 125 | | With individual water system and individual sewerage | 20,000 | 18,000 | 100 | 125 | Averaging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in acc",
+      "full_text": "| Use | Minimum average lot area (sq. ft.) | Minimum lot area (sq. ft.) | Minimum lot width (ft.) | Minimum lot depth (ft.) |\n| Two-family dwelling with central water and central sewerage | 8,000 | 5,000 | 65 | 100 |\n| With central water system and individual sewerage | 15,000 | 15,000 | 100 | 125 |\n| With individual water system and individual sewerage | 20,000 | 18,000 | 100 | 125 |\nAveraging lot area for single-family dwellings is permitted only in subdivisions of two (2) or more lots, in accordance with the requirements specified in title II, section 5-5-1-A. Not more than fifteen (15) percent of the lots may be less than the required average lot area.\nLot width is measured at the building line.\nMinimum street frontage is twenty-five (25) feet.\nSee article 7 for special regulations on sale of dwelling units of a two-family dwelling.\nIf units are to be sold separately, minimums for average lot area and lot width are one-half of values above.\n2. Three-family or more public water and sewerage: Density shall be no more than fourteen (14) units per net acre with no more than thirty (30) percent coverage of the net acreage. The number of dwelling units permitted may be increased in accordance with the following schedule up to a maximum total increase of twenty-five (25) percent, if the Planning Commission finds that the character of the development warrants such increases. Percentages of increase are to be applied individually and treated as additive, not compounded.\nMaximum percentage increase by design element:\n2% Excellence in uses of existing topography and/or land recontouring.\n2% Excellence in siting building and building groupings.\n2% Provision in design for courtyards, gardens and patios.\n1% Excellence in pedestrian way treatment.\n4% Excellence in quality and amount of tree and shrub planting, including peripheral and interior screen planting and fencing, landscaping in parking lots, and use of existing trees in the landscape plan.\n3% Lakes and water features.\n4% Use of sculpture, fountains, reflecting pools and similar feature in design.\n15% Recreational facilities, not to exceed five (5) percent each for swimming pools, tennis courts and community center building or club.\nThe Planning Commission may permit increase in number of dwelling units comparable to the schedule above and in appropriate cases for dedication of public sites for such facilities as schools, parks and public buildings where such sites are located in accordance with the Comprehensive Plan.\n3. For a public building or facility, the minimum lot area shall be the area necessary to accommodate the use, any accessory use, and any required buffers, screening or access to the public building or facility.",
+      "section_ref": "RZD § 7.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=27",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-8",
+      "title": "RZD § 7.8. Yard requirements. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "1. The minimum setback for any building shall be as follows: (a) From a public street with a right-of-way of fifty (50) feet or greater: (1) Thirty-five (35) feet from an existing public street, where the street is not an integral part of the internal road network of the project; or (2) Fifteen (15) feet from any other such public street. (b) From a public street with a right-of-way that is less than fifty (50) feet: (1) Eighty (80) feet measured from the center line of an existing road, where t",
+      "full_text": "1. The minimum setback for any building shall be as follows:\n(a) From a public street with a right-of-way of fifty (50) feet or greater:\n(1) Thirty-five (35) feet from an existing public street, where the street is not an integral part of the internal road network of the project; or\n(2) Fifteen (15) feet from any other such public street.\n(b) From a public street with a right-of-way that is less than fifty (50) feet:\n(1) Eighty (80) feet measured from the center line of an existing road, where the street is not an integral part of the internal road network of the project; or\n(2) Forty (40) feet measured from the center line of the road for any other such public street.\n(c) From a private road constructed to state standards:\n(1) Fifteen (15) feet from the nearest boundary of the right-of-way, provided the right-of-way is sufficient in size to permit construction of the private road and to locate any appurtenant drainage, utility, or other feature required to provide safe and adequate public access and to permit maintenance of such features; or\n(2) In all other cases, forty (40) feet measured from the center line of the private road.\n2. The minimum separation between adjacent buildings shall be thirty (30) feet.\n3. The minimum distance from any property line shall be fifteen (15) feet.",
+      "section_ref": "RZD § 7.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=28",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-9",
+      "title": "RZD § 7.9. Height restrictions. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "The following height restrictions shall apply in this district: 1. Telecommunications towers and related facilities: a. Permitted by right: shall not exceed fifty (50) feet. b. Permitted with a special exception: shall not exceed one hundred (100) feet. 2. Single-family dwellings and all other structures not specifically exempted in article 7 shall not exceed a height of three (3) stories or thirty-five (35) feet, whichever is less.",
+      "full_text": "The following height restrictions shall apply in this district:\n1. Telecommunications towers and related facilities:\na. Permitted by right: shall not exceed fifty (50) feet.\nb. Permitted with a special exception: shall not exceed one hundred (100) feet.\n2. Single-family dwellings and all other structures not specifically exempted in article 7 shall not exceed a height of three (3) stories or thirty-five (35) feet, whichever is less.",
+      "section_ref": "RZD § 7.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=29",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-10",
+      "title": "RZD § 7.10. Off-street parking and loading requirements. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "Off-street parking and loading requirements are contained in article 7.",
+      "full_text": "Off-street parking and loading requirements are contained in article 7.",
+      "section_ref": "RZD § 7.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=29",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-11",
+      "title": "RZD § 7.11. Architectural treatment. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "1. Garden apartments: Not more than two (2) adjacent garden apartment buildings may have the same or essentially the same architectural facades and treatment of facing materials. Variations may be achieved by material textures or sculptural effects. 2. Townhouse apartments: Not more than ten (10) townhouse dwelling units may be continuously connected with an overall average of not more than eight (8) units continuously connected. Not more than three (3) abutting townhouses may have the same or e",
+      "full_text": "1. Garden apartments: Not more than two (2) adjacent garden apartment buildings may have the same or essentially the same architectural facades and treatment of facing materials. Variations may be achieved by material textures or sculptural effects.\n2. Townhouse apartments: Not more than ten (10) townhouse dwelling units may be continuously connected with an overall average of not more than eight (8) units continuously connected. Not more than three (3) abutting townhouses may have the same or essentially the same architectural facades and treatment of facing materials.\nVariations may be achieved by material textures or sculptural effects. In addition, a variation in setbacks of not less than two (2) feet for each three (3) units shall be required.",
+      "section_ref": "RZD § 7.11",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=29",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-12",
+      "title": "RZD § 7.12. Development standards and procedures. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "The following requirements and procedures shall apply within the R-5 District: 1. Conceptual plan. The property shall be developed and improvements including landscaping installed in substantial conformity with a conceptual plan (the \"plan\") approved by the board of supervisors as part of the approval of the district. The plan shall be on sheets no larger than twenty-four (24) inches by thirty-six (36) inches in size and shall include the following information: a. The proposed title of the proje",
+      "full_text": "The following requirements and procedures shall apply within the R-5 District:\n1. Conceptual plan. The property shall be developed and improvements including landscaping installed in substantial conformity with a conceptual plan (the \"plan\") approved by the board of supervisors as part of the approval of the district. The plan shall be on sheets no larger than twenty-four (24) inches by thirty-six (36) inches in size and shall include the following information:\na. The proposed title of the project and the name of the engineer, architect, designer, and/or landscape architect, and the owner and/or developer.\nb. The northpoint, scale, and date. The scale of the plan shall be as follows:\n(1) For projects containing more than two hundred (200) acres, not more than two hundred (200) feet to one inch.\n(2) For projects containing fifty (50) to two hundred (200) acres, not more than one hundred (100) feet to one inch.\n(3) For projects containing less than fifty (50) acres, not more than fifty (50) feet to one inch.\nc. Zoning and zoning district boundaries, both existing and proposed.\nd. Vicinity sketch, at a scale no greater than 1\":2000'.\ne. Proposed lot lines.\nf. Topography, at an interval of two (2) feet.\ng. Proposed elevations for all structures shall be provided.\nh. Public and private roads and trails, utility and other easements and rights-of-way, pedestrian paths, public land, land protected under conservation easements, buildings, utilities, drainage ditches, and other man-made improvements.\ni. Aquifer recharge areas, based on available published information (from USGS maps or other sources approved by the county).\nj. The location of ponds, streams, and natural drainage swales, and one hundred-year floodplains, as well as all resource protection areas as defined under the Chesapeake Bay Preservation requirements and slopes of thirty-five (35) percent or greater.\nk. Locations of all historic structures, features, and sites on the tract, such as, but not limited to, those identified in the Hanover County Historic Site Survey (including those on any contiguous tract), abandoned roads, cemeteries, and military earthworks. All features to be preserved shall be shown and so noted on the plan.\nl. Location and description of all proposed improvements. The descriptions shall include, in the case of structures, elevations with specification of materials, height and other dimensions.\nm. Existing natural features on the property, including tree masses, based on available published information (from County GIS maps or other sources approved by the County), and a depiction of any proposed alterations.\n2. Site plan review. Where individual lots are not being created for each residential unit, site plan review shall be required as set forth in article 7.",
+      "section_ref": "RZD § 7.12",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=29",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-13",
+      "title": "RZD § 7.13. Utilities. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "Multi-family units may be constructed only on properties served by central sewer and water systems.",
+      "full_text": "Multi-family units may be constructed only on properties served by central sewer and water systems.",
+      "section_ref": "RZD § 7.13",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=30",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-7-14",
+      "title": "RZD § 7.14. Recreation areas. - R-5 Multiple-Family Residential Districts.",
+      "excerpt": "Recreation areas shall be provided in all multi-family developments totaling more than ten (10) units in proportion to the rate of development at the rate of five hundred (500) square feet of developed recreation area per unit for the first two hundred (200) units and all thereafter at the rate of two hundred fifty (250) square feet of developed recreation area per each additional unit.",
+      "full_text": "Recreation areas shall be provided in all multi-family developments totaling more than ten (10) units in proportion to the rate of development at the rate of five hundred (500) square feet of developed recreation area per unit for the first two hundred (200) units and all thereafter at the rate of two hundred fifty (250) square feet of developed recreation area per each additional unit.",
+      "section_ref": "RZD § 7.14",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=30",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-5 Multiple-Family Residential Districts"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-1",
+      "title": "RZD § 8.1. Purpose of the district. - R-6 Residential Mobile Homes District.",
+      "excerpt": "The purpose of this district is to provide for well-designed mobile home parks and to establish basic standards which will determine the character of this land use and its effect on surrounding properties. Single-family residential development is permitted as an alternative to mobile home park use.",
+      "full_text": "The purpose of this district is to provide for well-designed mobile home parks and to establish basic standards which will determine the character of this land use and its effect on surrounding properties. Single-family residential development is permitted as an alternative to mobile home park use.",
+      "section_ref": "RZD § 8.1",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=31",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-2",
+      "title": "RZD § 8.2. Permitted uses. - R-6 Residential Mobile Homes District.",
+      "excerpt": "A building or land shall be used only for the following purposes: 1.1. Mobile home park, provided: (a) That the mobile home park shall comply with all sanitary and other requirements prescribed by law or regulation. (b) That access to the mobile home park shall not be from a minor residential street, that number and location of access drives shall be controlled for traffic safety and protection of surrounding properties, that no mobile home space shall be designed for direct access to a street o",
+      "full_text": "A building or land shall be used only for the following purposes:\n1.1. Mobile home park, provided:\n(a) That the mobile home park shall comply with all sanitary and other requirements prescribed by law or regulation.\n(b) That access to the mobile home park shall not be from a minor residential street, that number and location of access drives shall be controlled for traffic safety and protection of surrounding properties, that no mobile home space shall be designed for direct access to a street outside the boundaries of the park and that the interior access drives shall be properly lighted and at least thirty (30) feet in width, hard surfaced and maintained at least twenty (20) feet in width in accord with applicable county specifications and ordinances.\n(c) That the topography of the site be such as to facilitate rapid drainage and that adequate drainage facilities be provided.\n(d) That the design evidences a reasonable effort to preserve the natural amenities of the site.\n(e) The minimum width and/or depth of the mobile home park shall be two hundred (200) feet and a minimum total area of the park shall be five (5) acres, including one-half (1/2) the width of bordering streets, except that minimum area may be two (2) acres where the proposed park is to be located adjacent to an existing mobile home park containing an area of five (5) acres or more.\n(f) No mobile home sites shall be offered for sale or sold.\n(g) All utility lines shall be underground, including electrical wiring and telephone lines.\n(h) The mobile home park shall be surrounded by a landscaped or wooded strip of open space at least fifty (50) feet wide along the street frontage with an arterial street or major highway and at least twenty-five (25) feet wide along all other lot lines or street frontage.\n(i) Each mobile home site shall be provided with individual water and sewer connections to central sewer and water systems. Such water and sewer facilities shall be subject to approval and inspection by the health official and may be either public facilities or privately owned sewer and water systems, but in either case shall be designed to serve the entire mobile home park.\n(j) Each mobile home site shall be provided with electrical outlets installed in accordance with the National Electrical Code.\n(k) The open space beneath the unit shall be skirted with approved material in accordance with the requirements of the administrator.\n1.2. No existing mobile home park shall be enlarged or extended unless the entire park is made to conform substantially to all requirements for a new mobile home park.\n1.3. Facilities and structures necessary for rendering utility service, including poles, wires, transformers, utility cabinets and pedestals, and the like for normal electrical power distribution or communication service, pipelines or conduits for electrical buildings, treatment plants, pumping or regulator stations, substations and power transmission lines which are permitted as conditional uses, and pipelines, conduits and transmission lines located within the suburban service area as depicted on the phased suburban development plan in the county comprehensive plan and used to connect to the public water and sewer system owned by the county.\nWhere a utility cabinet or pedestal is located above ground and outside the public right-of-way, it shall be (1) located so that it does not interfere with the normal flow of pedestrian and motor vehicle traffic, and (2) screened from view from residences and public rights-of-way with evergreen plant material that is at least the height of the utility cabinet or pedestal. Screening shall not be required for (a) single stand-alone utility cabinets or pedestals that do not exceed four feet in height and do not have a footprint area in excess of six square feet, and (b) a single means of access to a utility cabinet or pedestal, provided the means of access is located so as to minimize visibility of the utility cabinet or pedestal from residences and public rights-of way.\n1.4. Telecommunications towers and related facilities that do not exceed fifty (50) feet in height, in accordance with the standards set forth in article 7, section 14.",
+      "section_ref": "RZD § 8.2",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=31",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-3",
+      "title": "RZD § 8.3. Permitted accessory uses. - R-6 Residential Mobile Homes District.",
+      "excerpt": "1. For uses permitted in the R-2 Single-Family Residential District, those accessory uses permitted in the R-2 Single-Family Residential District. 2. For individual mobile home sites, one awning or porch, and one storage building, all of materials and construction acceptable in accordance with sound building practices and not extending closer than five (5) feet to the boundaries of the individual mobile home site. 3. For the mobile home park, management headquarters, recreational facilities, com",
+      "full_text": "1. For uses permitted in the R-2 Single-Family Residential District, those accessory uses permitted in the R-2 Single-Family Residential District.\n2. For individual mobile home sites, one awning or porch, and one storage building, all of materials and construction acceptable in accordance with sound building practices and not extending closer than five (5) feet to the boundaries of the individual mobile home site.\n3. For the mobile home park, management headquarters, recreational facilities, community building, toilets, showers, coin-operated laundry facilities and vending machines, and other uses and structures customarily incidental to operation of a mobile home park.\n4. Small grocery store, restaurant, beauty shop, barber shop, laundry and dry cleaning, and other similar convenience establishments, provided:\n(a) Such establishments and parking areas primarily related to their operations shall not occupy more than ten (10) percent of the area of the park.\n(b) Such establishments shall be restricted in their use to occupants of the park.\n(c) Such establishments shall present to visible evidence of their commercial character which would attract customers other than occupants of the park.\n5. The location of office or construction trailers for a period not to exceed one year.\n6. Foster care and adult family care.\n7. Family day homes.",
+      "section_ref": "RZD § 8.3",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=32",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-4",
+      "title": "RZD § 8.4. Signs. - R-6 Residential Mobile Homes District.",
+      "excerpt": "Signs are permitted as regulated in article 7, section 3.",
+      "full_text": "Signs are permitted as regulated in article 7, section 3.",
+      "section_ref": "RZD § 8.4",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=33",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-5",
+      "title": "RZD § 8.5. Conditional uses. - R-6 Residential Mobile Homes District.",
+      "excerpt": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of articles 7 and 10: 1. Any conditional use permitted in the R-2 Single-Family Residential District.",
+      "full_text": "The following uses may be permitted as conditional uses if approved by the Board of Supervisors in accordance with the procedures, guides and standards of articles 7 and 10:\n1. Any conditional use permitted in the R-2 Single-Family Residential District.",
+      "section_ref": "RZD § 8.5",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=33",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-6",
+      "title": "RZD § 8.6. Uses permitted as special exceptions. - R-6 Residential Mobile Homes District.",
+      "excerpt": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of articles 7 and 9: 1. Any special exception permitted in the R-2 Single-Family Residential District. 2. Telecommunications towers and related facilities that exceed fifty (50) feet but do not exceed one hundred (100) feet in height, in accordance with the standards set forth in article 7, section 14.",
+      "full_text": "The following uses may be permitted as special exceptions if approved by the board of supervisors in accordance with the procedures, guides and standards of articles 7 and 9:\n1. Any special exception permitted in the R-2 Single-Family Residential District.\n2. Telecommunications towers and related facilities that exceed fifty (50) feet but do not exceed one hundred (100) feet in height, in accordance with the standards set forth in article 7, section 14.",
+      "section_ref": "RZD § 8.6",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=33",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-7",
+      "title": "RZD § 8.7. Lot size requirements. - R-6 Residential Mobile Homes District.",
+      "excerpt": "1. For uses permitted in the R-2 Single-Family Residential District, the lot size requirements are the same as for that district. 2. In a mobile home park: (a) The minimum area for a mobile home site for parking one mobile home shall be four thousand (4,000) square feet with no dimension less than forty (40) feet, and with corners of each site visibly marked and numbered by a permanent marker. No more than one mobile home shall be parked on any one site. (b) In addition to the requirements of (a",
+      "full_text": "1. For uses permitted in the R-2 Single-Family Residential District, the lot size requirements are the same as for that district.\n2. In a mobile home park:\n(a) The minimum area for a mobile home site for parking one mobile home shall be four thousand (4,000) square feet with no dimension less than forty (40) feet, and with corners of each site visibly marked and numbered by a permanent marker.\nNo more than one mobile home shall be parked on any one site.\n(b) In addition to the requirements of (a) above, an open space or spaces accessible to all mobile home occupants and suitable for use as recreational land area shall be provided within the mobile home park at a ratio of a minimum of two hundred (200) square feet of recreational area per mobile home site in such park.\n3. For a public building or facility, the minimum lot area shall be the area necessary to accommodate the use, any accessory use, and any required buffers, screening or access to the public building or facility.",
+      "section_ref": "RZD § 8.7",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=33",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-8",
+      "title": "RZD § 8.8. Yard requirements. - R-6 Residential Mobile Homes District.",
+      "excerpt": "1. For uses permitted in the R-2 Single-Family Residential District, the yard requirements are the same as for that district. 2. In a mobile home park, no mobile home shall be parked closer than fifteen (15) feet to any other mobile home, property line or building and no part of a mobile home shall extend closer than five (5) feet to the boundaries of the individual mobile home site.",
+      "full_text": "1. For uses permitted in the R-2 Single-Family Residential District, the yard requirements are the same as for that district.\n2. In a mobile home park, no mobile home shall be parked closer than fifteen (15) feet to any other mobile home, property line or building and no part of a mobile home shall extend closer than five (5) feet to the boundaries of the individual mobile home site.",
+      "section_ref": "RZD § 8.8",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=34",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-9",
+      "title": "RZD § 8.9. Height restrictions. - R-6 Residential Mobile Homes District.",
+      "excerpt": "1. Single-family dwellings and all other structures except mobile homes and those specifically exempted in article 7: maximum height 2 1/2 stories but not to exceed 35 feet. 2. Mobile home park: maximum height 15 feet. 3. Telecommunications towers and related facilities: as a permitted use, shall not exceed fifty (50) feet; as a special exception, shall not exceed one hundred (100) feet.",
+      "full_text": "1. Single-family dwellings and all other structures except mobile homes and those specifically exempted in article 7: maximum height 2 1/2 stories but not to exceed 35 feet.\n2. Mobile home park: maximum height 15 feet.\n3. Telecommunications towers and related facilities: as a permitted use, shall not exceed fifty (50) feet; as a special exception, shall not exceed one hundred (100) feet.",
+      "section_ref": "RZD § 8.9",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=34",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
+        ],
+        "effective_date_source": "retrieval_date"
+      }
+    },
+    {
+      "source_id": "hanover-county-va-rzd-8-10",
+      "title": "RZD § 8.10. Off-street parking and loading requirements. - R-6 Residential Mobile Homes District.",
+      "excerpt": "1. At least two (2) off-street parking spaces shall be provided on each mobile home site, and in addition off-street parking spaces for automobiles shall be provided in the ratio of one-half space per mobile home in locations convenient to groups of homes. No parking shall be permitted on the street. 2. Additional off-street parking and loading requirements are contained in article 7.",
+      "full_text": "1. At least two (2) off-street parking spaces shall be provided on each mobile home site, and in addition off-street parking spaces for automobiles shall be provided in the ratio of one-half space per mobile home in locations convenient to groups of homes. No parking shall be permitted on the street.\n2. Additional off-street parking and loading requirements are contained in article 7.",
+      "section_ref": "RZD § 8.10",
+      "jurisdiction_id": "hanover-county-va",
+      "url": "https://www.hanovercounty.gov/DocumentCenter/View/10082/Repealed-Zoning-Districts#page=34",
+      "effective_date": "2026-12-24",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "manual_pdf_ocr",
+        "breadcrumb": [
+          "Repealed Zoning Districts (Supp. No. 65, Rev.)",
+          "R-6 Residential Mobile Homes District"
         ],
         "effective_date_source": "retrieval_date"
       }
