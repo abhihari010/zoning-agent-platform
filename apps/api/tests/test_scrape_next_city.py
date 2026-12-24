@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 _SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 sys.path.insert(0, str(_SCRIPTS))
 _spec = importlib.util.spec_from_file_location("scrape_next_city", _SCRIPTS / "scrape_next_city.py")
@@ -42,7 +44,7 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
 
     monkeypatch.setattr(job, "run_batch", fake_batch)
     monkeypatch.setattr(job, "looks_like_zoning", lambda manifest: True)
-    monkeypatch.setattr(job, "pdf_only_sections", lambda manifest: [])
+    monkeypatch.setattr(job, "missing_sections", lambda manifest: "")
     ledger = tmp_path / "ledger.jsonl"
     argv = ["--ledger", str(ledger), "--output-root", str(tmp_path)]
     sent = []
@@ -58,11 +60,13 @@ def test_moves_past_a_failed_city_and_never_retries_it(tmp_path, monkeypatch) ->
     assert "not on municode" in sent[0][1] and "not on municode" in sent[1][1]  # the owner is told why
 
 
-def test_a_draft_missing_a_pdf_only_section_is_not_clean(tmp_path, monkeypatch) -> None:
-    """Chattanooga's downtown code exists only as a PDF; its scrape looked clean (#286)."""
+@pytest.mark.parametrize("key", ["pdf_only_sections", "unparsed_sections"])
+def test_a_draft_missing_sections_is_not_clean(tmp_path, monkeypatch, key) -> None:
+    """Chattanooga's downtown code exists only as a PDF (#286) and Culpeper's 4A-2 style
+    numbers didn't parse (#366); both scrapes looked clean."""
     queue, manifest = tmp_path / "queue.json", tmp_path / "manifest.json"
     queue.write_text(json.dumps([{"city": "pdf", "state": "TN", "jurisdiction_id": "pdf-tn"}]))
-    manifest.write_text(json.dumps({"scrape_provenance": {"pdf_only_sections": ["ARTICLE VI. - DOWNTOWN"]}}))
+    manifest.write_text(json.dumps({"scrape_provenance": {key: ["ARTICLE VI. - DOWNTOWN"]}}))
     city = SimpleNamespace(jurisdiction_id="pdf-tn", status=job.SCRAPE_OK, validation_ok=True, section_count=9,
                            error_detail="", validation_warnings=0, output_path=str(manifest))
     sent = []

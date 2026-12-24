@@ -41,11 +41,15 @@ def looks_like_zoning(manifest: Path) -> bool:
     return sum(map(len, texts)) >= 150_000 and sum("district" in t.lower() for t in texts) >= 0.1 * len(texts)
 
 
-def pdf_only_sections(manifest: Path) -> list[str]:
-    """Sections the site serves only as a PDF, so the draft lacks them (#286: all of
-    Chattanooga's downtown code)."""
+def missing_sections(manifest: Path) -> str:
+    """Why a draft lacks sections, or "": published only as a PDF (#286: all of Chattanooga's
+    downtown code), or numbered in a style the scraper can't parse (#366)."""
     provenance = json.loads(manifest.read_text(encoding="utf-8")).get("scrape_provenance") or {}
-    return provenance.get("pdf_only_sections") or []
+    reasons = {"pdf_only_sections": "Published only as a PDF", "unparsed_sections": "Unrecognised section numbers"}
+    return " ".join(
+        f"{why}, so {len(provenance[key])} not scraped: {'; '.join(provenance[key])}."
+        for key, why in reasons.items() if provenance.get(key)
+    )
 
 
 def covered_ids() -> set[str]:
@@ -86,9 +90,9 @@ def main(argv: list[str] | None = None) -> int:
         ok = result.status == SCRAPE_OK and result.validation_ok
         if ok and not looks_like_zoning(Path(result.output_path)):
             ok, result.status = False, "not_zoning"
-        if ok and (missing := pdf_only_sections(Path(result.output_path))):
+        if ok and (missing := missing_sections(Path(result.output_path))):
             ok, result.status = False, "incomplete"
-            result.error_detail = f"Published only as a PDF, so not scraped: {'; '.join(missing)}"
+            result.error_detail = missing
         with args.ledger.open("a", encoding="utf-8") as ledger:
             ledger.write(json.dumps({
                 "date": date.today().isoformat(), "jurisdiction_id": result.jurisdiction_id,

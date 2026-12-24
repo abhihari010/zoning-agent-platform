@@ -67,6 +67,8 @@ _ZONING_PRODUCT_HINTS = (
 #   "Sec. 4211 - Home occupations."   -> "Sec. 4211"
 #   "§ 6-100. - Intent."              -> "§ 6-100"   (Chesapeake-style § numbering)
 #   "3-101 - Purpose."                -> "3-101"     (Alexandria-style bare numbering)
+#   "4A-2. - Use regulations."        -> "4A-2"      (Culpeper County-style lettered article)
+#   "Section 26-6. - Definitions."    -> "Sec. 26-6" (Hanover County-style)
 #   "A-501. - Statement of Purpose."  -> "A-501"     (Springfield-style appendix numbering)
 # The bare form requires a "." or "-" separator so structural docs ("ARTICLE
 # III. - ...") and lone numbers never false-match as sections.
@@ -76,13 +78,16 @@ _ZONING_PRODUCT_HINTS = (
 # two digits keeps district labels from being mistaken for citable sections.
 _SECTION_REF_RE = re.compile(
     r"^\s*("
-    r"Sec\.?\s*[0-9][0-9A-Za-z.\-]*"
+    r"Sec(?:tion|\.)?\s*[0-9][0-9A-Za-z.\-]*"
     r"|§\s*[0-9][0-9A-Za-z.\-]*"
     r"|[A-Z]{1,2}-[0-9]{2,}[0-9A-Za-z.\-]*"
-    r"|[0-9]+[.\-][0-9A-Za-z][0-9A-Za-z.\-]*"
+    r"|[0-9]+[A-Z]?[.\-][0-9A-Za-z][0-9A-Za-z.\-]*"
     r")",
     re.IGNORECASE,
 )
+# A heading whose first word is a number, in any style. One of these that
+# _SECTION_REF_RE rejects is a section about to be lost, not a structural heading.
+_NUMBERED_HEADING_RE = re.compile(r"^\s*(?:sec\w*\.?\s*|§+\s*)?[^\s\d]{0,3}\d", re.IGNORECASE)
 # "Secs. 4202—4210 - [Reserved]." style ranges are skipped as non-substantive.
 _RESERVED_RE = re.compile(r"\[?\s*reserved\s*\]?", re.IGNORECASE)
 
@@ -408,6 +413,22 @@ def null_content_section_doc_ids(content_json: str | dict) -> list[str]:
     return out
 
 
+def unparsed_section_titles(content_json: str | dict) -> list[str]:
+    """Numbered headings no section pattern matches, so their text is dropped (#366)."""
+    titles = [
+        str(doc.get("Title") or "").strip()
+        for doc in _as_dict(content_json).get("Docs") or []
+        if isinstance(doc, dict)
+    ]
+    return [
+        t
+        for t in titles
+        if _NUMBERED_HEADING_RE.match(t)
+        and not _RESERVED_RE.search(t)
+        and not _SECTION_REF_RE.match(t)
+    ]
+
+
 # ---------------------------------------------------------------------------
 # Deep-link builder
 # ---------------------------------------------------------------------------
@@ -477,9 +498,11 @@ class MunicodeFetcher:
         self.product_id = product_id
         self.code_slug = code_slug
         self._pdf_only: list[str] = []
+        self._unparsed: dict[str, None] = {}  # ordered set: chunk groups overlap
 
     def fetch(self, *, city: str, state: str) -> FetchResult:
         self._pdf_only = []
+        self._unparsed = {}
         state = state.upper()
         city_slug = _slugify_city(city)
         config = HttpClientConfig(
@@ -585,6 +608,7 @@ class MunicodeFetcher:
                 "zoning_node_id": zoning_node_id,
                 "zoning_heading": zoning_heading,
                 "pdf_only_sections": self._pdf_only,
+                "unparsed_sections": list(self._unparsed),
             },
         )
 
@@ -703,6 +727,7 @@ class MunicodeFetcher:
                 f"{API_BASE}/CodesContent?jobId={job_id}&nodeId={node_id}&productId={product_id}",
                 cache_suffix=f".content_{node_id}.json",
             )
+            self._unparsed.update(dict.fromkeys(unparsed_section_titles(content_raw)))
             for record in parse_content_sections(
                 content_raw,
                 deep_link=deep_link,
@@ -795,8 +820,8 @@ def _section_ref_from_title(title: str) -> str | None:
     ref = re.sub(r"\s+", " ", match.group(1)).strip()
     # Drop trailing punctuation captured from "§ 6-100. - Intent." -> "§ 6-100".
     ref = ref.rstrip(".-").strip()
-    # Normalize "Sec 4211" -> "Sec. 4211"
-    ref = re.sub(r"^Sec(?!\.)", "Sec.", ref, flags=re.IGNORECASE)
+    # Normalize "Sec 4211" / "Section 4211" -> "Sec. 4211"
+    ref = re.sub(r"^Sec(?:tion|\.)?", "Sec.", ref, flags=re.IGNORECASE)
     return ref
 
 
