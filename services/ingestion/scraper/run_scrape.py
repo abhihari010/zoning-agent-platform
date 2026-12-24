@@ -252,6 +252,8 @@ def run(args: argparse.Namespace) -> int:
     )
     if provenance.get("pdf_only_sections"):
         print(f"[ws1] MISSING, published only as a PDF: {provenance['pdf_only_sections']}", file=sys.stderr)
+    if provenance.get("unparsed_sections"):
+        print(f"[ws1] MISSING, unrecognised section numbers: {provenance['unparsed_sections']}", file=sys.stderr)
     print(
         f"[ws1] validate with: python scripts/validate_source_packs.py "
         f"--source-packs-dir {output_root}",

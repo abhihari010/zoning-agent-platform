@@ -83,6 +83,9 @@ def test_section_ref_from_title_handles_both_numbering_styles():
     assert _section_ref_from_title("3-101 - Purpose.") == "3-101"
     assert _section_ref_from_title("3-102.1 - Administrative special uses.") == "3-102.1"
     assert _section_ref_from_title("40.2-100 - Title.") == "40.2-100"
+    # Culpeper County letters its articles; Hanover County spells out "Section" (#366).
+    assert _section_ref_from_title("4A-2. - Use regulations.") == "4A-2"
+    assert _section_ref_from_title("Section 26-6. - Definitions.") == "Sec. 26-6"
     # Structural / non-section headings parse to None.
     assert _section_ref_from_title("ARTICLE 6. - RESIDENTIAL DISTRICTS") is None
     assert _section_ref_from_title("ARTICLE III. - RESIDENTIAL ZONE REGULATIONS") is None
@@ -473,6 +476,17 @@ def test_walk_records_sections_published_only_as_a_pdf():
     fetcher = MunicodeFetcher()
     fetcher._find_chunk_group_nodes(_FakeClient(), 1, 2, "CH38", [])
     assert fetcher._pdf_only == ["ARTICLE VI. - DOWNTOWN"]
+
+
+def test_numbered_headings_the_parser_drops_are_reported():
+    from services.ingestion.scraper.fetchers.municode import unparsed_section_titles
+
+    titles = [
+        "4AB-2. - Use regulations.", "Sect. 9 - Signs.",  # lost
+        "4A-2. - Use regulations.", "Section 26-6. - Definitions.", "A-501. - Purpose.",  # parsed
+        "ARTICLE 3. - AGRICULTURAL DISTRICT A-1", "SUPPLEMENT HISTORY TABLE", "7. - Reserved.",  # not sections
+    ]
+    assert unparsed_section_titles({"Docs": [{"Title": t} for t in titles]}) == titles[:2]
 
 
 def test_article_with_no_sections_becomes_one_record():
