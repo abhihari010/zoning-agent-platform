@@ -1427,6 +1427,26 @@
       },
       "curated": true
     },
+    "prince-george-county-va": {
+      "provider": "arcgis",
+      "url": "https://maps.princegeorgeva.org/server/rest/services/PGGISImport/Mapviewer/MapServer/77",
+      "attribution": "County of Prince George, Virginia zoning districts",
+      "zoning_field": "MAP_ZONING",
+      "district_categories": {
+        "A-1": "agricultural",
+        "B-1": "commercial-employment",
+        "M-1": "industrial-zone",
+        "M-2": "industrial-zone",
+        "M-3": "industrial-zone",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-A": "agricultural",
+        "R-E": "residential-low-density",
+        "R-TH": "residential-low-density"
+      },
+      "curated": true
+    },
     "culpeper-county-va": {
       "provider": "arcgis",
       "url": "https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/CulpeperCo_GIS_View/FeatureServer/57",

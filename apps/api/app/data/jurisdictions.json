@@ -1655,6 +1655,39 @@
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
+    "jurisdiction_id": "prince-george-county-va",
+    "name": "Prince George County, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "149",
+    "place_fips": null,
+    "jurisdiction_type": "county",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "county",
+    "locality_names": [
+      "Prince George",
+      "Disputanta"
+    ],
+    "county_names": [
+      "Prince George County"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/prince_george_county/codes/code_of_ordinances?nodeId=COOR_CH90ZO",
+      "https://www.princegeorgecountyva.gov/planning_and_zoning/"
+    ],
+    "zoning_map_url": "https://maps.princegeorgeva.org/server/rest/services/PGGISImport/Mapviewer/MapServer/77",
+    "planning_contact": {
+      "url": "https://www.princegeorgecountyva.gov/planning_and_zoning/"
+    },
+    "last_verified_at": "2026-12-24",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
     "jurisdiction_id": "culpeper-county-va",
     "name": "Culpeper County, VA",
     "state": "VA",
