@@ -1,0 +1,223 @@
+[
+  {
+    "id": "prince-george-county-va-r1-single-family",
+    "address": "5804 Silver Fox Ln, Prince George, VA 23875",
+    "project_description": "Build a new single-family detached house for the owner to live in on a vacant one-acre lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-202"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-r1-restaurant",
+    "address": "4205 Montreal Ave, Prince George, VA 23875",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-202"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-r2-duplex",
+    "address": "4560 Megan Ct, Prince George, VA 23875",
+    "project_description": "Tear down the existing house and build a new duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-242"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-r2-apartments",
+    "address": "4341 Branchester Pkwy, Prince George, VA 23875",
+    "project_description": "Build a new apartment development with 36 rental units on public water and sewer; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-243"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-a1-animal-hospital",
+    "address": "11512 Old Stage Rd, Prince George, VA 23875",
+    "project_description": "Open an animal hospital for cats, dogs and farm animals; 6 employees, open 8am to 6pm weekdays, new construction of a clinic building.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-53"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-ra-child-care-center",
+    "address": "8117 Prince George Dr, Prince George, VA 23875",
+    "project_description": "Open a commercial child care center for 40 children in an existing building; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-103"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-b1-restaurant",
+    "address": "9901 County Dr, Disputanta, VA 23842",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing commercial building; 12 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-392"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-b1-hotel",
+    "address": "5220 Oaklawn Blvd, Hopewell, VA 23860",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-393"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-b1-insurance-office",
+    "address": "6317 Courthouse Rd, Prince George, VA 23875",
+    "project_description": "Open an insurance agency in an existing office building; 8 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-392"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-m1-warehouse",
+    "address": "5850 Quality Way, Prince George, VA 23875",
+    "project_description": "Build a new 40,000 square foot storage warehouse for packaged household goods; 15 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-442"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-m1-restaurant",
+    "address": "5504 Prince George Dr, Prince George, VA 23875",
+    "project_description": "Open a sit-down restaurant with 50 seats in an existing building; 12 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-443"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-m2-truck-terminal",
+    "address": "4855 Puddledock Rd, Prince George, VA 23875",
+    "project_description": "Open a truck terminal with 20 loading docks; 30 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-492"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "prince-george-county-va-m2-apartments",
+    "address": "6411 County Dr, Disputanta, VA 23842",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "prince-george-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 90-492"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
