@@ -1,6 +1,6 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-24 (#362). Appendix A gives each district an article whose Use regulations section holds both its permitted and conditional lists; those are principal_uses. Most districts take in another's list (VC takes in C-C, CS takes in VC, LI takes in CS, HI takes in LI), so a list also carries the codes that take it in. Unmapped in parcel_gis_sources.json: PUD and PBD, whose uses are set by each approved plan, and the map's ROW, WATER and NO DATA. RMH is in the ordinance but not on the map.",
+  "_notes": "Human-authored 2026-12-24 (#362). Appendix A gives each district an article whose Use regulations section is split at its numbered parts (#371), so permitted, conditional and prohibited lists each have their own heading; those are principal_uses. Most districts take in another's list (VC takes in C-C, CS takes in VC, LI takes in CS, HI takes in LI), so a list also carries the codes that take it in. Unmapped in parcel_gis_sources.json: PUD and PBD, whose uses are set by each approved plan, and the map's ROW, WATER and NO DATA. RMH is in the ordinance but not on the map.",
   "rules": [
     {
       "title_contains": "2-1. - [Definitions.]",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "title_contains": "3-2. - Uses Allowed. - AGRICULTURAL DISTRICT A-1",
+      "title_contains": "3-2. - Uses Allowed. - Permitted principal uses and structures - AGRICULTURAL DISTRICT A-1",
       "districts": [
         "agricultural",
         "A-1",
@@ -25,7 +25,19 @@
       ]
     },
     {
-      "title_contains": "4-2. - Uses Allowed. - RURAL AREA DISTRICT RA",
+      "title_contains": "3-2. - Uses Allowed. - Conditional uses - AGRICULTURAL DISTRICT A-1",
+      "districts": [
+        "agricultural",
+        "A-1",
+        "RA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "4-2. - Uses Allowed. - Permitted principal uses and structures - RURAL AREA DISTRICT RA",
       "districts": [
         "agricultural",
         "RA"
@@ -36,7 +48,18 @@
       ]
     },
     {
-      "title_contains": "4A-2. - Use regulations. - RURAL RESIDENTIAL DISTRICT RR",
+      "title_contains": "4-2. - Uses Allowed. - Conditional uses - RURAL AREA DISTRICT RA",
+      "districts": [
+        "agricultural",
+        "RA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "4A-2. - Use regulations. - Principal uses and structures - RURAL RESIDENTIAL DISTRICT RR",
       "districts": [
         "residential-low-density",
         "RR"
@@ -47,7 +70,18 @@
       ]
     },
     {
-      "title_contains": "5-2. - Use regulations. - RESIDENTIAL DISTRICT R-1",
+      "title_contains": "4A-2. - Use regulations. - Conditional uses - RURAL RESIDENTIAL DISTRICT RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-1",
       "districts": [
         "residential-low-density",
         "commercial-employment",
@@ -63,7 +97,22 @@
       ]
     },
     {
-      "title_contains": "5A-2. - Use regulations. - RESIDENTIAL DISTRICT R-2",
+      "title_contains": "5-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-1",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-1",
+        "R-2",
+        "R-3",
+        "C-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5A-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-2",
       "districts": [
         "residential-low-density",
         "commercial-employment",
@@ -78,7 +127,21 @@
       ]
     },
     {
-      "title_contains": "5B-2. - Use regulations. - RESIDENTIAL DISTRICT R-3",
+      "title_contains": "5A-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-2",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-2",
+        "R-3",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5B-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-3",
       "districts": [
         "residential-low-density",
         "commercial-employment",
@@ -92,7 +155,20 @@
       ]
     },
     {
-      "title_contains": "5C-2. - Use regulations. - RESIDENTIAL DISTRICT R-4",
+      "title_contains": "5B-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-3",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-3",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5C-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-4",
       "districts": [
         "residential-low-density",
         "R-4"
@@ -103,7 +179,18 @@
       ]
     },
     {
-      "title_contains": "5D-2. - Use regulations. - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "title_contains": "5C-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5D-2. - Use regulations. - Principal uses and structures - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
       "districts": [
         "residential-low-density",
         "RMH"
@@ -114,7 +201,18 @@
       ]
     },
     {
-      "title_contains": "6.1A-2. - Use regulations. - CONVENIENCE CENTER DISTRICT C-C",
+      "title_contains": "5D-2. - Use regulations. - Conditional uses - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "districts": [
+        "residential-low-density",
+        "RMH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1A-2. - Use regulations. - Principal uses and structures - CONVENIENCE CENTER DISTRICT C-C",
       "districts": [
         "commercial-employment",
         "C-C",
@@ -127,7 +225,20 @@
       ]
     },
     {
-      "title_contains": "6.1B-2. - Use regulations. - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "title_contains": "6.1A-2. - Use regulations. - Conditional uses - CONVENIENCE CENTER DISTRICT C-C",
+      "districts": [
+        "commercial-employment",
+        "C-C",
+        "VC",
+        "CS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1B-2. - Use regulations. - Principal uses and structures - VILLAGE CENTER COMMERCIAL DISTRICT VC",
       "districts": [
         "commercial-employment",
         "industrial-zone",
@@ -141,7 +252,32 @@
       ]
     },
     {
-      "title_contains": "6.1C-2. - Use regulations. - COMMERCIAL SERVICES DISTRICT CS",
+      "title_contains": "6.1B-2. - Use regulations. - Conditional uses - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "VC",
+        "CS",
+        "LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1B-2. - Use regulations. - Prohibited uses - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "districts": [
+        "commercial-employment",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1C-2. - Use regulations. - Principal uses and structures - COMMERCIAL SERVICES DISTRICT CS",
       "districts": [
         "commercial-employment",
         "industrial-zone",
@@ -155,7 +291,32 @@
       ]
     },
     {
-      "title_contains": "7.1A-2. - Use regulations. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "title_contains": "6.1C-2. - Use regulations. - Conditional uses - COMMERCIAL SERVICES DISTRICT CS",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "CS",
+        "LI",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1A-2. - Use regulations. - Prohibited uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "districts": [
+        "industrial-zone",
+        "LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1A-2. - Use regulations. - Permitted uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
       "districts": [
         "industrial-zone",
         "LI",
@@ -167,7 +328,41 @@
       ]
     },
     {
-      "title_contains": "7.1B-2. - Use regulations. - INDUSTRIAL DISTRICT HI",
+      "title_contains": "7.1A-2. - Use regulations. - Conditional uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "districts": [
+        "industrial-zone",
+        "LI",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1B-2. - Use regulations. - Prohibited uses - INDUSTRIAL DISTRICT HI",
+      "districts": [
+        "industrial-zone",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1B-2. - Use regulations. - Permitted uses - INDUSTRIAL DISTRICT HI",
+      "districts": [
+        "industrial-zone",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1B-2. - Use regulations. - Conditional uses - INDUSTRIAL DISTRICT HI",
       "districts": [
         "industrial-zone",
         "HI"

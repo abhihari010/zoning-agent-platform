@@ -70,22 +70,33 @@ def split_by_part(record: SectionRecord) -> list[SectionRecord]:
 
     "6.17 - B-4 ..." runs 6.17.2 PERMITTED USES, 6.17.3 USES PERMITTED BY ... SPECIAL
     EXCEPTION, then setbacks. Chunked whole, a special exception reads like a permitted
-    use. A section with no permitted-uses part is left as it is.
+    use. Culpeper County (#371) puts number and topic on one line: "3-2-2 Conditional
+    uses: ...". A section with no permitted-uses part is left as it is.
     """
     lines = _collapse_keeping_lines(record.text).splitlines()
     cuts: list[int] = []
+    topics: list[str] = []
+    sep = "."
     for i, line in enumerate(lines[:-1]):
-        if line.strip().rstrip(".") == f"{record.section_ref}.{len(cuts) + 1}":
+        number = len(cuts) + 1
+        inline = re.match(rf"{re.escape(record.section_ref)}-{number}\.? ([A-Z][^:.]*)", line)
+        if inline or line.strip().rstrip(".") == f"{record.section_ref}.{number}":
+            sep = "-" if inline else "."
             cuts.append(i)
-    if not any(lines[i + 1].upper().startswith("PERMITTED USES") for i in cuts):
+            topics.append(inline.group(1).strip() if inline else lines[i + 1].strip().rstrip(":."))
+    if not any(re.match(r"(?:PERMITTED (?:PRINCIPAL )?|PRINCIPAL )USES", t, re.IGNORECASE) for t in topics):
         return [record]
     pieces = []
     for n, (begin, stop) in enumerate(zip([0, *cuts[1:]], [*cuts[1:], len(lines)]), start=1):
-        ref = f"{record.section_ref}.{n}"
-        topic = lines[cuts[n - 1] + 1].strip().rstrip(":.")
+        ref = f"{record.section_ref}{sep}{n}"
+        url = f"{record.url}#{ref.replace('.', '-')}"
+        if sep == "-" and n == 1:
+            # Prod reindex never deletes a source, so an already indexed section must be
+            # overwritten by its first part, not left behind unsplit under its old id.
+            ref, url = record.section_ref, record.url
         pieces.append(replace(
-            record, section_ref=ref, heading=f"{record.heading} - {topic}",
-            text="\n".join(lines[begin:stop]), url=f"{record.url}#{ref.replace('.', '-')}",
+            record, section_ref=ref, heading=f"{record.heading} - {topics[n - 1]}",
+            text="\n".join(lines[begin:stop]), url=url,
         ))
     return pieces
 

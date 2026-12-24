@@ -20,7 +20,7 @@
       "url": "https://web.culpepercounty.gov/planning"
     }
   },
-  "verification_notes": "WS1 scraped source pack generated on 2026-12-24 (318 ordinance section(s)). Coverage status is 'source_indexed'; promote to public_supported only after district mapping and golden QA pass. Fetcher: municode.",
+  "verification_notes": "WS1 scraped source pack generated on 2026-12-24 (350 ordinance section(s)). Coverage status is 'source_indexed'; promote to public_supported only after district mapping and golden QA pass. Fetcher: municode.",
   "sources": [
     {
       "source_id": "culpeper-county-va-1-1",
@@ -213,12 +213,66 @@
     },
     {
       "source_id": "culpeper-county-va-3-2",
-      "title": "3-2. - Uses Allowed. - AGRICULTURAL DISTRICT A-1",
+      "title": "3-2. - Uses Allowed. - Permitted principal uses and structures - AGRICULTURAL DISTRICT A-1",
       "excerpt": "The following regulations shall apply in all A-1 Districts: 3-2-1 Permitted principal uses and structures: 3-2-1.1a Agriculture. 3-2-1.1b Agritourism, except in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements of law regarding notice, hearing, and other elements of due process. 3-2-1.2 Cemeteries (commercial cemeteries subject to minor site plan approval). 3-2-1.3 C",
-      "full_text": "The following regulations shall apply in all A-1 Districts:\n3-2-1 Permitted principal uses and structures:\n3-2-1.1a Agriculture.\n3-2-1.1b Agritourism, except in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements of law regarding notice, hearing, and other elements of due process.\n3-2-1.2 Cemeteries (commercial cemeteries subject to minor site plan approval).\n3-2-1.3 Commercial stables, equine boarding facilities, and equestrian centers (which may hold competitive events but does not include a racetrack), subject to VDOT entrance permit approval.\n3-2-1.4 Community facilities such as fire and rescue stations, post office (subject to full site plan approval).\n3-2-1.5 Conservation area, Nature Preserve or Wildlife Sanctuary (including wetland banks and open space easement conservation areas).\n3-2-1.6 Family Day Home as governed by Article 9-1-8 of this ordinance.\n3-2-1.7 Farm Distillery, Licensed.\n3-2-1.8 Farm Winery, Licensed.\n3-2-1.9 Limited Brewery, Licensed.\n3-2-1.10 Land application of biosolids as governed by Article 9 of this ordinance.\n3-2-1.11 Parks, playgrounds and public recreation facilities.\n3-2-1.12 Plant Nurseries.\n3-2-1.13 Public Schools.\n3-2-1.14 Religious institutions, places of worship, and other ancillary uses normally associated with congregational worship such as churches, parish houses, rectories, parsonages, seminaries, and Sunday Schools.\n3-2-1.15 Single Family detached dwellings, modular homes, or manufactured homes, limited to one such dwelling per parcel, on lots of record, on lots with valid preliminary approval as of August 5, 1997, which remain valid and are duly recorded or in minor subdivisions as defined in Article VI of the Subdivision Ordinance.\n3-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17.\n3-2-2.1.a Agricultural Enterprises in accordance with Article 31 of this ordinance.\n3-2-2.1.b Agritourism, but only in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements of law regarding notice, hearing, and other elements of due process. Any restriction placed on an agritourism activity shall be reasonable and shall take into account the economic impact of the restriction on the agricultural operation and the agricultural nature of the activity.\n3-2-2.2 Airports and aircraft landing strips.\n3-2-2.3 Assisted living facilities, nursing homes (use permit not required where permitted by right per the Code of Virginia).\n3-2-2.4 Bed and Breakfasts or country inns, banquet facilities.\n3-2-2.5 Campgrounds as governed by Article 9 of this Ordinance.\n3-2-2.6 Day care centers, nursery schools.\n3-2-2.7 Dentist, doctor, veterinary office (in home).\n3-2-2.8 General stores (fuel sales limited to no more than four fueling stations).\n3-2-2.9 Golf Courses, excluding miniature golf and driving ranges.\n3-2-2.10 Health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature, or uses where involuntary detention is intended.\n3-2-2.11 Kennels and boarding facilities.\n3-2-2.12 Manufactured homes, temporary (per Article 28 of this ordinance).\n3-2-2.13 Mining, excavation, quarries and production drilling, including all associated activities of extractive and mining operations.\n3-2-2.14 Private schools.\n3-2-2.15 Public Utilities/Utilities.\n3-2-2.16 Recreational facilities utilizing natural resources as the primary attraction and private recreational facilities.\n3-2-2.17 Residential professionals (in accordance with Article 9).\n3-2-2.18 Utility Power Generation and Storage Facilities.\n3-2-3 Accessory Uses and Structures:\n3-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein.\n3-2-3.2 Home occupations as defined by Article 2 of this Ordinance.\n3-2-3.3 Sewage treatment systems (subject to the regulations of Chapter 14, Sanitary Regulations, of the Culpeper County Code).\n3-2-3.4 One (1) tenant unit (on parcels containing a minimum of 15 acres) limited to an accessory structure at least thirty (30) feet from the principal structure. More than one unit can be approved only for occupancy by farm tenants. Such units are subject to the requirements found in Article 9 of this ordinance.\n3-2-3.5 Tennis courts, swimming pools and similar uses accessory to single family dwellings.\n3-2-3.6 Wayside Stand (notwithstanding Section 3-8, wayside stands may be located no closer than twenty-five (25) feet from the street right-of-way or easement line).\n(Ords. of 5-7-2013(2); 5-3-2016(1); 5-2-2017; 10-3-2017(1); 5-7-2024, Att.)",
+      "full_text": "The following regulations shall apply in all A-1 Districts:\n3-2-1 Permitted principal uses and structures:\n3-2-1.1a Agriculture.\n3-2-1.1b Agritourism, except in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements of law regarding notice, hearing, and other elements of due process.\n3-2-1.2 Cemeteries (commercial cemeteries subject to minor site plan approval).\n3-2-1.3 Commercial stables, equine boarding facilities, and equestrian centers (which may hold competitive events but does not include a racetrack), subject to VDOT entrance permit approval.\n3-2-1.4 Community facilities such as fire and rescue stations, post office (subject to full site plan approval).\n3-2-1.5 Conservation area, Nature Preserve or Wildlife Sanctuary (including wetland banks and open space easement conservation areas).\n3-2-1.6 Family Day Home as governed by Article 9-1-8 of this ordinance.\n3-2-1.7 Farm Distillery, Licensed.\n3-2-1.8 Farm Winery, Licensed.\n3-2-1.9 Limited Brewery, Licensed.\n3-2-1.10 Land application of biosolids as governed by Article 9 of this ordinance.\n3-2-1.11 Parks, playgrounds and public recreation facilities.\n3-2-1.12 Plant Nurseries.\n3-2-1.13 Public Schools.\n3-2-1.14 Religious institutions, places of worship, and other ancillary uses normally associated with congregational worship such as churches, parish houses, rectories, parsonages, seminaries, and Sunday Schools.\n3-2-1.15 Single Family detached dwellings, modular homes, or manufactured homes, limited to one such dwelling per parcel, on lots of record, on lots with valid preliminary approval as of August 5, 1997, which remain valid and are duly recorded or in minor subdivisions as defined in Article VI of the Subdivision Ordinance.",
       "section_ref": "3-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART3AGDIA-_3-2USAL",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART3AGDIA-_3-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 3. - AGRICULTURAL DISTRICT A-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-3-2-2",
+      "title": "3-2. - Uses Allowed. - Conditional uses - AGRICULTURAL DISTRICT A-1",
+      "excerpt": "3-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17. 3-2-2.1.a Agricultural Enterprises in accordance with Article 31 of this ordinance. 3-2-2.1.b Agritourism, but only in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements",
+      "full_text": "3-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17.\n3-2-2.1.a Agricultural Enterprises in accordance with Article 31 of this ordinance.\n3-2-2.1.b Agritourism, but only in the instance there is a substantial impact on the health, safety, or general welfare of the public, as determined by the Board of Supervisors after compliance with all requirements of law regarding notice, hearing, and other elements of due process. Any restriction placed on an agritourism activity shall be reasonable and shall take into account the economic impact of the restriction on the agricultural operation and the agricultural nature of the activity.\n3-2-2.2 Airports and aircraft landing strips.\n3-2-2.3 Assisted living facilities, nursing homes (use permit not required where permitted by right per the Code of Virginia).\n3-2-2.4 Bed and Breakfasts or country inns, banquet facilities.\n3-2-2.5 Campgrounds as governed by Article 9 of this Ordinance.\n3-2-2.6 Day care centers, nursery schools.\n3-2-2.7 Dentist, doctor, veterinary office (in home).\n3-2-2.8 General stores (fuel sales limited to no more than four fueling stations).\n3-2-2.9 Golf Courses, excluding miniature golf and driving ranges.\n3-2-2.10 Health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature, or uses where involuntary detention is intended.\n3-2-2.11 Kennels and boarding facilities.\n3-2-2.12 Manufactured homes, temporary (per Article 28 of this ordinance).\n3-2-2.13 Mining, excavation, quarries and production drilling, including all associated activities of extractive and mining operations.\n3-2-2.14 Private schools.\n3-2-2.15 Public Utilities/Utilities.\n3-2-2.16 Recreational facilities utilizing natural resources as the primary attraction and private recreational facilities.\n3-2-2.17 Residential professionals (in accordance with Article 9).\n3-2-2.18 Utility Power Generation and Storage Facilities.",
+      "section_ref": "3-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART3AGDIA-_3-2USAL#3-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART3AGDIA-_3-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 3. - AGRICULTURAL DISTRICT A-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-3-2-3",
+      "title": "3-2. - Uses Allowed. - Accessory Uses and Structures - AGRICULTURAL DISTRICT A-1",
+      "excerpt": "3-2-3 Accessory Uses and Structures: 3-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein. 3-2-3.2 Home occupations as defined by Article 2 of this Ordinance. 3-2-3.3 Sewage treatment systems (subject to the regulations of Chapter 14, Sanitary Regulations, of the Culpeper County Code). 3-2-3.4 One (1) tenant unit (on parcels containing a minimum of 15 acres) limited to an accessory structure at least thirty (30) feet from the principal stru",
+      "full_text": "3-2-3 Accessory Uses and Structures:\n3-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein.\n3-2-3.2 Home occupations as defined by Article 2 of this Ordinance.\n3-2-3.3 Sewage treatment systems (subject to the regulations of Chapter 14, Sanitary Regulations, of the Culpeper County Code).\n3-2-3.4 One (1) tenant unit (on parcels containing a minimum of 15 acres) limited to an accessory structure at least thirty (30) feet from the principal structure. More than one unit can be approved only for occupancy by farm tenants. Such units are subject to the requirements found in Article 9 of this ordinance.\n3-2-3.5 Tennis courts, swimming pools and similar uses accessory to single family dwellings.\n3-2-3.6 Wayside Stand (notwithstanding Section 3-8, wayside stands may be located no closer than twenty-five (25) feet from the street right-of-way or easement line).\n(Ords. of 5-7-2013(2); 5-3-2016(1); 5-2-2017; 10-3-2017(1); 5-7-2024, Att.)",
+      "section_ref": "3-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART3AGDIA-_3-2USAL#3-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -483,12 +537,66 @@
     },
     {
       "source_id": "culpeper-county-va-4-2",
-      "title": "4-2. - Uses Allowed. - RURAL AREA DISTRICT RA",
-      "excerpt": "The following regulations shall apply in all RA Districts: 4-2-1 Permitted principal uses and structures: 4-2-1.1 All principal uses permitted in the A-1 District. 4-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17. 4-2-2.1 All conditional uses permitted in the A-1 district. 4-2-2.2 Antique shops. 4-2-2.3 Beauty and barber shops. 4-2-2.4 Tailor/dres",
-      "full_text": "The following regulations shall apply in all RA Districts:\n4-2-1 Permitted principal uses and structures:\n4-2-1.1 All principal uses permitted in the A-1 District.\n4-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17.\n4-2-2.1 All conditional uses permitted in the A-1 district.\n4-2-2.2 Antique shops.\n4-2-2.3 Beauty and barber shops.\n4-2-2.4 Tailor/dressmaker, seamstress.\n4-2-2.5 Veterinary hospitals or clinics.\n4-2-3 Accessory Uses and Structures:\n4-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein.\n4-2-3.2 All accessory uses permitted in the A-1 district.\n4-2-3.3 One (1) tenant unit in accordance with Section 3-2-3.4 (on parcels containing a minimum of nine (9) acres).\n(Ord. of 5-7-2013(2))",
+      "title": "4-2. - Uses Allowed. - Permitted principal uses and structures - RURAL AREA DISTRICT RA",
+      "excerpt": "The following regulations shall apply in all RA Districts: 4-2-1 Permitted principal uses and structures: 4-2-1.1 All principal uses permitted in the A-1 District.",
+      "full_text": "The following regulations shall apply in all RA Districts:\n4-2-1 Permitted principal uses and structures:\n4-2-1.1 All principal uses permitted in the A-1 District.",
       "section_ref": "4-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4RUARDIRA_4-2USAL",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4RUARDIRA_4-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4. - RURAL AREA DISTRICT RA"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4-2-2",
+      "title": "4-2. - Uses Allowed. - Conditional uses - RURAL AREA DISTRICT RA",
+      "excerpt": "4-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17. 4-2-2.1 All conditional uses permitted in the A-1 district. 4-2-2.2 Antique shops. 4-2-2.3 Beauty and barber shops. 4-2-2.4 Tailor/dressmaker, seamstress. 4-2-2.5 Veterinary hospitals or clinics.",
+      "full_text": "4-2-2 Conditional uses: In addition to the aforementioned uses permitted as a matter of right, the following uses may also be permitted, subject to securing a use permit as provided for in Article 17.\n4-2-2.1 All conditional uses permitted in the A-1 district.\n4-2-2.2 Antique shops.\n4-2-2.3 Beauty and barber shops.\n4-2-2.4 Tailor/dressmaker, seamstress.\n4-2-2.5 Veterinary hospitals or clinics.",
+      "section_ref": "4-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4RUARDIRA_4-2USAL#4-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4RUARDIRA_4-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4. - RURAL AREA DISTRICT RA"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4-2-3",
+      "title": "4-2. - Uses Allowed. - Accessory Uses and Structures - RURAL AREA DISTRICT RA",
+      "excerpt": "4-2-3 Accessory Uses and Structures: 4-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein. 4-2-3.2 All accessory uses permitted in the A-1 district. 4-2-3.3 One (1) tenant unit in accordance with Section 3-2-3.4 (on parcels containing a minimum of nine (9) acres). (Ord. of 5-7-2013(2))",
+      "full_text": "4-2-3 Accessory Uses and Structures:\n4-2-3.1 Accessory uses and structures customarily incidental to a principal use, subject to Article 9 herein.\n4-2-3.2 All accessory uses permitted in the A-1 district.\n4-2-3.3 One (1) tenant unit in accordance with Section 3-2-3.4 (on parcels containing a minimum of nine (9) acres).\n(Ord. of 5-7-2013(2))",
+      "section_ref": "4-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4RUARDIRA_4-2USAL#4-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -753,12 +861,120 @@
     },
     {
       "source_id": "culpeper-county-va-4a-2",
-      "title": "4A-2. - Use regulations. - RURAL RESIDENTIAL DISTRICT RR",
-      "excerpt": "The following regulations shall apply in all RR Districts. [7] 4A-2-1 Principal uses and structures: Only one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Rural Residential District RR. Structures to be erected or land to be used shall be for the following uses. 4A-2-1.1 Single-family dwellings and modular homes. 4A-2-1.2 Churches, parish houses and Sunday schools. 4A-2-1.3 Parks and playgrounds. 4A-2-1.4 Family day homes. 4A-2-1.5 Public schools. ",
-      "full_text": "The following regulations shall apply in all RR Districts. [7]\n4A-2-1 Principal uses and structures:\nOnly one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Rural Residential District RR. Structures to be erected or land to be used shall be for the following uses.\n4A-2-1.1 Single-family dwellings and modular homes.\n4A-2-1.2 Churches, parish houses and Sunday schools.\n4A-2-1.3 Parks and playgrounds.\n4A-2-1.4 Family day homes.\n4A-2-1.5 Public schools.\n4A-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n4A-2-2.1 Agriculture, as defined.\n4A-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries.\n4A-2-2.3 Libraries, museums and art galleries.\n4A-2-2.4 Private nonprofit clubs.\n4A-2-2.5 Cemeteries.\n4A-2-2.6 Golf courses, except driving tees and miniature courses.\n4A-2-2.7 Community buildings, including hospitals and mental clinics.\n4A-2-2.8 Institutional homes and health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature or uses where involuntary detention is intended.\n4A-2-2.9 Public Utilities/Utilities.\n4A-2-2.10 Fire stations and rescue squads consistent with the comprehensive plan for fire and rescue services in the County.\n4A-2-2.11 Mobile homes as provided for in Article 28 of this Ordinance.\n4A-2-2.12 Residential Professional.\n4A-2-3 Accessory uses and structures:\n4A-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building.\n4A-2-3.2 Home Occupations.\n4A-2-3.3 Tenant Units in accordance with Article 9.\n4A-2-4 Off-street parking:\nOff-street parking as required in Article 10.\n4A-2-5 Nameplates and signs:\nNameplates and signs as permitted in Article 11.\n(Ords. of 5-7-2013(2); 5-7-2024, Att.)\nFootnotes:\n--- (7) ---\nNote— For supplemental regulations, see Article 9.",
+      "title": "4A-2. - Use regulations. - Principal uses and structures - RURAL RESIDENTIAL DISTRICT RR",
+      "excerpt": "The following regulations shall apply in all RR Districts. [7] 4A-2-1 Principal uses and structures: Only one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Rural Residential District RR. Structures to be erected or land to be used shall be for the following uses. 4A-2-1.1 Single-family dwellings and modular homes. 4A-2-1.2 Churches, parish houses and Sunday schools. 4A-2-1.3 Parks and playgrounds. 4A-2-1.4 Family day homes. 4A-2-1.5 Public schools.",
+      "full_text": "The following regulations shall apply in all RR Districts. [7]\n4A-2-1 Principal uses and structures:\nOnly one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Rural Residential District RR. Structures to be erected or land to be used shall be for the following uses.\n4A-2-1.1 Single-family dwellings and modular homes.\n4A-2-1.2 Churches, parish houses and Sunday schools.\n4A-2-1.3 Parks and playgrounds.\n4A-2-1.4 Family day homes.\n4A-2-1.5 Public schools.",
       "section_ref": "4A-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4A. - RURAL RESIDENTIAL DISTRICT RR"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4a-2-2",
+      "title": "4A-2. - Use regulations. - Conditional uses - RURAL RESIDENTIAL DISTRICT RR",
+      "excerpt": "4A-2-2 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Article 17: 4A-2-2.1 Agriculture, as defined. 4A-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries. 4A-2-2.3 Libraries, museums and art galleries. 4A-2-2.4 Private nonprofit clubs. 4A-2-2.5 Cemeteries. 4A-2-2.6 Golf courses, except driving tees and miniature courses. 4A-2-2.7 Community buildings, including hospitals and mental clinics. 4A-",
+      "full_text": "4A-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n4A-2-2.1 Agriculture, as defined.\n4A-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries.\n4A-2-2.3 Libraries, museums and art galleries.\n4A-2-2.4 Private nonprofit clubs.\n4A-2-2.5 Cemeteries.\n4A-2-2.6 Golf courses, except driving tees and miniature courses.\n4A-2-2.7 Community buildings, including hospitals and mental clinics.\n4A-2-2.8 Institutional homes and health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature or uses where involuntary detention is intended.\n4A-2-2.9 Public Utilities/Utilities.\n4A-2-2.10 Fire stations and rescue squads consistent with the comprehensive plan for fire and rescue services in the County.\n4A-2-2.11 Mobile homes as provided for in Article 28 of this Ordinance.\n4A-2-2.12 Residential Professional.",
+      "section_ref": "4A-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE#4A-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4A. - RURAL RESIDENTIAL DISTRICT RR"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4a-2-3",
+      "title": "4A-2. - Use regulations. - Accessory uses and structures - RURAL RESIDENTIAL DISTRICT RR",
+      "excerpt": "4A-2-3 Accessory uses and structures: 4A-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building. 4A-2-3.2 Home Occupations. 4A-2-3.3 Tenant Units in accordance with Article 9.",
+      "full_text": "4A-2-3 Accessory uses and structures:\n4A-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building.\n4A-2-3.2 Home Occupations.\n4A-2-3.3 Tenant Units in accordance with Article 9.",
+      "section_ref": "4A-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE#4A-2-3",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4A. - RURAL RESIDENTIAL DISTRICT RR"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4a-2-4",
+      "title": "4A-2. - Use regulations. - Off-street parking - RURAL RESIDENTIAL DISTRICT RR",
+      "excerpt": "4A-2-4 Off-street parking: Off-street parking as required in Article 10.",
+      "full_text": "4A-2-4 Off-street parking:\nOff-street parking as required in Article 10.",
+      "section_ref": "4A-2-4",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE#4A-2-4",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 4A. - RURAL RESIDENTIAL DISTRICT RR"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-4a-2-5",
+      "title": "4A-2. - Use regulations. - Nameplates and signs - RURAL RESIDENTIAL DISTRICT RR",
+      "excerpt": "4A-2-5 Nameplates and signs: Nameplates and signs as permitted in Article 11. (Ords. of 5-7-2013(2); 5-7-2024, Att.) Footnotes: --- (7) --- Note— For supplemental regulations, see Article 9.",
+      "full_text": "4A-2-5 Nameplates and signs:\nNameplates and signs as permitted in Article 11.\n(Ords. of 5-7-2013(2); 5-7-2024, Att.)\nFootnotes:\n--- (7) ---\nNote— For supplemental regulations, see Article 9.",
+      "section_ref": "4A-2-5",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART4ARUREDIRR_4A-2USRE#4A-2-5",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -942,12 +1158,120 @@
     },
     {
       "source_id": "culpeper-county-va-5-2",
-      "title": "5-2. - Use regulations. - RESIDENTIAL DISTRICT R-1",
-      "excerpt": "The following regulations shall apply in all R-1 Districts. [8] 5-2-1 Principal uses and structures: Only one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Residential District R-1. Structures to be erected or land to be used shall be for the following uses. 5-2-1.1 Single-family dwellings and modular homes. 5-2-1.2 Churches, parish houses and Sunday schools. 5-2-1.3 Parks and playgrounds. 5-2-1.4 Family day homes. (Ord. of 12-6-1994; 2-4-1997) 5-2-",
-      "full_text": "The following regulations shall apply in all R-1 Districts. [8]\n5-2-1 Principal uses and structures:\nOnly one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Residential District R-1. Structures to be erected or land to be used shall be for the following uses.\n5-2-1.1 Single-family dwellings and modular homes.\n5-2-1.2 Churches, parish houses and Sunday schools.\n5-2-1.3 Parks and playgrounds.\n5-2-1.4 Family day homes.\n(Ord. of 12-6-1994; 2-4-1997)\n5-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5-2-2.1 Agriculture, as defined.\n5-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries.\n5-2-2.3 Libraries, museums and art galleries.\n5-2-2.4 Private nonprofit clubs.\n5-2-2.5 Cemeteries.\n5-2-2.6 Golf courses, except driving tees and miniature courses.\n5-2-2.7 Community buildings, including hospitals and mental clinics.\n5-2-2.7(a) Institutional homes and health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature or uses where involuntary detention is intended.\n(Ord. of 9-1-1992)\n5-2-2.8 Public Utilities/Utilities.\n5-2-2.9 Fire stations and rescue squads consistent with the comprehensive plan for fire and rescue services in the County.\n5-2-2.10 Mobile homes as provided for in Article 28 of this Ordinance.\n(Ord. of 2-4-1997)\n5-2-2.11 Residential Professional.\n5-2-3 Accessory uses and structures:\n5-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building.\n5-2-3.2 Home Occupations.\n5-2-3.3 Tenant Units in accordance with Article 9.\n5-2-3.4 Keeping of Chickens on an occupied single-family residential lot, provided that:\na)\nNo person shall keep any rooster\nb)\nThe chickens shall be used only for non-commercial household egg production. Any commercial slaughtering of chickens or selling of eggs onsite shall be prohibited.\nc)\nThe number of chickens being kept at no time shall exceed (6) six individual birds.\n5-2-4 Off-street parking:\nOff-street parking as required in Article 10.\n5-2-5 Nameplates and signs:\nNameplates and signs as permitted in Article 11.\n(Ord. of 5-24-1989)\n(Ords. of 6-12-1996; 6-3-1997; 5-7-2013(2); 6-6-2023; 5-7-2024, Att.)\nFootnotes:\n--- (8) ---\nNote— For supplemental regulations, see Article 9.",
+      "title": "5-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-1",
+      "excerpt": "The following regulations shall apply in all R-1 Districts. [8] 5-2-1 Principal uses and structures: Only one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Residential District R-1. Structures to be erected or land to be used shall be for the following uses. 5-2-1.1 Single-family dwellings and modular homes. 5-2-1.2 Churches, parish houses and Sunday schools. 5-2-1.3 Parks and playgrounds. 5-2-1.4 Family day homes. (Ord. of 12-6-1994; 2-4-1997)",
+      "full_text": "The following regulations shall apply in all R-1 Districts. [8]\n5-2-1 Principal uses and structures:\nOnly one (1) main building and its accessory buildings may be erected on any lot or parcel of land in Residential District R-1. Structures to be erected or land to be used shall be for the following uses.\n5-2-1.1 Single-family dwellings and modular homes.\n5-2-1.2 Churches, parish houses and Sunday schools.\n5-2-1.3 Parks and playgrounds.\n5-2-1.4 Family day homes.\n(Ord. of 12-6-1994; 2-4-1997)",
       "section_ref": "5-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5. - RESIDENTIAL DISTRICT R-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5-2-2",
+      "title": "5-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-1",
+      "excerpt": "5-2-2 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Article 17: 5-2-2.1 Agriculture, as defined. 5-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries. 5-2-2.3 Libraries, museums and art galleries. 5-2-2.4 Private nonprofit clubs. 5-2-2.5 Cemeteries. 5-2-2.6 Golf courses, except driving tees and miniature courses. 5-2-2.7 Community buildings, including hospitals and mental clinics. 5-2-2.7(a) ",
+      "full_text": "5-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5-2-2.1 Agriculture, as defined.\n5-2-2.2 Schools, including all elementary, high and private; kindergartens and day nurseries.\n5-2-2.3 Libraries, museums and art galleries.\n5-2-2.4 Private nonprofit clubs.\n5-2-2.5 Cemeteries.\n5-2-2.6 Golf courses, except driving tees and miniature courses.\n5-2-2.7 Community buildings, including hospitals and mental clinics.\n5-2-2.7(a) Institutional homes and health care facilities subject to certification by the Commonwealth of Virginia and excluding those of a correctional nature or uses where involuntary detention is intended.\n(Ord. of 9-1-1992)\n5-2-2.8 Public Utilities/Utilities.\n5-2-2.9 Fire stations and rescue squads consistent with the comprehensive plan for fire and rescue services in the County.\n5-2-2.10 Mobile homes as provided for in Article 28 of this Ordinance.\n(Ord. of 2-4-1997)\n5-2-2.11 Residential Professional.",
+      "section_ref": "5-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE#5-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5. - RESIDENTIAL DISTRICT R-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5-2-3",
+      "title": "5-2. - Use regulations. - Accessory uses and structures - RESIDENTIAL DISTRICT R-1",
+      "excerpt": "5-2-3 Accessory uses and structures: 5-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building. 5-2-3.2 Home Occupations. 5-2-3.3 Tenant Units in accordance with Article 9. 5-2-3.4 Keeping of Chickens on an occupied single-family residential lot, provided that: a) No person shall keep any r",
+      "full_text": "5-2-3 Accessory uses and structures:\n5-2-3.1 Accessory buildings, including private garages, provided that a detached accessory building shall be located as required in Article 9; provided, however, that all accessory buildings attached to the main building shall be considered part of the main building.\n5-2-3.2 Home Occupations.\n5-2-3.3 Tenant Units in accordance with Article 9.\n5-2-3.4 Keeping of Chickens on an occupied single-family residential lot, provided that:\na)\nNo person shall keep any rooster\nb)\nThe chickens shall be used only for non-commercial household egg production. Any commercial slaughtering of chickens or selling of eggs onsite shall be prohibited.\nc)\nThe number of chickens being kept at no time shall exceed (6) six individual birds.",
+      "section_ref": "5-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE#5-2-3",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5. - RESIDENTIAL DISTRICT R-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5-2-4",
+      "title": "5-2. - Use regulations. - Off-street parking - RESIDENTIAL DISTRICT R-1",
+      "excerpt": "5-2-4 Off-street parking: Off-street parking as required in Article 10.",
+      "full_text": "5-2-4 Off-street parking:\nOff-street parking as required in Article 10.",
+      "section_ref": "5-2-4",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE#5-2-4",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5. - RESIDENTIAL DISTRICT R-1"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5-2-5",
+      "title": "5-2. - Use regulations. - Nameplates and signs - RESIDENTIAL DISTRICT R-1",
+      "excerpt": "5-2-5 Nameplates and signs: Nameplates and signs as permitted in Article 11. (Ord. of 5-24-1989) (Ords. of 6-12-1996; 6-3-1997; 5-7-2013(2); 6-6-2023; 5-7-2024, Att.) Footnotes: --- (8) --- Note— For supplemental regulations, see Article 9.",
+      "full_text": "5-2-5 Nameplates and signs:\nNameplates and signs as permitted in Article 11.\n(Ord. of 5-24-1989)\n(Ords. of 6-12-1996; 6-3-1997; 5-7-2013(2); 6-6-2023; 5-7-2024, Att.)\nFootnotes:\n--- (8) ---\nNote— For supplemental regulations, see Article 9.",
+      "section_ref": "5-2-5",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5REDIR-_5-2USRE#5-2-5",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -1158,12 +1482,66 @@
     },
     {
       "source_id": "culpeper-county-va-5a-2",
-      "title": "5A-2. - Use regulations. - RESIDENTIAL DISTRICT R-2",
-      "excerpt": "The following regulations shall apply in all R-2 Districts: 5A-2-1 Principal uses and structures: 5A-2-1.1 All uses permitted in the R-1 District, with the exception of the keeping of chickens. 5A-2-1.2 Zero lot line and duplex housing, subject to the provisions of section 9-5. 5A-2-2 Conditional uses: 5A-2-2.1 All conditional uses as permitted in the R-1 District. 5A-2-3 Accessory uses and structures: 5A-2-3.1 All uses as permitted in the R-1 District. (Ords. of 12-12-1969; 5-24-1989; 11-6-1991",
-      "full_text": "The following regulations shall apply in all R-2 Districts:\n5A-2-1 Principal uses and structures:\n5A-2-1.1 All uses permitted in the R-1 District, with the exception of the keeping of chickens.\n5A-2-1.2 Zero lot line and duplex housing, subject to the provisions of section 9-5.\n5A-2-2 Conditional uses:\n5A-2-2.1 All conditional uses as permitted in the R-1 District.\n5A-2-3 Accessory uses and structures:\n5A-2-3.1 All uses as permitted in the R-1 District.\n(Ords. of 12-12-1969; 5-24-1989; 11-6-1991; Ord. of 6-6-2023)",
+      "title": "5A-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-2",
+      "excerpt": "The following regulations shall apply in all R-2 Districts: 5A-2-1 Principal uses and structures: 5A-2-1.1 All uses permitted in the R-1 District, with the exception of the keeping of chickens. 5A-2-1.2 Zero lot line and duplex housing, subject to the provisions of section 9-5.",
+      "full_text": "The following regulations shall apply in all R-2 Districts:\n5A-2-1 Principal uses and structures:\n5A-2-1.1 All uses permitted in the R-1 District, with the exception of the keeping of chickens.\n5A-2-1.2 Zero lot line and duplex housing, subject to the provisions of section 9-5.",
       "section_ref": "5A-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5AREDIR-_5A-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5AREDIR-_5A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5A. - RESIDENTIAL DISTRICT R-2"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5a-2-2",
+      "title": "5A-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-2",
+      "excerpt": "5A-2-2 Conditional uses: 5A-2-2.1 All conditional uses as permitted in the R-1 District.",
+      "full_text": "5A-2-2 Conditional uses:\n5A-2-2.1 All conditional uses as permitted in the R-1 District.",
+      "section_ref": "5A-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5AREDIR-_5A-2USRE#5A-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5AREDIR-_5A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5A. - RESIDENTIAL DISTRICT R-2"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5a-2-3",
+      "title": "5A-2. - Use regulations. - Accessory uses and structures - RESIDENTIAL DISTRICT R-2",
+      "excerpt": "5A-2-3 Accessory uses and structures: 5A-2-3.1 All uses as permitted in the R-1 District. (Ords. of 12-12-1969; 5-24-1989; 11-6-1991; Ord. of 6-6-2023)",
+      "full_text": "5A-2-3 Accessory uses and structures:\n5A-2-3.1 All uses as permitted in the R-1 District.\n(Ords. of 12-12-1969; 5-24-1989; 11-6-1991; Ord. of 6-6-2023)",
+      "section_ref": "5A-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5AREDIR-_5A-2USRE#5A-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -1374,12 +1752,66 @@
     },
     {
       "source_id": "culpeper-county-va-5b-2",
-      "title": "5B-2. - Use regulations. - RESIDENTIAL DISTRICT R-3",
-      "excerpt": "The following regulations shall apply in all R-3 Districts: 5B-2-1 Principal uses and structures: 5B-2-1.1 All uses permitted in the R-2 District. 5B-2-1.2 Townhouses. 5B-2-1.3 Multifamily dwellings or condominiums. 5B-2-1.4 Zero lot line and duplex housing. 5B-2-2 Conditional uses: In addition to uses in the R-2 District, the following uses and structures may also be permitted subject to securing a use permit as provided for in Article 17: 5B-2-2.1 Nursing and convalescent homes. 5B-2-2.2 Commo",
-      "full_text": "The following regulations shall apply in all R-3 Districts:\n5B-2-1 Principal uses and structures:\n5B-2-1.1 All uses permitted in the R-2 District.\n5B-2-1.2 Townhouses.\n5B-2-1.3 Multifamily dwellings or condominiums.\n5B-2-1.4 Zero lot line and duplex housing.\n5B-2-2 Conditional uses:\nIn addition to uses in the R-2 District, the following uses and structures may also be permitted subject to securing a use permit as provided for in Article 17:\n5B-2-2.1 Nursing and convalescent homes.\n5B-2-2.2 Common recreation uses and structures, provided that such uses are owned, maintained and dedicated to such use for the express use of the residents or the general public and that structures shall be located at least seventy-five (75) feet from any adjoining residential lot line and fifty (50) feet from any other structure on the property.\n5B-2-2.3 Hospitals and institutional homes, excluding those of a correctional nature.\n5B-2-3 Accessory uses and structures:\n5B-2-3.1 Uses as permitted in the R-2 District.\n(Ords. of 5-24-1989; 11-6-1991)",
+      "title": "5B-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-3",
+      "excerpt": "The following regulations shall apply in all R-3 Districts: 5B-2-1 Principal uses and structures: 5B-2-1.1 All uses permitted in the R-2 District. 5B-2-1.2 Townhouses. 5B-2-1.3 Multifamily dwellings or condominiums. 5B-2-1.4 Zero lot line and duplex housing.",
+      "full_text": "The following regulations shall apply in all R-3 Districts:\n5B-2-1 Principal uses and structures:\n5B-2-1.1 All uses permitted in the R-2 District.\n5B-2-1.2 Townhouses.\n5B-2-1.3 Multifamily dwellings or condominiums.\n5B-2-1.4 Zero lot line and duplex housing.",
       "section_ref": "5B-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5BREDIR-_5B-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5BREDIR-_5B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5B. - RESIDENTIAL DISTRICT R-3"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5b-2-2",
+      "title": "5B-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-3",
+      "excerpt": "5B-2-2 Conditional uses: In addition to uses in the R-2 District, the following uses and structures may also be permitted subject to securing a use permit as provided for in Article 17: 5B-2-2.1 Nursing and convalescent homes. 5B-2-2.2 Common recreation uses and structures, provided that such uses are owned, maintained and dedicated to such use for the express use of the residents or the general public and that structures shall be located at least seventy-five (75) feet from any adjoining reside",
+      "full_text": "5B-2-2 Conditional uses:\nIn addition to uses in the R-2 District, the following uses and structures may also be permitted subject to securing a use permit as provided for in Article 17:\n5B-2-2.1 Nursing and convalescent homes.\n5B-2-2.2 Common recreation uses and structures, provided that such uses are owned, maintained and dedicated to such use for the express use of the residents or the general public and that structures shall be located at least seventy-five (75) feet from any adjoining residential lot line and fifty (50) feet from any other structure on the property.\n5B-2-2.3 Hospitals and institutional homes, excluding those of a correctional nature.",
+      "section_ref": "5B-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5BREDIR-_5B-2USRE#5B-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5BREDIR-_5B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5B. - RESIDENTIAL DISTRICT R-3"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5b-2-3",
+      "title": "5B-2. - Use regulations. - Accessory uses and structures - RESIDENTIAL DISTRICT R-3",
+      "excerpt": "5B-2-3 Accessory uses and structures: 5B-2-3.1 Uses as permitted in the R-2 District. (Ords. of 5-24-1989; 11-6-1991)",
+      "full_text": "5B-2-3 Accessory uses and structures:\n5B-2-3.1 Uses as permitted in the R-2 District.\n(Ords. of 5-24-1989; 11-6-1991)",
+      "section_ref": "5B-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5BREDIR-_5B-2USRE#5B-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -1563,12 +1995,120 @@
     },
     {
       "source_id": "culpeper-county-va-5c-2",
-      "title": "5C-2. - Use regulations. - RESIDENTIAL DISTRICT R-4",
+      "title": "5C-2. - Use regulations. - Principal uses and structures - RESIDENTIAL DISTRICT R-4",
       "excerpt": "The following regulations shall apply in all R-4 Districts: 5C-2-1 Principal uses and structures: 5C-2-1.1 Multifamily dwellings or condominiums served by an approved public water and sewer system of adequate capacity to accommodate the intended use, operated by a municipality or a public service corporation duly authorized by the Commonwealth of Virginia. 5C-2-1.2 Common open space and recreation as required: One thousand two hundred (1,200) square feet per dwelling unit. 5C-2-1.3 All uses perm",
-      "full_text": "The following regulations shall apply in all R-4 Districts:\n5C-2-1 Principal uses and structures:\n5C-2-1.1 Multifamily dwellings or condominiums served by an approved public water and sewer system of adequate capacity to accommodate the intended use, operated by a municipality or a public service corporation duly authorized by the Commonwealth of Virginia.\n5C-2-1.2 Common open space and recreation as required: One thousand two hundred (1,200) square feet per dwelling unit.\n5C-2-1.3 All uses permitted in the R-1, R-2 and R-3 Districts, provided that all dwellings are served by an approved public water and sewer system of adequate capacity to accommodate the intended use, operated by a municipality or public service corporation duly authorized by the Commonwealth of Virginia.\n5C-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5C-2-2.1 Public Utilities/Utilities.\n5C-2-3 Accessory uses and structures:\n5C-2-3.1 Accessory uses and structures customarily incidental to permitted uses in the district.\n5C-2-4 Off-street parking:\nOff-street parking as required in Article 10.\n5C-2-5 Nameplates and signs:\nNameplates and signs as permitted and regulated in Article 11.\n(Ords. of 5-24-1989; 5-7-2024, Att.)",
+      "full_text": "The following regulations shall apply in all R-4 Districts:\n5C-2-1 Principal uses and structures:\n5C-2-1.1 Multifamily dwellings or condominiums served by an approved public water and sewer system of adequate capacity to accommodate the intended use, operated by a municipality or a public service corporation duly authorized by the Commonwealth of Virginia.\n5C-2-1.2 Common open space and recreation as required: One thousand two hundred (1,200) square feet per dwelling unit.\n5C-2-1.3 All uses permitted in the R-1, R-2 and R-3 Districts, provided that all dwellings are served by an approved public water and sewer system of adequate capacity to accommodate the intended use, operated by a municipality or public service corporation duly authorized by the Commonwealth of Virginia.",
       "section_ref": "5C-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5C. - RESIDENTIAL DISTRICT R-4"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5c-2-2",
+      "title": "5C-2. - Use regulations. - Conditional uses - RESIDENTIAL DISTRICT R-4",
+      "excerpt": "5C-2-2 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Article 17: 5C-2-2.1 Public Utilities/Utilities.",
+      "full_text": "5C-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5C-2-2.1 Public Utilities/Utilities.",
+      "section_ref": "5C-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE#5C-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5C. - RESIDENTIAL DISTRICT R-4"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5c-2-3",
+      "title": "5C-2. - Use regulations. - Accessory uses and structures - RESIDENTIAL DISTRICT R-4",
+      "excerpt": "5C-2-3 Accessory uses and structures: 5C-2-3.1 Accessory uses and structures customarily incidental to permitted uses in the district.",
+      "full_text": "5C-2-3 Accessory uses and structures:\n5C-2-3.1 Accessory uses and structures customarily incidental to permitted uses in the district.",
+      "section_ref": "5C-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE#5C-2-3",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5C. - RESIDENTIAL DISTRICT R-4"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5c-2-4",
+      "title": "5C-2. - Use regulations. - Off-street parking - RESIDENTIAL DISTRICT R-4",
+      "excerpt": "5C-2-4 Off-street parking: Off-street parking as required in Article 10.",
+      "full_text": "5C-2-4 Off-street parking:\nOff-street parking as required in Article 10.",
+      "section_ref": "5C-2-4",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE#5C-2-4",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5C. - RESIDENTIAL DISTRICT R-4"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5c-2-5",
+      "title": "5C-2. - Use regulations. - Nameplates and signs - RESIDENTIAL DISTRICT R-4",
+      "excerpt": "5C-2-5 Nameplates and signs: Nameplates and signs as permitted and regulated in Article 11. (Ords. of 5-24-1989; 5-7-2024, Att.)",
+      "full_text": "5C-2-5 Nameplates and signs:\nNameplates and signs as permitted and regulated in Article 11.\n(Ords. of 5-24-1989; 5-7-2024, Att.)",
+      "section_ref": "5C-2-5",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5CREDIR-_5C-2USRE#5C-2-5",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -1752,12 +2292,39 @@
     },
     {
       "source_id": "culpeper-county-va-5d-2",
-      "title": "5D-2. - Use regulations. - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
-      "excerpt": "The following regulations shall apply in all RMH Districts. [10] 5D-2-1 Principal uses and structures: Structures to be erected or land to be used shall be for some combination of the following uses: 5D-2-1.1 Mobile home parks. 5D-2-1.2 Accessory structures. 5D-2-1.3 Churches, parish houses and Sunday schools. 5D-2-1.4 Parks and playgrounds. 5D-2-1.5 Streets and access ways. 5D-2-2 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Arti",
-      "full_text": "The following regulations shall apply in all RMH Districts. [10]\n5D-2-1 Principal uses and structures:\nStructures to be erected or land to be used shall be for some combination of the following uses:\n5D-2-1.1 Mobile home parks.\n5D-2-1.2 Accessory structures.\n5D-2-1.3 Churches, parish houses and Sunday schools.\n5D-2-1.4 Parks and playgrounds.\n5D-2-1.5 Streets and access ways.\n5D-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5D-2-2.1 Off-street parking as required in Article 10.\n5D-2-2.2 Public Utilities/Utilities.\n5D-2-2.3 Nameplates and signs are permitted in Article 11.\n(Ords. of 5-2-1972; 5-7-2024, Att.)\nFootnotes:\n--- (10) ---\nNote— For supplemental regulations, see Article 9.",
+      "title": "5D-2. - Use regulations. - Principal uses and structures - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "excerpt": "The following regulations shall apply in all RMH Districts. [10] 5D-2-1 Principal uses and structures: Structures to be erected or land to be used shall be for some combination of the following uses: 5D-2-1.1 Mobile home parks. 5D-2-1.2 Accessory structures. 5D-2-1.3 Churches, parish houses and Sunday schools. 5D-2-1.4 Parks and playgrounds. 5D-2-1.5 Streets and access ways.",
+      "full_text": "The following regulations shall apply in all RMH Districts. [10]\n5D-2-1 Principal uses and structures:\nStructures to be erected or land to be used shall be for some combination of the following uses:\n5D-2-1.1 Mobile home parks.\n5D-2-1.2 Accessory structures.\n5D-2-1.3 Churches, parish houses and Sunday schools.\n5D-2-1.4 Parks and playgrounds.\n5D-2-1.5 Streets and access ways.",
       "section_ref": "5D-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5DREMOHOPADIRM_5D-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART5DREMOHOPADIRM_5D-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 5D. - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-5d-2-2",
+      "title": "5D-2. - Use regulations. - Conditional uses - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "excerpt": "5D-2-2 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Article 17: 5D-2-2.1 Off-street parking as required in Article 10. 5D-2-2.2 Public Utilities/Utilities. 5D-2-2.3 Nameplates and signs are permitted in Article 11. (Ords. of 5-2-1972; 5-7-2024, Att.) Footnotes: --- (10) --- Note— For supplemental regulations, see Article 9.",
+      "full_text": "5D-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n5D-2-2.1 Off-street parking as required in Article 10.\n5D-2-2.2 Public Utilities/Utilities.\n5D-2-2.3 Nameplates and signs are permitted in Article 11.\n(Ords. of 5-2-1972; 5-7-2024, Att.)\nFootnotes:\n--- (10) ---\nNote— For supplemental regulations, see Article 9.",
+      "section_ref": "5D-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART5DREMOHOPADIRM_5D-2USRE#5D-2-2",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -2184,12 +2751,39 @@
     },
     {
       "source_id": "culpeper-county-va-6-1a-2",
-      "title": "6.1A-2. - Use regulations. - CONVENIENCE CENTER DISTRICT C-C",
+      "title": "6.1A-2. - Use regulations. - Principal uses and structures - CONVENIENCE CENTER DISTRICT C-C",
       "excerpt": "The following regulations shall apply in all C-C Districts: 6.1A-2-1 Principal uses and structures: 6.1A-2-1.1 Principal and conditional uses in the R-1 District. 6.1A-2-1.2 Antique shop. 6.1A-2-1.3 Beauty/barber shop. 6.1A-2-1.4 Church. 6.1A-2-1.5 Community buildings, including fire and rescue stations. 6.1A-2-1.6 Convenience or general store [maximum five thousand (5,000) square feet]. 6.1A-2-1.7 Delicatessen. 6.1A-2-1.8 Gasoline station (sales only, automotive repair prohibited) 6.1A-2-1.9 La",
-      "full_text": "The following regulations shall apply in all C-C Districts:\n6.1A-2-1 Principal uses and structures:\n6.1A-2-1.1 Principal and conditional uses in the R-1 District.\n6.1A-2-1.2 Antique shop.\n6.1A-2-1.3 Beauty/barber shop.\n6.1A-2-1.4 Church.\n6.1A-2-1.5 Community buildings, including fire and rescue stations.\n6.1A-2-1.6 Convenience or general store [maximum five thousand (5,000) square feet].\n6.1A-2-1.7 Delicatessen.\n6.1A-2-1.8 Gasoline station (sales only, automotive repair prohibited)\n6.1A-2-1.9 Laundromat and dry cleaning pick-up station.\n6.1A-2-1.10 Music instruction, conservatory.\n6.1A-2-1.11 Post office.\n6.1A-2-1.12 Real estate office.\n6.1A-2-1.13 Tailor and dressmaker/seamstress.\n6.1A-2-1.14 Those uses permitted in the R-3 District identified for multifamily dwelling as a mixed commercial-residential structure, subject to the regulations of the R-3 District.\n6.1A-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1A-2-2.1 Private clubs.\n6.1A-2-2.2 Private schools.\n6.1A-2-2.3 Medical, professional and general offices.\n6.1A-2-2.4 Public Utilities/Utilities.\n(Ord. of 5-7-2024, Att.)",
+      "full_text": "The following regulations shall apply in all C-C Districts:\n6.1A-2-1 Principal uses and structures:\n6.1A-2-1.1 Principal and conditional uses in the R-1 District.\n6.1A-2-1.2 Antique shop.\n6.1A-2-1.3 Beauty/barber shop.\n6.1A-2-1.4 Church.\n6.1A-2-1.5 Community buildings, including fire and rescue stations.\n6.1A-2-1.6 Convenience or general store [maximum five thousand (5,000) square feet].\n6.1A-2-1.7 Delicatessen.\n6.1A-2-1.8 Gasoline station (sales only, automotive repair prohibited)\n6.1A-2-1.9 Laundromat and dry cleaning pick-up station.\n6.1A-2-1.10 Music instruction, conservatory.\n6.1A-2-1.11 Post office.\n6.1A-2-1.12 Real estate office.\n6.1A-2-1.13 Tailor and dressmaker/seamstress.\n6.1A-2-1.14 Those uses permitted in the R-3 District identified for multifamily dwelling as a mixed commercial-residential structure, subject to the regulations of the R-3 District.",
       "section_ref": "6.1A-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1ACOCEDI_6.1A-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART6.1ACOCEDI_6.1A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 6.1A. - CONVENIENCE CENTER DISTRICT C-C"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-6-1a-2-2",
+      "title": "6.1A-2. - Use regulations. - Conditional uses - CONVENIENCE CENTER DISTRICT C-C",
+      "excerpt": "6.1A-2-2 Conditional uses: The following uses may also be permitted subject to securing a special use permit as provided for in Article 17: 6.1A-2-2.1 Private clubs. 6.1A-2-2.2 Private schools. 6.1A-2-2.3 Medical, professional and general offices. 6.1A-2-2.4 Public Utilities/Utilities. (Ord. of 5-7-2024, Att.)",
+      "full_text": "6.1A-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1A-2-2.1 Private clubs.\n6.1A-2-2.2 Private schools.\n6.1A-2-2.3 Medical, professional and general offices.\n6.1A-2-2.4 Public Utilities/Utilities.\n(Ord. of 5-7-2024, Att.)",
+      "section_ref": "6.1A-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1ACOCEDI_6.1A-2USRE#6-1A-2-2",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -2454,12 +3048,66 @@
     },
     {
       "source_id": "culpeper-county-va-6-1b-2",
-      "title": "6.1B-2. - Use regulations. - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "title": "6.1B-2. - Use regulations. - Principal uses and structures - VILLAGE CENTER COMMERCIAL DISTRICT VC",
       "excerpt": "The following regulations shall apply in all VC Districts: 6.1B-2-1 Principal uses and structures: 6.1B-2-1.1 Principal and conditional uses in the R-2, R-3 and C-C Districts, except Public Utilities/Utilities. 6.1B-2-1.2 Apparel/clothing. 6.1B-2-1.3 Auto supplies [maximum five thousand (5,000) square feet]. 6.1B-2-1.4 Bakery and confectionery. 6.1B-2-1.5 Banks and lending institutions. 6.1B-2-1.6 Bed and breakfast. 6.1B-2-1.7 Blueprinting and copying. 6.1B-2-1.8 Book store. 6.1B-2-1.9 Cabinet a",
-      "full_text": "The following regulations shall apply in all VC Districts:\n6.1B-2-1 Principal uses and structures:\n6.1B-2-1.1 Principal and conditional uses in the R-2, R-3 and C-C Districts, except Public Utilities/Utilities.\n6.1B-2-1.2 Apparel/clothing.\n6.1B-2-1.3 Auto supplies [maximum five thousand (5,000) square feet].\n6.1B-2-1.4 Bakery and confectionery.\n6.1B-2-1.5 Banks and lending institutions.\n6.1B-2-1.6 Bed and breakfast.\n6.1B-2-1.7 Blueprinting and copying.\n6.1B-2-1.8 Book store.\n6.1B-2-1.9 Cabinet and furniture repair.\n6.1B-2-1.10 Catalogue sales.\n6.1B-2-1.11 Catering establishment.\n6.1B-2-1.12 Clothing store.\n6.1B-2-1.13 Dance studio.\n6.1B-2-1.14 Day or child care.\n6.1B-2-1.15 Doctor/dentist office.\n6.1B-2-1.16 Florist.\n6.1B-2-1.17 Funeral home.\n6.1B-2-1.18 Gift and jewelry.\n6.1B-2-1.19 General and professional offices.\n6.1B-2-1.20 Grocery stores.\n6.1B-2-1.21 Hardware store.\n6.1B-2-1.22 Health care clinics (not homes or institutions).\n6.1B-2-1.23 Health club (spa, gym, tennis club).\n6.1B-2-1.24 Hobby/craft store.\n6.1B-2-1.25 Interior decorating.\n6.1B-2-1.26 Library.\n6.1B-2-1.27 Locksmith.\n6.1B-2-1.28 Musical instruments, records, tapes.\n6.1B-2-1.29 Newsstand.\n6.1B-2-1.30 Pet shop.\n6.1B-2-1.31 Pharmacy.\n6.1B-2-1.32 Photo/film exchange and supplies.\n6.1B-2-1.33 Public recreation (swimming pool, tennis courts, community center, etc.).\n6.1B-2-1.34 Restaurant.\n6.1B-2-1.35 Retail stores.\n6.1B-2-1.36 Secondhand stores.\n6.1B-2-1.37 Shoe repair.\n6.1B-2-1.38 Small appliance sales, repair.\n6.1B-2-1.39 Tobacco sales.\n6.1B-2-1.40 Video sales/rentals.\n6.1B-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1B-2-2.1 Animal hospital, clinic.\n6.1B-2-2.2 Auditorium/theater/assembly hall.\n6.1B-2-2.3 Auto service station.\n6.1B-2-2.4 Elderly nursing homes.\n6.1B-2-2.5 Mini self storage [wholly enclosed units, maximum four hundred (400) square feet per unit, no outdoor storage].\n6.1B-2-2.6 Private commercial recreation/amusement (billiards, bowling alley, miniature golf, etc.)\n6.1B-2-2.7 Public Utilities/Utilities.\n6.1B-2-3 Prohibited uses:\nAutomobile sales and all other uses reliant upon outdoor display and storage, and \"big box\" retail stores (defined as exceeding forty thousand (40,000) square feet) are prohibited in the VC District.\n(Ord. of 5-7-2024, Att.)",
+      "full_text": "The following regulations shall apply in all VC Districts:\n6.1B-2-1 Principal uses and structures:\n6.1B-2-1.1 Principal and conditional uses in the R-2, R-3 and C-C Districts, except Public Utilities/Utilities.\n6.1B-2-1.2 Apparel/clothing.\n6.1B-2-1.3 Auto supplies [maximum five thousand (5,000) square feet].\n6.1B-2-1.4 Bakery and confectionery.\n6.1B-2-1.5 Banks and lending institutions.\n6.1B-2-1.6 Bed and breakfast.\n6.1B-2-1.7 Blueprinting and copying.\n6.1B-2-1.8 Book store.\n6.1B-2-1.9 Cabinet and furniture repair.\n6.1B-2-1.10 Catalogue sales.\n6.1B-2-1.11 Catering establishment.\n6.1B-2-1.12 Clothing store.\n6.1B-2-1.13 Dance studio.\n6.1B-2-1.14 Day or child care.\n6.1B-2-1.15 Doctor/dentist office.\n6.1B-2-1.16 Florist.\n6.1B-2-1.17 Funeral home.\n6.1B-2-1.18 Gift and jewelry.\n6.1B-2-1.19 General and professional offices.\n6.1B-2-1.20 Grocery stores.\n6.1B-2-1.21 Hardware store.\n6.1B-2-1.22 Health care clinics (not homes or institutions).\n6.1B-2-1.23 Health club (spa, gym, tennis club).\n6.1B-2-1.24 Hobby/craft store.\n6.1B-2-1.25 Interior decorating.\n6.1B-2-1.26 Library.\n6.1B-2-1.27 Locksmith.\n6.1B-2-1.28 Musical instruments, records, tapes.\n6.1B-2-1.29 Newsstand.\n6.1B-2-1.30 Pet shop.\n6.1B-2-1.31 Pharmacy.\n6.1B-2-1.32 Photo/film exchange and supplies.\n6.1B-2-1.33 Public recreation (swimming pool, tennis courts, community center, etc.).\n6.1B-2-1.34 Restaurant.\n6.1B-2-1.35 Retail stores.\n6.1B-2-1.36 Secondhand stores.\n6.1B-2-1.37 Shoe repair.\n6.1B-2-1.38 Small appliance sales, repair.\n6.1B-2-1.39 Tobacco sales.\n6.1B-2-1.40 Video sales/rentals.",
       "section_ref": "6.1B-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1BVICECODIVC_6.1B-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART6.1BVICECODIVC_6.1B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 6.1B. - VILLAGE CENTER COMMERCIAL DISTRICT VC"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-6-1b-2-2",
+      "title": "6.1B-2. - Use regulations. - Conditional uses - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "excerpt": "6.1B-2-2 Conditional uses: The following uses may also be permitted subject to securing a special use permit as provided for in Article 17: 6.1B-2-2.1 Animal hospital, clinic. 6.1B-2-2.2 Auditorium/theater/assembly hall. 6.1B-2-2.3 Auto service station. 6.1B-2-2.4 Elderly nursing homes. 6.1B-2-2.5 Mini self storage [wholly enclosed units, maximum four hundred (400) square feet per unit, no outdoor storage]. 6.1B-2-2.6 Private commercial recreation/amusement (billiards, bowling alley, miniature g",
+      "full_text": "6.1B-2-2 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1B-2-2.1 Animal hospital, clinic.\n6.1B-2-2.2 Auditorium/theater/assembly hall.\n6.1B-2-2.3 Auto service station.\n6.1B-2-2.4 Elderly nursing homes.\n6.1B-2-2.5 Mini self storage [wholly enclosed units, maximum four hundred (400) square feet per unit, no outdoor storage].\n6.1B-2-2.6 Private commercial recreation/amusement (billiards, bowling alley, miniature golf, etc.)\n6.1B-2-2.7 Public Utilities/Utilities.",
+      "section_ref": "6.1B-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1BVICECODIVC_6.1B-2USRE#6-1B-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART6.1BVICECODIVC_6.1B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 6.1B. - VILLAGE CENTER COMMERCIAL DISTRICT VC"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-6-1b-2-3",
+      "title": "6.1B-2. - Use regulations. - Prohibited uses - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "excerpt": "6.1B-2-3 Prohibited uses: Automobile sales and all other uses reliant upon outdoor display and storage, and \"big box\" retail stores (defined as exceeding forty thousand (40,000) square feet) are prohibited in the VC District. (Ord. of 5-7-2024, Att.)",
+      "full_text": "6.1B-2-3 Prohibited uses:\nAutomobile sales and all other uses reliant upon outdoor display and storage, and \"big box\" retail stores (defined as exceeding forty thousand (40,000) square feet) are prohibited in the VC District.\n(Ord. of 5-7-2024, Att.)",
+      "section_ref": "6.1B-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1BVICECODIVC_6.1B-2USRE#6-1B-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -2724,12 +3372,39 @@
     },
     {
       "source_id": "culpeper-county-va-6-1c-2",
-      "title": "6.1C-2. - Use regulations. - COMMERCIAL SERVICES DISTRICT CS",
+      "title": "6.1C-2. - Use regulations. - Principal uses and structures - COMMERCIAL SERVICES DISTRICT CS",
       "excerpt": "The following regulations shall apply in all CS Districts: 6.1C-2-1 Principal uses and structures: 6.1C-2-1.1 Principal and conditional uses in the VC District, except Public Utilities/Utilities. 6.1C-2-1.2 Art supplies. 6.1C-2-1.3 Auction house. 6.1C-2-1.4 Auto, trailer sales and service. 6.1C-2-1.5 Boat sales, service. 6.1C-2-1.6 Building materials (screened storage only). 6.1C-2-1.7 Business/trade schools. 6.1C-2-1.8 Car wash. 6.1C-2-1.9 Department stores. 6.1C-2-1.10 Discount stores. 6.1C-2-",
-      "full_text": "The following regulations shall apply in all CS Districts:\n6.1C-2-1 Principal uses and structures:\n6.1C-2-1.1 Principal and conditional uses in the VC District, except Public Utilities/Utilities.\n6.1C-2-1.2 Art supplies.\n6.1C-2-1.3 Auction house.\n6.1C-2-1.4 Auto, trailer sales and service.\n6.1C-2-1.5 Boat sales, service.\n6.1C-2-1.6 Building materials (screened storage only).\n6.1C-2-1.7 Business/trade schools.\n6.1C-2-1.8 Car wash.\n6.1C-2-1.9 Department stores.\n6.1C-2-1.10 Discount stores.\n6.1C-2-1.11 Feed stores.\n6.1C-2-1.12 Frozen food locker.\n6.1C-2-1.13 Furniture and appliance stores.\n6.1C-2-1.14 Garden and landscape center.\n6.1C-2-1.15 General contractor (screened equipment storage).\n6.1C-2-1.16 Hardware store.\n6.1C-2-1.17 Home improvement stores.\n6.1C-2-1.18 Machinery and tool sales, service, rental.\n6.1C-2-1.19 Medical or dental clinics and laboratories.\n6.1C-2-1.20 Motel, hotel.\n6.1C-2-1.21 Nurseries.\n6.1C-2-1.22 Passenger terminals.\n6.1C-2-1.23 Pawn shops.\n6.1C-2-1.24 Plumbing and electrical supplies (screened storage only).\n6.1C-2-1.25 Printing and publishing.\n6.1C-2-1.26 Public utilities including water and sewer facilities, substations and other similar facilities.\n6.1C-2-1.27 Sign printing.\n6.1C-2-1.28 Taxidermist.\n6.1C-2-1.29 Upholstery.\n6.1C-2-2. Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1C-2-2.1 Golf driving range.\n6.1C-2-2.2 Health care institution.\n6.1C-2-2.3 Hospital.\n6.1C-2-2.4 Wholesale and storage, if wholly contained within structures.\n6.1C-2-5. Outdoor storage yards must be screened and landscaped.\n6.1C-2-6. Public Utilities/Utilities.\n(Ord. of 5-7-2024, Att.)",
+      "full_text": "The following regulations shall apply in all CS Districts:\n6.1C-2-1 Principal uses and structures:\n6.1C-2-1.1 Principal and conditional uses in the VC District, except Public Utilities/Utilities.\n6.1C-2-1.2 Art supplies.\n6.1C-2-1.3 Auction house.\n6.1C-2-1.4 Auto, trailer sales and service.\n6.1C-2-1.5 Boat sales, service.\n6.1C-2-1.6 Building materials (screened storage only).\n6.1C-2-1.7 Business/trade schools.\n6.1C-2-1.8 Car wash.\n6.1C-2-1.9 Department stores.\n6.1C-2-1.10 Discount stores.\n6.1C-2-1.11 Feed stores.\n6.1C-2-1.12 Frozen food locker.\n6.1C-2-1.13 Furniture and appliance stores.\n6.1C-2-1.14 Garden and landscape center.\n6.1C-2-1.15 General contractor (screened equipment storage).\n6.1C-2-1.16 Hardware store.\n6.1C-2-1.17 Home improvement stores.\n6.1C-2-1.18 Machinery and tool sales, service, rental.\n6.1C-2-1.19 Medical or dental clinics and laboratories.\n6.1C-2-1.20 Motel, hotel.\n6.1C-2-1.21 Nurseries.\n6.1C-2-1.22 Passenger terminals.\n6.1C-2-1.23 Pawn shops.\n6.1C-2-1.24 Plumbing and electrical supplies (screened storage only).\n6.1C-2-1.25 Printing and publishing.\n6.1C-2-1.26 Public utilities including water and sewer facilities, substations and other similar facilities.\n6.1C-2-1.27 Sign printing.\n6.1C-2-1.28 Taxidermist.\n6.1C-2-1.29 Upholstery.",
       "section_ref": "6.1C-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1CCOSEDICS_6.1C-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART6.1CCOSEDICS_6.1C-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 6.1C. - COMMERCIAL SERVICES DISTRICT CS"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-6-1c-2-2",
+      "title": "6.1C-2. - Use regulations. - Conditional uses - COMMERCIAL SERVICES DISTRICT CS",
+      "excerpt": "6.1C-2-2. Conditional uses: The following uses may also be permitted subject to securing a special use permit as provided for in Article 17: 6.1C-2-2.1 Golf driving range. 6.1C-2-2.2 Health care institution. 6.1C-2-2.3 Hospital. 6.1C-2-2.4 Wholesale and storage, if wholly contained within structures. 6.1C-2-5. Outdoor storage yards must be screened and landscaped. 6.1C-2-6. Public Utilities/Utilities. (Ord. of 5-7-2024, Att.)",
+      "full_text": "6.1C-2-2. Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n6.1C-2-2.1 Golf driving range.\n6.1C-2-2.2 Health care institution.\n6.1C-2-2.3 Hospital.\n6.1C-2-2.4 Wholesale and storage, if wholly contained within structures.\n6.1C-2-5. Outdoor storage yards must be screened and landscaped.\n6.1C-2-6. Public Utilities/Utilities.\n(Ord. of 5-7-2024, Att.)",
+      "section_ref": "6.1C-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART6.1CCOSEDICS_6.1C-2USRE#6-1C-2-2",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -2940,12 +3615,93 @@
     },
     {
       "source_id": "culpeper-county-va-7-1a-2",
-      "title": "7.1A-2. - Use regulations. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
-      "excerpt": "The following regulations shall apply in all LI Districts: 7.1A-2-1 Prohibited uses: 7.1A-2-1.1 Residential structures and uses. 7.1A-2-2 Permitted uses: 7.1A-2-2.1 All principal uses permitted in the CS District, except for residential uses. 7.1A-2-2.2 Assembly of appliances, instruments, devices, radios, machine parts and office machines. Also the manufacture of small parts, such as coils, condensers, transformers, etc. 7.1A-2-2.3 Automobile repair, painting, upholstery, dismantling, assembly.",
-      "full_text": "The following regulations shall apply in all LI Districts:\n7.1A-2-1 Prohibited uses:\n7.1A-2-1.1 Residential structures and uses.\n7.1A-2-2 Permitted uses:\n7.1A-2-2.1 All principal uses permitted in the CS District, except for residential uses.\n7.1A-2-2.2 Assembly of appliances, instruments, devices, radios, machine parts and office machines. Also the manufacture of small parts, such as coils, condensers, transformers, etc.\n7.1A-2-2.3 Automobile repair, painting, upholstery, dismantling, assembly.\n7.1A-2-2.4 Contractor's equipment storage yards, lumberyards, building materials and plumbing supply storage, all subject to screening and landscaping.\n7.1A-2-2.5 Data processing and computing, secure messaging services and customer support only if located within the designated Technology Zone per Chapter 12, Article XVI (Technology Zones) of the County Code, creation of which as authorized by Virginia Code Title 58.1-3850 that specifically allows the governing body to provide for regulatory flexibility in such zones.\n7.1A-2-2.6 Dry cleaners and laundries.\n7.1A-2-2.7 Fabrication of metal products, such as bicycles, toys, jewelry, furniture, instruments, but excluding sheet metal products.\n7.1A-2-2.8 Fabrication of wood products such as cabinetry, furniture, toys, boats and woodworking.\n7.1A-2-2.9 Indoor sports facility.\n7.1A-2-2.10 Manufacture, assembly and processing of products from previously prepared materials including: electrical and electronic components and equipment; musical, scientific, medical, dental and photographic equipment; pharmaceutical, cosmetics, toiletries; frozen foods, beverage, confections, horticultural products; clothing and textiles.\n7.1A-2-2.11 Manufacture of pottery and clay or ceramic products using only previously pulverized clay and kilns fired by electricity or natural gas.\n7.1A-2-2.12 Office uses.\n7.1A-2-2.13 Printing and publishing.\n7.1A-2-2.14 Radio and television studios and broadcasting facilities.\n7.1A-2-2.15 Research and development activities, including laboratories, testing, prototype manufacture, experimental work and related operations.\n7.1A-2-2.16 Welding and machine shops, excluding punch presses exceeding 40-ton rated capacity.\n7.1A-2-2.17 Wholesale and warehouse operations.\n7.1A-2-2.18 Accessory uses including company vehicle service (indoor or screened only), heliport, parking garage, motor, fuel facilities and single night watchman or caretaker facilities that do not exceed fifteen percent (15%) of the total lot area.\n7.1A-2-3 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n7.1A-2-3.1 All conditional uses permitted in the CS District.\n7.1A-2-3.2 Airports.\n7.1A-2-3.3 Debris, landfill and transfer stations, subject to screening and acceptable soil conditions, state permitting, annual inspection and restriction on any burning. Adequate buffer and demonstration of compatibility with adjacent uses without nuisance is required prior to special permit approval; recycling centers.\n7.1A-2-3.4 Processing of extracted minerals and resources and related wholesale operations subject to the screening and landscaping of any outdoor stockpile and storage.\n7.1A-2-3.5 Outdoor storage subject to screening and landscaping. Storage of explosive or hazardous materials incidental to production or use.\n7.1A-2-3.6 Truck terminal, transfer and dispatch.\n7.1A-2-3.7 Amphitheaters, amusement parks, arenas, auditoriums, fairgrounds, race tracks, stadiums or similar public gathering facilities mainly intended for recreational uses. Ancillary and related uses such as associated offices, equipment testing facilities, assembly, food services and the like are also permitted.\n7.1A-2-3.8 Public Utilities/Utilities.\n7.1A-2-3.9 Utility Power Generation and Storage Facilities.\n7.1A-2-3.10 Data processing and computing, secure messaging services and customer support.\n7.1A-2-4 Restricted uses:\n7.1A-2-4.1 The use of land or structure that may be hazardous, noxious, injurious by reason of production or emission of dust, smoke, refuse, odor, fumes, noise, glare, vibration or similar components is prohibited.\n7.1A-2-4.2 Fuels, explosives or flammable liquids shall be stored only in accordance with DPA/SPPC regulations.\n7.1A-2-4.3 Noise, glare or vibration that is discernable beyond the property line is prohibited. Lighting shall be diffused and hooded or screened so as to not spread to adjacent properties or roadways.\n7.1A-2-4.4 No unneutralized refuse shall be discharged into sewers, ditches, streams or on the land.\n(Ord. of 5-7-2024, Att.; Ord. of 9-2-2025)",
+      "title": "7.1A-2. - Use regulations. - Prohibited uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "excerpt": "The following regulations shall apply in all LI Districts: 7.1A-2-1 Prohibited uses: 7.1A-2-1.1 Residential structures and uses.",
+      "full_text": "The following regulations shall apply in all LI Districts:\n7.1A-2-1 Prohibited uses:\n7.1A-2-1.1 Residential structures and uses.",
       "section_ref": "7.1A-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 7.1A. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-7-1a-2-2",
+      "title": "7.1A-2. - Use regulations. - Permitted uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "excerpt": "7.1A-2-2 Permitted uses: 7.1A-2-2.1 All principal uses permitted in the CS District, except for residential uses. 7.1A-2-2.2 Assembly of appliances, instruments, devices, radios, machine parts and office machines. Also the manufacture of small parts, such as coils, condensers, transformers, etc. 7.1A-2-2.3 Automobile repair, painting, upholstery, dismantling, assembly. 7.1A-2-2.4 Contractor's equipment storage yards, lumberyards, building materials and plumbing supply storage, all subject to scr",
+      "full_text": "7.1A-2-2 Permitted uses:\n7.1A-2-2.1 All principal uses permitted in the CS District, except for residential uses.\n7.1A-2-2.2 Assembly of appliances, instruments, devices, radios, machine parts and office machines. Also the manufacture of small parts, such as coils, condensers, transformers, etc.\n7.1A-2-2.3 Automobile repair, painting, upholstery, dismantling, assembly.\n7.1A-2-2.4 Contractor's equipment storage yards, lumberyards, building materials and plumbing supply storage, all subject to screening and landscaping.\n7.1A-2-2.5 Data processing and computing, secure messaging services and customer support only if located within the designated Technology Zone per Chapter 12, Article XVI (Technology Zones) of the County Code, creation of which as authorized by Virginia Code Title 58.1-3850 that specifically allows the governing body to provide for regulatory flexibility in such zones.\n7.1A-2-2.6 Dry cleaners and laundries.\n7.1A-2-2.7 Fabrication of metal products, such as bicycles, toys, jewelry, furniture, instruments, but excluding sheet metal products.\n7.1A-2-2.8 Fabrication of wood products such as cabinetry, furniture, toys, boats and woodworking.\n7.1A-2-2.9 Indoor sports facility.\n7.1A-2-2.10 Manufacture, assembly and processing of products from previously prepared materials including: electrical and electronic components and equipment; musical, scientific, medical, dental and photographic equipment; pharmaceutical, cosmetics, toiletries; frozen foods, beverage, confections, horticultural products; clothing and textiles.\n7.1A-2-2.11 Manufacture of pottery and clay or ceramic products using only previously pulverized clay and kilns fired by electricity or natural gas.\n7.1A-2-2.12 Office uses.\n7.1A-2-2.13 Printing and publishing.\n7.1A-2-2.14 Radio and television studios and broadcasting facilities.\n7.1A-2-2.15 Research and development activities, including laboratories, testing, prototype manufacture, experimental work and related operations.\n7.1A-2-2.16 Welding and machine shops, excluding punch presses exceeding 40-ton rated capacity.\n7.1A-2-2.17 Wholesale and warehouse operations.\n7.1A-2-2.18 Accessory uses including company vehicle service (indoor or screened only), heliport, parking garage, motor, fuel facilities and single night watchman or caretaker facilities that do not exceed fifteen percent (15%) of the total lot area.",
+      "section_ref": "7.1A-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE#7-1A-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 7.1A. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-7-1a-2-3",
+      "title": "7.1A-2. - Use regulations. - Conditional uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "excerpt": "7.1A-2-3 Conditional uses: The following uses may also be permitted subject to securing a special use permit as provided for in Article 17: 7.1A-2-3.1 All conditional uses permitted in the CS District. 7.1A-2-3.2 Airports. 7.1A-2-3.3 Debris, landfill and transfer stations, subject to screening and acceptable soil conditions, state permitting, annual inspection and restriction on any burning. Adequate buffer and demonstration of compatibility with adjacent uses without nuisance is required prior ",
+      "full_text": "7.1A-2-3 Conditional uses:\nThe following uses may also be permitted subject to securing a special use permit as provided for in Article 17:\n7.1A-2-3.1 All conditional uses permitted in the CS District.\n7.1A-2-3.2 Airports.\n7.1A-2-3.3 Debris, landfill and transfer stations, subject to screening and acceptable soil conditions, state permitting, annual inspection and restriction on any burning. Adequate buffer and demonstration of compatibility with adjacent uses without nuisance is required prior to special permit approval; recycling centers.\n7.1A-2-3.4 Processing of extracted minerals and resources and related wholesale operations subject to the screening and landscaping of any outdoor stockpile and storage.\n7.1A-2-3.5 Outdoor storage subject to screening and landscaping. Storage of explosive or hazardous materials incidental to production or use.\n7.1A-2-3.6 Truck terminal, transfer and dispatch.\n7.1A-2-3.7 Amphitheaters, amusement parks, arenas, auditoriums, fairgrounds, race tracks, stadiums or similar public gathering facilities mainly intended for recreational uses. Ancillary and related uses such as associated offices, equipment testing facilities, assembly, food services and the like are also permitted.\n7.1A-2-3.8 Public Utilities/Utilities.\n7.1A-2-3.9 Utility Power Generation and Storage Facilities.\n7.1A-2-3.10 Data processing and computing, secure messaging services and customer support.",
+      "section_ref": "7.1A-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE#7-1A-2-3",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 7.1A. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-7-1a-2-4",
+      "title": "7.1A-2. - Use regulations. - Restricted uses - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "excerpt": "7.1A-2-4 Restricted uses: 7.1A-2-4.1 The use of land or structure that may be hazardous, noxious, injurious by reason of production or emission of dust, smoke, refuse, odor, fumes, noise, glare, vibration or similar components is prohibited. 7.1A-2-4.2 Fuels, explosives or flammable liquids shall be stored only in accordance with DPA/SPPC regulations. 7.1A-2-4.3 Noise, glare or vibration that is discernable beyond the property line is prohibited. Lighting shall be diffused and hooded or screened",
+      "full_text": "7.1A-2-4 Restricted uses:\n7.1A-2-4.1 The use of land or structure that may be hazardous, noxious, injurious by reason of production or emission of dust, smoke, refuse, odor, fumes, noise, glare, vibration or similar components is prohibited.\n7.1A-2-4.2 Fuels, explosives or flammable liquids shall be stored only in accordance with DPA/SPPC regulations.\n7.1A-2-4.3 Noise, glare or vibration that is discernable beyond the property line is prohibited. Lighting shall be diffused and hooded or screened so as to not spread to adjacent properties or roadways.\n7.1A-2-4.4 No unneutralized refuse shall be discharged into sewers, ditches, streams or on the land.\n(Ord. of 5-7-2024, Att.; Ord. of 9-2-2025)",
+      "section_ref": "7.1A-2-4",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1ALIINDUPADILI_7.1A-2USRE#7-1A-2-4",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -3183,12 +3939,66 @@
     },
     {
       "source_id": "culpeper-county-va-7-1b-2",
-      "title": "7.1B-2. - Use regulations. - INDUSTRIAL DISTRICT HI",
-      "excerpt": "The following regulations shall apply in all HI Districts: 7.1B-2-1 Prohibited uses: 7.1B-2-1.1 All residential structures and uses, excluding a night watchman, caretaker or resident security facility limited to five percent (5%) of the structure. 7.1B-2-2 Permitted uses: 7.1B-2-2.1 All principal uses in the LI District. 7.1B-2-2.2 All conditional uses in the LI District except for debris landfill and transfer stations (7.1A-2-3.3), public gathering facilities (7.1A-2-3.7), Public Utilities/Util",
-      "full_text": "The following regulations shall apply in all HI Districts:\n7.1B-2-1 Prohibited uses:\n7.1B-2-1.1 All residential structures and uses, excluding a night watchman, caretaker or resident security facility limited to five percent (5%) of the structure.\n7.1B-2-2 Permitted uses:\n7.1B-2-2.1 All principal uses in the LI District.\n7.1B-2-2.2 All conditional uses in the LI District except for debris landfill and transfer stations (7.1A-2-3.3), public gathering facilities (7.1A-2-3.7), Public Utilities/Utilities, and Utility Power Generation and Storage Facilities, and Data processing and computing, secure messaging services and customer support (7.1A-2-2.10). The continued operation of solid waste transfer stations, including recycling facilities which existed on or before January 1, 2011 and the expansion of such facilities on current or adjacent property is a permitted use, not requiring a conditional or special use permit.\n7.1B-2-2.3 Additional heavy and high intensity commercial and industrial uses deemed by the Zoning Administrator to be similar in nature to other permitted uses in the HI zoning district.\n7.1B-2-3 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n7.1B-2-3.1 Amphitheaters, amusement parks, arenas, auditoriums, fairgrounds, race tracks, stadiums or similar public gathering facilities mainly intended for recreational uses. Ancillary and related uses such as associated offices, equipment testing facilities, assembly, food services and the like are also permitted.\n7.1B-2-3.2 Debris landfill and transfer stations, subject to screening and acceptable soil conditions, state permitting, annual inspection and restriction on any burning. Adequate buffer and demonstration of compatibility with adjacent uses without nuisance as required prior to special permit approval.\n7.1B-2-3.3 Other uses not allowed as either permitted or conditional uses in any other zoning district of this ordinance.\n7.1B-2-3.4 Public Utilities/Utilities.\n7.1B-2-3.5 Utility Power Generation and Storage Facilities.\n7.1B-2-3.6 Data Processing and computing, secure messaging services and customer support.\n(Ord. of 5-7-2024, Att.; Ord. of 9-2-2025)",
+      "title": "7.1B-2. - Use regulations. - Prohibited uses - INDUSTRIAL DISTRICT HI",
+      "excerpt": "The following regulations shall apply in all HI Districts: 7.1B-2-1 Prohibited uses: 7.1B-2-1.1 All residential structures and uses, excluding a night watchman, caretaker or resident security facility limited to five percent (5%) of the structure.",
+      "full_text": "The following regulations shall apply in all HI Districts:\n7.1B-2-1 Prohibited uses:\n7.1B-2-1.1 All residential structures and uses, excluding a night watchman, caretaker or resident security facility limited to five percent (5%) of the structure.",
       "section_ref": "7.1B-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1BINDIHI_7.1B-2USRE",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART7.1BINDIHI_7.1B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 7.1B. - INDUSTRIAL DISTRICT HI"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-7-1b-2-2",
+      "title": "7.1B-2. - Use regulations. - Permitted uses - INDUSTRIAL DISTRICT HI",
+      "excerpt": "7.1B-2-2 Permitted uses: 7.1B-2-2.1 All principal uses in the LI District. 7.1B-2-2.2 All conditional uses in the LI District except for debris landfill and transfer stations (7.1A-2-3.3), public gathering facilities (7.1A-2-3.7), Public Utilities/Utilities, and Utility Power Generation and Storage Facilities, and Data processing and computing, secure messaging services and customer support (7.1A-2-2.10). The continued operation of solid waste transfer stations, including recycling facilities wh",
+      "full_text": "7.1B-2-2 Permitted uses:\n7.1B-2-2.1 All principal uses in the LI District.\n7.1B-2-2.2 All conditional uses in the LI District except for debris landfill and transfer stations (7.1A-2-3.3), public gathering facilities (7.1A-2-3.7), Public Utilities/Utilities, and Utility Power Generation and Storage Facilities, and Data processing and computing, secure messaging services and customer support (7.1A-2-2.10). The continued operation of solid waste transfer stations, including recycling facilities which existed on or before January 1, 2011 and the expansion of such facilities on current or adjacent property is a permitted use, not requiring a conditional or special use permit.\n7.1B-2-2.3 Additional heavy and high intensity commercial and industrial uses deemed by the Zoning Administrator to be similar in nature to other permitted uses in the HI zoning district.",
+      "section_ref": "7.1B-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1BINDIHI_7.1B-2USRE#7-1B-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART7.1BINDIHI_7.1B-2USRE",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 7.1B. - INDUSTRIAL DISTRICT HI"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-7-1b-2-3",
+      "title": "7.1B-2. - Use regulations. - Conditional uses - INDUSTRIAL DISTRICT HI",
+      "excerpt": "7.1B-2-3 Conditional uses: The following uses may also be permitted subject to securing a use permit as provided for in Article 17: 7.1B-2-3.1 Amphitheaters, amusement parks, arenas, auditoriums, fairgrounds, race tracks, stadiums or similar public gathering facilities mainly intended for recreational uses. Ancillary and related uses such as associated offices, equipment testing facilities, assembly, food services and the like are also permitted. 7.1B-2-3.2 Debris landfill and transfer stations,",
+      "full_text": "7.1B-2-3 Conditional uses:\nThe following uses may also be permitted subject to securing a use permit as provided for in Article 17:\n7.1B-2-3.1 Amphitheaters, amusement parks, arenas, auditoriums, fairgrounds, race tracks, stadiums or similar public gathering facilities mainly intended for recreational uses. Ancillary and related uses such as associated offices, equipment testing facilities, assembly, food services and the like are also permitted.\n7.1B-2-3.2 Debris landfill and transfer stations, subject to screening and acceptable soil conditions, state permitting, annual inspection and restriction on any burning. Adequate buffer and demonstration of compatibility with adjacent uses without nuisance as required prior to special permit approval.\n7.1B-2-3.3 Other uses not allowed as either permitted or conditional uses in any other zoning district of this ordinance.\n7.1B-2-3.4 Public Utilities/Utilities.\n7.1B-2-3.5 Utility Power Generation and Storage Facilities.\n7.1B-2-3.6 Data Processing and computing, secure messaging services and customer support.\n(Ord. of 5-7-2024, Att.; Ord. of 9-2-2025)",
+      "section_ref": "7.1B-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART7.1BINDIHI_7.1B-2USRE#7-1B-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -3426,12 +4236,66 @@
     },
     {
       "source_id": "culpeper-county-va-8a-2",
-      "title": "8A-2. - Uses Allowed. - FLOODPLAIN OVERLAY DISTRICT (FP)",
+      "title": "8A-2. - Uses Allowed. - Permitted uses - FLOODPLAIN OVERLAY DISTRICT (FP)",
       "excerpt": "8A-2-1 Permitted uses: In the Floodplain Overlay District, the following uses, activities, and attendant structures are permitted provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances. (All uses, activities, and developments shall be undertaken in strict compliance with the Floodproofing provisions contai",
-      "full_text": "8A-2-1 Permitted uses:\nIn the Floodplain Overlay District, the following uses, activities, and attendant structures are permitted provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances.\n(All uses, activities, and developments shall be undertaken in strict compliance with the Floodproofing provisions contained in this and all other applicable codes and ordinances including, but not limited to, the Culpeper County Subdivision and Zoning Ordinances and Building Regulations, and the Virginia Uniform Statewide Building Code.)\n8A-2-1.1 Agricultural uses such as general farming, pasture, grazing, outdoor plant nurseries, horticulture, aquaculture, forestry, sod farming, etc.\n8A-2-1.2 Public and private recreational uses and activities such as parks, day camps, picnic grounds, golf courses, boat launching, and swimming areas, hiking and horseback riding trails, wildlife and nature preserves, game farms, fish hatcheries, trap and skeet game ranges, and hunting and fishing areas.\n8A-2-1.3 Accessory residential uses such as yard areas, gardens, play areas and pervious loading areas.\n8A-2-1.4 Accessory industrial and commercial uses such as yard areas, pervious parking and loading areas, pervious airport landing strips, etc.\n8A-2-1.5 Structures, except for residential uses, including but not limited to dwelling units, accessory to the uses and activities stated above in this Section 8A-2-1.\n8A-2-2 Special Uses:\nThe following uses and activities may be permitted by special use permit provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances; and, they satisfy the applicable standards contained in Article 17 of the Zoning Ordinance.\n(All uses, activities, and developments shall be undertaken in strict compliance with the Floodproofing provisions contained in this and all other applicable codes and ordinances including, but not limited to, the Culpeper County Subdivision Ordinance, Zoning Ordinance and Building Regulations and the Virginia Uniform Statewide Building Code.)\n8A-2-2.1 Utilities and public facilities and improvements such as railroads, streets, bridges, transmission lines, pipelines, water and sewage treatment plants, and other similar or related uses.\n8A-2-2.2 Water related uses and activities such as marinas, docks, wharves, piers, etc.\n8A-2-2.3 Extraction of sand, gravel and other materials; dredging, filling, grading and channel improvements.\n8A-2-2.4 Storage of materials and equipment provided they are either securely anchored or easily removable from the floodplain with minimal warning.\n8A-2-2.5 Other uses and activities allowed in the applicable underlying zoning district provided (i) they cause no increase in flood heights and/or velocities as provided for in section 8A-5 and (ii) subject to securing a conditional use permit as provided for in Article 17, if required in the applicable underling zoning district.\n8A-2-3 Use Limitations:\nThe following are absolute use limitations and are barred in the Floodplain Overlay District.\n8A-2-3.1 The placement of any dwelling unit in a floodplain is prohibited.\n8A-2-3.2 The location of any septic drain field within of a floodplain is prohibited\n8A-2-3.3 The placement of any structure in a floodway is prohibited.\n(Ord. of 2-2-2021)",
+      "full_text": "8A-2-1 Permitted uses:\nIn the Floodplain Overlay District, the following uses, activities, and attendant structures are permitted provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances.\n(All uses, activities, and developments shall be undertaken in strict compliance with the Floodproofing provisions contained in this and all other applicable codes and ordinances including, but not limited to, the Culpeper County Subdivision and Zoning Ordinances and Building Regulations, and the Virginia Uniform Statewide Building Code.)\n8A-2-1.1 Agricultural uses such as general farming, pasture, grazing, outdoor plant nurseries, horticulture, aquaculture, forestry, sod farming, etc.\n8A-2-1.2 Public and private recreational uses and activities such as parks, day camps, picnic grounds, golf courses, boat launching, and swimming areas, hiking and horseback riding trails, wildlife and nature preserves, game farms, fish hatcheries, trap and skeet game ranges, and hunting and fishing areas.\n8A-2-1.3 Accessory residential uses such as yard areas, gardens, play areas and pervious loading areas.\n8A-2-1.4 Accessory industrial and commercial uses such as yard areas, pervious parking and loading areas, pervious airport landing strips, etc.\n8A-2-1.5 Structures, except for residential uses, including but not limited to dwelling units, accessory to the uses and activities stated above in this Section 8A-2-1.",
       "section_ref": "8A-2",
       "jurisdiction_id": "culpeper-county-va",
       "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART8AFLOVDIFP_8A-2USAL",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART8AFLOVDIFP_8A-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 8A. - FLOODPLAIN OVERLAY DISTRICT (FP)"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-8a-2-2",
+      "title": "8A-2. - Uses Allowed. - Special Uses - FLOODPLAIN OVERLAY DISTRICT (FP)",
+      "excerpt": "8A-2-2 Special Uses: The following uses and activities may be permitted by special use permit provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances; and, they satisfy the applicable standards contained in Article 17 of the Zoning Ordinance. (All uses, activities, and developments shall be undertaken in st",
+      "full_text": "8A-2-2 Special Uses:\nThe following uses and activities may be permitted by special use permit provided they are in compliance with all of the provisions of this Ordinance and Article 8A, and the underlying zoning district provisions, and are not prohibited under this Article 8A or by any other ordinance within the County Code of Ordinances; and, they satisfy the applicable standards contained in Article 17 of the Zoning Ordinance.\n(All uses, activities, and developments shall be undertaken in strict compliance with the Floodproofing provisions contained in this and all other applicable codes and ordinances including, but not limited to, the Culpeper County Subdivision Ordinance, Zoning Ordinance and Building Regulations and the Virginia Uniform Statewide Building Code.)\n8A-2-2.1 Utilities and public facilities and improvements such as railroads, streets, bridges, transmission lines, pipelines, water and sewage treatment plants, and other similar or related uses.\n8A-2-2.2 Water related uses and activities such as marinas, docks, wharves, piers, etc.\n8A-2-2.3 Extraction of sand, gravel and other materials; dredging, filling, grading and channel improvements.\n8A-2-2.4 Storage of materials and equipment provided they are either securely anchored or easily removable from the floodplain with minimal warning.\n8A-2-2.5 Other uses and activities allowed in the applicable underlying zoning district provided (i) they cause no increase in flood heights and/or velocities as provided for in section 8A-5 and (ii) subject to securing a conditional use permit as provided for in Article 17, if required in the applicable underling zoning district.",
+      "section_ref": "8A-2-2",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART8AFLOVDIFP_8A-2USAL#8A-2-2",
+      "effective_date": "2025-09-02",
+      "retrieved_at": "2026-12-24",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "municode_node_id": "CD_ORD_APXAZOOR_ART8AFLOVDIFP_8A-2USAL",
+        "breadcrumb": [
+          "APPENDIX A - ZONING ORDINANCE",
+          "ARTICLE 8A. - FLOODPLAIN OVERLAY DISTRICT (FP)"
+        ]
+      }
+    },
+    {
+      "source_id": "culpeper-county-va-8a-2-3",
+      "title": "8A-2. - Uses Allowed. - Use Limitations - FLOODPLAIN OVERLAY DISTRICT (FP)",
+      "excerpt": "8A-2-3 Use Limitations: The following are absolute use limitations and are barred in the Floodplain Overlay District. 8A-2-3.1 The placement of any dwelling unit in a floodplain is prohibited. 8A-2-3.2 The location of any septic drain field within of a floodplain is prohibited 8A-2-3.3 The placement of any structure in a floodway is prohibited. (Ord. of 2-2-2021)",
+      "full_text": "8A-2-3 Use Limitations:\nThe following are absolute use limitations and are barred in the Floodplain Overlay District.\n8A-2-3.1 The placement of any dwelling unit in a floodplain is prohibited.\n8A-2-3.2 The location of any septic drain field within of a floodplain is prohibited\n8A-2-3.3 The placement of any structure in a floodway is prohibited.\n(Ord. of 2-2-2021)",
+      "section_ref": "8A-2-3",
+      "jurisdiction_id": "culpeper-county-va",
+      "url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances?nodeId=CD_ORD_APXAZOOR_ART8AFLOVDIFP_8A-2USAL#8A-2-3",
       "effective_date": "2025-09-02",
       "retrieved_at": "2026-12-24",
       "districts": [
@@ -4614,7 +5478,7 @@
     },
     {
       "source_id": "culpeper-county-va-8f-2",
-      "title": "8F-2. - Permitted Uses. - PLANNED BUSINESS DEVELOPMENT DISTRICT (PBD)",
+      "title": "8F-2. - Permitted Uses. - Permitted Uses - PLANNED BUSINESS DEVELOPMENT DISTRICT (PBD)",
       "excerpt": "8F-2-1 Permitted Uses: All of the light industrial, office and commercial use types listed in Articles 6.1B, Village Center (VC); 6.1C, Commercial Services (CS); and 7.1A Light Industrial (LI) of this ordinance are permitted in the PBD except residential use types. Light industrial use as permitted in Article 7.1A shall comprise a minimum of thirty percent (30%) of the gross square footage in the PBD. No use shall be permitted except in the conformity with the uses specifically included in the f",
       "full_text": "8F-2-1 Permitted Uses:\nAll of the light industrial, office and commercial use types listed in Articles 6.1B, Village Center (VC); 6.1C, Commercial Services (CS); and 7.1A Light Industrial (LI) of this ordinance are permitted in the PBD except residential use types. Light industrial use as permitted in Article 7.1A shall comprise a minimum of thirty percent (30%) of the gross square footage in the PBD. No use shall be permitted except in the conformity with the uses specifically included in the final Master Plan approved pursuant to section 8F-6.\n(Ord. of 1-4-2011)",
       "section_ref": "8F-2",
@@ -8622,6 +9486,7 @@
     "pdf_only_sections": [],
     "unparsed_sections": [],
     "source_home_url": "https://library.municode.com/va/culpeper_county/codes/code_of_ordinances",
+    "split_districts": "*-2",
     "name_districts": true
   }
 }

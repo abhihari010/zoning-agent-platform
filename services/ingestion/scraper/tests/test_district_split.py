@@ -85,6 +85,28 @@ Light manufacturing."""
         split_sections([overlay], "6.*")
 
 
+def test_parts_numbered_and_titled_on_one_line_become_one_record_each():
+    # Culpeper County (#371): the kennel line's chunk never said it was a conditional use.
+    text = """The following regulations shall apply in all A-1 Districts:
+3-2-1 Permitted principal uses and structures:
+3-2-1.1a Agriculture.
+3-2-2 Conditional uses: In addition to the uses permitted as of right, with a use permit:
+3-2-2.11 Kennels and boarding facilities.
+3-2-3. Accessory Uses and Structures:
+3-2-3.2 Home occupations."""
+    a1 = SectionRecord(section_ref="3-2", heading="3-2. - Uses Allowed.", text=text, url="https://x/?nodeId=A1")
+    signs = SectionRecord(section_ref="11-2", heading="11-2. - Applicability.", text="11-2-1 Signs:\nAll signs.", url="https://x/?nodeId=S")
+    pieces = split_sections([a1, signs], "*-2")
+    assert [(p.section_ref, p.heading) for p in pieces] == [
+        ("3-2", "3-2. - Uses Allowed. - Permitted principal uses and structures"),
+        ("3-2-2", "3-2. - Uses Allowed. - Conditional uses"),
+        ("3-2-3", "3-2. - Uses Allowed. - Accessory Uses and Structures"),
+        ("11-2", "11-2. - Applicability."),
+    ]
+    assert "\n".join(p.text for p in pieces[:3]) == text
+    assert pieces[0].url == a1.url and len({p.url for p in pieces}) == len(pieces)
+
+
 def test_titles_take_the_district_from_the_division_above_them():
     def section(heading: str, *breadcrumb: str) -> SectionRecord:
         return SectionRecord(section_ref="Sec. 1", heading=heading, text="Text.", url="https://x/", breadcrumb=list(breadcrumb))
