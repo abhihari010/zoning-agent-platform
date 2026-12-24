@@ -1,0 +1,223 @@
+[
+  {
+    "id": "culpeper-county-va-r1-single-family",
+    "address": "9597 Blackbird Loop, Culpeper, VA 22701",
+    "project_description": "Build a new single-family detached house for the owner to live in on a vacant lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "5-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-r1-restaurant",
+    "address": "7264 Oak Dr, Culpeper, VA 22701",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "5-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-r2-duplex",
+    "address": "12315 Waverly Pl, Culpeper, VA 22701",
+    "project_description": "Tear down the existing house and build a new duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "5A-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-r3-apartments",
+    "address": "12332 Osprey Ln, Culpeper, VA 22701",
+    "project_description": "Build a new apartment building with 12 rental units on public water and sewer; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "5B-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-a1-kennel",
+    "address": "16373 Glen Ella Rd, Culpeper, VA 22701",
+    "project_description": "Open a dog kennel and boarding facility with 30 runs; 4 employees, open 7am to 7pm daily, new construction of a kennel building.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "3-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-ra-veterinary-hospital",
+    "address": "10238 Thomasson Ln, Rixeyville, VA 22737",
+    "project_description": "Open a veterinary hospital for cats, dogs and horses; 6 employees, open 8am to 6pm weekdays, new construction of a clinic building.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "4-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-cs-hotel",
+    "address": "10096 James Monroe Hwy, Culpeper, VA 22701",
+    "project_description": "Build a new 80-room hotel; 20 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.1C-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-cs-restaurant",
+    "address": "19417 Brandy Rd, Brandy Station, VA 22714",
+    "project_description": "Open a sit-down restaurant with 60 seats in an existing commercial building; 12 employees, open 11am to 10pm daily, interior renovation only.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.1C-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-cs-wholesale-storage",
+    "address": "7418 James Monroe Hwy, Culpeper, VA 22701",
+    "project_description": "Open a wholesale storage business for packaged household goods, kept entirely inside an existing building; 8 employees, open 7am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "6.1C-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-li-insurance-office",
+    "address": "21060 Germanna Hwy, Stevensburg, VA 22741",
+    "project_description": "Open an insurance agency in an existing office building; 8 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "7.1A-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-li-warehouse",
+    "address": "13242 Willow Run Dr, Elkwood, VA 22718",
+    "project_description": "Build a new 40,000 square foot warehouse for packaged household goods; 15 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "7.1A-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-li-truck-terminal",
+    "address": "15400 Normans Ln, Culpeper, VA 22701",
+    "project_description": "Open a truck terminal with 20 loading docks; 30 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "7.1A-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "culpeper-county-va-hi-apartments",
+    "address": "16142 Brandy Rd, Culpeper, VA 22701",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "culpeper-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "7.1B-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

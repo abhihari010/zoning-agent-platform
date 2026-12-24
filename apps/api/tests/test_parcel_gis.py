@@ -374,6 +374,17 @@ def test_lookup_names_the_town_where_the_county_layer_is_blank(monkeypatch):
     assert parcel_gis.lookup("rockingham-county-va", 38.3821, -78.9767) is None
 
 
+def test_a_boundary_layer_without_a_name_column_uses_the_configured_name(monkeypatch):
+    # Culpeper County's layer for its one town holds only a web page title.
+    def fake_get(url, **kwargs):
+        rows = [{"attributes": {"Title": "Click Here for Projects"}}] if "TownofCulpeper" in url else []
+        return httpx.Response(200, json={"features": rows}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    town = parcel_gis.lookup("culpeper-county-va", 38.4731, -77.9966)
+    assert town.outside_jurisdiction and town.zoning_code == "Town of Culpeper"
+
+
 def test_a_blank_spot_inside_the_city_itself_is_not_outside_it(monkeypatch):
     # "Johnson City, TN" is also the postal name for land the city does not zone.
     name = {}

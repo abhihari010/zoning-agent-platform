@@ -178,6 +178,8 @@ def _lookup_outside_boundary(
     # A road or other unzoned gap inside the jurisdiction itself is not "outside" it.
     if not name or name == boundary.get("own_name"):
         return None
+    # Culpeper County's one-town layer holds only a web page title, so its config names the town.
+    name = str(boundary.get("name") or name)
     return ParcelGisResult(
         parcel_id=None,
         zoning_code=name,

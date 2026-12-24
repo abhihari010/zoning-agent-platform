@@ -1,0 +1,311 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-24 (#362). Appendix A gives each district an article whose Use regulations section holds both its permitted and conditional lists; those are principal_uses. Most districts take in another's list (VC takes in C-C, CS takes in VC, LI takes in CS, HI takes in LI), so a list also carries the codes that take it in. Unmapped in parcel_gis_sources.json: PUD and PBD, whose uses are set by each approved plan, and the map's ROW, WATER and NO DATA. RMH is in the ordinance but not on the map.",
+  "rules": [
+    {
+      "title_contains": "2-1. - [Definitions.]",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "3-2. - Uses Allowed. - AGRICULTURAL DISTRICT A-1",
+      "districts": [
+        "agricultural",
+        "A-1",
+        "RA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "4-2. - Uses Allowed. - RURAL AREA DISTRICT RA",
+      "districts": [
+        "agricultural",
+        "RA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "4A-2. - Use regulations. - RURAL RESIDENTIAL DISTRICT RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5-2. - Use regulations. - RESIDENTIAL DISTRICT R-1",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-1",
+        "R-2",
+        "R-3",
+        "R-4",
+        "C-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5A-2. - Use regulations. - RESIDENTIAL DISTRICT R-2",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-2",
+        "R-3",
+        "R-4",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5B-2. - Use regulations. - RESIDENTIAL DISTRICT R-3",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-3",
+        "R-4",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5C-2. - Use regulations. - RESIDENTIAL DISTRICT R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "5D-2. - Use regulations. - RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "districts": [
+        "residential-low-density",
+        "RMH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1A-2. - Use regulations. - CONVENIENCE CENTER DISTRICT C-C",
+      "districts": [
+        "commercial-employment",
+        "C-C",
+        "VC",
+        "CS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1B-2. - Use regulations. - VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "VC",
+        "CS",
+        "LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "6.1C-2. - Use regulations. - COMMERCIAL SERVICES DISTRICT CS",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "CS",
+        "LI",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1A-2. - Use regulations. - LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "districts": [
+        "industrial-zone",
+        "LI",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "7.1B-2. - Use regulations. - INDUSTRIAL DISTRICT HI",
+      "districts": [
+        "industrial-zone",
+        "HI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "article_contains": "AGRICULTURAL DISTRICT A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RURAL AREA DISTRICT RA",
+      "districts": [
+        "agricultural",
+        "RA"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RURAL RESIDENTIAL DISTRICT RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RESIDENTIAL DISTRICT R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RESIDENTIAL DISTRICT R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RESIDENTIAL DISTRICT R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RESIDENTIAL DISTRICT R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "RESIDENTIAL MOBILE HOME PARKS DISTRICT RMH",
+      "districts": [
+        "residential-low-density",
+        "RMH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "CONVENIENCE CENTER DISTRICT C-C",
+      "districts": [
+        "commercial-employment",
+        "C-C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "VILLAGE CENTER COMMERCIAL DISTRICT VC",
+      "districts": [
+        "commercial-employment",
+        "VC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "COMMERCIAL SERVICES DISTRICT CS",
+      "districts": [
+        "commercial-employment",
+        "CS"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "LIGHT INDUSTRY-INDUSTRIAL PARK DISTRICT LI",
+      "districts": [
+        "industrial-zone",
+        "LI"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "INDUSTRIAL DISTRICT HI",
+      "districts": [
+        "industrial-zone",
+        "HI"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
