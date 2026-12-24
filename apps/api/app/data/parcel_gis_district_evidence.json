@@ -1034,5 +1034,21 @@
     "RA": "curated: 4-1: \"a transition between prime commercial agriculture, forestal production, open space and conservation uses\"",
     "RR": "curated: 4A-1: \"rural low-density residential areas\"",
     "VC": "curated: 6.1B-1: \"neighborhood commercial areas\""
+  },
+  "hanover-county-va": {
+    "A-1": "curated: Sec. 26-17: \"provide for a full range of agricultural activities and to protect agricultural land\"",
+    "AR-6": "curated: Sec. 26-32: \"to provide for spacious residential development\"",
+    "B-1": "curated: Sec. 26-106: \"retail shopping and personal service uses\"",
+    "B-2": "curated: Sec. 26-116: \"a variety of commercial and miscellaneous community service activities\"",
+    "B-3": "curated: Sec. 26-126: \"a wide variety of commercial, automotive, and miscellaneous service activities\"",
+    "B-O": "curated: Sec. 26-97: \"nonretail office business uses\"",
+    "M-1": "curated: Sec. 26-161: \"certain types of business and manufacturing\"",
+    "M-2": "curated: Sec. 26-171: \"light manufacturing, fabricating, processing, wholesale distributing, and warehousing uses\"",
+    "M-3": "curated: Sec. 26-180: \"a variety of industrial operations\"",
+    "MX": "curated: Sec. 26-86: \"encourage large-scale developments as a means of creating a quality living environment\"",
+    "O-S": "curated: Sec. 26-136: \"a variety of office, retail, service, and limited industrial uses\"",
+    "RC": "curated: Sec. 26-42: \"low-density, single-family residential development within the rural areas\"",
+    "RM": "curated: Sec. 26-69: \"higher density residential development\"",
+    "RS": "curated: Sec. 26-55: \"high-quality residential development\""
   }
 }

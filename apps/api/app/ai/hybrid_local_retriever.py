@@ -757,6 +757,10 @@ def _ensure_use_named_elsewhere(
 _TAKES_IN_PATTERN = re.compile(r"^(?!.*\b(?:accessory uses|prohibited)\b).*\buses?\b[^.;]*\b(?:in|for)\b[^;]*\bdistricts?\b", re.IGNORECASE)
 
 
+_PERMIT_WORDS = re.compile(r"\b(?:conditional|special exceptions?)\b", re.IGNORECASE)
+_BY_RIGHT_WORDS = re.compile(r"\b(?:principal|permitted (?:or|and) conditional)\b", re.IGNORECASE)
+
+
 def _mark_lists_taken_in(
     top: list[tuple[float, "SourceChunk"]],
     lists: list["SourceChunk"],
@@ -777,8 +781,16 @@ def _mark_lists_taken_in(
     named = {c.chunk_id: _title_districts(c) for c in applies}
     codes = set().union(*named.values())
 
-    def trails(conditional: bool) -> dict[str, list[str]]:
-        """District -> the sentences leading from the parcel's list to that district's."""
+    def by_permit_list(chunk: "SourceChunk") -> bool:
+        return bool(_PERMIT_WORDS.search(chunk.title))
+
+    def trails(kind: str) -> dict[str, list[str]]:
+        """District -> the sentences leading from the parcel's list to that district's.
+
+        ``by right`` follows by-right lists only, ``by permit`` every sentence. ``demoted`` is
+        for a by-right list reached through a conditional one: Hanover County's OS allows "Any
+        B-2 or B-3 use" as a conditional use, so B-2's by-right list applies there by permit.
+        """
         reached: dict[str, list[str]] = {code: []}
         while True:
             found: dict[str, list[str]] = {}
@@ -786,24 +798,30 @@ def _mark_lists_taken_in(
                 via = min(named[chunk.chunk_id] & reached.keys(), default=None)
                 if via is None:
                     continue
+                if kind == "by right" and by_permit_list(chunk):
+                    continue
                 for line in _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text).splitlines():
                     # "Any conditional use permitted in R-1A" says nothing about R-1A's by-right list.
-                    only_conditional = "conditional" in line.lower() and "principal" not in line.lower()
-                    if not _TAKES_IN_PATTERN.search(line) or (only_conditional and not conditional):
+                    only_conditional = _PERMIT_WORDS.search(line) and not _BY_RIGHT_WORDS.search(line)
+                    if not _TAKES_IN_PATTERN.search(line) or (only_conditional and kind != "by permit"):
                         continue
+                    sentence = line.strip()
+                    if kind == "demoted" and by_permit_list(chunk):
+                        sentence = f"As conditional uses only: {sentence}"
                     for other in (codes & {_fold(word) for word in line.split()}) - reached.keys():
                         trail = found.setdefault(other, list(reached[via]))
-                        if line.strip() not in trail:
-                            trail.append(line.strip())
+                        if sentence not in trail:
+                            trail.append(sentence)
             if not found:
                 return reached
             reached.update(found)
 
-    by_right, by_permit = trails(False), trails(True)
+    by_right, by_permit = trails("by right"), trails("by permit")
+    by_right = {**trails("demoted"), **by_right}
 
     def mark(chunk: "SourceChunk") -> "SourceChunk":
         names = named.get(chunk.chunk_id, set())
-        reached = by_permit if "conditional" in chunk.title.lower() else by_right
+        reached = by_permit if by_permit_list(chunk) else by_right
         sentences = next((reached[n] for n in sorted(names) if n in reached), [])
         if code in names or not sentences:
             return chunk

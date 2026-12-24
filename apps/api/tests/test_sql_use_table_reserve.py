@@ -638,6 +638,14 @@ def test_a_list_the_parcels_own_list_takes_in_is_labelled_as_applying() -> None:
     assert marks("VC") == {}  # nothing taken in: its own list needs no label
     assert marks("HI") == {}  # accessory and conditional sentences don't bring in a by-right list
 
+    # Hanover County: OS allows B-2's by-right uses as conditional uses, so say so.
+    b2 = listed("b2", "Permitted uses - B-2 Community Business District", "Hotels or motels.", "B-2", "OS")
+    os_own = listed("os", "Permitted uses - OS, Office/Service District", "Drafting services.", "OS")
+    os_permit = listed("os2", "Conditional uses - OS, Office/Service District",
+                       "Any B-2 or B-3 use not already specifically allowed in this district.", "OS")  # fmt: skip
+    lists = [b2, os_own, os_permit]
+    assert marks("OS")["b2"].startswith("As conditional uses only: Any B-2 or B-3 use")
+
     cited = SourceCitation(source_id="vc", title=vc.title, excerpt=vc.chunk_text, section_ref="1",
                            metadata={"taken_in_by": "Principal uses in the VC District."})  # fmt: skip
     assert _excerpts_for_analysis([cited], "CS")[0].startswith(f"{vc.chunk_text}\n[This list applies to CS too:")

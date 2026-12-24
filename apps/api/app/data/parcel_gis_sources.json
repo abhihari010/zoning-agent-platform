@@ -1480,6 +1480,38 @@
         "VC": "commercial-employment"
       },
       "curated": true
+    },
+    "hanover-county-va": {
+      "provider": "arcgis",
+      "url": "https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Zoning/FeatureServer/0",
+      "attribution": "Hanover County, VA GIS zoning layer",
+      "zoning_field": "CLASS",
+      "outside_boundary": {
+        "url": "https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Ashland_Boundary/FeatureServer/0",
+        "name_field": "GlobalID",
+        "name": "Town of Ashland",
+        "check_first": true
+      },
+      "ordinance_codes": {
+        "O-S": "OS"
+      },
+      "district_categories": {
+        "A-1": "agricultural",
+        "AR-6": "residential-low-density",
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "B-O": "commercial-employment",
+        "M-1": "industrial-zone",
+        "M-2": "industrial-zone",
+        "M-3": "industrial-zone",
+        "MX": "mixed-use-core",
+        "O-S": "commercial-employment",
+        "RC": "residential-low-density",
+        "RM": "residential-low-density",
+        "RS": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }

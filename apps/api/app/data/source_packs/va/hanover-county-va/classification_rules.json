@@ -1,0 +1,807 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-24 (#376). Article 3 gives each district a division with its own Permitted uses, Conditional uses and Special exceptions sections; those lists are principal_uses. Business and industrial districts take in each other's lists (B-2 takes in B-1, M-3 takes in M-2), so a list also carries the codes that take it in. OS and MX take in some by-right lists as conditional uses only. Unmapped in parcel_gis_sources.json: AR-1, AR-2 and R-1 to R-6, which the county repealed for new zoning but keeps in effect in a separate PDF not in this pack. The map's other codes are the Town of Ashland's.",
+  "rules": [
+    {
+      "title_contains": "Section 26-6. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Section 26-18. - Permitted uses. - A-1 Agricultural District.",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-20. - Conditional uses. - A-1 Agricultural District.",
+      "districts": [
+        "agricultural",
+        "industrial-zone",
+        "A-1",
+        "M-1",
+        "M-2",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-21. - Special exceptions. - A-1 Agricultural District.",
+      "districts": [
+        "agricultural",
+        "industrial-zone",
+        "A-1",
+        "M-2",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-33. - Permitted uses. - AR-6, Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-35. - Conditional uses. - AR-6, Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-36. - Special exceptions. - AR-6, Agricultural Residential District.",
+      "districts": [
+        "residential-low-density",
+        "AR-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-43. - Permitted uses. - RC, Rural Conservation District.",
+      "districts": [
+        "residential-low-density",
+        "RC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-45. - Conditional uses. - RC, Rural Conservation District.",
+      "districts": [
+        "residential-low-density",
+        "RC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-46. - Special exceptions. - RC, Rural Conservation District.",
+      "districts": [
+        "residential-low-density",
+        "RC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-54.2. - Permitted uses. - HV, HISTORIC VILLAGE DISTRICT.",
+      "districts": [
+        "mixed-use-core",
+        "HV"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-54.4. - Conditional uses. - HV, HISTORIC VILLAGE DISTRICT.",
+      "districts": [
+        "mixed-use-core",
+        "HV"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-54.5. - Special exceptions. - HV, HISTORIC VILLAGE DISTRICT.",
+      "districts": [
+        "mixed-use-core",
+        "HV"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-57. - Permitted uses. - RS, Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "RS",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-59. - Conditional uses. - RS, Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "RS",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-60. - Special exceptions. - RS, Single-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "RS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-70. - Permitted uses. - RM, Multi-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-72. - Conditional uses. - RM, Multi-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-73. - Special exceptions. - RM, Multi-Family Residential District.",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-87. - Permitted uses. - MX, Mixed Use District.",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-88. - Conditional uses - MX, Mixed Use District.",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-89. - Special exceptions. - MX, Mixed Use District.",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-98. - Permitted uses. - B-O Business Office District.",
+      "districts": [
+        "commercial-employment",
+        "mixed-use-core",
+        "industrial-zone",
+        "B-O",
+        "MX",
+        "M-2",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-100. - Conditional uses. - B-O Business Office District.",
+      "districts": [
+        "commercial-employment",
+        "B-O"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-101. - Special exceptions. - B-O Business Office District.",
+      "districts": [
+        "commercial-employment",
+        "B-O"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-107. - Permitted uses. - B-1 Neighborhood Business District.",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "mixed-use-core",
+        "B-1",
+        "B-2",
+        "B-3",
+        "OS",
+        "M-1",
+        "M-2",
+        "M-3",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-108. - Permitted uses with special standards. - B-1 Neighborhood Business District.",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "mixed-use-core",
+        "B-1",
+        "B-2",
+        "B-3",
+        "OS",
+        "M-1",
+        "M-2",
+        "M-3",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-110. - Conditional uses. - B-1 Neighborhood Business District.",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "mixed-use-core",
+        "B-1",
+        "B-2",
+        "B-3",
+        "OS",
+        "M-1",
+        "M-2",
+        "M-3",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-111. - Special exceptions. - B-1 Neighborhood Business District.",
+      "districts": [
+        "commercial-employment",
+        "mixed-use-core",
+        "B-1",
+        "B-2",
+        "MX",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-117. - Permitted uses. - B-2 Community Business District.",
+      "districts": [
+        "commercial-employment",
+        "mixed-use-core",
+        "B-2",
+        "B-3",
+        "OS",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-118. - Permitted uses with special standards. - B-2 Community Business District.",
+      "districts": [
+        "commercial-employment",
+        "mixed-use-core",
+        "B-2",
+        "B-3",
+        "OS",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-120. - Conditional uses. - B-2 Community Business District.",
+      "districts": [
+        "commercial-employment",
+        "mixed-use-core",
+        "B-2",
+        "OS",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-121. - Special exceptions. - B-2 Community Business District.",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-127. - Permitted uses. - B-3 General Business District.",
+      "districts": [
+        "commercial-employment",
+        "B-3",
+        "OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-128. - Permitted uses with special standards. - B-3 General Business District.",
+      "districts": [
+        "commercial-employment",
+        "B-3",
+        "OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-130. - Conditional uses. - B-3 General Business District.",
+      "districts": [
+        "commercial-employment",
+        "B-3",
+        "OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-131. - Special exceptions. - B-3 General Business District.",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-138. - Permitted uses. - OS, Office/Service District",
+      "districts": [
+        "commercial-employment",
+        "OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-140. - Conditional uses. - OS, Office/Service District",
+      "districts": [
+        "commercial-employment",
+        "OS",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-142. - Special exceptions. - OS, Office/Service District",
+      "districts": [
+        "commercial-employment",
+        "OS",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-152. - Permitted uses. - BP, Business Park District.",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-153. - Conditional uses. - BP, Business Park District.",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-154. - Special exceptions. - BP, Business Park District.",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-163. - Permitted uses. - M-1, Limited Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "mixed-use-core",
+        "M-1",
+        "M-2",
+        "M-3",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-165. - Conditional uses. - M-1, Limited Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "mixed-use-core",
+        "M-1",
+        "MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-166. - Special exceptions. - M-1, Limited Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-172. - Permitted uses. - M-2, Light Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-2",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-174. - Conditional uses. - M-2, Light Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-175. - Special exceptions. - M-2, Light Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-181. - Permitted uses. - M-3, Heavy Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-183. - Conditional uses. - M-3, Heavy Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 26-184. - Special exceptions. - M-3, Heavy Industrial District.",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "A-1 Agricultural District",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "AR-6, Agricultural Residential District",
+      "districts": [
+        "residential-low-density",
+        "AR-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "RC, Rural Conservation District",
+      "districts": [
+        "residential-low-density",
+        "RC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "HV, HISTORIC VILLAGE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "HV"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "RS, Single-Family Residential District",
+      "districts": [
+        "residential-low-density",
+        "RS"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "RM, Multi-Family Residential District",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "MX, Mixed Use District",
+      "districts": [
+        "mixed-use-core",
+        "MX"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "B-O Business Office District",
+      "districts": [
+        "commercial-employment",
+        "B-O"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "B-1 Neighborhood Business District",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "B-2 Community Business District",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "B-3 General Business District",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "OS, Office/Service District",
+      "districts": [
+        "commercial-employment",
+        "OS"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "BP, Business Park District",
+      "districts": [
+        "commercial-employment",
+        "BP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "M-1, Limited Industrial District",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "M-2, Light Industrial District",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "M-3, Heavy Industrial District",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
