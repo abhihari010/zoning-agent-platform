@@ -277,6 +277,7 @@ class HybridLocalRetrievalProvider:
         top = _ensure_defined_use_row(top, ranked, [c for _, c in ranked if "use_definitions" in c.uses], request)
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
         top = _ensure_dimensional_rows(top, ranked, request)
+        top = _mark_lists_taken_in(top, [c for c in chunks if "principal_uses" in c.uses], request)
         return RetrievalProviderResult(
             citations=[
                 SourceCitation(
@@ -420,6 +421,7 @@ class HybridLocalRetrievalProvider:
         # A table's row chunks are mostly P/S symbols and rarely make the vector
         # top-k, so the row for the use may not be a hit at all -- offer the
         # reserve every tagged table chunk in the jurisdiction (a few dozen).
+        lists: list[SourceChunk] = []
         seen = {chunk.chunk_id for _, chunk in ranked}
         tables = [
             (_score_chunk(chunk, request, query_tokens), chunk)
@@ -432,13 +434,10 @@ class HybridLocalRetrievalProvider:
         # ``tables`` holds only the parcel's own district family, so a commercial parcel
         # never sees that the residential lists name apartments.
         if request.district_code and not any(_column_fit(chunk, request.district_code) for _, chunk in tables):
-            top = _ensure_use_named_elsewhere(
-                top,
-                self.source_store.list_source_chunks_filtered(
-                    jurisdiction_id=request.jurisdiction_id, use_tag="principal_uses"
-                ),
-                request,
+            lists = self.source_store.list_source_chunks_filtered(
+                jurisdiction_id=request.jurisdiction_id, use_tag="principal_uses"
             )
+            top = _ensure_use_named_elsewhere(top, lists, request)
         # The definition naming the right row is no likelier to be a hit than the row.
         definitions = self.source_store.list_source_chunks_filtered(
             jurisdiction_id=request.jurisdiction_id, use_tag="use_definitions"
@@ -454,6 +453,7 @@ class HybridLocalRetrievalProvider:
         # sees the number and abstains. Only fires on dimensional intent, so
         # use-permissibility queries are unaffected.
         top = _ensure_dimensional_rows(top, ranked, request)
+        top = _mark_lists_taken_in(top, lists, request)
         return RetrievalProviderResult(
             citations=[
                 SourceCitation(
@@ -692,8 +692,12 @@ def _incorporating_lists(
 _ORDINANCE_NAMES = {"apartment": {"multi", "family", "multifamily", "dwelling"}, "duplex": {"two", "family", "dwelling"}}
 
 
+def _title_districts(chunk: "SourceChunk") -> set[str]:
+    return {_fold(word) for word in chunk.title.split()} & {_fold(code) for code in chunk.districts}
+
+
 def _title_names_district(chunk: "SourceChunk") -> bool:
-    return not {_fold(word) for word in chunk.title.split()}.isdisjoint(_fold(code) for code in chunk.districts)
+    return bool(_title_districts(chunk))
 
 
 def _ensure_use_named_elsewhere(
@@ -746,6 +750,66 @@ def _ensure_use_named_elsewhere(
         *((score, picked.get(chunk.chunk_id, chunk)) for score, chunk in top),
         *((0.0, chunk) for cid, chunk in picked.items() if cid not in existing),
     ]
+
+
+# "Principal and conditional uses in the VC District", "All uses permitted in the R-1 District"
+# but not "Accessory uses ... the same as for the M-1 district" or "Uses prohibited in ...".
+_TAKES_IN_PATTERN = re.compile(r"^(?!.*\b(?:accessory uses|prohibited)\b).*\buses?\b[^.;]*\b(?:in|for)\b[^;]*\bdistricts?\b", re.IGNORECASE)
+
+
+def _mark_lists_taken_in(
+    top: list[tuple[float, "SourceChunk"]],
+    lists: list["SourceChunk"],
+    request: "RetrievalProviderRequest",
+) -> list[tuple[float, "SourceChunk"]]:
+    """Mark another district's list that the parcel's own list takes in, with the sentence.
+
+    Culpeper County's CS list opens "Principal and conditional uses in the VC District" and
+    VC's names restaurants. The model saw both and still called a CS restaurant restricted
+    (#374). The pack tags such a list with the code of each district that takes it in; the
+    sentence must be found too, in the parcel's list or in one it takes in (LI -> CS -> VC).
+    """
+    code = _fold(request.district_code or "")
+    # A use table answers with its own column, so its cross-references need no label.
+    if not code or any(_column_fit(chunk, request.district_code) for chunk in lists):
+        return top
+    applies = [c for c in lists if _code_matches(request.district_code, c.districts)]
+    named = {c.chunk_id: _title_districts(c) for c in applies}
+    codes = set().union(*named.values())
+
+    def trails(conditional: bool) -> dict[str, list[str]]:
+        """District -> the sentences leading from the parcel's list to that district's."""
+        reached: dict[str, list[str]] = {code: []}
+        while True:
+            found: dict[str, list[str]] = {}
+            for chunk in applies:
+                via = min(named[chunk.chunk_id] & reached.keys(), default=None)
+                if via is None:
+                    continue
+                for line in _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text).splitlines():
+                    # "Any conditional use permitted in R-1A" says nothing about R-1A's by-right list.
+                    only_conditional = "conditional" in line.lower() and "principal" not in line.lower()
+                    if not _TAKES_IN_PATTERN.search(line) or (only_conditional and not conditional):
+                        continue
+                    for other in (codes & {_fold(word) for word in line.split()}) - reached.keys():
+                        trail = found.setdefault(other, list(reached[via]))
+                        if line.strip() not in trail:
+                            trail.append(line.strip())
+            if not found:
+                return reached
+            reached.update(found)
+
+    by_right, by_permit = trails(False), trails(True)
+
+    def mark(chunk: "SourceChunk") -> "SourceChunk":
+        names = named.get(chunk.chunk_id, set())
+        reached = by_permit if "conditional" in chunk.title.lower() else by_right
+        sentences = next((reached[n] for n in sorted(names) if n in reached), [])
+        if code in names or not sentences:
+            return chunk
+        return chunk.model_copy(update={"metadata": {**chunk.metadata, "taken_in_by": " / ".join(sentences)}})
+
+    return [(score, mark(chunk)) for score, chunk in top]
 
 
 def _ensure_dimensional_rows(

@@ -605,6 +605,45 @@ def test_another_districts_list_is_labelled_for_the_model() -> None:
     assert not other.metadata.get("other_district_list")  # the stored chunk is untouched
 
 
+def test_a_list_the_parcels_own_list_takes_in_is_labelled_as_applying() -> None:
+    """Culpeper County CS restaurant (#374): CS takes in VC's uses, and the model saw both
+    lists but answered 'restricted' because only VC's names restaurants."""
+    from app.ai.hybrid_local_retriever import _mark_lists_taken_in
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    def listed(cid: str, title: str, text: str, *codes: str):  # noqa: ANN202
+        chunk = _chunk(cid, text, title, ["general", "principal_uses"])
+        return chunk.model_copy(update={"title": title, "districts": ["commercial-employment", *codes]})
+
+    vc = listed("vc", "Principal uses - VILLAGE DISTRICT VC", "Restaurant.\nBakery.", "VC", "CS", "LI")
+    vc_permit = listed("vc2", "Conditional uses - VILLAGE DISTRICT VC", "Theater or cinema.", "VC", "CS", "LI")
+    cs = listed("cs", "Principal uses - SERVICES DISTRICT CS", "Principal uses in the VC District.\nHotel.", "CS", "LI")
+    li = listed("li", "Permitted uses - LIGHT INDUSTRY DISTRICT LI", "All principal uses permitted in the CS District, except homes.", "LI")
+    hi = listed("hi", "Permitted uses - INDUSTRIAL DISTRICT HI",
+                "Accessory uses are the same as for the LI district.\nAny conditional use permitted in the LI district.", "HI")  # fmt: skip
+    lists = [vc, vc_permit, cs, li, hi, li.model_copy(update={"chunk_id": "li-hi", "districts": ["LI", "HI"]})]
+
+    def marks(code: str) -> dict[str, str]:
+        request = RetrievalProviderRequest(
+            district="commercial-employment", inferred_use="general", project_description="Open a restaurant.",
+            jurisdiction_id="testville", district_code=code,
+        )  # fmt: skip
+        out = _mark_lists_taken_in([(1.0, c) for c in lists], lists, request)
+        return {c.chunk_id: c.metadata["taken_in_by"] for _, c in out if c.metadata.get("taken_in_by")}
+
+    assert marks("CS") == dict.fromkeys(["vc", "vc2"], "Principal uses in the VC District.")
+    # Through CS, with every sentence on the way, so an exception is not lost.
+    assert marks("LI")["vc"] == "All principal uses permitted in the CS District, except homes. / Principal uses in the VC District."
+    assert marks("VC") == {}  # nothing taken in: its own list needs no label
+    assert marks("HI") == {}  # accessory and conditional sentences don't bring in a by-right list
+
+    cited = SourceCitation(source_id="vc", title=vc.title, excerpt=vc.chunk_text, section_ref="1",
+                           metadata={"taken_in_by": "Principal uses in the VC District."})  # fmt: skip
+    assert _excerpts_for_analysis([cited], "CS")[0].startswith(f"{vc.chunk_text}\n[This list applies to CS too:")
+    assert _excerpts_for_analysis([cited], None) == [vc.chunk_text]
+
+
 def test_unknown_with_another_districts_list_is_restricted() -> None:
     """Danville S-R auto repair (#324): about 1 live run in 4 the model still answered
     'unknown' though TW-C's list named the use. Retrieval adds such a list only when the
