@@ -78,7 +78,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "3-2"
+        "3-2-2"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
@@ -95,7 +95,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "4-2"
+        "4-2-2"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
@@ -146,7 +146,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "6.1C-2"
+        "6.1C-2-2"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
@@ -163,7 +163,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "7.1A-2"
+        "7.1A-2-2"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
@@ -180,7 +180,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "7.1A-2"
+        "7.1A-2-2"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
@@ -197,7 +197,7 @@
       ],
       "permit_path_includes": [],
       "must_cite_section_refs": [
-        "7.1A-2"
+        "7.1A-2-3"
       ],
       "min_confidence": 0.0,
       "should_abstain": false
