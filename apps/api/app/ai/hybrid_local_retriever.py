@@ -945,8 +945,10 @@ def _column_fit(chunk: SourceChunk, code: str | None) -> int:
 
 # A use table's key: "P = permitted", "P—Permitted", '"P" indicates that a use is permitted'.
 _TABLE_KEY_PATTERN = re.compile(
-    r"(?<![A-Za-z])[\"“”]?P[\"“”]?\s*(?:=|—|–|:|\||indicates)\s*(?:that\s+)?(?:a\s+use\s+is\s+)?permitted",
-    re.IGNORECASE,
+    r"(?<![A-Za-z])[\"“”]?P[\"“”]?\s*(?:=|—|–|:|\||indicates)\s*(?:that\s+)?(?:a\s+use\s+is\s+)?permitted"
+    # On a line of its own (Mt. Juliet, #385); Charlottesville repeats its key inside every page's rows.
+    r"|^(?:\[[^\]]*\]\s*)?P\s*=\s*Use\s+permitted",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -985,10 +987,8 @@ def _label_score(wanted: set[str], label: set[str], df: Counter[str]) -> float:
 _DEFINITION_PATTERN = re.compile(r"^\s*\d+\.\s+([A-Z][^\n.]{2,60})\n((?:(?!\s*\d+\.\s+[A-Z]).*(?:\n|$))+)", re.MULTILINE)
 
 
-# "5.\nActivity type—Child care facilities.\n", then its intent and use listing (Mt. Juliet, #385).
-_ACTIVITY_PATTERN = re.compile(
-    r"Activity type\s*[—–-]\s*([^\n.]{3,80})\.?\n((?:(?!.*Activity type\s*[—–-]).*(?:\n|$))+)"
-)
+# "Activity type—Child care facilities.", then its intent and use listing (Mt. Juliet, #385).
+_ACTIVITY_PATTERN = re.compile(r"Activity type\s*[—–-]\s*([^\n.]{3,80})")
 
 _OUTLINE_CELL = re.compile(r"[>\s]*(?:\w{1,4}\.)?\s*")
 
@@ -1099,15 +1099,28 @@ def _ensure_defined_use_row(
                     entries.setdefault(name, words(f"{term} {body}"))
     # A table can shorten an activity's name ("General retail trade" for "General retail sales
     # and services"), so each pairs with its closest unclaimed row, surest pairs first. Its
-    # listing can run past the chunk that names it, so the section is read whole.
-    text = "\n".join(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text) for c in sorted(definitions, key=lambda c: (c.source_id, c.chunk_index)))
-    activities = {frozenset(words(term)) - _LOGISTICS_WORDS: words(f"{term} {body}") for term, body in _ACTIVITY_PATTERN.findall(text)}
+    # listing can run past the chunk that names it, so the section is read in order.
+    activities: dict[frozenset[str], Counter[str]] = {}
+    listings: dict[frozenset[str], list[tuple[str, SourceChunk, str]]] = {}
+    current, title, in_listing = None, "", False
+    for chunk in sorted(definitions, key=lambda c: (c.source_id, c.chunk_index)):
+        for line in _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text).splitlines():
+            if found := _ACTIVITY_PATTERN.search(line):
+                title = found.group(1).strip()
+                current, in_listing = frozenset(words(title)) - _LOGISTICS_WORDS, False
+            if current:
+                activities.setdefault(current, Counter()).update(words(line))
+                # Only the listing is quotable: the intent above it also names what is excluded.
+                if in_listing:
+                    listings.setdefault(current, []).append((title, chunk, line))
+                in_listing = in_listing or line.strip().lower().startswith("use listing")
     named = {frozenset(label) - _LOGISTICS_WORDS: frozenset(label) for rows in labels.values() for label in rows} if activities else {}
     pairs = sorted(((len(a & b) / len(a | b), sorted(a), sorted(b)) for a in activities for b in named if a & b), reverse=True)
     paired: set[frozenset[str]] = set()
     for closeness, a, b in ((c, frozenset(a), frozenset(b)) for c, a, b in pairs):
         if closeness >= 0.4 and named[b] not in entries and a not in paired:
             entries[named[b]] = activities[a]
+            listings[named[b]] = listings.get(a, [])
             paired.add(a)
     df = Counter(word for body in entries.values() for word in body)
     project = {w for w in words(request.project_description) if w not in _LOGISTICS_WORDS and not w[0].isdigit()}
@@ -1126,6 +1139,16 @@ def _ensure_defined_use_row(
         if row[1].chunk_id not in existing:
             augmented.append(row)
             existing.add(row[1].chunk_id)
+        # The row says "General retail trade"; only the listing says a clothing store is one.
+        listed = [(sum(1 / df[w] for w in project & set(words(line))), item) for item in listings.get(name, []) for line in item[2:]]
+        weight, item = max(listed, key=lambda pair: pair[0], default=(0, None))
+        if weight > 0 and item:
+            title, chunk, line = item
+            held = next((c for _, c in augmented if c.chunk_id == chunk.chunk_id), chunk)
+            notes = [*held.metadata.get("listed_under", []), [line.strip()[:200], title]]
+            noted = held.model_copy(update={"metadata": {**held.metadata, "listed_under": notes}})
+            augmented = [(s, c) for s, c in augmented if c.chunk_id != chunk.chunk_id] + [(row[0], noted)]
+            existing.add(chunk.chunk_id)
     return augmented
 
 

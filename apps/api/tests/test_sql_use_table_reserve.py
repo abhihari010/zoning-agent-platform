@@ -415,7 +415,7 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
     rows = [_chunk(f"row-{i}", f"{header}| {'FIB'[i]}. | {name} | P | |", "6-102", tagged) for i, name in enumerate(names)]
     texts = [
         "6.\nActivity type—Convenience retail sales and services.\na.\nGoods needed often.\nb.\nUse listing.\nBakeries",
-        "9.\nActivity type—General retail sales and services.\na.\nGoods for household use.\nb.\nUse listing.\nCamera stores",
+        "9.\nActivity type—General retail sales and services.\na.\nGoods for household use, but not family clothing stores that rent.\nb.\nUse listing.\nCamera stores",
         "Family clothing stores\nShoe stores\n10.\nActivity type—Animal care.\na.\nCare of pets.",
     ]
     definitions = [
@@ -428,10 +428,22 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
     )
     top = _ensure_defined_use_row([], [(4.0, row) for row in rows], definitions[::-1], request)
     assert top[0][1].chunk_id == "row-1"
+    # and the model is told so, since the row alone never mentions clothing
+    assert (top[1][1].chunk_id, top[1][1].metadata["listed_under"]) == (
+        "defs-2", [["Family clothing stores", "General retail sales and services"]]
+    )
 
     nested = _chunk("nested", f"{header}| | 2. | Animal care | P | |", "6-102", tagged)
     fit = _table_row_fit(replace(request, project_description="Open an animal clinic."), [rows[0], nested])
     assert fit(nested) > fit(rows[0])
+
+
+def test_a_key_line_reading_use_permitted_is_a_table_key() -> None:
+    from app.ai.hybrid_local_retriever import _TABLE_KEY_PATTERN
+
+    assert _TABLE_KEY_PATTERN.search("[Sec. 5-102. - Uses and structures.] P = Use permitted by right within the district.")
+    assert _TABLE_KEY_PATTERN.search("Note\nP = Use permitted by right within the district.\nSUP = Principal use")
+    assert not _TABLE_KEY_PATTERN.search("| P* | 3.6.2 |\n| KEY: P = Use permitted by right S = Special Use Permit |")
 
 
 def test_column_fit_accepts_the_parent_district() -> None:
