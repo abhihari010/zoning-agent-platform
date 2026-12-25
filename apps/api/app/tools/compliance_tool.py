@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field
 
 from app.ai.deterministic_provider import deterministic_feasibility
@@ -24,6 +25,10 @@ def _mark_accessory(text: str, code: str | None) -> str:
     return "\n".join(lines)
 
 
+_SQUARES_KEY = re.compile(r"■([^■□—|\n]+)□([^■□—|\n]+)—([^■□—|\n]+)")
+_OTHER_THAN_TITLE = re.compile(r"\bUses other than ([^.]+)\.")
+
+
 def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) -> list[str]:
     """The excerpts, with other districts' use lists labelled and a closing rule for them (#324).
 
@@ -31,6 +36,18 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     S-R's site plan rule for non-residential uses as a path to approval.
     """
     excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
+    if key := next((m for text in excerpts if (m := _SQUARES_KEY.search(text))), None):
+        # The model reads "■" as "□", and told a T5 theater allowed by right to seek approval (#383).
+        meanings = {mark: f"= {mark}, {meaning.strip().lower()}]" for mark, meaning in zip("■□—", key.groups())}
+        excerpts = [re.sub(r"= ([■□—])\]$", lambda m: meanings[m[1]], text, flags=re.MULTILINE) for text in excerpts]
+    # Germantown's "Uses other than townhouses, multifamily structures ..." caps a lot at one
+    # building, and the model held apartments to it (#383). It passes over one note at the
+    # top, so every full sentence carries the mark.
+    excerpts = [
+        re.sub(r"(?<=\w{3}\.)$", f" [does not apply to {scope[1]}]", text, flags=re.MULTILINE)
+        if (scope := _OTHER_THAN_TITLE.search(citation.title)) else text
+        for text, citation in zip(excerpts, citations)
+    ]
     excerpts = [
         "\n".join([text, *(f'[The ordinance lists "{use}" under the activity type "{activity}", which is the use table\'s row "{row}".]'
                           for use, activity, row in citation.metadata.get("listed_under", []))])
