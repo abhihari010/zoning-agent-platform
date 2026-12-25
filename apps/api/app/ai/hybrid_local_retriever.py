@@ -279,6 +279,7 @@ class HybridLocalRetrievalProvider:
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
         top = _ensure_dimensional_rows(top, ranked, request)
         top = _mark_lists_taken_in(top, [c for c in chunks if "principal_uses" in c.uses], request)
+        top = _mark_accessory_rows(top, chunks)
         return RetrievalProviderResult(
             citations=[
                 SourceCitation(
@@ -455,6 +456,7 @@ class HybridLocalRetrievalProvider:
         # use-permissibility queries are unaffected.
         top = _ensure_dimensional_rows(top, ranked, request)
         top = _mark_lists_taken_in(top, lists, request)
+        top = _mark_accessory_rows(top, [chunk for _, chunk in ranked + tables])
         return RetrievalProviderResult(
             citations=[
                 SourceCitation(
@@ -763,6 +765,39 @@ _TAKES_IN_PATTERN = re.compile(r"^(?!.*\b(?:accessory uses|prohibited)\b).*\buse
 
 
 _PERMIT_WORDS = re.compile(r"\b(?:conditional|special exceptions?)\b", re.IGNORECASE)
+_ACCESSORY_HEADING = re.compile(r"(?:[\dIVX.]+\s+)?accessory (?:uses|activities)\b", re.IGNORECASE)
+
+
+def _mark_accessory_rows(
+    top: list[tuple[float, "SourceChunk"]],
+    chunks: list["SourceChunk"],
+) -> list[tuple[float, "SourceChunk"]]:
+    """Mark a table chunk whose first rows fall under an accessory heading left in an earlier chunk.
+
+    Mt. Juliet's "Residential occupancy | C" is one unit for an employee; cut off from
+    "Accessory uses and activities", it made a 40-unit building conditional (#385).
+    """
+    opening: dict[str, str] = {}
+    source, index, heading = None, 0, ""
+    for chunk in sorted({c.chunk_id: c for c in chunks if "principal_uses" in c.uses}.values(), key=lambda c: (c.source_id, c.chunk_index)):
+        if (chunk.source_id, chunk.chunk_index) != (source, index + 1):
+            heading = ""
+        source, index = chunk.source_id, chunk.chunk_index
+        if heading:
+            opening[chunk.chunk_id] = heading
+        for line in _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text).splitlines():
+            cells = [cell.strip() for cell in _row_cells(line) if cell.strip()]
+            if "|" not in line:
+                heading = ""  # the table is over
+            elif len(cells) == 1:
+                heading = cells[0] if _ACCESSORY_HEADING.match(cells[0]) else ""
+    return [
+        (score, chunk.model_copy(update={"metadata": {**chunk.metadata, "accessory_rows": opening[chunk.chunk_id]}}))
+        if chunk.chunk_id in opening else (score, chunk)
+        for score, chunk in top
+    ]
+
+
 _BY_RIGHT_WORDS = re.compile(r"\b(?:principal|permitted (?:or|and) conditional)\b", re.IGNORECASE)
 
 
@@ -1103,12 +1138,14 @@ def _ensure_defined_use_row(
     # listing can run past the chunk that names it, so the section is read in order.
     activities: dict[frozenset[str], Counter[str]] = {}
     listings: dict[frozenset[str], list[tuple[str, SourceChunk, str]]] = {}
+    leads: set[tuple[frozenset[str], str]] = set()  # each activity with the word its title opens on
     current, title, in_listing = None, "", False
     for chunk in sorted(definitions, key=lambda c: (c.source_id, c.chunk_index)):
         for line in _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text).splitlines():
             if found := _ACTIVITY_PATTERN.search(line):
                 title = found.group(1).strip()
                 current, in_listing = frozenset(words(title)) - _LOGISTICS_WORDS, False
+                leads.add((current, next(iter(words(title)), "")))
             if current:
                 activities.setdefault(current, Counter()).update(words(line))
                 # Only the listing is quotable: the intent above it also names what is excluded.
@@ -1116,10 +1153,21 @@ def _ensure_defined_use_row(
                     listings.setdefault(current, []).append((title, chunk, line))
                 in_listing = in_listing or line.strip().lower().startswith("use listing")
     named = {frozenset(label) - _LOGISTICS_WORDS: frozenset(label) for rows in labels.values() for label in rows} if activities else {}
-    pairs = sorted(((len(a & b) / len(a | b), sorted(a), sorted(b)) for a in activities for b in named if a & b), reverse=True)
+    openings = {
+        (frozenset(found) - _LOGISTICS_WORDS, next(iter(found), ""))
+        for _, chunk in tables for line in chunk.chunk_text.splitlines() if line.count("|") >= 2
+        for found in [words("".join(_row_cells(line)[:1]))]
+    } if activities else set()
+    # "Production for retail sale" shares as much with "General retail sales and services" as
+    # "General retail trade" does; the word they open on settles it.
+    same_lead = {(a, b) for a, first in leads for b, other in openings if first == other}
+    pairs = sorted(
+        ((len(a & b) / len(a | b), (a, b) in same_lead, sorted(a), sorted(b)) for a in activities for b in named if a & b),
+        reverse=True,
+    )
     paired: set[frozenset[str]] = set()
     claimed: set[frozenset[str]] = set()
-    for closeness, a, b in ((c, frozenset(a), frozenset(b)) for c, a, b in pairs):
+    for closeness, a, b in ((c, frozenset(a), frozenset(b)) for c, _, a, b in pairs):
         if closeness >= 0.4 and b not in claimed and a not in paired:
             # Over any one-line definition of the same activity, which lists none of its uses.
             entries[named[b]] = activities[a]
@@ -1135,6 +1183,9 @@ def _ensure_defined_use_row(
 
     augmented = list(top)
     existing = {chunk.chunk_id for _, chunk in top}
+    # "Sales floor" matched a liquor store, under a retail row that allows it, for a clothing
+    # store listed under one that does not: a quoted listing must share more than a shop's words.
+    kind = project - set(words("business floor retail sales service shop store"))
     for name in sorted(entries, key=score, reverse=True)[:2]:
         if score(name) <= 0:
             break
@@ -1144,12 +1195,20 @@ def _ensure_defined_use_row(
             augmented.append(row)
             existing.add(row[1].chunk_id)
         # The row says "General retail trade"; only the listing says a clothing store is one.
-        listed = [(sum(1 / df[w] for w in project & set(words(line))), item) for item in listings.get(name, []) for line in item[2:]]
+        listed = [(sum(1 / df[w] for w in kind & set(words(line))), item) for item in listings.get(name, []) for line in item[2:]]
         weight, item = max(listed, key=lambda pair: pair[0], default=(0, None))
         if weight > 0 and item:
             title, chunk, line = item
+            label = min(
+                (
+                    _row_cells(line)[0].strip()
+                    for line in row[1].chunk_text.splitlines()
+                    if line.count("|") >= 2 and name <= set(words("".join(_row_cells(line)[:1])))
+                ),
+                key=len,
+            )
             held = next((c for _, c in augmented if c.chunk_id == chunk.chunk_id), chunk)
-            notes = [*held.metadata.get("listed_under", []), [line.strip()[:200], title]]
+            notes = [*held.metadata.get("listed_under", []), [line.strip()[:200], title, label]]
             noted = held.model_copy(update={"metadata": {**held.metadata, "listed_under": notes}})
             augmented = [(s, c) for s, c in augmented if c.chunk_id != chunk.chunk_id] + [(row[0], noted)]
             existing.add(chunk.chunk_id)

@@ -10,6 +10,20 @@ from app.models import ComplianceFinding, ComplianceResult, DecisionType, Source
 from app.orchestrator.pipeline_context import PipelineContext
 
 
+def _mark_accessory(text: str, code: str | None) -> str:
+    """``[CG = C]`` -> ``[CG = C, accessory use only]`` on the rows above the excerpt's first heading.
+
+    A note after the table was passed over; the mark is what the model reads (#385).
+    """
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if line.count("|") and sum(bool(cell.strip()) for cell in line.split("|")) == 1:
+            break
+        if line.endswith("]") and f"[{code} = " in line and not line.endswith("= blank]"):
+            lines[i] = f"{line[:-1]}, accessory use only]"
+    return "\n".join(lines)
+
+
 def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) -> list[str]:
     """The excerpts, with other districts' use lists labelled and a closing rule for them (#324).
 
@@ -18,8 +32,14 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     """
     excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
     excerpts = [
-        "\n".join([text, *(f'[The ordinance lists "{use}" under the activity type "{activity}".]'
-                          for use, activity in citation.metadata.get("listed_under", []))])
+        "\n".join([text, *(f'[The ordinance lists "{use}" under the activity type "{activity}", which is the use table\'s row "{row}".]'
+                          for use, activity, row in citation.metadata.get("listed_under", []))])
+        for text, citation in zip(excerpts, citations)
+    ]
+    excerpts = [
+        f'{_mark_accessory(text, code)}\n[The first rows above come under the table\'s heading "{heading}": each allows its use '
+        f"only as an accessory to a main use on the same lot, as a home business is to a home, not as the lot's main use.]"
+        if (heading := citation.metadata.get("accessory_rows")) else text
         for text, citation in zip(excerpts, citations)
     ]
     if code:
