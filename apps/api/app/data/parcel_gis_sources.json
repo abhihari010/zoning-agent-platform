@@ -1584,6 +1584,47 @@
         "RS10 PUD": "residential-low-density"
       },
       "curated": true
+    },
+    "germantown-tn": {
+      "provider": "stored_map",
+      "file": "germantown-tn.json",
+      "attribution": "City of Germantown, TN Zoning Map, May 2024",
+      "map_note": "The zoning district comes from the City of Germantown's zoning map dated May 2024. A property rezoned since then can have a different district, so confirm the district with the city.",
+      "zoning_field": "ZONE",
+      "outside_boundary": {
+        "url": "https://services5.arcgis.com/LnfZzt7NtPrHmp5p/arcgis/rest/services/Phase_Map/FeatureServer/5",
+        "name_field": "CITY",
+        "own_name": "GERMANTOWN",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "ordinance_codes": {
+        "RE-1": "R-E-1"
+      },
+      "district_categories": {
+        "AG": "agricultural",
+        "C-1": "commercial-employment",
+        "C-2": "commercial-employment",
+        "O": "commercial-employment",
+        "O-51": "commercial-employment",
+        "O-C": "commercial-employment",
+        "OG": "mixed-use-core",
+        "R": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-E": "residential-low-density",
+        "R-H": "residential-low-density",
+        "R-T": "residential-low-density",
+        "RE-1": "residential-low-density",
+        "SC-1": "commercial-employment",
+        "T3": "residential-low-density",
+        "T4": "mixed-use-core",
+        "T4R": "mixed-use-core",
+        "T5": "mixed-use-core",
+        "T6": "mixed-use-core"
+      },
+      "curated": true
     }
   }
 }

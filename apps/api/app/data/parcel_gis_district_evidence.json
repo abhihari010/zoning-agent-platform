@@ -1095,5 +1095,28 @@
     "RS-40": "curated: Sec. 5-101: \"low-density residential development in areas where public sanitary sewer service is least practical\"",
     "RS-40 PUD": "curated: Sec. 5-101: \"low-density residential development in areas where public sanitary sewer service is least practical\"; Sec. 8-206: \"Land uses permitted within any PUD district shall be established based upon the underlying zoning district(s)\"",
     "RS10 PUD": "curated: Sec. 5-101: \"suitable areas for single-family and, in the case of the R-10 district, duplex residential development\"; Sec. 8-206: \"Land uses permitted within any PUD district shall be established based upon the underlying zoning district(s)\""
+  },
+  "germantown-tn": {
+    "AG": "curated: Sec. 23-5: \"Agricultural district (AG)\"",
+    "C-1": "curated: Sec. 23-5: \"Neighborhood commercial district (C-1)\"",
+    "C-2": "curated: Sec. 23-5: \"General commercial district (C-2)\"",
+    "O": "curated: Sec. 23-5: \"Office district (O)\"",
+    "O-51": "curated: Sec. 23-5: \"Office district (O-51)\"",
+    "O-C": "curated: Sec. 23-5: \"Office district (O-C office campus)\"",
+    "OG": "curated: Sec. 23-5: \"Old Germantown district (OG)\"",
+    "R": "curated: Sec. 23-5: \"Residential district (R low density)\"",
+    "R-1": "curated: Sec. 23-5: \"Residential district (R-1 medium density)\"",
+    "R-2": "curated: Sec. 23-5: \"Residential district (R-2 medium density)\"",
+    "R-3": "curated: Sec. 23-5: \"Residential district (R-3 two-family density)\"",
+    "R-E": "curated: Sec. 23-5: \"Residential estate district (R-E)\"",
+    "R-H": "curated: Sec. 23-5: \"Residential district (R-H retirement housing)\"",
+    "R-T": "curated: Sec. 23-5: \"Residential district (R-T multifamily)\"",
+    "RE-1": "curated: Sec. 23-5: \"Residential estate district (R-E-1)\"",
+    "SC-1": "curated: Sec. 23-5: \"Shopping center district (SC-1)\"",
+    "T3": "curated: Sec. 23-755: \"The Sub-Urban Zone consists of low density suburban residential areas\"",
+    "T4": "curated: Sec. 23-755: \"The General Urban Zone consists of a mixed use but primarily residential urban fabric\"",
+    "T4R": "curated: Sec. 23-755: \"The General Urban Zone consists of a mixed use but primarily residential urban fabric\"",
+    "T5": "curated: Sec. 23-755: \"The Urban Center Zone consists of higher density mixed use building types\"",
+    "T6": "curated: Sec. 23-755: \"The Urban Core Zone consists of the highest density, with the greatest variety of uses\""
   }
 }

@@ -733,6 +733,29 @@ def test_another_districts_list_is_labelled_for_the_model() -> None:
     assert not other.metadata.get("other_district_list")  # the stored chunk is untouched
 
 
+def test_apartments_find_the_list_that_runs_its_uses_into_one_sentence() -> None:
+    """Germantown (#383): "30 rental units" brought SC-1's "rental and leasing services", and
+    R-T's "multifamily dwellings" was lost in one long sentence."""
+    from app.ai.hybrid_local_retriever import _TABLE_KEY_PATTERN, _ensure_use_named_elsewhere
+
+    def listed(code: str, family: str, text: str) -> SourceChunk:
+        return _chunk(code, text, f"Use regulations. - DISTRICT ({code})", ["general", "principal_uses"], [family, code])
+
+    lead, tail = "Within these districts, the following are permitted: ", "; accessory uses customarily incidental to such use."
+    lists = [
+        listed("OG", "mixed-use-core", "Single-family detached dwellings; two-family dwellings;\nGeneral offices;"),
+        listed("SC-1", "commercial-employment", "Business services such as advertising firms, rental and leasing services;"),
+        listed("R-T", "residential-low-density", f"{lead}Single-family detached dwellings; two-family dwellings; multifamily dwellings; townhouses{tail}"),
+    ]
+    request = RetrievalProviderRequest(
+        district="mixed-use-core", inferred_use="general", project_description="Build an apartment building with 30 rental units.",
+        jurisdiction_id="testville", district_code="OG",
+    )  # fmt: skip
+    assert [c.chunk_id for _, c in _ensure_use_named_elsewhere([], lists, request)] == ["R-T"]
+    # Its SmartCode table marks uses with squares, and the key is the table's last row.
+    assert _TABLE_KEY_PATTERN.search("| ■ Permitted by right □ Permitted by Justifiable Design Alternative —Prohibited |")
+
+
 def test_a_list_the_parcels_own_list_takes_in_is_labelled_as_applying() -> None:
     """Culpeper County CS restaurant (#374): CS takes in VC's uses, and the model saw both
     lists but answered 'restricted' because only VC's names restaurants."""

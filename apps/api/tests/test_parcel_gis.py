@@ -216,7 +216,12 @@ def test_parcel_tool_does_not_guess_a_district_for_an_unmapped_code(monkeypatch)
 def test_configured_layers_have_the_fields_the_query_needs():
     for jurisdiction_id, config in parcel_gis.load_gis_sources().items():
         provider = config.get("provider", "arcgis")
-        assert provider in ("arcgis", "arcgis_layer_per_district"), jurisdiction_id
+        assert provider in ("arcgis", "arcgis_layer_per_district", "stored_map"), jurisdiction_id
+        if provider == "stored_map":
+            mapped = {f["properties"][config["zoning_field"]] for f in parcel_gis._load_zoning_map(config["file"])}
+            assert mapped == set(config["district_categories"]), jurisdiction_id
+            assert config.get("map_note"), jurisdiction_id  # a stored map goes out of date
+            continue
         assert config.get("url", "").startswith("https://"), jurisdiction_id
         assert config.get("zoning_field"), jurisdiction_id
         if provider == "arcgis_layer_per_district":
@@ -448,6 +453,39 @@ def test_a_road_inside_the_city_limits_is_not_outside_the_city(monkeypatch):
     parcel_gis.clear_cache()
     limits["rows"] = None
     assert parcel_gis.lookup("mt-juliet-tn", 36.2, -86.514) is None
+
+
+def test_a_stored_zoning_map_needs_no_live_layer(monkeypatch):
+    # Germantown publishes its zoning only as a PDF, so its shapes are kept in the repo (#383).
+    def fake_get(url, **kwargs):
+        raise httpx.ConnectTimeout("down")
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    found = parcel_gis.lookup("germantown-tn", 35.114776, -89.802872)
+    assert (found.zoning_code, found.district) == ("C-2", "commercial-employment")
+    # The map prints RE-1; the ordinance says R-E-1.
+    assert ParcelTool().lookup("1 Main St", 35.050391, -89.762763, "germantown-tn").zoning_code == "R-E-1"
+
+    # Off the map, only the city limits layer can say a point is outside the city.
+    assert parcel_gis.lookup("germantown-tn", 35.05, -89.66) is None
+    parcel_gis.clear_cache()
+    _stub_get(monkeypatch, {"features": []})
+    assert parcel_gis.lookup("germantown-tn", 35.05, -89.66).outside_jurisdiction
+
+
+def test_a_stored_map_leaves_out_holes_and_places_two_districts_claim(monkeypatch, tmp_path):
+    def square(low, high):
+        return [[low, low], [high, low], [high, high], [low, high], [low, low]]
+
+    shapes = {"A": [square(0, 10), square(4, 6)], "B": [square(4, 5)], "C": [square(8, 12)]}
+    features = [{"properties": {"Z": z}, "geometry": {"coordinates": rings}} for z, rings in shapes.items()]
+    (tmp_path / "x").write_text(json.dumps({"features": features}))
+    monkeypatch.setattr(parcel_gis, "ZONING_MAPS_DIR", tmp_path)
+
+    def at(x, y):
+        return (parcel_gis._query_stored_map({"file": "x"}, y, x) or {}).get("Z")
+
+    assert [at(1, 1), at(4.5, 4.5), at(5.5, 5.5), at(9, 9), at(11, 11), at(20, 1)] == ["A", "B", None, None, "C", None]
 
 
 def test_danville_map_codes_become_the_ordinances_own():

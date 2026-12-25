@@ -3815,5 +3815,192 @@
     "method": "gis_verified",
     "zoning_code": "I-G",
     "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.200455 lon:-86.514213 (county address point) returning Zone_Curre='I-G'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "7595 neshoba road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.101486 lon:-89.809664 (city address point) returning ZONE='R'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9271 positano lane",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.049080 lon:-89.753980 (city address point) returning ZONE='R'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1591 riverdale road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.105483 lon:-89.824287 (city address point) returning ZONE='R-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8976 arden meadows drive",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-3",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.099183 lon:-89.763143 (city address point) returning ZONE='R-3'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1769 lindell cove",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-T",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.099831 lon:-89.780298 (city address point) returning ZONE='R-T'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2700 johnson road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-E",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.074555 lon:-89.749494 (city address point) returning ZONE='R-E'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8995 telluride cv",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RE-1",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.050391 lon:-89.762763 (city address point) returning ZONE='RE-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9075 forest centre drive",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-1",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.066926 lon:-89.759864 (city address point) returning ZONE='C-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9032 stone walk place",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-1",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.065027 lon:-89.761699 (city address point) returning ZONE='C-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1255 south germantown road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C-2",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.114776 lon:-89.802872 (city address point) returning ZONE='C-2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "9125 poplar avenue",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "SC-1",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.066938 lon:-89.758743 (city address point) returning ZONE='SC-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "8590 farmington boulevard",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "O",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.097639 lon:-89.776944 (city address point) returning ZONE='O'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1410 south germantown road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "O-51",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.110706 lon:-89.800032 (city address point) returning ZONE='O-51'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2285 south germantown road",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "OG",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.086616 lon:-89.810746 (city address point) returning ZONE='OG'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "7864 sophie ln",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "T4",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.102327 lon:-89.800847 (city address point) returning ZONE='T4'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2060 west st",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "T5",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.092777 lon:-89.811115 (city address point) returning ZONE='T5'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "6763 aldwych drive",
+    "jurisdiction_id": "germantown-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "T6",
+    "source": "City of Germantown Zoning Map, May 2024 (zoning_maps/germantown-tn.json) at lat:35.097375 lon:-89.837722 (city address point) returning ZONE='T6'; address matched by the US Census geocoder"
   }
 ]

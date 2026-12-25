@@ -66,6 +66,23 @@ def test_orchestrator_source_indexed_jurisdiction_is_served() -> None:
     )
 
 
+def test_every_answer_from_a_stored_zoning_map_says_how_old_it_is() -> None:
+    """Whatever found the district: the map, a fixture or nothing (#383)."""
+
+    def warnings(jurisdiction_id: str, district: str) -> list[str]:
+        return ZoningOrchestrator().analyze_project(
+            project_description="Open a small bakery with 4 employees, open 7am to 3pm, and interior renovation.",
+            district=district,
+            jurisdiction_id=jurisdiction_id,
+            normalized_address="1 Main St",
+            project_id="project-map",
+        ).warnings
+
+    for district in ("commercial-employment", "unknown"):
+        assert "zoning map dated May 2024" in warnings("germantown-tn", district)[0]
+    assert not any("zoning map dated" in w for w in warnings("blacksburg-va", "mixed-use-core"))
+
+
 def test_orchestrator_truly_unsupported_jurisdiction_early_exits() -> None:
     """A jurisdiction with coverage_status=unsupported must still early-exit."""
     events: list[tuple[str, str, dict | None]] = []

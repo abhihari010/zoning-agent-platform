@@ -1,0 +1,291 @@
+[
+  {
+    "id": "germantown-tn-r-church",
+    "address": "7595 Neshoba Road, Germantown, TN 38138",
+    "project_description": "Build a new church with a 250-seat sanctuary on a major street; 4 employees, hours Sunday mornings and Wednesday evenings, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-228"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-r-apartments",
+    "address": "9271 Positano Lane, Germantown, TN 38138",
+    "project_description": "Build a three-story apartment building with 30 rental units; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-227"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-r1-house",
+    "address": "1591 Riverdale Road, Germantown, TN 38138",
+    "project_description": "Build one new single-family detached house on a residential lot; owner-occupied, new construction, no employees and no business hours.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-252"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-r3-duplex",
+    "address": "8976 Arden Meadows Drive, Germantown, TN 38139",
+    "project_description": "Build one two-family dwelling (duplex) with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-302"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-rt-apartments",
+    "address": "1769 Lindell Cove, Germantown, TN 38139",
+    "project_description": "Build two multifamily apartment buildings with 36 rental units in total; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-327"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-re-restaurant",
+    "address": "2700 Johnson Road, Germantown, TN 38139",
+    "project_description": "Open a sit-down restaurant with 70 seats in a new building; 14 employees, hours 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-177"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-re1-private-school",
+    "address": "8995 Telluride Cv, Germantown, TN 38138",
+    "project_description": "Build a private elementary school for 150 students offering general educational courses; 20 employees, hours 8am to 4pm weekdays, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-204"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-c1-vet-clinic",
+    "address": "9075 Forest Centre Drive, Germantown, TN 38138",
+    "project_description": "Open a veterinary clinic for cats and dogs in an existing storefront; 6 employees, hours 8am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-372"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-c1-hotel",
+    "address": "9032 Stone Walk Place, Germantown, TN 38138",
+    "project_description": "Build a 90-room hotel; 25 employees, hours 24 hours a day, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-372"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-c2-hotel",
+    "address": "1255 South Germantown Road, Germantown, TN 38138",
+    "project_description": "Build a 100-room hotel with a lobby and breakfast area; 30 employees, hours 24 hours a day, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-402"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-sc1-car-dealer",
+    "address": "9125 Poplar Avenue, Germantown, TN 38138",
+    "project_description": "Open an automobile sales agency that sells new and used cars from an outdoor lot and showroom; 15 employees, hours 9am to 8pm Monday to Saturday, renovation of an existing building.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-432"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-o-dental-office",
+    "address": "8590 Farmington Boulevard, Germantown, TN 38139",
+    "project_description": "Open a dental office for three dentists in an existing office building; 9 employees, hours 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-462"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-o51-clothing-store",
+    "address": "1410 South Germantown Road, Germantown, TN 38138",
+    "project_description": "Open a clothing store with 2,500 square feet of sales floor; 5 employees, hours 10am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-492"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-og-apartments",
+    "address": "2285 South Germantown Road, Germantown, TN 38138",
+    "project_description": "Build an apartment building with 24 rental units; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-517"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-t4-medical-clinic",
+    "address": "7864 Sophie Ln, Germantown, TN 38138",
+    "project_description": "Open an outpatient medical clinic with four exam rooms in an existing building; 10 employees, hours 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-763"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-t5-movie-theater",
+    "address": "2060 West St, Germantown, TN 38138",
+    "project_description": "Open a movie theater with eight screens; 20 employees, hours 11am to midnight daily, renovation of an existing building.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-763"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "germantown-tn-t6-hotel",
+    "address": "6763 Aldwych Drive, Germantown, TN 38138",
+    "project_description": "Build a 120-room hotel; 35 employees, hours 24 hours a day, new construction.",
+    "jurisdiction_id": "germantown-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 23-763"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
