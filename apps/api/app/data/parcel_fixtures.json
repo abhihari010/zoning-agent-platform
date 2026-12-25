@@ -3639,5 +3639,181 @@
     "method": "gis_verified",
     "zoning_code": "R-5",
     "source": "Hanover County Zoning/FeatureServer/0 intersect at lat:37.659206 lon:-77.382788 (county parcel centroid) returning CLASS='R-5'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "640 john wright rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "AR-40",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.17755 lon:-86.546316 (county address point) returning Zone_Curre='AR-40'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "327 glenwood dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-40",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.222844 lon:-86.546069 (county address point) returning Zone_Curre='RS-40'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1116 secretariat dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RS-20 PUD",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.18064 lon:-86.534502 (county address point) returning Zone_Curre='RS-20 PUD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "315 sunny acre dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-10",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.169941 lon:-86.471944 (county address point) returning Zone_Curre='R-10'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "709 willow creek dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RM-16 PUD",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.223014 lon:-86.507035 (county address point) returning Zone_Curre='RM-16 PUD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "11646 lebanon rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CG",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.230737 lon:-86.52086 (county address point) returning Zone_Curre='CG'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "4140 n mt juliet rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CG",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.229916 lon:-86.514232 (county address point) returning Zone_Curre='CG'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "673 s mt juliet rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CI",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.160751 lon:-86.512948 (county address point) returning Zone_Curre='CI'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3073 curd rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CNS",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.229271 lon:-86.489121 (county address point) returning Zone_Curre='CNS'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "3126 n mt juliet rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "OPS",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.213455 lon:-86.516353 (county address point) returning Zone_Curre='OPS'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "10000 lebanon rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CRC-PUD",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.231352 lon:-86.492061 (county address point) returning Zone_Curre='CRC-PUD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "547 n mt juliet rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CTC",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.179321 lon:-86.511442 (county address point) returning Zone_Curre='CTC'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "300 pleasant grove rd",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CMU-PUD",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.179616 lon:-86.516076 (county address point) returning Zone_Curre='CMU-PUD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "490 industrial dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-R PUD",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.198332 lon:-86.514453 (county address point) returning Zone_Curre='I-R PUD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "220 industrial dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-R",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.200883 lon:-86.516117 (county address point) returning Zone_Curre='I-R'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "270 industrial dr",
+    "jurisdiction_id": "mt-juliet-tn",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "I-G",
+    "source": "City of Mt. Juliet Planning___Zoning/FeatureServer/5 intersect at lat:36.200455 lon:-86.514213 (county address point) returning Zone_Curre='I-G'; address matched by the US Census geocoder"
   }
 ]

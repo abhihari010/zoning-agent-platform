@@ -1520,6 +1520,70 @@
         "RS": "residential-low-density"
       },
       "curated": true
+    },
+    "mt-juliet-tn": {
+      "provider": "arcgis",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/5e2f5bfd27984da89b2e45a726d0e37b/rest/services/Planning___Zoning/FeatureServer/5",
+      "attribution": "City of Mt. Juliet, TN GIS Division zoning layer",
+      "zoning_field": "Zone_Curre",
+      "outside_boundary": {
+        "url": "https://utility.arcgis.com/usrsvcs/servers/621b088a06a84f16b412e25b8d127804/rest/services/Administration_City/FeatureServer/2",
+        "name_field": "NAME",
+        "own_name": "MT. JULIET",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "ordinance_codes": {
+        "CTC PUD": "CTC-PUD",
+        "I-R PUD": "I-R-PUD",
+        "R-10 PUD": "R-10-PUD",
+        "RM-16 PUD": "RM-16-PUD",
+        "RM-8 PUD": "RM-8-PUD",
+        "RS-10 PUD": "RS-10-PUD",
+        "RS-15 PUD": "RS-15-PUD",
+        "RS-20 PUD": "RS-20-PUD",
+        "RS-30 PUD": "RS-30-PUD",
+        "RS-40 PUD": "RS-40-PUD",
+        "RS10 PUD": "RS-10-PUD"
+      },
+      "district_categories": {
+        "AR-40": "agricultural",
+        "CG": "commercial-employment",
+        "CG-PUD": "commercial-employment",
+        "CI": "commercial-employment",
+        "CI-PUD": "commercial-employment",
+        "CMU": "mixed-use-core",
+        "CMU-PUD": "mixed-use-core",
+        "CNS": "commercial-employment",
+        "CNS-PUD": "commercial-employment",
+        "CRC": "commercial-employment",
+        "CRC-PUD": "commercial-employment",
+        "CTC": "mixed-use-core",
+        "CTC PUD": "mixed-use-core",
+        "I-G": "industrial-zone",
+        "I-R": "industrial-zone",
+        "I-R PUD": "industrial-zone",
+        "OPS": "commercial-employment",
+        "R-10": "residential-low-density",
+        "R-10 PUD": "residential-low-density",
+        "R-MHP": "residential-low-density",
+        "RM-16": "residential-low-density",
+        "RM-16 PUD": "residential-low-density",
+        "RM-8": "residential-low-density",
+        "RM-8 PUD": "residential-low-density",
+        "RS-10": "residential-low-density",
+        "RS-10 PUD": "residential-low-density",
+        "RS-15": "residential-low-density",
+        "RS-15 PUD": "residential-low-density",
+        "RS-20": "residential-low-density",
+        "RS-20 PUD": "residential-low-density",
+        "RS-30": "residential-low-density",
+        "RS-30 PUD": "residential-low-density",
+        "RS-40": "residential-low-density",
+        "RS-40 PUD": "residential-low-density",
+        "RS10 PUD": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }

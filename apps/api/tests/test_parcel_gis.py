@@ -426,6 +426,30 @@ def test_a_blank_spot_inside_the_city_itself_is_not_outside_it(monkeypatch):
     assert county is not None and county.outside_jurisdiction and county.zoning_code == "Washington County"
 
 
+def test_a_road_inside_the_city_limits_is_not_outside_the_city(monkeypatch):
+    # Mt. Juliet's zoning skips roads; much of the county also has a "Mt. Juliet" address (#385).
+    limits = {"rows": [{"attributes": {"NAME": "MT. JULIET"}}]}
+
+    def fake_get(url, **kwargs):
+        if "Administration_City" in url and limits["rows"] is None:
+            raise httpx.ConnectTimeout("down")
+        rows = limits["rows"] if "Administration_City" in url else []
+        return httpx.Response(200, json={"features": rows}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    assert parcel_gis.lookup("mt-juliet-tn", 36.2, -86.514) is None
+
+    parcel_gis.clear_cache()
+    limits["rows"] = []
+    county = parcel_gis.lookup("mt-juliet-tn", 36.1529, -86.4754)
+    assert county.outside_jurisdiction and county.zoning_code == "outside the city limits"
+
+    # Can't tell a road from outside: say nothing.
+    parcel_gis.clear_cache()
+    limits["rows"] = None
+    assert parcel_gis.lookup("mt-juliet-tn", 36.2, -86.514) is None
+
+
 def test_danville_map_codes_become_the_ordinances_own():
     """The map's ``SR`` was read as SR-R, and ``IM`` matched no M-I section (#322)."""
 

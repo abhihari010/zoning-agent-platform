@@ -5,11 +5,16 @@ import re
 
 # Status marks, never districts: the parent of "SC-1" is not the mark "SC".
 _MARKS = {"SC", "SE", "SZ", "SP", "SU", "CU"}
+_WORD = re.compile(r"[a-z]{3}")
+_FOOTNOTE = re.compile(r"\s*\(\d+\)\s*$")
 
 
 def fold(code: str) -> str:
-    """Fold separators so a GIS ``R1`` matches an ordinance ``R-1``, but not ``RM1``."""
-    return "".join(ch for ch in code.upper() if ch.isalnum())
+    """Fold separators so a GIS ``R1`` matches an ordinance ``R-1``, but not ``RM1``.
+
+    A header's footnote is not part of its code: Mt. Juliet prints ``RM-8(1)`` (#385).
+    """
+    return "".join(ch for ch in _FOOTNOTE.sub("", code).upper() if ch.isalnum())
 
 
 def column_names(code: str) -> list[str]:
@@ -48,11 +53,28 @@ def _merged_columns(rows: list[list[str]], i: int, name: str) -> tuple[list[int]
     return list(range(merged[0], merged[0] + width - len(rows[i]) + 1)), width
 
 
+def _label_shift(cells: list[str], width: int, first: int) -> int | None:
+    """How far right of the header's columns this row's columns sit, or None if unknowable.
+
+    Extra cells are only outline numbers when the use's name is right beside the first
+    district and only marks follow it; anywhere else (an extra "Standards" cell, a merged
+    header, Nashville's second header row) they shift marks.
+    """
+    shift = len(cells) - width
+    if shift == 0:
+        return 0 if any(cells[:first]) else None
+    if shift < 0 or not _WORD.search(cells[first + shift - 1]) or any(map(_WORD.search, cells[first + shift :])):
+        return None
+    return shift
+
+
 def resolve_use_column(excerpt: str, code: str | None) -> str:
     """Append ``[C-N = P]`` to each row under a header naming the parcel's district.
 
     The table itself is left alone. A row is skipped when its cell count differs from
-    the header's (a merged cell would shift the columns), when the columns under a
+    the header's (a merged cell would shift the columns), unless the extra cells are
+    all to the left of its label (Mt. Juliet's "| | 1. | Duplex dwelling |" under a
+    one-cell "Uses" heading, #385), when the columns under a
     merged header naming the district disagree, or when no district has a mark
     (a heading, or marks lost in extraction), and the whole table when the district
     heads two columns or the code is one character ("C" is also a mark).
@@ -76,8 +98,8 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
                 districts, found = [k for k, c in enumerate(cells) if c and c == c.upper() and "USE" not in c], True
             elif _is_header(folded):
                 columns = []
-            elif columns and len(cells) == width and any(cells[: districts[0]]) and any(cells[k] for k in districts):
-                values = {re.sub(r"\s+", " ", cells[k]) or "blank" for k in columns}
+            elif columns and (shift := _label_shift(cells, width, districts[0])) is not None and any(cells[k + shift] for k in districts):
+                values = {re.sub(r"\s+", " ", cells[k + shift]) or "blank" for k in columns}
                 if len(values) == 1:
                     line = f"{line.rstrip()} [{code} = {values.pop()}]"
             out.append(line)

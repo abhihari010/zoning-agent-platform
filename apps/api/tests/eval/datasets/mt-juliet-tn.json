@@ -1,0 +1,274 @@
+[
+  {
+    "id": "mt-juliet-tn-ar40-plant-nursery",
+    "address": "640 John Wright Rd, Mt. Juliet, TN 37122",
+    "project_description": "Start a plant nursery that grows trees and shrubs in fields and greenhouses; 5 employees, open 8am to 5pm weekdays, new construction of two greenhouses.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 5-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-rs40-church",
+    "address": "327 Glenwood Dr, Mt. Juliet, TN 37122",
+    "project_description": "Build a new church with a 200-seat sanctuary; 3 employees, services Sunday mornings and Wednesday evenings, new construction.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 5-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-rs20pud-restaurant",
+    "address": "1116 Secretariat Dr, Mt. Juliet, TN 37122",
+    "project_description": "Open a sit-down restaurant with 60 seats in a new building; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 5-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-r10-duplex",
+    "address": "315 Sunny Acre Dr, Mt. Juliet, TN 37122",
+    "project_description": "Build one duplex dwelling with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 5-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-rm16pud-apartments",
+    "address": "709 Willow Creek Dr, Mt. Juliet, TN 37122",
+    "project_description": "Build three multifamily apartment buildings with 48 rental units in total on public water and sewer; new construction, 2 employees, no public business hours.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 5-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-cg-dental-office",
+    "address": "11646 Lebanon Rd, Mt. Juliet, TN 37122",
+    "project_description": "Open a dental office for two dentists in an existing building; 8 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-cg-apartments",
+    "address": "4140 N Mt Juliet Rd, Mt. Juliet, TN 37122",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-ci-restaurant",
+    "address": "673 S Mt Juliet Rd, Mt. Juliet, TN 37122",
+    "project_description": "Open a full-service sit-down restaurant with 90 seats and table service, with no drive-through; 20 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-cns-clothing-store",
+    "address": "3073 Curd Rd, Mt. Juliet, TN 37122",
+    "project_description": "Open a family clothing store with 3,000 square feet of sales floor; 5 employees, open 10am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-ops-nursing-home",
+    "address": "3126 N Mt Juliet Rd, Mt. Juliet, TN 37122",
+    "project_description": "Build a new 40-bed nursing home for elderly residents; 25 employees, staffed 24 hours a day, new construction.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-crcpud-self-storage",
+    "address": "10000 Lebanon Rd, Mt. Juliet, TN 37122",
+    "project_description": "Build a self-service storage facility with 200 rental units; 2 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-ctc-fitness-center",
+    "address": "547 N Mt Juliet Rd, Mt. Juliet, TN 37122",
+    "project_description": "Open a fitness center with exercise machines and group classes; 6 employees, open 5am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-cmupud-movie-theater",
+    "address": "300 Pleasant Grove Rd, Mt. Juliet, TN 37122",
+    "project_description": "Open a motion picture theater with six screens and 400 seats inside an existing building; 15 employees, open 11am to midnight daily, interior renovation only.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 6-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-irpud-child-care",
+    "address": "490 Industrial Dr, Mt. Juliet, TN 37122",
+    "project_description": "Open a child care center for 60 children as the main use of an existing building; 12 employees, open 6am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 7-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-ir-warehouse",
+    "address": "220 Industrial Dr, Mt. Juliet, TN 37122",
+    "project_description": "Use an existing building as a general warehouse for household goods, with everything stored indoors and no hazardous materials; 10 employees, open 7am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 7-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "mt-juliet-tn-ig-building-materials",
+    "address": "270 Industrial Dr, Mt. Juliet, TN 37122",
+    "project_description": "Open a lumber and building material dealer with an outdoor storage and display yard; 12 employees, open 7am to 5pm Monday to Saturday, new construction of a sales office.",
+    "jurisdiction_id": "mt-juliet-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 7-102"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

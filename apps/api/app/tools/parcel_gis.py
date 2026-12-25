@@ -185,6 +185,10 @@ def _town_at(config: dict[str, Any], lat: float, lng: float, timeout_seconds: fl
     name_field = str(boundary.get("name_field", "")).strip()
     attributes = _query_arcgis({"url": boundary.get("url"), "zoning_field": name_field}, lat, lng, timeout_seconds)
     name = str((attributes or {}).get(name_field) or "").strip()
+    # Mt. Juliet publishes only its own limits: blank zoning inside them is a road, and a
+    # point they don't hold is outside the city, whatever its postal name says.
+    if boundary.get("own_limits_only") and attributes is None:
+        name = str(boundary["name"])
     # A road or other unzoned gap inside the jurisdiction itself is not "outside" it.
     if not name or name == boundary.get("own_name"):
         return None
