@@ -454,6 +454,7 @@ def test_new_city_finds_its_product_by_name_when_client_content_is_gone(monkeypa
     result = MunicodeFetcher().fetch(city="Chesterfield County", state="VA")
 
     assert asked[0] == "unified%20development%20ordinance" and asked[-1] == "code%20of%20ordinances"
+    assert "land%20development%20code" in asked  # Mt. Juliet's, matched by whole name (#385)
     assert result.provenance["product_id"] == 10531
     assert result.provenance["code_slug"] == "code_of_ordinances"
 
@@ -502,3 +503,42 @@ def test_article_with_no_sections_becomes_one_record():
     assert [r.section_ref for r in parse_content_sections({"Docs": [article, section]}, deep_link=link)] == ["6.1"]
     note = {"Id": "ARTV", "Title": "ARTICLE V - SIGNS", "Content": "<p>See Chapter 9.</p>"}
     assert parse_content_sections({"Docs": [note]}, deep_link=link) == []
+
+
+def test_a_development_code_split_into_parts_gives_only_its_zoning_part(monkeypatch):
+    """Mt. Juliet's subdivision, zoning and stormwater parts reuse section numbers (#385)."""
+    from services.ingestion.scraper.fetchers import municode
+
+    headings: list[str] = []
+    walked: list[list[str]] = []
+
+    class _FakeClient:
+        def __init__(self, config):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def get_text(self, url, cache_suffix=None):
+            if "/ClientContent/" in url:
+                return json.dumps({"codes": [{"productName": "Land Development Code", "productId": 14839}]})
+            if "/Clients/stateAbbr" in url:
+                return json.dumps([{"ClientID": 3423, "ClientName": "Mt. Juliet"}])
+            if "/Jobs/latest/" in url:
+                return json.dumps({"Id": 9, "PublishDate": "2026-01-12T00:00:00"})
+            return json.dumps({"Id": "14839", "Children": [{"Id": h, "Heading": h} for h in headings]})
+
+    monkeypatch.setattr(municode, "PoliteHttpClient", _FakeClient)
+    monkeypatch.setattr(
+        MunicodeFetcher, "_collect_sections",
+        lambda self, **k: walked.append([c["Heading"] for c in k["dedicated_children"]]) or [],
+    )
+    for headings in (
+        ["Part A - SUBDIVISION REGULATIONS", "Part B - ZONING REGULATIONS", "Part C - STORMWATER ORDINANCE"],
+        ["ARTICLE 1. - GENERAL", "ARTICLE 2. - ZONING DISTRICTS"],  # no parts: the whole code
+    ):
+        MunicodeFetcher().fetch(city="Mt. Juliet", state="TN")
+    assert walked == [["Part B - ZONING REGULATIONS"], ["ARTICLE 1. - GENERAL", "ARTICLE 2. - ZONING DISTRICTS"]]

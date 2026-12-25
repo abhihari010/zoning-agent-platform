@@ -55,13 +55,20 @@ _ZONING_HEADING_EXCLUDE = ("subdivision", "comparative table", "supplement histo
 # Suffolk's "Unified Development Ordinance") rather than the combined Code of
 # Ordinances.  When one exists it is the authoritative zoning source.
 _ZONING_PRODUCT_HINTS = (
+    # /Products/name matches whole names only, so common full names are listed too.
     "unified development ordinance",
+    "unified development code",
+    "land development code",
     "land development",
     "development ordinance",
     "development code",
     "zoning ordinance",
     "zoning",
 )
+
+# One "Part" of a land development code that also holds, say, subdivision and stormwater
+# rules, each numbered from Sec. 1-101 (Mt. Juliet, #385).
+_ZONING_PART_RE = re.compile(r"part\s+\w+\W+zoning\b", re.IGNORECASE)
 
 # Matches a leaf section heading, capturing the citation prefix + number:
 #   "Sec. 4211 - Home occupations."   -> "Sec. 4211"
@@ -571,6 +578,10 @@ class MunicodeFetcher:
                     # Degenerate TOC — fall back to in-code node search.
                     zoning_node_id, zoning_heading = find_zoning_node(toc_root)
                     dedicated_children = None
+                else:
+                    dedicated_children = [
+                        c for c in dedicated_children if _ZONING_PART_RE.match(str(c.get("Heading") or ""))
+                    ] or dedicated_children
             else:
                 try:
                     zoning_node_id, zoning_heading = find_zoning_node(toc_root)

@@ -499,6 +499,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-24 (#362): culpeper-county-va, 13 scenarios, each citing the parcel district's own list
     # (Appendix A).
     "culpeper-county-va": 0.85,
+    # 2026-12-25 (#385): mt-juliet-tn, 16 scenarios, each citing its use table (Sec. 5-102, 6-102
+    # or 7-102).
+    "mt-juliet-tn": 0.85,
     # 2026-12-24 (#376): hanover-county-va, 19 scenarios, each citing the list that names the use
     # (Chapter 26, Article 3, or the county's PDF of older districts).
     "hanover-county-va": 0.85,

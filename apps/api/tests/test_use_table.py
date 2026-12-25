@@ -55,3 +55,17 @@ def test_a_merged_header_is_read_only_when_its_columns_agree() -> None:
         "Dwelling, apartment | — | — | P | P | P | [MU-5 = P]",
         "Public utility, light | S | S | S | S | — |",
     ]
+
+
+def test_outline_numbers_and_footnotes_do_not_hide_the_column() -> None:
+    """Mt. Juliet (#385): one "Uses" heading sits over an indent, a number and the name."""
+    table = (
+        "Principal Uses | R-10 | R-MHP(1) | RM-8 (1) |\n"
+        "| | 1. | Duplex dwelling | P | | SUP(2) |\n"
+        "Hotel | P | | C | 38-42 |"  # the extra cell is on the right, so the marks can't be placed
+    )
+    assert resolve_use_column(table, "RM-8").split("\n")[1:] == [
+        "| | 1. | Duplex dwelling | P | | SUP(2) | [RM-8 = SUP(2)]",
+        "Hotel | P | | C | 38-42 |",
+    ]
+    assert "[RM-8-PUD = SUP(2)]" in resolve_use_column(table, "RM-8-PUD")

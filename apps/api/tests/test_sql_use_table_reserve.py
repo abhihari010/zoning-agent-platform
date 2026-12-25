@@ -10,6 +10,8 @@ Pure fixtures, no Qdrant/Groq/Postgres.
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 from app.ai.hybrid_local_retriever import HybridLocalRetrievalProvider
 from app.ai.interfaces import RetrievalProviderRequest
 from app.models import SourceChunk
@@ -400,6 +402,36 @@ def test_defined_use_row_reads_the_tagged_definitions() -> None:
     assert top[1][1].chunk_id == "row-4"
     assert "row-1" not in {chunk.chunk_id for _, chunk in top}
     assert _ensure_defined_use_row([ranked[0]], ranked, [], request) == [ranked[0]]
+
+
+def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
+    """Mt. Juliet (#385): "I. | General retail trade" is what a clothing store is, and only
+    the "General retail sales and services" activity, listed past its first chunk, says so."""
+    from app.ai.hybrid_local_retriever import _ensure_defined_use_row, _table_row_fit
+
+    tagged = ["general", "principal_uses"]
+    header = "| CG | CNS |\n"
+    names = ["Convenience retail sales and services", "General retail trade", "Animal care"]
+    rows = [_chunk(f"row-{i}", f"{header}| {'FIB'[i]}. | {name} | P | |", "6-102", tagged) for i, name in enumerate(names)]
+    texts = [
+        "6.\nActivity type—Convenience retail sales and services.\na.\nGoods needed often.\nb.\nUse listing.\nBakeries",
+        "9.\nActivity type—General retail sales and services.\na.\nGoods for household use.\nb.\nUse listing.\nCamera stores",
+        "Family clothing stores\nShoe stores\n10.\nActivity type—Animal care.\na.\nCare of pets.",
+    ]
+    definitions = [
+        _chunk(f"defs-{i}", text, "3-103", ["general", "use_definitions"]).model_copy(update={"source_id": "defs", "chunk_index": i})
+        for i, text in enumerate(texts)
+    ]
+    request = RetrievalProviderRequest(
+        district="commercial-employment", inferred_use="general", project_description="Open a family clothing store.",
+        jurisdiction_id="testville", district_code="CNS",
+    )
+    top = _ensure_defined_use_row([], [(4.0, row) for row in rows], definitions[::-1], request)
+    assert top[0][1].chunk_id == "row-1"
+
+    nested = _chunk("nested", f"{header}| | 2. | Animal care | P | |", "6-102", tagged)
+    fit = _table_row_fit(replace(request, project_description="Open an animal clinic."), [rows[0], nested])
+    assert fit(nested) > fit(rows[0])
 
 
 def test_column_fit_accepts_the_parent_district() -> None:
