@@ -293,6 +293,7 @@ def test_qdrant_store_creates_payload_indexes_for_filtered_fields() -> None:
     chunks = build_source_chunks([source])
 
     store.upsert_chunks(chunks, [[0.1, 0.2, 0.3] for _ in chunks])
+    after_write = list(fake_client.payload_indexes)
     store.query(
         [0.1, 0.2, 0.3],
         filters={
@@ -301,6 +302,9 @@ def test_qdrant_store_creates_payload_indexes_for_filtered_fields() -> None:
             "use": "food-service",
         },
     )
+
+    # Queries run on every question, so they must not repeat the index calls.
+    assert fake_client.payload_indexes == after_write
 
     indexed_fields = {field_name for _, field_name, _ in fake_client.payload_indexes}
     assert {

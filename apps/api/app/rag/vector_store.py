@@ -92,7 +92,11 @@ class QdrantVectorStore:
         self._ensure_payload_indexes()
 
     def _ensure_payload_indexes(self) -> None:
-        """Create keyword indexes for payload fields used in Qdrant filters."""
+        """Create keyword indexes for payload fields used in Qdrant filters.
+
+        Called when chunks are written, not on queries: seven requests per query
+        added seconds to every question.
+        """
         from qdrant_client.models import PayloadSchemaType
 
         client = self._get_client()
@@ -270,8 +274,6 @@ class QdrantVectorStore:
         filters = filters or {}
         qdrant_filter = _build_qdrant_filter(filters)
         client = self._get_client()
-        if qdrant_filter is not None:
-            self._ensure_payload_indexes()
 
         try:
             # qdrant-client removed .search() in favour of .query_points() (the
