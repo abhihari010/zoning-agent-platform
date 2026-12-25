@@ -1732,8 +1732,8 @@
     "county_fips": "085",
     "place_fips": null,
     "jurisdiction_type": "county",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "county",
     "locality_names": [
       "Mechanicsville",
