@@ -411,10 +411,10 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
 
     tagged = ["general", "principal_uses"]
     header = "| CG | CNS |\n"
-    names = ["Convenience retail sales and services", "General retail trade", "Animal care"]
-    rows = [_chunk(f"row-{i}", f"{header}| {'FIB'[i]}. | {name} | P | |", "6-102", tagged) for i, name in enumerate(names)]
+    names = ["Convenience retail sales and services", "General retail trade", "Animal care", "Production for retail sale"]
+    rows = [_chunk(f"row-{i}", f"{header}| {'FIBQ'[i]}. | {name} | P | |", "6-102", tagged) for i, name in enumerate(names)]
     texts = [
-        "6.\nActivity type—Convenience retail sales and services.\na.\nGoods needed often.\nb.\nUse listing.\nBakeries",
+        "6.\nActivity type—Convenience retail sales and services.\na.\nGoods needed often.\nb.\nUse listing.\nBakeries\nRetail liquor stores (3,000 square feet sales floor)",
         "9.\nActivity type—General retail sales and services.\na.\nGoods for household use, but not family clothing stores that rent.\nb.\nUse listing.\nCamera stores",
         "Family clothing stores\nShoe stores\n10.\nActivity type—Animal care.\na.\nCare of pets.",
     ]
@@ -423,15 +423,17 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
         for i, text in enumerate(texts)
     ]
     request = RetrievalProviderRequest(
-        district="commercial-employment", inferred_use="general", project_description="Open a family clothing store.",
+        district="commercial-employment", inferred_use="general", project_description="Open a family clothing store with a 3,000 square foot sales floor.",
         jurisdiction_id="testville", district_code="CNS",
     )
     top = _ensure_defined_use_row([], [(4.0, row) for row in rows], definitions[::-1], request)
     assert top[0][1].chunk_id == "row-1"
     # and the model is told so, since the row alone never mentions clothing
     assert (top[1][1].chunk_id, top[1][1].metadata["listed_under"]) == (
-        "defs-2", [["Family clothing stores", "General retail sales and services"]]
+        "defs-2", [["Family clothing stores", "General retail sales and services", "General retail trade"]]
     )
+
+    assert not any(c.chunk_id == "defs-0" for _, c in top)  # a liquor store shares only "sales floor"
 
     # even when another section defines the same row in a line that lists none of its uses
     short = _chunk("short", "General retail trade [means] the sale of goods to the public from a building.", "2-103", ["general", "use_definitions"])
@@ -440,6 +442,40 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
     nested = _chunk("nested", f"{header}| | 2. | Animal care | P | |", "6-102", tagged)
     fit = _table_row_fit(replace(request, project_description="Open an animal clinic."), [rows[0], nested])
     assert fit(nested) > fit(rows[0])
+
+
+def test_rows_cut_off_from_their_accessory_heading_are_marked() -> None:
+    """Mt. Juliet (#385): "Residential occupancy | C" is one unit for an employee."""
+    from app.ai.hybrid_local_retriever import _mark_accessory_rows
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    header = "| CG | CI |\n"
+    table = [
+        replace_index(_chunk(f"t-{i}", f"{header}{rows}", "6-102", ["principal_uses"]), i)
+        for i, rows in enumerate([
+            "| Wholesale sales | P | |\nAccessory uses and activities |\n| Accessory storage | P | P |",
+            "| Residential occupancy | C | C |",
+            "| Employee cafeteria | C | C |\nTemporary uses |\n| Carnival | C | C |",
+            "| Christmas tree sales | P | P |",
+        ])
+    ]
+    marked = [c for _, c in _mark_accessory_rows([(1.0, c) for c in table], table)]
+    assert [c.metadata.get("accessory_rows") for c in marked] == [None, *["Accessory uses and activities"] * 2, None]
+    # a gap in the table leaves the heading unknown
+    assert "accessory_rows" not in _mark_accessory_rows([(1.0, table[2])], [table[0], table[2]])[0][1].metadata
+
+    citation = SourceCitation(source_id="s", title="t", section_ref="6-102", excerpt=marked[1].chunk_text, metadata=marked[1].metadata)
+    text = _excerpts_for_analysis([citation], "CG")[0]
+    assert "[CG = C, accessory use only]" in text and 'heading "Accessory uses and activities"' in text
+    # rows past the next heading are not accessory
+    citation = citation.model_copy(update={"excerpt": marked[2].chunk_text})
+    text = _excerpts_for_analysis([citation], "CG")[0]
+    assert "| Employee cafeteria | C | C | [CG = C, accessory use only]" in text and "| Carnival | C | C | [CG = C]" in text
+
+
+def replace_index(chunk: SourceChunk, index: int) -> SourceChunk:
+    return chunk.model_copy(update={"chunk_index": index, "source_id": "table"})
 
 
 def test_a_bracketed_means_definition_names_the_row() -> None:
