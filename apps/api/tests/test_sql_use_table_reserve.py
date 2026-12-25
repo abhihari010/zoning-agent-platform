@@ -756,6 +756,27 @@ def test_apartments_find_the_list_that_runs_its_uses_into_one_sentence() -> None
     assert _TABLE_KEY_PATTERN.search("| ■ Permitted by right □ Permitted by Justifiable Design Alternative —Prohibited |")
 
 
+def test_squares_are_spelled_out_and_an_other_than_section_says_what_it_leaves_out() -> None:
+    """Germantown (#383): a T5 theater's "■" was read as "□", and apartments were held to the
+    one-building limit in "Uses other than townhouses, multifamily structures ..."."""
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    def sent(*pairs: tuple[str, str]) -> list[str]:
+        return _excerpts_for_analysis(
+            [SourceCitation(source_id=str(i), title=title, excerpt=text, section_ref="1") for i, (title, text) in enumerate(pairs)], "T5"
+        )
+
+    rows = ("Permitted uses.", "USE TYPE | T3 | T4 | T5 |\nMovie Theater | — | — | ■ |\nMuseum | — | — | □ |\nCottage | ■ | ■ | — |")
+    key = ("Permitted uses.", "| ■ Permitted by right □ Permitted by Justifiable Design Alternative —Prohibited |")
+    marks = [line.rpartition("[")[2] for line in sent(rows, key)[0].splitlines()[1:]]
+    assert marks == ["T5 = ■, permitted by right]", "T5 = □, permitted by justifiable design alternative]", "T5 = —, prohibited]"]
+    assert sent(rows)[0].splitlines()[1].endswith("[T5 = ■]")  # no key, no meaning
+
+    other = ("Sec. 23-333. - Uses other than townhouses, multifamily structures. - R-T", "a.\nOne principal building per lot.")
+    assert sent(other) == ["a.\nOne principal building per lot. [does not apply to townhouses, multifamily structures]"]
+
+
 def test_a_list_the_parcels_own_list_takes_in_is_labelled_as_applying() -> None:
     """Culpeper County CS restaurant (#374): CS takes in VC's uses, and the model saw both
     lists but answered 'restricted' because only VC's names restaurants."""
