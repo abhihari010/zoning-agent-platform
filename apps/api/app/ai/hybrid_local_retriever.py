@@ -1180,18 +1180,10 @@ def reset_source_index_version_memo() -> None:
 def _source_index_version(source_store: SQLiteStore, configured_version: str) -> str:
     """Return a content-derived source index version for cache keys.
 
-    The version is a hash over every chunk's id (which embeds the source text
-    hash), source version, and district/use tags, so any content *or* tag change
-    busts the retrieval cache -- including a payload-only reclassification that
-    leaves the row counts unchanged. It is computed by
-    ``source_chunk_fingerprint``, which streams four small columns in the
-    database and never materializes the corpus (or its full text) in process
-    memory. Loading every chunk row here previously spiked memory at breadth
-    scale (20k+ chunks) and OOM'd the 512MB instance.
-
-    Because the fingerprint is cheap we no longer memoize it on a
-    ``(source_count, chunk_count)`` signature -- that memo let tag-only retags
-    serve stale cached results until the counts moved or the process restarted.
+    ``source_chunk_fingerprint`` moves on any chunk write, including a tag-only
+    retag that leaves the row counts unchanged, so the retrieval cache never
+    serves stale results. It reads one aggregate row and never the corpus, so it
+    is computed on every retrieval rather than memoized.
     Returns the configured fallback version when the corpus is empty.
     """
     return source_store.source_chunk_fingerprint() or configured_version
