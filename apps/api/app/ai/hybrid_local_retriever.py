@@ -6,6 +6,7 @@ import json
 import math
 import re
 import time
+from itertools import dropwhile
 
 from app.ai.embedding_provider import cosine_similarity
 from app.ai.interfaces import (
@@ -984,6 +985,19 @@ def _label_score(wanted: set[str], label: set[str], df: Counter[str]) -> float:
 _DEFINITION_PATTERN = re.compile(r"^\s*\d+\.\s+([A-Z][^\n.]{2,60})\n((?:(?!\s*\d+\.\s+[A-Z]).*(?:\n|$))+)", re.MULTILINE)
 
 
+# "5.\nActivity type—Child care facilities.\n", then its intent and use listing (Mt. Juliet, #385).
+_ACTIVITY_PATTERN = re.compile(
+    r"Activity type\s*[—–-]\s*([^\n.]{3,80})\.?\n((?:(?!.*Activity type\s*[—–-]).*(?:\n|$))+)"
+)
+
+_OUTLINE_CELL = re.compile(r"[>\s]*(?:\w{1,4}\.)?\s*")
+
+
+def _row_cells(line: str) -> list[str]:
+    """A row's cells from its name on: Mt. Juliet's "| | 2. | Churches |" starts with an outline number."""
+    return list(dropwhile(_OUTLINE_CELL.fullmatch, line.strip().strip("|").split("|")))
+
+
 def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk], glossary: list[str] = ()):
     """(how well a column fits the parcel's district, how well its best row label names the use).
 
@@ -1007,7 +1021,7 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     chunks = [chunk for chunk in chunks if _column_fit(chunk, request.district_code)] or chunks
 
     def labels(chunk: SourceChunk) -> list[set[str]]:
-        lines = (line.strip().strip("|").split("|") for line in chunk.chunk_text.splitlines() if line.count("|") >= 2)
+        lines = (_row_cells(line) for line in chunk.chunk_text.splitlines() if line.count("|") >= 2)
         return [{_stem(t) for t in _tokens(" ".join(cells[:2]))} for cells in lines]
 
     unlabelled = wanted - {word for chunk in chunks for label in labels(chunk) for word in label}
@@ -1070,7 +1084,7 @@ def _ensure_defined_use_row(
 
     labels = {
         chunk.chunk_id: [
-            set(words(line.strip().strip("|").split("|")[0]))
+            set(words("".join(_row_cells(line)[:1])))
             for line in chunk.chunk_text.splitlines()
             if line.count("|") >= 2
         ]
@@ -1083,6 +1097,18 @@ def _ensure_defined_use_row(
                 name = frozenset(words(term))
                 if name and any(name <= label for rows in labels.values() for label in rows):
                     entries.setdefault(name, words(f"{term} {body}"))
+    # A table can shorten an activity's name ("General retail trade" for "General retail sales
+    # and services"), so each pairs with its closest unclaimed row, surest pairs first. Its
+    # listing can run past the chunk that names it, so the section is read whole.
+    text = "\n".join(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text) for c in sorted(definitions, key=lambda c: (c.source_id, c.chunk_index)))
+    activities = {frozenset(words(term)) - _LOGISTICS_WORDS: words(f"{term} {body}") for term, body in _ACTIVITY_PATTERN.findall(text)}
+    named = {frozenset(label) - _LOGISTICS_WORDS: frozenset(label) for rows in labels.values() for label in rows} if activities else {}
+    pairs = sorted(((len(a & b) / len(a | b), sorted(a), sorted(b)) for a in activities for b in named if a & b), reverse=True)
+    paired: set[frozenset[str]] = set()
+    for closeness, a, b in ((c, frozenset(a), frozenset(b)) for c, a, b in pairs):
+        if closeness >= 0.4 and named[b] not in entries and a not in paired:
+            entries[named[b]] = activities[a]
+            paired.add(a)
     df = Counter(word for body in entries.values() for word in body)
     project = {w for w in words(request.project_description) if w not in _LOGISTICS_WORDS and not w[0].isdigit()}
 
