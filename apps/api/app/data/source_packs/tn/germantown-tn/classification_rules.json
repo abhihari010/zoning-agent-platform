@@ -1,0 +1,1194 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-25 (#383). Chapter 23 gives each district a division with its own prose 'Use regulations' and, for most, 'Uses permitted on approval of the board of zoning appeals'; those lists are principal_uses, tagged with their family and own code. The SmartCode districts T3 to T6 share one table, Sec. 23-763. The definitions (Sec. 23-2, 23-819) are not tagged use_definitions: that would bring the SmartCode table's rows to parcels in districts it has no column for. O-T, OG-1 and T5R are in the ordinance but not on the May 2024 map. Overlays (planned development, flood, wellhead, Forest Hills) are left as unknown.",
+  "rules": [
+    {
+      "title_contains": "Sec. 23-127. - Use regulations. - AGRICULTURAL DISTRICT (AG)",
+      "districts": [
+        "agricultural",
+        "AG"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-129. - Uses permitted on approval of the board of zoning appeals. - AGRICULTURAL DISTRICT (AG)",
+      "districts": [
+        "agricultural",
+        "AG"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "AGRICULTURAL DISTRICT (AG)",
+      "districts": [
+        "agricultural",
+        "AG"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-177. - Use regulations. - RESIDENTIAL ESTATE DISTRICT (R-E)",
+      "districts": [
+        "residential-low-density",
+        "R-E"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-179. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL ESTATE DISTRICT (R-E)",
+      "districts": [
+        "residential-low-density",
+        "R-E"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL ESTATE DISTRICT (R-E)",
+      "districts": [
+        "residential-low-density",
+        "R-E"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-202. - Use regulations. - RESIDENTIAL ESTATE DISTRICT (R-E-1)",
+      "districts": [
+        "residential-low-density",
+        "R-E-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-204. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL ESTATE DISTRICT (R-E-1)",
+      "districts": [
+        "residential-low-density",
+        "R-E-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL ESTATE DISTRICT (R-E-1)",
+      "districts": [
+        "residential-low-density",
+        "R-E-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-227. - Use regulations. - RESIDENTIAL DISTRICT (R LOW DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-228. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL DISTRICT (R LOW DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R LOW DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-252. - Use regulations. - RESIDENTIAL DISTRICT (R-1 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-253. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL DISTRICT (R-1 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R-1 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-277. - Use regulations. - RESIDENTIAL DISTRICT (R-2 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-278. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL DISTRICT (R-2 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R-2 MEDIUM DENSITY)",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-302. - Use regulations. - RESIDENTIAL DISTRICT (R-3 TWO-FAMILY DWELLINGS)",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-303. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL DISTRICT (R-3 TWO-FAMILY DWELLINGS)",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R-3 TWO-FAMILY DWELLINGS)",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-327. - Use regulations. - RESIDENTIAL DISTRICT (R-T MULTIFAMILY)",
+      "districts": [
+        "residential-low-density",
+        "R-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-328. - Uses permitted on approval of the board of zoning appeals. - RESIDENTIAL DISTRICT (R-T MULTIFAMILY)",
+      "districts": [
+        "residential-low-density",
+        "R-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R-T MULTIFAMILY)",
+      "districts": [
+        "residential-low-density",
+        "R-T"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-347. - Use regulations. - RESIDENTIAL DISTRICT (R-H RETIREMENT HOUSING)",
+      "districts": [
+        "residential-low-density",
+        "R-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-348. - Uses permitted on approval of board of zoning appeals. - RESIDENTIAL DISTRICT (R-H RETIREMENT HOUSING)",
+      "districts": [
+        "residential-low-density",
+        "R-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "RESIDENTIAL DISTRICT (R-H RETIREMENT HOUSING)",
+      "districts": [
+        "residential-low-density",
+        "R-H"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-372. - Use regulations. - NEIGHBORHOOD COMMERCIAL DISTRICT (C-1)",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "NEIGHBORHOOD COMMERCIAL DISTRICT (C-1)",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-402. - Use regulations. - GENERAL COMMERCIAL DISTRICT (C-2)",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-403. - Uses permitted on approval of the board of zoning appeals. - GENERAL COMMERCIAL DISTRICT (C-2)",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "GENERAL COMMERCIAL DISTRICT (C-2)",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-432. - Use regulations. - SHOPPING CENTER DISTRICT (SC-1)",
+      "districts": [
+        "commercial-employment",
+        "SC-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "SHOPPING CENTER DISTRICT (SC-1)",
+      "districts": [
+        "commercial-employment",
+        "SC-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-462. - Use regulations. - OFFICE DISTRICT (O)",
+      "districts": [
+        "commercial-employment",
+        "O"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OFFICE DISTRICT (O)",
+      "districts": [
+        "commercial-employment",
+        "O"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-492. - Use regulations. - OFFICE DISTRICT (O-51)",
+      "districts": [
+        "commercial-employment",
+        "O-51"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OFFICE DISTRICT (O-51)",
+      "districts": [
+        "commercial-employment",
+        "O-51"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-673. - Use regulations. - OFFICE CAMPUS DISTRICT (O-C)",
+      "districts": [
+        "commercial-employment",
+        "O-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OFFICE CAMPUS DISTRICT (O-C)",
+      "districts": [
+        "commercial-employment",
+        "O-C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-649. - Use regulations. - OFFICE-TECHNOLOGY DISTRICT (O-T)",
+      "districts": [
+        "commercial-employment",
+        "O-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OFFICE-TECHNOLOGY DISTRICT (O-T)",
+      "districts": [
+        "commercial-employment",
+        "O-T"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-517. - Use regulations. - OLD GERMANTOWN DISTRICT (OG)",
+      "districts": [
+        "mixed-use-core",
+        "OG"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OLD GERMANTOWN DISTRICT (OG)",
+      "districts": [
+        "mixed-use-core",
+        "OG"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-542. - Use regulations. - OLD GERMANTOWN DISTRICT (OG-1)",
+      "districts": [
+        "mixed-use-core",
+        "OG-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "OLD GERMANTOWN DISTRICT (OG-1)",
+      "districts": [
+        "mixed-use-core",
+        "OG-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-763. - Permitted uses.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-741. - Intent.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-742. - Authority.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-743. - Applicability and pre-existing conditions.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-744. - Process.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-745. - Justifiable Design Alternatives.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-755. - SmartCode zoning district descriptions.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-756. - Zoning and civic infrastructure map elements.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-757. - Restricted frontages.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-758. - Civic space.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-772. - Table of building disposition.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-773. - Table of private frontages.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-778. - General lot standards.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-779. - Restricted zone standards.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-780. - Height.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-785. - Civic/landmark buildings.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-786. - Residential design standards.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-787. - Mixed use and commercial buildings design standards.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-792. - Parking requirements.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-793. - Driveways and cross-access connections.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-794. - Site landscaping.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-795. - Utilities, trash containment and loading areas.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-796. - Lighting.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-797. - Public art (\"percent for art\").",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-798. - Stormwater management.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-803. - Applicability and approval process.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-804. - General provisions.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-805. - Permitted signs.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-810. - Applicability.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-811. - Implementation.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-812. - Thoroughfare elements.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-813. - Thoroughfare assemblies.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-818. - Definitions illustrated.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-819. - Definitions of terms and uses.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-824. - Zoning map.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-825. - Civic infrastructure plan.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-826. - Thoroughfare assemblies for the central business district.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-831. - Zoning map.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-832. - Civic infrastructure plan.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-833. - Thoroughfare assemblies.",
+      "districts": [
+        "residential-low-density",
+        "mixed-use-core",
+        "T3",
+        "T4",
+        "T4R",
+        "T5",
+        "T5R",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-768. - Sub-Urban Zone (T3).",
+      "districts": [
+        "residential-low-density",
+        "T3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-769. - General Urban Zone (T4 and T4-Restricted).",
+      "districts": [
+        "mixed-use-core",
+        "T4",
+        "T4R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-770. - Urban Center Zone (T5 and T5-Restricted).",
+      "districts": [
+        "mixed-use-core",
+        "T5",
+        "T5R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-771. - Urban Core Zone (T6).",
+      "districts": [
+        "mixed-use-core",
+        "T6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 23-89. - Businesses in residential zoning districts.",
+      "districts": [
+        "residential-low-density",
+        "R-E",
+        "R-E-1",
+        "R",
+        "R-1",
+        "R-2",
+        "R-3",
+        "R-T",
+        "R-H"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

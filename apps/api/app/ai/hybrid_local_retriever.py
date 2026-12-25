@@ -728,13 +728,15 @@ def _ensure_use_named_elsewhere(
     own = {c.chunk_id for c in lists if _code_matches(request.district_code, c.districts)}
     if not own:
         return top
+    # Germantown runs a whole list into one sentence: "...; multifamily dwellings; ..." (#383).
     lines = {
-        c.chunk_id: [{_stem(t) for t in _tokens(x)} for x in _TITLE_PREFIX_PATTERN.sub("", c.chunk_text).splitlines()]
+        c.chunk_id: [{_stem(t) for t in _tokens(x)} for x in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", c.chunk_text))]
         for c in lists
     }
     wanted = _project_words(request)
     for word in wanted & _ORDINANCE_NAMES.keys():
-        wanted = wanted | _ORDINANCE_NAMES[word]
+        # "30 rental units" is not SC-1's "rental and leasing services" (#383).
+        wanted = (wanted - {"rental"}) | _ORDINANCE_NAMES[word]
     df = Counter(word for found in lines.values() for line in found for word in wanted & line)
     # The line must add a word the parcel's lists never use, and fit better than their best:
     # B-5's "Hotels, motels, and extended stay facilities" already answers a hotel, however
@@ -982,7 +984,8 @@ def _column_fit(chunk: SourceChunk, code: str | None) -> int:
 _TABLE_KEY_PATTERN = re.compile(
     r"(?<![A-Za-z])[\"“”]?P[\"“”]?\s*(?:=|—|–|:|\||indicates)\s*(?:that\s+)?(?:a\s+use\s+is\s+)?permitted"
     # On a line of its own (Mt. Juliet, #385); Charlottesville repeats its key inside every page's rows.
-    r"|^(?:\[[^\]]*\]\s*)?P\s*=\s*Use\s+permitted",
+    r"|^(?:\[[^\]]*\]\s*)?P\s*=\s*Use\s+permitted"
+    r"|■\s*Permitted",  # Germantown's SmartCode table (#383)
     re.IGNORECASE | re.MULTILINE,
 )
 

@@ -27,6 +27,7 @@ from app.settings import get_settings
 logger = logging.getLogger(__name__)
 
 GIS_SOURCES_PATH = Path(__file__).resolve().parents[1] / "data" / "parcel_gis_sources.json"
+ZONING_MAPS_DIR = GIS_SOURCES_PATH.parent / "zoning_maps"
 # Arlington County's ArcGIS server answers httpx's default User-Agent with a 404, so
 # every lookup identifies itself instead.
 HEADERS = {"User-Agent": "zoning-agent/1.0 (+https://github.com/abhihari010/zoning-agent-platform)"}
@@ -79,8 +80,14 @@ def lookup(jurisdiction_id: str, lat: float | None, lng: float | None) -> Parcel
     )
 
 
+def map_note(jurisdiction_id: str | None) -> str | None:
+    """What every answer must say about this jurisdiction's map, e.g. the date of a stored one."""
+    return (load_gis_sources().get(jurisdiction_id or "") or {}).get("map_note")
+
+
 def clear_cache() -> None:
     _lookup_cached.cache_clear()
+    _load_zoning_map.cache_clear()
     load_gis_sources.cache_clear()
 
 
@@ -93,7 +100,7 @@ def _lookup_cached(
 ) -> ParcelGisResult | None:
     config = load_gis_sources().get(jurisdiction_id) or {}
     provider = str(config.get("provider", "arcgis"))
-    if provider not in ("arcgis", "arcgis_layer_per_district"):
+    if provider not in ("arcgis", "arcgis_layer_per_district", "stored_map"):
         return None
 
     try:
@@ -105,7 +112,10 @@ def _lookup_cached(
             town = _town_at(config, lat, lng, timeout_seconds)
             if town:
                 return town
-        attributes = _query_arcgis(config, lat, lng, timeout_seconds)
+        if provider == "stored_map":
+            attributes = _query_stored_map(config, lat, lng)
+        else:
+            attributes = _query_arcgis(config, lat, lng, timeout_seconds)
     except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
         logger.warning("Parcel GIS lookup failed for %s", jurisdiction_id, exc_info=True)
         return None
@@ -252,6 +262,34 @@ def _lookup_layer_per_district(
         zoning_code=zoning_code,
         district=_match_category(zoning_code, categories) if isinstance(categories, dict) else None,
         attribution=str(config.get("attribution", "")).strip(),
+    )
+
+
+@lru_cache(maxsize=8)
+def _load_zoning_map(name: str) -> list[dict[str, Any]]:
+    return json.loads((ZONING_MAPS_DIR / name).read_text(encoding="utf-8"))["features"]
+
+
+def _query_stored_map(config: dict[str, Any], lat: float, lng: float) -> dict[str, Any] | None:
+    """Look the point up in a zoning map kept in the repo, for a city that publishes only a PDF.
+
+    Germantown, TN's PDF holds its districts as georeferenced shapes (#383). A point two
+    districts claim gets no district, like one that none does.
+    """
+    hits = [
+        feature["properties"]
+        for feature in _load_zoning_map(str(config["file"]))
+        # Even-odd over all rings, so a hole's ring takes its area back out.
+        if sum(_crossings(ring, lat, lng) for ring in feature["geometry"]["coordinates"]) % 2
+    ]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _crossings(ring: list[list[float]], lat: float, lng: float) -> int:
+    """How many edges of a closed ring lie due east of the point."""
+    return sum(
+        (y1 > lat) != (y2 > lat) and lng < (x2 - x1) * (lat - y1) / (y2 - y1) + x1
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:])
     )
 
 

@@ -14,7 +14,7 @@ from app.models import (
 from app.orchestrator.pipeline_context import PIPELINE_VERSION, PipelineContext
 from app.orchestrator.pipeline_events import PipelineTraceRecorder
 from app.settings import get_settings
-from app.tools import CitationTool, ComplianceTool, IntakeTool, ReportTool
+from app.tools import CitationTool, ComplianceTool, IntakeTool, ReportTool, parcel_gis
 
 
 PROMPT_VERSION = "2026_05_single_orchestrator"
@@ -245,6 +245,8 @@ class ZoningOrchestrator:
         permits_override = compliance.permits_override
         follow_up = list(compliance.follow_up_questions)
         warnings = list(context.warnings) + list(compliance.warnings)
+        if note := parcel_gis.map_note(jurisdiction_id):
+            warnings.insert(0, note)
         recorder.record(
             "compliance",
             "skipped" if not citations else ("warning" if compliance.warnings else "completed"),
