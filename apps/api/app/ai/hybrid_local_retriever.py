@@ -1046,8 +1046,9 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
     return fit
 
 
-# "Hotel. A commercial facility ..." -- a definition run in on its own line.
-_RUN_IN_DEFINITION_PATTERN = re.compile(r"^([A-Z][^\n.:]{2,70})[.:]\s+(\S[^\n]{20,})", re.MULTILINE)
+# "Hotel. A commercial facility ..." or "Dwelling, multifamily [means] a building ..." (Mt. Juliet,
+# #385) -- a definition run in on its own line.
+_RUN_IN_DEFINITION_PATTERN = re.compile(r"^([A-Z][^\n.:\[]{2,70})(?:[.:]|\s\[means\])\s+(\S[^\n]{20,})", re.MULTILINE)
 
 
 # How a project runs, not what it is. Left in, "2,000 square feet" made a clothing
@@ -1117,11 +1118,14 @@ def _ensure_defined_use_row(
     named = {frozenset(label) - _LOGISTICS_WORDS: frozenset(label) for rows in labels.values() for label in rows} if activities else {}
     pairs = sorted(((len(a & b) / len(a | b), sorted(a), sorted(b)) for a in activities for b in named if a & b), reverse=True)
     paired: set[frozenset[str]] = set()
+    claimed: set[frozenset[str]] = set()
     for closeness, a, b in ((c, frozenset(a), frozenset(b)) for c, a, b in pairs):
-        if closeness >= 0.4 and named[b] not in entries and a not in paired:
+        if closeness >= 0.4 and b not in claimed and a not in paired:
+            # Over any one-line definition of the same activity, which lists none of its uses.
             entries[named[b]] = activities[a]
             listings[named[b]] = listings.get(a, [])
             paired.add(a)
+            claimed.add(b)
     df = Counter(word for body in entries.values() for word in body)
     project = {w for w in words(request.project_description) if w not in _LOGISTICS_WORDS and not w[0].isdigit()}
 

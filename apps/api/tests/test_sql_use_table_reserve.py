@@ -433,9 +433,34 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
         "defs-2", [["Family clothing stores", "General retail sales and services"]]
     )
 
+    # even when another section defines the same row in a line that lists none of its uses
+    short = _chunk("short", "General retail trade [means] the sale of goods to the public from a building.", "2-103", ["general", "use_definitions"])
+    assert "defs-2" in {c.chunk_id for _, c in _ensure_defined_use_row([], [(4.0, row) for row in rows], [short, *definitions], request)}
+
     nested = _chunk("nested", f"{header}| | 2. | Animal care | P | |", "6-102", tagged)
     fit = _table_row_fit(replace(request, project_description="Open an animal clinic."), [rows[0], nested])
     assert fit(nested) > fit(rows[0])
+
+
+def test_a_bracketed_means_definition_names_the_row() -> None:
+    """Mt. Juliet (#385): "apartment" is in no row, and without the blank "Multifamily dwelling"
+    row the model took an accessory row, "Residential occupancy", for apartments."""
+    from app.ai.hybrid_local_retriever import _ensure_defined_use_row
+
+    header = "| CG | CI |\n"
+    rows = [_chunk(f"row-{i}", f"{header}{row}", "6-102", ["general", "principal_uses"])
+            for i, row in enumerate(["| Residential occupancy | C | C |", "| | 3. | Multifamily dwelling | | |"])]
+    definitions = _chunk(
+        "defs", "Dwelling, multifamily [means] a building containing three or more dwelling units, including apartments.\n"
+        "Residential occupancy [means] living quarters for a watchman employed on the site.",
+        "2-103", ["general", "use_definitions"],
+    )
+    request = RetrievalProviderRequest(
+        district="commercial-employment", inferred_use="general", project_description="Build an apartment building.",
+        jurisdiction_id="testville", district_code="CG",
+    )
+    top = _ensure_defined_use_row([], [(4.0, row) for row in rows], [definitions], request)
+    assert [chunk.chunk_id for _, chunk in top] == ["row-1"]
 
 
 def test_a_key_line_reading_use_permitted_is_a_table_key() -> None:

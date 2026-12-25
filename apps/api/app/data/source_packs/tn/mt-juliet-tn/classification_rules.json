@@ -1,9 +1,19 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-25 (#385). Part B of the Land Development Code has one use table per group of districts: Sec. 5-102 (residential), 6-102 (commercial and mixed use) and 7-102 (industrial); those are principal_uses. Sec. 3-103 defines the activity types the tables list. PUD is an overlay on a base district, and Sec. 8-206.6 takes a PUD's uses from that district's table, so each table also carries its districts' -PUD codes. An approved PUD plan can narrow those uses (Sec. 8-208.1). Parts A (subdivision) and C (stormwater) are left out: they are not zoning and reuse Part B's section numbers.",
+  "_notes": "Human-authored 2026-12-25 (#385). Part B of the Land Development Code has one use table per group of districts: Sec. 5-102 (residential), 6-102 (commercial and mixed use) and 7-102 (industrial); those are principal_uses. Sec. 3-103 defines the activity types the tables list, and Sec. 2-103 the terms in their rows (a multifamily dwelling \"includes cooperative apartments\"). PUD is an overlay on a base district, and Sec. 8-206.6 takes a PUD's uses from that district's table, so each table also carries its districts' -PUD codes. An approved PUD plan can narrow those uses (Sec. 8-208.1). Parts A (subdivision) and C (stormwater) are left out: they are not zoning and reuse Part B's section numbers.",
   "rules": [
     {
       "title_contains": "Sec. 3-103. - Detailed activity listing.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 2-103. - Definition of land use activities.",
       "districts": [
         "unknown"
       ],
