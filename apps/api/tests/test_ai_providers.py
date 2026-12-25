@@ -713,7 +713,15 @@ def test_source_chunk_fingerprint_stable_and_tag_sensitive(tmp_path: Path) -> No
 
     tagged = base.model_copy(update={"districts": ["unknown", "commercial-employment"]})
     source_store.replace_source_chunks(build_source_chunks([tagged]))
-    assert source_store.source_chunk_fingerprint() != first  # tag change moves it
+    second = source_store.source_chunk_fingerprint()
+    assert second != first  # tag change moves it
+
+    # Removing a chunk moves it too, even though no surviving row was rewritten.
+    other = base.model_copy(update={"source_id": "fp-rule-2"})
+    source_store.upsert_source_chunks(build_source_chunks([other]))
+    both = source_store.source_chunk_fingerprint()
+    source_store.prune_source_chunks({c.chunk_id for c in build_source_chunks([other])})
+    assert source_store.source_chunk_fingerprint() not in {second, both}
 
 
 def test_ensure_source_index_ready_cheap_when_startup_reindex_disabled(monkeypatch) -> None:

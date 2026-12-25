@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import threading
 from datetime import date, datetime, timezone
@@ -1267,52 +1266,28 @@ class SQLAlchemyStore:
         return tags
 
     def source_chunk_fingerprint(self) -> str:
-        """Return a content hash of the chunk corpus for cache-versioning.
+        """Return a cheap version string for the chunk corpus, for cache keys.
 
-        Streams four small columns -- chunk_id (which embeds the source text
-        hash), source_version, and the district/use CSV tags -- and folds them
-        into a SHA-256 incrementally. This deliberately never reads
-        ``payload_json`` (which holds the full chunk text), so the hash is cheap
-        and the whole corpus is never materialized in process memory. The old
-        approach loaded every chunk row (full text) into a list and json-dumped
-        it, which spiked memory at breadth scale and OOM'd the 512MB instance.
+        Row count plus the newest ``updated_at``, read as one row. Every chunk
+        write goes through ``upsert_source_chunks``, which stamps ``updated_at``
+        on each row it touches, so any text, title or tag change moves the
+        newest stamp and a prune moves the count. Rewriting identical rows also
+        moves it, which only costs a cache miss after a reindex.
 
-        The hash busts the retrieval cache on any text change (chunk_id moves)
-        or any district/use retag (the CSV columns move), including a payload-only
-        reclassification that leaves the row counts unchanged.
+        This runs on every retrieval. It used to stream four columns of every
+        row to hash them here, which took seconds once the corpus passed 60k
+        chunks; hashing inside Postgres was no faster (#380).
         """
-        digest = hashlib.sha256()
         try:
             with self.engine.connect() as connection:
-                result = connection.execution_options(stream_results=True).execute(
-                    select(
-                        source_chunks.c.chunk_id,
-                        source_chunks.c.source_version,
-                        source_chunks.c.districts_csv,
-                        source_chunks.c.uses_csv,
-                    ).order_by(source_chunks.c.chunk_id.asc())
-                )
-                empty = True
-                for row in result:
-                    empty = False
-                    digest.update(
-                        "\x1f".join(
-                            (
-                                row.chunk_id,
-                                row.source_version or "",
-                                row.districts_csv or "",
-                                row.uses_csv or "",
-                            )
-                        ).encode("utf-8")
-                    )
-                    digest.update(b"\x1e")
+                count, newest = connection.execute(
+                    select(func.count(), func.max(source_chunks.c.updated_at)).select_from(source_chunks)
+                ).one()
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(
                 f"Could not fingerprint source chunks: {exc}"
             ) from exc
-        if empty:
-            return ""
-        return digest.hexdigest()
+        return f"{count}:{newest.isoformat()}" if count else ""
 
     def get_latest_audit_timestamp(self, stage: str) -> datetime | None:
         try:

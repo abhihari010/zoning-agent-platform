@@ -132,7 +132,7 @@ source_chunks = Table(
     Column("uses_csv", String(2000), nullable=True),
     Column("payload_json", JSON, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False, index=True),
 )
 
 beta_access_events = Table(
