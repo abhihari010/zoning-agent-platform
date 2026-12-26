@@ -1625,6 +1625,30 @@
         "T6": "mixed-use-core"
       },
       "curated": true
+    },
+    "chesterfield-county-va": {
+      "provider": "arcgis",
+      "url": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Planning_ProdA/FeatureServer/34",
+      "attribution": "Chesterfield County, VA GIS zoning layer",
+      "zoning_field": "ZoningDistrict",
+      "map_note": "Chesterfield County rezoned the whole county on January 1, 2026. Conditions from an older rezoning or use permit still apply, and a property zoned C-5, I-1, I-2 or I-3 before then can keep many of its former uses until January 1, 2031 (Sec. 19.2-72 and 19.2-73). Confirm the property's zoning history with the county.",
+      "district_categories": {
+        "A": "agricultural",
+        "RC": "residential-low-density",
+        "SR": "residential-low-density",
+        "SC": "residential-low-density",
+        "SU": "residential-low-density",
+        "TR": "residential-low-density",
+        "UR": "residential-low-density",
+        "AR": "residential-low-density",
+        "NB": "commercial-employment",
+        "CC": "commercial-employment",
+        "MU": "mixed-use-core",
+        "EC": "commercial-employment",
+        "EG": "industrial-zone",
+        "WD": "industrial-zone"
+      },
+      "curated": true
     }
   }
 }

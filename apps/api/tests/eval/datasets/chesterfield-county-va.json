@@ -1,0 +1,325 @@
+[
+  {
+    "id": "chesterfield-county-va-a-vet-clinic",
+    "address": "11640 River Rd, Chesterfield, VA 23838",
+    "project_description": "Open a veterinary clinic in a new building on an eight-acre lot owned by the veterinarian; 6 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-a-restaurant",
+    "address": "11411 Woodpecker Rd, Chesterfield, VA 23838",
+    "project_description": "Open a sit-down restaurant with 60 seats in a new building; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-sr-apartments",
+    "address": "10700 Arsenal Dr, Midlothian, VA 23113",
+    "project_description": "Build a new apartment building with 24 rental units on public water and sewer; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-sc-duplex",
+    "address": "5041 Southmoor Rd, North Chesterfield, VA 23234",
+    "project_description": "Build one duplex dwelling with two rental units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-su-office",
+    "address": "13008 Oak Creek Ct, Midlothian, VA 23114",
+    "project_description": "Open an accounting office for eight accountants in a new office building; 8 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-tr-townhouses",
+    "address": "8153 Provincetown Dr, North Chesterfield, VA 23235",
+    "project_description": "Build a row of six townhouses on public water and sewer; new construction, no employees, no business hours.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-ar-manufactured-home-park",
+    "address": "13513 Route 1, Chester, VA 23831",
+    "project_description": "Develop a manufactured home park with 40 home sites; 2 employees, no public business hours, new construction of roads and utility hookups.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-nb-dental-office",
+    "address": "19911 Genito Rd, Moseley, VA 23120",
+    "project_description": "Open a dental office for two dentists in an existing building; 8 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-nb-microbrewery",
+    "address": "12500 Branders Bridge Rd, Chester, VA 23831",
+    "project_description": "Open a microbrewery that makes beer on site and serves it in a small tasting room; 8 employees, open noon to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-nb-auto-repair",
+    "address": "8811 Forest Hill Ave, North Chesterfield, VA 23235",
+    "project_description": "Open a car repair garage with four service bays; 6 employees, open 8am to 6pm weekdays, renovation of an existing building.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-cc-restaurant",
+    "address": "11701 Chester Village Dr, Chester, VA 23831",
+    "project_description": "Open a full-service sit-down restaurant with 90 seats and no drive-through; 20 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-cc-pawn-shop",
+    "address": "17221 Hull Street Rd, Moseley, VA 23120",
+    "project_description": "Open a pawn shop that lends money on jewelry and tools and sells unredeemed items; 4 employees, open 9am to 6pm Monday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-cc-auto-repair",
+    "address": "10049 Midlothian Tpke, North Chesterfield, VA 23235",
+    "project_description": "Open a car repair garage with all repairs inside the building, no outside storage of parts, overhead doors facing away from public roads and homes, a screened yard for cars awaiting repair, and more than 100 feet from any residential or Neighborhood Business property, outside any Village Overlay; 6 employees, open 8am to 6pm weekdays, renovation of an existing building.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-ec-office",
+    "address": "4911 Castlewood Rd, North Chesterfield, VA 23234",
+    "project_description": "Open an engineering firm office in an existing building; 30 employees, open 8am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-ec-apartments",
+    "address": "3008 Falling Creek Ave, North Chesterfield, VA 23234",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-eg-print-shop",
+    "address": "8160 Shell Rd, North Chesterfield, VA 23237",
+    "project_description": "Open a commercial printing plant that prints books and brochures inside an existing building; 25 employees, open 6am to 10pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-eg-data-center",
+    "address": "1700 Coxendale Rd, Chester, VA 23836",
+    "project_description": "Build a data center with 150,000 square feet of server halls; 30 employees, operating 24 hours a day, new construction.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-wd-warehouse",
+    "address": "9101 Burge Ave, North Chesterfield, VA 23237",
+    "project_description": "Use an existing building as a general warehouse for household goods, with everything stored indoors; 10 employees, open 7am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "chesterfield-county-va-wd-self-storage",
+    "address": "12301 Battery Dantzler Ct, Chester, VA 23836",
+    "project_description": "Build an indoor self-storage building with 200 rental units reached from inside; 2 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "chesterfield-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "19.2-29"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

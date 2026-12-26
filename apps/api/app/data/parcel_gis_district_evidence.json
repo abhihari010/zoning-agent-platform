@@ -1118,5 +1118,21 @@
     "T4R": "curated: Sec. 23-755: \"The General Urban Zone consists of a mixed use but primarily residential urban fabric\"",
     "T5": "curated: Sec. 23-755: \"The Urban Center Zone consists of higher density mixed use building types\"",
     "T6": "curated: Sec. 23-755: \"The Urban Core Zone consists of the highest density, with the greatest variety of uses\""
+  },
+  "chesterfield-county-va": {
+    "A": "curated: Sec. 19.2-8: \"large lot single-family dwellings as well as forest and farmland\"",
+    "RC": "curated: Sec. 19.2-9: \"The Rural Community (RC) District provides for residential development on minimum five acre lots.\"",
+    "SR": "curated: Sec. 19.2-10: \"The Semi-Rural Neighborhood (SR) District provides for residential development on larger lot sizes ranging from two acres to half-acre.\"",
+    "SC": "curated: Sec. 19.2-11: \"The Suburban Community (SC) District provides for quality single-family neighborhoods in the developing areas of the County and as infill opportunities within established areas of the County.\"",
+    "SU": "curated: Sec. 19.2-12: \"The Semi-Urban Neighborhood (SU) District provides for single-family dwellings on smaller lots.\"",
+    "TR": "curated: Sec. 19.2-13: \"The Transition Residential (TR) District provides for single-family attached dwellings and low-rise apartment buildings and complexes.\"",
+    "UR": "curated: Sec. 19.2-14: \"The Urban Residential (UR) District provides for single-family attached, multi-family, and vertically integrated mixed-use buildings and developments.\"",
+    "AR": "curated: Sec. 19.2-15: \"The Alternative Residential (AR) District provides for a variety of different types and arrangements of housing that may be constructed or manufactured on- or off-site and which may be placed on individual lots or a common lot.\"",
+    "NB": "curated: Sec. 19.2-16 Neighborhood Business (NB): \"small-scale and neighborhood serving commercial, office, retail and service uses\"",
+    "CC": "curated: Sec. 19.2-17: \"a variety of commercial, office, retail, and service uses\"",
+    "MU": "curated: Sec. 19.2-18: \"The Mixed-Use Center (MU) District provides for the development of mixed-use centers at different scales and in different contexts.\"",
+    "EC": "curated: Sec. 19.2-19: \"oriented toward professional and administrative offices, research and technology, and light industrial uses\"",
+    "EG": "curated: Sec. 19.2-20: \"The Employment General (EG) District provides for larger and more intense land uses that may be located on individual parcels or on a lot within an employment park.\"",
+    "WD": "curated: Sec. 19.2-21: \"development of warehouse, outdoor storage, distribution, trucking, and related uses\""
   }
 }
