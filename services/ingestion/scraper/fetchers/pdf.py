@@ -35,7 +35,7 @@ _BOTTOM_MARGIN = 57.0
 _TOC_ENTRY_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
 # "Sec. 22-12.1. Business District" (Campbell County, VA): the contents list of a county
 # code has no page numbers, but nothing except a heading opens a line this way.
-_CODE_HEADING_RE = re.compile(r"^Sec\. (\d+-\d[\d.:]*?)\.?\s+([A-Z].*)$")
+_CODE_HEADING_RE = re.compile(r"^Sec\. (\d+-\d[\d.:-]*?)\.?\s+(?:[-–] )?([A-Z].*)$")
 _HEADING_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+)$")
 # "Effective June 13, 2026" (Arlington) or "AMENDED | FEBRUARY 17, 2026" (Charlottesville).
 _EFFECTIVE_RE = re.compile(r"\b(?:Effective|AMENDED\s*\|)\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})")

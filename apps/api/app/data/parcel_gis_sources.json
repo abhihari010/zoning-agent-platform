@@ -1790,6 +1790,38 @@
         "R-SF,C": "residential-low-density"
       },
       "curated": true
+    },
+    "bedford-county-va": {
+      "provider": "arcgis",
+      "url": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/3",
+      "attribution": "Bedford County, VA GIS zoning layer",
+      "zoning_field": "ZONING",
+      "outside_boundary": {
+        "url": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataReference/MapServer/3",
+        "name_field": "CITY_NAME",
+        "own_name": "COUNTY",
+        "name": "Town of Bedford",
+        "check_first": true
+      },
+      "district_categories": {
+        "AP": "agricultural",
+        "AR": "agricultural",
+        "AV": "agricultural",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "PRD": "residential-low-density",
+        "C-1": "commercial-employment",
+        "C-2": "commercial-employment",
+        "NC": "commercial-employment",
+        "PCD": "commercial-employment",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone",
+        "PID": "industrial-zone",
+        "EP": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }
