@@ -1862,6 +1862,38 @@
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
+    "jurisdiction_id": "petersburg-va",
+    "name": "Petersburg, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "730",
+    "place_fips": "61832",
+    "jurisdiction_type": "independent_city",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality_and_county",
+    "locality_names": [
+      "Petersburg"
+    ],
+    "county_names": [
+      "Petersburg City",
+      "City of Petersburg"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/petersburg/codes/code_of_ordinances?nodeId=PTIICO_APXBZO"
+    ],
+    "zoning_map_url": "https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2",
+    "planning_contact": {
+      "url": "https://library.municode.com/va/petersburg/codes/code_of_ordinances?nodeId=PTIICO_APXBZO"
+    },
+    "last_verified_at": "2026-12-26",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
     "jurisdiction_id": "columbia-tn",
     "name": "Columbia, TN",
     "state": "TN",
