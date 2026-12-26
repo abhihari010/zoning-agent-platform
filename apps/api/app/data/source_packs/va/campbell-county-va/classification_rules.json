@@ -1,0 +1,458 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#407). Chapter 22 gives each district one section that lists its by-right uses, then the uses needing a special use permit; each section is split into intent, by-right list, special use permit list and site requirements. Many districts take in another's list (B-GC takes in B-LC, B-HC takes in both, I-G and I-H take in every B- district), so a list also carries the codes that take it in. A use on neither list is not permitted. The map's ',C' codes are the same district rezoned with conditions. CMU is in the ordinance but not on the map.",
+  "rules": [
+    {
+      "title_contains": "§22-2. Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§22-9.A. Principal uses permitted by right - Residential Single Family District R-SF",
+      "districts": [
+        "mixed-use-core",
+        "residential-low-density",
+        "R-SF",
+        "R-MF",
+        "CMU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-9.A (special use permit). Conditional uses requiring a special use permit - Residential Single Family District R-SF",
+      "districts": [
+        "residential-low-density",
+        "R-SF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-9.B. Lot, setback and site requirements - Residential Single Family District R-SF",
+      "districts": [
+        "residential-low-density",
+        "R-SF"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-9. Legislative intent - Residential Single Family District R-SF",
+      "districts": [
+        "residential-low-density",
+        "R-SF"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-10.A. Principal uses permitted by right - Residential Multi Family District R-MF",
+      "districts": [
+        "mixed-use-core",
+        "residential-low-density",
+        "R-MF",
+        "CMU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-10.A (special use permit). Conditional uses requiring a special use permit - Residential Multi Family District R-MF",
+      "districts": [
+        "residential-low-density",
+        "R-MF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-10.B. Lot, setback and site requirements - Residential Multi Family District R-MF",
+      "districts": [
+        "residential-low-density",
+        "R-MF"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-10. Legislative intent - Residential Multi Family District R-MF",
+      "districts": [
+        "residential-low-density",
+        "R-MF"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-11.A. Principal uses permitted by right - Residential Dense Urban District R-DU",
+      "districts": [
+        "residential-low-density",
+        "R-DU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-11.A (special use permit). Conditional uses requiring a special use permit - Residential Dense Urban District R-DU",
+      "districts": [
+        "residential-low-density",
+        "R-DU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-11.B. Lot, setback and site requirements - Residential Dense Urban District R-DU",
+      "districts": [
+        "residential-low-density",
+        "R-DU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-11. Legislative intent - Residential Dense Urban District R-DU",
+      "districts": [
+        "residential-low-density",
+        "R-DU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.A. Principal uses permitted by right - Business Limited Commercial District B-LC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "mixed-use-core",
+        "B-LC",
+        "B-GC",
+        "B-HC",
+        "CMU",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.A (special use permit). Conditional uses requiring a special use permit - Business Limited Commercial District B-LC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-LC",
+        "B-HC",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.B. Lot, setback and site requirements - Business Limited Commercial District B-LC",
+      "districts": [
+        "commercial-employment",
+        "B-LC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12. Legislative intent - Business Limited Commercial District B-LC",
+      "districts": [
+        "commercial-employment",
+        "B-LC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.1.A. Principal uses permitted by right - Business General Commercial District B-GC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-GC",
+        "B-HC",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.1.A (special use permit). Conditional uses requiring a special use permit - Business General Commercial District B-GC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-GC",
+        "B-HC",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.1.B. Lot, setback and site requirements - Business General Commercial District B-GC",
+      "districts": [
+        "commercial-employment",
+        "B-GC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.1. Legislative intent - Business General Commercial District B-GC",
+      "districts": [
+        "commercial-employment",
+        "B-GC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.2.A. Principal uses permitted by right - Business Heavy Commercial District B-HC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-HC",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.2.A (special use permit). Conditional uses requiring a special use permit - Business Heavy Commercial District B-HC",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-HC",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.2.B. Lot, setback and site requirements - Business Heavy Commercial District B-HC",
+      "districts": [
+        "commercial-employment",
+        "B-HC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.2. Legislative intent - Business Heavy Commercial District B-HC",
+      "districts": [
+        "commercial-employment",
+        "B-HC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.3.A. Principal uses permitted by right - Community Mixed-Use District CMU",
+      "districts": [
+        "mixed-use-core",
+        "CMU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.3.A (special use permit). Conditional uses requiring a special use permit - Community Mixed-Use District CMU",
+      "districts": [
+        "mixed-use-core",
+        "CMU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-12.3.B. Lot, setback and site requirements - Community Mixed-Use District CMU",
+      "districts": [
+        "mixed-use-core",
+        "CMU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-12.3. Legislative intent - Community Mixed-Use District CMU",
+      "districts": [
+        "mixed-use-core",
+        "CMU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-14.A. Principal uses permitted by right - Industrial General District I-G",
+      "districts": [
+        "industrial-zone",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-14.A (special use permit). Conditional uses requiring a special use permit - Industrial General District I-G",
+      "districts": [
+        "industrial-zone",
+        "I-G",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-14.B. Lot, setback and site requirements - Industrial General District I-G",
+      "districts": [
+        "industrial-zone",
+        "I-G"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-14. Legislative intent - Industrial General District I-G",
+      "districts": [
+        "industrial-zone",
+        "I-G"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-15.A. Principal uses permitted by right - Industrial Heavy District I-H",
+      "districts": [
+        "industrial-zone",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-15.A (special use permit). Conditional uses requiring a special use permit - Industrial Heavy District I-H",
+      "districts": [
+        "industrial-zone",
+        "I-H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-15.B. Lot, setback and site requirements - Industrial Heavy District I-H",
+      "districts": [
+        "industrial-zone",
+        "I-H"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-15. Legislative intent - Industrial Heavy District I-H",
+      "districts": [
+        "industrial-zone",
+        "I-H"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§22-16.A. Principal uses permitted by right - Agricultural District A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-16.A (special use permit). Conditional uses requiring a special use permit - Agricultural District A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§22-16.B. Lot, setback and site requirements - Agricultural District A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

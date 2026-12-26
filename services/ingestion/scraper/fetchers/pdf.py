@@ -33,6 +33,9 @@ _BOTTOM_MARGIN = 57.0
 # the § and the final dot are optional, so a
 # number only becomes a heading when the TOC lists it with the same title.
 _TOC_ENTRY_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
+# "Sec. 22-12.1. Business District" (Campbell County, VA): the contents list of a county
+# code has no page numbers, but nothing except a heading opens a line this way.
+_CODE_HEADING_RE = re.compile(r"^Sec\. (\d+-\d[\d.:]*?)\.?\s+([A-Z].*)$")
 _HEADING_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+)$")
 # "Effective June 13, 2026" (Arlington) or "AMENDED | FEBRUARY 17, 2026" (Charlottesville).
 _EFFECTIVE_RE = re.compile(r"\b(?:Effective|AMENDED\s*\|)\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})")
@@ -203,6 +206,13 @@ def split_sections(pages: list[str], *, url: str) -> list[SectionRecord]:
                 toc.setdefault(match.group(1), match.group(2))
                 toc_pages.add(index)
 
+    heading_re = _HEADING_RE
+    if not toc:
+        heading_re = _CODE_HEADING_RE
+        for text in pages:
+            for match in filter(None, map(_CODE_HEADING_RE.match, text.splitlines())):
+                toc.setdefault(match.group(1), match.group(2))
+
     records: list[SectionRecord] = []
     current: tuple[str, str, int] | None = None
     body: list[str] = []
@@ -226,11 +236,11 @@ def split_sections(pages: list[str], *, url: str) -> list[SectionRecord]:
             continue
         lines = [line.strip() for line in text.splitlines()]
         for at, line in enumerate(lines):
-            match = _HEADING_RE.match(line)
+            match = heading_re.match(line)
             # Spring Hill opens each article with a bare list of its headings: one that
             # sits against another heading and is printed again later is a list entry.
             if match and last_seen[line] > (index, at) and any(
-                _HEADING_RE.match(near) for near in lines[max(at - 1, 0):at] + lines[at + 1:at + 2]
+                heading_re.match(near) for near in lines[max(at - 1, 0):at] + lines[at + 1:at + 2]
             ):
                 match = None
             # A wrapped cross-reference can also open a line with "§13.13."; only

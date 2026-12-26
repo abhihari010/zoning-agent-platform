@@ -94,3 +94,17 @@ def test_list_of_headings_opening_an_article_is_skipped():
 
     assert [(r.node_id, r.url) for r in records] == [("8.1", "u#page=2"), ("8.2", "u#page=2"), ("8.3", "u#page=5")]
     assert "| Bar | S |" in records[1].text
+
+
+def test_code_chapter_without_page_numbers_splits_at_its_own_headings():
+    # Campbell County, VA: "§ 22-12." in the contents, "Sec. 22-12." in the body.
+    pages = [
+        "§ 22-12. Business District (B-LC)\n§ 22-12.1. General Business District (B-GC)",
+        "Sec. 22-12. Business District (B-LC).\n1. Offices.\nSec. 22-12.1. General Business District (B-GC).",
+        "2. Hotels, see\n§22-13 of this Code.",
+    ]
+
+    records = split_sections(pages, url="u")
+
+    assert [(r.section_ref, r.url) for r in records] == [("§22-12", "u#page=2"), ("§22-12.1", "u#page=2")]
+    assert "2. Hotels" in records[1].text

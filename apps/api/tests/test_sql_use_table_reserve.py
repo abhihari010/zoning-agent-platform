@@ -818,6 +818,13 @@ def test_a_list_the_parcels_own_list_takes_in_is_labelled_as_applying() -> None:
     lists = [b2, os_own, os_permit]
     assert marks("OS")["b2"].startswith("As conditional uses only: Any B-2 or B-3 use")
 
+    # Campbell County: I-G names the group, not the codes. A-1 is not a business district.
+    sentence = "Any principal use permitted by right in any Business (B) district."
+    b_gc = listed("bgc", "By-right uses - General Commercial District B-GC", "Restaurants.", "B-GC", "I-G")
+    a_1 = listed("a1", "By-right uses - Agricultural District A-1", "Horse stables.", "A-1", "I-G")
+    lists = [b_gc, a_1, listed("ig", "By-right uses - Industrial District I-G", sentence, "I-G")]
+    assert marks("I-G") == {"bgc": sentence}
+
     cited = SourceCitation(source_id="vc", title=vc.title, excerpt=vc.chunk_text, section_ref="1",
                            metadata={"taken_in_by": "Principal uses in the VC District."})  # fmt: skip
     assert _excerpts_for_analysis([cited], "CS")[0].startswith(f"{vc.chunk_text}\n[This list applies to CS too:")

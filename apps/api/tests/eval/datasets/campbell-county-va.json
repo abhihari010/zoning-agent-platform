@@ -1,0 +1,393 @@
+[
+  {
+    "id": "campbell-county-va-a1-horse-stable",
+    "address": "4545 Marysville Rd, Altavista, VA 24517",
+    "project_description": "Build a commercial horse stable that boards 15 horses; 3 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-16.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-a1-antique-shop",
+    "address": "3124 Lambs Church Rd, Altavista, VA 24517",
+    "project_description": "Open an antique shop in an existing building; 2 employees, open 10am to 5pm Wednesday to Sunday, interior renovation only.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-16.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-a1-truck-stop",
+    "address": "3660 Depot Rd, Rustburg, VA 24588",
+    "project_description": "Build a truck stop with diesel pumps and parking for 40 trucks; 15 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-16.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-a1-hotel",
+    "address": "98 Lincoln Ln, Rustburg, VA 24588",
+    "project_description": "Build an 80-room hotel; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-16.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rsf-church",
+    "address": "249 Russell Springs Dr, Lynchburg, VA 24501",
+    "project_description": "Build a church on a permanent foundation with a 150-seat worship hall; 2 employees, services 9am to 12pm on Sundays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-9.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rsf-child-care-center",
+    "address": "558 Jefferson Dr, Lynchburg, VA 24502",
+    "project_description": "Open a child care center for 40 children; 8 employees, open 6am to 6pm weekdays, renovation of an existing building.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-9.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rsf-restaurant",
+    "address": "1911 Waterlick Rd, Lynchburg, VA 24501",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-9.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rmf-apartments",
+    "address": "19726 Leesville Rd, Lynchburg, VA 24502",
+    "project_description": "Build a multifamily building with 24 apartments; 2 employees, leasing office open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-10.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rmf-private-school",
+    "address": "1063 Suburban Rd, Lynchburg, VA 24501",
+    "project_description": "Open a private elementary school for 120 students; 15 employees, open 7am to 4pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-10.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rmf-auto-repair",
+    "address": "285 Beasley Rd, Lynchburg, VA 24501",
+    "project_description": "Open an automobile repair shop with four service bays; 5 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-10.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rdu-manufactured-home",
+    "address": "30 Royal Ridge Cir, Rustburg, VA 24588",
+    "project_description": "Place one new manufactured home on the lot for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-11.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-rdu-apartments",
+    "address": "64 Longfellow Rd, Rustburg, VA 24588",
+    "project_description": "Build a multifamily building with 24 apartments; 2 employees, leasing office open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-11.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-blc-professional-office",
+    "address": "1971 English Tavern Rd, Lynchburg, VA 24501",
+    "project_description": "Open an accounting office for five accountants in an existing building; 6 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-blc-vet-clinic",
+    "address": "199 Laxton Rd, Lynchburg, VA 24502",
+    "project_description": "Open a veterinary clinic for cats and dogs in an existing building; 8 employees, open 8am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-blc-sawmill",
+    "address": "4295 Waterlick Rd, Forest, VA 24551",
+    "project_description": "Build a sawmill that cuts logs into lumber; 25 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-bgc-hotel",
+    "address": "8344 Wards Rd, Rustburg, VA 24588",
+    "project_description": "Build a 90-room hotel; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.1.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-bgc-outdoor-theater",
+    "address": "225 Simons Run, Lynchburg, VA 24502",
+    "project_description": "Build an outdoor drive-in movie theater for 200 cars; 10 employees, open 7pm to midnight Friday to Sunday, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.1.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-bhc-restaurant",
+    "address": "22195 Timberlake Rd, Lynchburg, VA 24502",
+    "project_description": "Open a sit-down restaurant with 80 seats; 18 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.1.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-bhc-shooting-range",
+    "address": "7501 Village Hwy, Concord, VA 24538",
+    "project_description": "Open an indoor shooting range with 12 lanes; 6 employees, open 10am to 8pm daily, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.2.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-ig-hotel",
+    "address": "153 Winebarger Cir, Lynchburg, VA 24501",
+    "project_description": "Build a 90-room hotel; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-12.1.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-ig-data-center",
+    "address": "7042 Wards Rd, Rustburg, VA 24588",
+    "project_description": "Build a data center with 50,000 square feet of server rooms; 20 employees, operating 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-14.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-ih-sawmill",
+    "address": "4011 Sunnymeade Rd, Rustburg, VA 24588",
+    "project_description": "Build a sawmill that cuts logs into lumber; 25 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-15.A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "campbell-county-va-ih-truck-stop",
+    "address": "11008 Wards Rd, Rustburg, VA 24588",
+    "project_description": "Build a truck stop with diesel pumps and parking for 40 trucks; 15 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "campbell-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§22-15.A (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
