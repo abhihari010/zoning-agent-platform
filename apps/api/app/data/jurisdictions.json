@@ -1933,8 +1933,8 @@
     "county_fips": "119",
     "place_fips": "70580",
     "jurisdiction_type": "municipality",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "locality",
     "locality_names": [
       "Spring Hill"
@@ -1955,7 +1955,7 @@
     "planning_contact": {
       "url": "https://springhilltn.org/588/Unified-Development-Code"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-26",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
@@ -1966,8 +1966,8 @@
     "county_fips": "031",
     "place_fips": null,
     "jurisdiction_type": "county",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "county",
     "locality_names": [
       "Rustburg",
@@ -1991,7 +1991,7 @@
     "planning_contact": {
       "url": "https://www.campbellcountyva.gov/DocumentCenter/View/15282/Ch-22---Zoning-12225"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-26",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
@@ -2002,8 +2002,8 @@
     "county_fips": "019",
     "place_fips": null,
     "jurisdiction_type": "county",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "county",
     "locality_names": [
       "Forest",
@@ -2030,7 +2030,7 @@
     "planning_contact": {
       "url": "https://www.bedfordcountyva.gov/government/departments-offices-a-d/community-development/codes-ordinances"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-26",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
