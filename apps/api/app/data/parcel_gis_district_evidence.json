@@ -1207,5 +1207,24 @@
     "R-MF,C": "curated: §22-10: \"medium to high-density residential development of a variety of types\"",
     "R-SF": "curated: §22-9: \"medium to high-density single family residential development\"",
     "R-SF,C": "curated: §22-9: \"medium to high-density single family residential development\""
+  },
+  "fauquier-county-va": {
+    "RC": "curated: §3-200: \"mountains which are environmentally sensitive, have physical limitations and contain much of the County's timber resource\"",
+    "RA": "curated: §3-200: \"agriculture and forestry are the predominant uses\"",
+    "RR-2": "curated: §3-200: \"the existence of rural residential development\"",
+    "V": "curated: §3-100: \"Residential - Village District\"",
+    "R-1": "curated: §3-200: \"maintain single family residential communities\"",
+    "R-2": "curated: §3-200: \"maintain single family residential communities\"",
+    "R-4": "curated: §3-200: \"maintain single family residential communities\"",
+    "TH": "curated: §3-200: \"maintain multi-family residential communities\"",
+    "GA": "curated: §3-200: \"maintain multi-family residential communities\"",
+    "MDP": "curated: §3-200: \"the need for manufactured dwelling housing\"",
+    "C-1": "curated: §3-200: \"allowing neighborhood commercial activities\"",
+    "C-2": "curated: §3-200: \"highway related commercial uses\"",
+    "C-3": "curated: §3-200: \"larger shopping center type needs\"",
+    "CV": "curated: §3-200: \"commercial activities appropriate to the needs of the villages\"",
+    "BP": "curated: §3-200: \"a broad mix of commercial business uses\"",
+    "I-1": "curated: §3-200: \"designed for industrial uses\"",
+    "I-2": "curated: §3-200: \"the full range of industrial uses\""
   }
 }

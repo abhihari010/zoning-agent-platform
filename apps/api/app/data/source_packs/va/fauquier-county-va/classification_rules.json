@@ -1,0 +1,66 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#413). The Article 3 use chart (Sections 3-301 to 3-332) is one table a category with the same 18 district columns. Pages III-5, 6 and 12 don't extract cleanly and III-9 and 10 are scans, so those rows were transcribed by hand and checked cell by cell against the page images. The chart's bare A is written 'A (administrative permit)', footnote marks as '(note n)', and its site plan column is a separate list, because a site plan is not a zoning condition. PRD, PCID, MU-BLTN and the Marshall Code zones (M-G, M-R, M-T) stay unmapped: each approved plan, or the separate Marshall Code, sets their uses. The Census place layer gives the town limits of Warrenton, Remington and The Plains, which zone themselves.",
+  "rules": [
+    {
+      "title_contains": " - uses by district",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§15-300.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": ". Use standards - ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3-504.2.",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3-504.3.",
+      "districts": [
+        "commercial-employment",
+        "CV"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3-505.",
+      "districts": [
+        "residential-low-density",
+        "MDP"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

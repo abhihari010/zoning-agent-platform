@@ -1,0 +1,478 @@
+[
+  {
+    "id": "fauquier-county-va-ra-dairy-farm",
+    "address": "9498 Ada Rd, Marshall, VA 20115",
+    "project_description": "Start a dairy farm that milks 60 cows; 3 employees, milking 5am to 7pm daily, new construction of a milking barn.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-318"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-ra-sawmill",
+    "address": "10626 Arrington Ln, Bealeton, VA 22712",
+    "project_description": "Build a sawmill that cuts logs into lumber; 10 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-317"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-ra-car-wash",
+    "address": "10616 Arrington Ln, Bealeton, VA 22712",
+    "project_description": "Build an automatic car wash with one enclosed wash bay; 3 employees, open 7am to 8pm daily, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-314"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-rc-truck-farm",
+    "address": "2038 Bent Ln, Delaplane, VA 20144",
+    "project_description": "Start a truck farm that grows vegetables for market; 3 employees, working 7am to 5pm daily, new construction of a storage shed.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-318"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-rc-hotel",
+    "address": "2047 Bent Ln, Delaplane, VA 20144",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-303"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-rr2-veterinary-clinic",
+    "address": "6109 Catlett Rd, Bealeton, VA 22712",
+    "project_description": "Open a veterinary clinic that treats cats and dogs with no boarding; 6 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-313"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-rr2-warehouse",
+    "address": "6071 Catlett Rd, Bealeton, VA 22712",
+    "project_description": "Build a warehouse for storing furniture and appliances; 10 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-315"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-v-library",
+    "address": "2970 Rectortown Rd, Marshall, VA 20115",
+    "project_description": "Open a library with a reading room; 3 employees, open 10am to 6pm Monday to Saturday, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-311"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-v-dance-hall",
+    "address": "2994 Rectortown Rd, Marshall, VA 20115",
+    "project_description": "Open a dance hall that holds public dances with live bands; 8 employees, open 7pm to midnight Friday and Saturday, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-310"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-r1-house",
+    "address": "8269 Newcastle Ln, Marshall, VA 20115",
+    "project_description": "Build one new detached single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-301"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-r1-museum",
+    "address": "4455 Carters Run Rd, Marshall, VA 20115",
+    "project_description": "Open a museum of local history; 3 employees, open 10am to 4pm Thursday to Sunday, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-311"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-r2-duplex",
+    "address": "7281 Fourth St, Remington, VA 22734",
+    "project_description": "Build one duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-301"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-r2-hair-salon",
+    "address": "7212 Fifth St, Remington, VA 22734",
+    "project_description": "Open a hair salon with five chairs in its own building; 5 employees, open 9am to 7pm Tuesday to Saturday, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-313"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-r4-preschool",
+    "address": "12252 Short St, Remington, VA 22734",
+    "project_description": "Open a preschool for 40 children; 6 employees, open 8am to 3pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-305"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-th-townhouses",
+    "address": "12256 Freemans Ford Rd, Remington, VA 22734",
+    "project_description": "Build a row of six townhouses, single-family attached dwellings; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-301"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-ga-apartments",
+    "address": "11234 Torrie Way, Bealeton, VA 22712",
+    "project_description": "Build a multi-family apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-301"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-mdp-day-care",
+    "address": "6158 Buck Ct, Bealeton, VA 22712",
+    "project_description": "Open a child day care center for 50 children; 9 employees, open 6:30am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-306"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c1-bank",
+    "address": "4483 Lee Hwy, Warrenton, VA 20187",
+    "project_description": "Open a bank branch with no drive-through; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-313"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c1-bowling-alley",
+    "address": "6570 Riley Rd, Warrenton, VA 20187",
+    "project_description": "Open a bowling alley with 16 lanes; 12 employees, open 11am to 11pm daily, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-310"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c2-hotel",
+    "address": "4545 Lee Hwy, Warrenton, VA 20187",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-303"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c2-self-storage",
+    "address": "12732 Marsh Rd, Bealeton, VA 22712",
+    "project_description": "Build a self-storage facility with 200 rental units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-315"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c3-movie-theater",
+    "address": "11027 Marsh Rd, Bealeton, VA 22712",
+    "project_description": "Open an indoor movie theater with four screens; 12 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-310"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-c3-auto-repair",
+    "address": "6352 Village Center Dr, Bealeton, VA 22712",
+    "project_description": "Open an auto repair garage with four service bays; 5 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-314"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-cv-antique-shop",
+    "address": "5443 Sumerduck Rd, Sumerduck, VA 22742",
+    "project_description": "Open an antique shop of 1,500 square feet; 2 employees, open 10am to 5pm Thursday to Sunday, interior renovation of an existing building.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-312"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-cv-hotel",
+    "address": "10837 Elk Run Rd, Catlett, VA 20119",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-303"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-i1-bottling-plant",
+    "address": "6437 Old Meetze Rd, Warrenton, VA 20187",
+    "project_description": "Build a bottling plant that fills and packs bottled water; 25 employees, open 6am to 10pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-315"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-i1-apartments",
+    "address": "6303 Vint Hill Rd, Warrenton, VA 20187",
+    "project_description": "Build a multi-family apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-301"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fauquier-county-va-i2-junkyard",
+    "address": "5453 Catlett Rd, Midland, VA 22728",
+    "project_description": "Open a junkyard that buys wrecked cars and sells used parts; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "fauquier-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3-314"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
