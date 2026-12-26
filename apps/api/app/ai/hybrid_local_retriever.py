@@ -800,6 +800,7 @@ def _mark_accessory_rows(
     ]
 
 
+_DISTRICT_GROUP_PATTERN = re.compile(r"\bany [A-Z]\w* \(([A-Z])\) district\b")
 _BY_RIGHT_WORDS = re.compile(r"\b(?:principal|permitted (?:or|and) conditional)\b", re.IGNORECASE)
 
 
@@ -850,7 +851,10 @@ def _mark_lists_taken_in(
                     sentence = line.strip()
                     if kind == "demoted" and by_permit_list(chunk):
                         sentence = f"As conditional uses only: {sentence}"
-                    for other in (codes & {_fold(word) for word in line.split()}) - reached.keys():
+                    # Campbell County's I-G takes in "any Business (B) district": every B- code.
+                    groups = tuple(_fold(letter) for letter in _DISTRICT_GROUP_PATTERN.findall(line))
+                    named_here = {_fold(word) for word in line.split()} | {c for c in codes if c.startswith(groups)}
+                    for other in (codes & named_here) - reached.keys():
                         trail = found.setdefault(other, list(reached[via]))
                         if sentence not in trail:
                             trail.append(sentence)

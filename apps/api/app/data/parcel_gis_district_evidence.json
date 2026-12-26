@@ -1187,5 +1187,25 @@
     "R-6": "curated: §4.1.H: \"accommodates a variety of residential structures\"",
     "R-7": "curated: §4.1.I: \"a higher-density residential environment of townhouses and multi- family dwellings\"",
     "R-R": "curated: §4.1.B: \"large-lot, estate-type residential areas\""
+  },
+  "campbell-county-va": {
+    "A-1": "curated: §22-16.A: \"Agricultural and horticultural uses\"",
+    "A-1,C": "curated: §22-16.A: \"Agricultural and horticultural uses\"",
+    "B-GC": "curated: §22-12.1: \"general commercial services required by the citizens\"",
+    "B-GC,C": "curated: §22-12.1: \"general commercial services required by the citizens\"",
+    "B-HC": "curated: §22-12.2: \"certain heavy commercial services\"",
+    "B-HC,C": "curated: §22-12.2: \"certain heavy commercial services\"",
+    "B-LC": "curated: §22-12: \"certain low-density commercial and professional services\"",
+    "B-LC,C": "curated: §22-12: \"certain low-density commercial and professional services\"",
+    "I-G": "curated: §22-14: \"well suited for industrial/manufacturing development\"",
+    "I-G,C": "curated: §22-14: \"well suited for industrial/manufacturing development\"",
+    "I-H": "curated: §22-15: \"well suited for industrial/manufacturing development\"",
+    "I-H,C": "curated: §22-15: \"well suited for industrial/manufacturing development\"",
+    "R-DU": "curated: §22-11: \"residential use of land by one or more units of manufactured housing\"",
+    "R-DU,C": "curated: §22-11: \"residential use of land by one or more units of manufactured housing\"",
+    "R-MF": "curated: §22-10: \"medium to high-density residential development of a variety of types\"",
+    "R-MF,C": "curated: §22-10: \"medium to high-density residential development of a variety of types\"",
+    "R-SF": "curated: §22-9: \"medium to high-density single family residential development\"",
+    "R-SF,C": "curated: §22-9: \"medium to high-density single family residential development\""
   }
 }

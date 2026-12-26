@@ -1746,6 +1746,50 @@
         "R-R": "residential-low-density"
       },
       "curated": true
+    },
+    "campbell-county-va": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Zoning_Districts/FeatureServer/15",
+      "attribution": "Campbell County, VA GIS zoning layer",
+      "zoning_field": "ZONECLASS",
+      "outside_boundary": {
+        "url": "https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/County_Boundary/FeatureServer/2",
+        "name_field": "CITY",
+        "own_name": "Campbell Co",
+        "check_first": true
+      },
+      "ordinance_codes": {
+        "A-1,C": "A-1",
+        "B-GC,C": "B-GC",
+        "B-HC,C": "B-HC",
+        "B-LC,C": "B-LC",
+        "I-G,C": "I-G",
+        "I-H,C": "I-H",
+        "R-DU,C": "R-DU",
+        "R-MF,C": "R-MF",
+        "R-SF,C": "R-SF"
+      },
+      "district_categories": {
+        "A-1": "agricultural",
+        "A-1,C": "agricultural",
+        "B-GC": "commercial-employment",
+        "B-GC,C": "commercial-employment",
+        "B-HC": "commercial-employment",
+        "B-HC,C": "commercial-employment",
+        "B-LC": "commercial-employment",
+        "B-LC,C": "commercial-employment",
+        "I-G": "industrial-zone",
+        "I-G,C": "industrial-zone",
+        "I-H": "industrial-zone",
+        "I-H,C": "industrial-zone",
+        "R-DU": "residential-low-density",
+        "R-DU,C": "residential-low-density",
+        "R-MF": "residential-low-density",
+        "R-MF,C": "residential-low-density",
+        "R-SF": "residential-low-density",
+        "R-SF,C": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }
