@@ -71,7 +71,9 @@ def _label_shift(cells: list[str], width: int, first: int) -> int | None:
 def resolve_use_column(excerpt: str, code: str | None) -> str:
     """Append ``[C-N = P]`` to each row under a header naming the parcel's district.
 
-    The table itself is left alone. A row is skipped when its cell count differs from
+    The other districts' marks are dropped from that row: with all 18 of Fauquier County's
+    in view the model counted columns anyway, and read SP as P about half the time (#413).
+    A merged header's rows keep theirs. A row is skipped when its cell count differs from
     the header's (a merged cell would shift the columns), unless the extra cells are
     all to the left of its label (Mt. Juliet's "| | 1. | Duplex dwelling |" under a
     one-cell "Uses" heading, #385), when the columns under a
@@ -107,6 +109,9 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
             elif columns and (shift := _label_shift(cells, width, districts[0])) is not None and any(cells[k + shift] for k in districts):
                 values = {re.sub(r"\s+", " ", cells[k + shift]) or "blank" for k in columns}
                 if len(values) == 1:
+                    if len(columns) == 1:
+                        marks = {k + shift for k in districts}
+                        line = "|".join(part for k, part in enumerate(line.split("|")) if k not in marks)
                     line = f"{line.rstrip()} [{code} = {values.pop()}]"
             out.append(line)
         if found:
