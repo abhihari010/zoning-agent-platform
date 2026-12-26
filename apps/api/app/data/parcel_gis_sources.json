@@ -1715,6 +1715,37 @@
         "SD-HI": "industrial-zone"
       },
       "curated": true
+    },
+    "spring-hill-tn": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/tF0XsRR9ptiKNVW2/arcgis/rest/services/Zoning_Spring_Hill_view/FeatureServer/2",
+      "attribution": "City of Spring Hill, TN GIS zoning layer",
+      "zoning_field": "Zone",
+      "ordinance_codes": {
+        "C-D-C": "C-D",
+        "C-D-E1": "C-D"
+      },
+      "district_categories": {
+        "AG": "agricultural",
+        "C-1": "commercial-employment",
+        "C-2": "commercial-employment",
+        "C-3": "commercial-employment",
+        "C-4": "commercial-employment",
+        "C-5": "commercial-employment",
+        "C-D-C": "mixed-use-core",
+        "C-D-E1": "mixed-use-core",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-5": "residential-low-density",
+        "R-6": "residential-low-density",
+        "R-7": "residential-low-density",
+        "R-R": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }

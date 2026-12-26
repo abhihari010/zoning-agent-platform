@@ -1,0 +1,303 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#404). One use matrix, Table 8-1, marks every district P (permitted) or S (special use); a blank cell means the use is not allowed. Temporary uses (T) are kept as their own table. Sec. 8.3, 8.4 and 9.3 are split into one section per use, and the purpose statements into one per district. The map's C-D-C and C-D-E1 are sub-districts of C-D (Sec. 5.5.A). A planned development keeps its underlying district's use rules unless its approval changed them (Sec. 13.5).",
+  "rules": [
+    {
+      "title_contains": "USE MATRIX - PRINCIPAL USES",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "8.5. USE DEFINITIONS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": ". Use Standards - ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-A Rural Agricultural District",
+      "districts": [
+        "residential-low-density",
+        "R-A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-R Rural Residential District",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-1 Single-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-2 Single-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-3 Single-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-4 Single-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-5 Single-Family and Two-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-6 Multi-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-7 Multi-Family District",
+      "districts": [
+        "residential-low-density",
+        "R-7"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: R-MH Manufactured Home District",
+      "districts": [
+        "residential-low-density",
+        "R-MH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-1 Neighborhood Commercial District",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-2 Professional Office District",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-3 Corridor Commercial District",
+      "districts": [
+        "commercial-employment",
+        "C-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-4 General Commercial District",
+      "districts": [
+        "commercial-employment",
+        "C-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-5 Regional Commercial District",
+      "districts": [
+        "commercial-employment",
+        "C-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-D Downtown District",
+      "districts": [
+        "mixed-use-core",
+        "C-D"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: C-G Gateway Mixed-Use District",
+      "districts": [
+        "mixed-use-core",
+        "C-G"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: I-1 Light Industrial District",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: I-2 General Industrial District",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "District purpose: RD Research and Development District",
+      "districts": [
+        "commercial-employment",
+        "RD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "AG AGRICULTURAL DISTRICT",
+      "districts": [
+        "agricultural",
+        "AG"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "4.4. R-MH DISTRICT STANDARDS",
+      "districts": [
+        "R-MH",
+        "residential-low-density"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "5.5. C-D DISTRICT STANDARDS",
+      "districts": [
+        "C-D",
+        "mixed-use-core"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "5.6. C-G DISTRICT STANDARDS",
+      "districts": [
+        "C-G",
+        "mixed-use-core"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "7.1. IC INSTITUTIONAL CAMPUS",
+      "districts": [
+        "IC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "7.3. PR PUBLIC RECREATION",
+      "districts": [
+        "PR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "7.4. NA NATURAL AREAS",
+      "districts": [
+        "NA"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
