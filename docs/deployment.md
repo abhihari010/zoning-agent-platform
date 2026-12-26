@@ -44,6 +44,9 @@ percent-encode them in `DATABASE_URL`. For example, `@` must become `%40`. Other
 driver can parse part of the password as the host and fail with an error like `failed to resolve
 host '...@aws-...pooler.supabase.com'`.
 
+Saving an environment variable in the Render dashboard does not deploy it. Deploy afterward for the
+change to take effect. `VITE_*` values are inlined when the web app is built, so they need a redeploy too.
+
 ## Startup Readiness
 
 The Docker image runs `alembic upgrade head` before starting Uvicorn. After migrations complete, the
