@@ -14,17 +14,15 @@ Enter an address and describe the project ("open a dental office in an existing 
 4. lists the warnings, permits and next steps, with links to the ordinance sections behind them.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 340, "rankSpacing": 30}}}%%
 flowchart TD
-    A["You enter an address and a project"] --> B["Google Maps<br/>checks the address"]
-    B --> C{"Place covered?"}
-    C -- No --> X["Say so, with no verdict"]
-    C -- Yes --> D["Zoning map<br/>finds the property's district"]
-    D --> E["Search the ordinance<br/>Qdrant and Postgres"]
-    E --> F{"Sources found?"}
-    F -- No --> U["Answer: unknown<br/>Contact the planning office"]
-    F -- Yes --> G["AI model compares<br/>the project with the sources"]
-    G --> H["Check the citations"]
-    H --> I["Verdict, warnings<br/>and permit checklist"]
+    A["Your address and project"] --> B["Find the place and zoning district<br/>Google Maps, zoning maps"]
+    B --> C["Search that place's ordinance<br/>Qdrant, Postgres"]
+    C --> D["Compare the project with the sources<br/>AI model"]
+    D --> E["Check the citations"]
+    E --> F["Verdict, warnings, permit checklist"]
+    B -- place not covered --> X["No verdict"]
+    C -- no sources found --> U["Unknown: ask the planning office"]
 ```
 
 If the AI model is unavailable, backup models are tried, then a rule-based check that adds a warning.
