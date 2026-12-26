@@ -60,10 +60,10 @@ SITE_BASE = "https://online.encodeplus.com"
 # Leaf titles that are navigation/scaffolding rather than ordinance content.
 _SKIP_TITLES = {"table of contents"}
 
-# Leading section reference in a heading: "7.01.07", "1.01", "2.02.05.01",
+# Leading section reference in a heading: "7.01.07", "1.01", "2.02.05.01", "19.2-29",
 # or an "Appendix C" / "Article II" style label.
 _SECTION_REF_RE = re.compile(
-    r"^\s*((?:appendix|article|chapter)\s+[0-9a-z]+|[0-9]+(?:\.[0-9]+)*)",
+    r"^\s*((?:appendix|article|chapter)\s+[0-9a-z]+|[0-9]+(?:\.[0-9]+)*(?:-[0-9]+)*)",
     re.IGNORECASE,
 )
 
@@ -204,7 +204,11 @@ def parse_section_page(
     just a ``<p><strong class="def">Term:</strong> ...`` body — so the TOC
     leaf title is accepted as ``fallback_title`` for those.
     """
-    section_match = _SECTION_RE.search(html)
+    # Chesterfield's pages repeat the parent headings as their own <section> blocks
+    # first; the requested leaf is always the last one.
+    section_match = None
+    for section_match in _SECTION_RE.finditer(html):
+        pass
     if not section_match:
         return None
     secid = section_match.group(1)

@@ -1827,6 +1827,41 @@
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
+    "jurisdiction_id": "chesterfield-county-va",
+    "name": "Chesterfield County, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "041",
+    "place_fips": null,
+    "jurisdiction_type": "county",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "county",
+    "locality_names": [
+      "Chesterfield",
+      "Chester",
+      "North Chesterfield",
+      "Midlothian"
+    ],
+    "county_names": [
+      "Chesterfield County"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://online.encodeplus.com/regs/chesterfieldcounty-va-zomod/doc-viewer.aspx",
+      "https://www.chesterfield.gov/998/Ordinances-Policies-and-Regulations"
+    ],
+    "zoning_map_url": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Planning_ProdA/FeatureServer/34",
+    "planning_contact": {
+      "url": "https://www.chesterfield.gov/998/Ordinances-Policies-and-Regulations"
+    },
+    "last_verified_at": "2026-12-26",
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
     "jurisdiction_id": "petersburg-va",
     "name": "Petersburg, VA",
     "state": "VA",

@@ -77,12 +77,18 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
     one-cell "Uses" heading, #385), when the columns under a
     merged header naming the district disagree, or when no district has a mark
     (a heading, or marks lost in extraction), and the whole table when the district
-    heads two columns or the code is one character ("C" is also a mark).
+    heads two columns or the code is one character that is also a mark ("C").
+    A one-letter code is safe when its header is the only such cell (Chesterfield's "A", #396).
     """
-    if not code or len(fold(code)) < 2:
+    if not code or not fold(code):
         return excerpt
     lines = excerpt.split("\n")
     rows = [[cell.strip() for cell in line.split("|")] for line in lines]
+    if len(fold(code)) < 2:
+        holders = [cells for cells in rows for cell in cells if fold(cell) == fold(code)]
+        # The row must also name three longer codes, or a lone "C" mark would pass for a header.
+        if len(holders) != 1 or sum(len(fold(cell)) > 1 for cell in holders[0][1:]) < 3:
+            return excerpt
     for name in column_names(code):
         columns, districts, width, found = [], [], 0, False
         out = []

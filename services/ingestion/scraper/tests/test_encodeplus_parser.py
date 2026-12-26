@@ -355,3 +355,15 @@ def test_parse_section_page_abbreviation_leaf_takes_its_own_line_as_title():
     record = parse_section_page(html, deep_link=_DEEP_LINK, breadcrumb=["Article 8"], fallback_title="ac")
     assert record is not None
     assert record.heading == "ac – acre"
+
+
+def test_parse_section_page_reads_the_leaf_after_its_parent_headings():
+    html = (
+        "<section data-secid='1158'><h1>Chapter 19.2 Zoning</h1><p>adopted 09/17/2025</p></section>"
+        "<section data-secid='1245'><h2>Article 3 Uses</h2></section>"
+        "<section data-secid='2010'><h4>19.2-29 Principal Use Matrix</h4><p>P = Permitted</p></section>"
+    )
+    record = parse_section_page(html, deep_link=DeepLinker(regs_slug="x"), breadcrumb=[])
+    assert record is not None
+    assert (record.node_id, record.section_ref) == ("2010", "19.2-29")
+    assert record.text.strip() == "P = Permitted"
