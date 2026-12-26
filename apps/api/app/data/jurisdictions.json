@@ -1924,5 +1924,38 @@
     },
     "last_verified_at": null,
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "spring-hill-tn",
+    "name": "Spring Hill, TN",
+    "state": "TN",
+    "state_fips": "47",
+    "county_fips": "119",
+    "place_fips": "70580",
+    "jurisdiction_type": "municipality",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality",
+    "locality_names": [
+      "Spring Hill"
+    ],
+    "county_names": [
+      "Maury County",
+      "Williamson County"
+    ],
+    "state_names": [
+      "TN",
+      "Tennessee"
+    ],
+    "official_source_urls": [
+      "https://springhilltn.org/DocumentCenter/View/10522",
+      "https://springhilltn.org/588/Unified-Development-Code"
+    ],
+    "zoning_map_url": "https://services1.arcgis.com/tF0XsRR9ptiKNVW2/arcgis/rest/services/Zoning_Spring_Hill_view/FeatureServer/2",
+    "planning_contact": {
+      "url": "https://springhilltn.org/588/Unified-Development-Code"
+    },
+    "last_verified_at": null,
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

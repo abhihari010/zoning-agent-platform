@@ -1,0 +1,325 @@
+[
+  {
+    "id": "spring-hill-tn-r1-bed-and-breakfast",
+    "address": "716 Meade Dr, Spring Hill, TN 37174",
+    "project_description": "Open a bed and breakfast with three guest rooms in the single-family house where the owner lives; 1 employee, breakfast served 7am to 10am to registered guests only, interior renovation only.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r1-restaurant",
+    "address": "633 Charles Ln, Spring Hill, TN 37174",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r2-duplex",
+    "address": "1009 Nealcrest Cir, Spring Hill, TN 37174",
+    "project_description": "Build a two-family dwelling with two side-by-side units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r2-large-accessory-dwelling",
+    "address": "1042 Nealcrest Cir, Spring Hill, TN 37174",
+    "project_description": "Build one detached accessory dwelling unit of 1,100 square feet in the rear yard of a house the owner lives in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r4-church",
+    "address": "1601 Grainger Springs, Spring Hill, TN 37174",
+    "project_description": "Build a small church with a 100-seat worship hall; 2 employees, services 9am to 12pm on Sundays, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r4-bed-and-breakfast",
+    "address": "2007 Fiona Way, Spring Hill, TN 37174",
+    "project_description": "Open a bed and breakfast with three guest rooms in the house where the owner lives; 1 employee, breakfast served 7am to 10am, interior renovation only.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r5-duplex",
+    "address": "161 Keelon Gap Rd, Spring Hill, TN 37174",
+    "project_description": "Build a two-family dwelling with two side-by-side units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-r6-apartments",
+    "address": "5050 Villa Pl, Spring Hill, TN 37174",
+    "project_description": "Build a multi-family building with 24 apartments; 2 employees, leasing office open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c2-office",
+    "address": "740 Beechcroft Rd, Spring Hill, TN 37174",
+    "project_description": "Open an accounting office for five accountants in an existing building; 6 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c2-bar",
+    "address": "762 Beechcroft Rd, Spring Hill, TN 37174",
+    "project_description": "Open a bar whose main business is selling beer and cocktails to drink on site; 8 employees, open 4pm to midnight daily, interior renovation of an existing building.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c3-car-wash",
+    "address": "4922 N Old Port Royal Rd, Spring Hill, TN 37174",
+    "project_description": "Build an automatic car wash with one enclosed wash tunnel; 5 employees, open 7am to 8pm daily, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c4-restaurant",
+    "address": "5404 Main St, Spring Hill, TN 37174",
+    "project_description": "Open a full-service sit-down restaurant with 80 seats and no drive-through; 18 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c4-warehouse",
+    "address": "4880 Port Royal Rd, Spring Hill, TN 37174",
+    "project_description": "Build a warehouse for indoor storage of furniture and appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c5-hotel",
+    "address": "2052 Crossings Cir, Spring Hill, TN 37174",
+    "project_description": "Build a 90-room hotel; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-c5-major-vehicle-repair",
+    "address": "2056 Crossings Cir, Spring Hill, TN 37174",
+    "project_description": "Open a major vehicle repair shop that rebuilds engines and does body work and painting; 8 employees, open 8am to 6pm weekdays, renovation of an existing building.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-cd-art-gallery",
+    "address": "5286 Main St, Spring Hill, TN 37174",
+    "project_description": "Open an art gallery that displays and sells paintings and sculpture; 3 employees, open 10am to 6pm Tuesday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-cd-hotel",
+    "address": "1220 School St, Spring Hill, TN 37174",
+    "project_description": "Build a 30-room hotel; 10 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-i1-warehouse",
+    "address": "120 Timberline Dr, Spring Hill, TN 37174",
+    "project_description": "Build a warehouse for indoor storage of furniture and appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "spring-hill-tn-i1-house",
+    "address": "122 Timberline Dr, Spring Hill, TN 37174",
+    "project_description": "Build one new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "spring-hill-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§8.2 Table 8-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

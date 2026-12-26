@@ -219,12 +219,20 @@ def split_sections(pages: list[str], *, url: str) -> list[SectionRecord]:
             ))
 
     order = {number: i for i, number in enumerate(toc)}
+    last_seen = {line.strip(): (index, at) for index, text in enumerate(pages) for at, line in enumerate(text.splitlines())}
     expected = 0
     for index, text in enumerate(pages):
         if index in toc_pages:
             continue
-        for line in text.splitlines():
-            match = _HEADING_RE.match(line.strip())
+        lines = [line.strip() for line in text.splitlines()]
+        for at, line in enumerate(lines):
+            match = _HEADING_RE.match(line)
+            # Spring Hill opens each article with a bare list of its headings: one that
+            # sits against another heading and is printed again later is a list entry.
+            if match and last_seen[line] > (index, at) and any(
+                _HEADING_RE.match(near) for near in lines[max(at - 1, 0):at] + lines[at + 1:at + 2]
+            ):
+                match = None
             # A wrapped cross-reference can also open a line with "§13.13."; only
             # the heading carries the TOC's own title after it. A sample heading in
             # a how-to-read page, or a cross-reference that quotes a title, is out
@@ -235,7 +243,7 @@ def split_sections(pages: list[str], *, url: str) -> list[SectionRecord]:
                 expected = order[match.group(1)] + 1
                 flush()
                 current = (match.group(1), toc[match.group(1)], index + 1)
-                body = [line.strip()]
+                body = [line]
             elif current:
                 body.append(line)
     flush()

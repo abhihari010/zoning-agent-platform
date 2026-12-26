@@ -77,3 +77,20 @@ def test_section_prefix_and_missing_final_dot():
 
     assert [r.node_id for r in records] == ["4.3", "4.3.9", "4.3.10"]
     assert records[1].text.endswith("end")
+
+
+def test_list_of_headings_opening_an_article_is_skipped():
+    # Spring Hill, TN repeats each article's headings in a bare list before the article.
+    listing = "ARTICLE 8. USES\n8.1 GENERAL\n8.2 USE MATRIX\n8.3 STANDARDS\n"
+    pages = [
+        "8.1 GENERAL ........ 8-1\n8.2 USE MATRIX ........ 8-1\n8.3 STANDARDS ........ 8-9",
+        listing + "8.1 GENERAL\nrules\n8.2 USE MATRIX\n| Use | R-1 |",
+        "| Bar | S |",
+        "more",
+        "8.3 STANDARDS\nlast",
+    ]
+
+    records = split_sections(pages, url="u")
+
+    assert [(r.node_id, r.url) for r in records] == [("8.1", "u#page=2"), ("8.2", "u#page=2"), ("8.3", "u#page=5")]
+    assert "| Bar | S |" in records[1].text
