@@ -1,0 +1,220 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#396). Chapter 19.2 (in force 2026-01-01) has one principal use table, Sec. 19.2-29. An R there is by right only if the use meets its section under 19.2-30. Article 9 holds one definition per term. Sec. 19.2-72 and 19.2-73 keep older rezoning conditions, and until 2031 some former C-5 and I-1 to I-3 uses; the map does not show a parcel's old zoning, so the map_note says to confirm it.",
+  "rules": [
+    {
+      "title_contains": "19.2-29 Principal Use Matrix",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "19.2-72 Development Under Prior",
+      "districts": [
+        "agricultural",
+        "residential-low-density",
+        "commercial-employment",
+        "mixed-use-core",
+        "industrial-zone",
+        "A",
+        "RC",
+        "SR",
+        "SC",
+        "SU",
+        "TR",
+        "UR",
+        "AR",
+        "NB",
+        "CC",
+        "MU",
+        "EC",
+        "EG",
+        "WD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-73 Continuity of Prior",
+      "districts": [
+        "agricultural",
+        "residential-low-density",
+        "commercial-employment",
+        "mixed-use-core",
+        "industrial-zone",
+        "A",
+        "RC",
+        "SR",
+        "SC",
+        "SU",
+        "TR",
+        "UR",
+        "AR",
+        "NB",
+        "CC",
+        "MU",
+        "EC",
+        "EG",
+        "WD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "Article 9 Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "19.2-8 Agricultural (A)",
+      "districts": [
+        "agricultural",
+        "A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-9 Rural Community (RC)",
+      "districts": [
+        "residential-low-density",
+        "RC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-10. Semi-Rural Neighborhood (SR)",
+      "districts": [
+        "residential-low-density",
+        "SR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-11 Suburban Community (SC)",
+      "districts": [
+        "residential-low-density",
+        "SC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-12 Semi-Urban Neighborhood (SU)",
+      "districts": [
+        "residential-low-density",
+        "SU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-13 Transition Residential (TR)",
+      "districts": [
+        "residential-low-density",
+        "TR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-14 Urban Residential (UR)",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-15 Alternative Residential (AR)",
+      "districts": [
+        "residential-low-density",
+        "AR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 19.2-16 Neighborhood Business (NB)",
+      "districts": [
+        "commercial-employment",
+        "NB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-17. Corridor Commercial (CC)",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-18 Mixed-Use Center (MU)",
+      "districts": [
+        "mixed-use-core",
+        "MU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-19 Employment Center (EC)",
+      "districts": [
+        "commercial-employment",
+        "EC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-20 Employment General (EG)",
+      "districts": [
+        "industrial-zone",
+        "EG"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "19.2-21 Warehouse and Distribution (WD)",
+      "districts": [
+        "industrial-zone",
+        "WD"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

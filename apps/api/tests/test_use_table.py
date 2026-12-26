@@ -69,3 +69,13 @@ def test_outline_numbers_and_footnotes_do_not_hide_the_column() -> None:
         "Hotel | P | | C | 38-42 |",
     ]
     assert "[RM-8-PUD = SUP(2)]" in resolve_use_column(table, "RM-8-PUD")
+
+
+def test_a_one_letter_district_is_read_only_when_no_mark_shares_its_letter():
+    table = "Uses | A | RC | NB | CC |\nHotel | | | C | P |\nFarm | R | R | | |"
+    assert resolve_use_column(table, "A").split("\n")[1:] == [
+        "Hotel | | | C | P | [A = blank]", "Farm | R | R | | | [A = R]"]
+    headless = "Hotel | | P | C | |\nFarm | P | | P | |"  # a chunk that lost its header: "C" is a mark
+    assert resolve_use_column(headless, "C") == headless
+    accessory = "Uses | A | RC | NB | CC |\nBarn | P | A | | |"  # here "A" is also the mark for an accessory use
+    assert resolve_use_column(accessory, "A") == accessory
