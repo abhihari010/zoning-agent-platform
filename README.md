@@ -13,6 +13,22 @@ Enter an address and describe the project ("open a dental office in an existing 
 3. says whether the project is likely allowed, conditional or restricted, or that it can't tell;
 4. lists the warnings, permits and next steps, with links to the ordinance sections behind them.
 
+```mermaid
+flowchart TD
+    A["You enter an address and a project"] --> B["Google Maps<br/>checks the address"]
+    B --> C{"Place covered?"}
+    C -- No --> X["Say so, with no verdict"]
+    C -- Yes --> D["Zoning map<br/>finds the property's district"]
+    D --> E["Search the ordinance<br/>Qdrant and Postgres"]
+    E --> F{"Sources found?"}
+    F -- No --> U["Answer: unknown<br/>Contact the planning office"]
+    F -- Yes --> G["AI model compares<br/>the project with the sources"]
+    G --> H["Check the citations"]
+    H --> I["Verdict, warnings<br/>and permit checklist"]
+```
+
+If the AI model is unavailable, backup models are tried, then a rule-based check that adds a warning.
+
 The free tier shows the verdict and warnings. Pro adds the citations, detailed findings and permit checklist.
 
 ## Coverage
