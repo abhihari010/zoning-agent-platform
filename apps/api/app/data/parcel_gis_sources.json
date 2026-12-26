@@ -1822,6 +1822,36 @@
         "EP": "commercial-employment"
       },
       "curated": true
+    },
+    "fauquier-county-va": {
+      "provider": "arcgis",
+      "url": "https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Zoning_Districts_DL/FeatureServer/0",
+      "attribution": "Fauquier County, VA GIS zoning layer",
+      "zoning_field": "ZONECLASS",
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
+      "district_categories": {
+        "RC": "agricultural",
+        "RA": "agricultural",
+        "RR-2": "residential-low-density",
+        "V": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-4": "residential-low-density",
+        "TH": "residential-low-density",
+        "GA": "residential-low-density",
+        "MDP": "residential-low-density",
+        "C-1": "commercial-employment",
+        "C-2": "commercial-employment",
+        "C-3": "commercial-employment",
+        "CV": "commercial-employment",
+        "BP": "commercial-employment",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone"
+      },
+      "curated": true
     }
   }
 }
