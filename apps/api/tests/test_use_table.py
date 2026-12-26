@@ -7,9 +7,15 @@ from app.ai.use_table import resolve_use_column
 def test_states_each_rows_entry_for_the_district() -> None:
     table = "| R-1 | C-N | C-R | Use Standards |\nCar Wash | | | SE | |\nRestaurant | | P | P | 38-42 |"
     assert resolve_use_column(table, "C-N").split("\n")[1:] == [
-        "Car Wash | | | SE | | [C-N = blank]",
-        "Restaurant | | P | P | 38-42 | [C-N = P]",
+        "Car Wash | | [C-N = blank]",
+        "Restaurant | 38-42 | [C-N = P]",
     ]
+
+
+def test_another_districts_mark_cannot_be_miscounted_as_this_ones() -> None:
+    """Fauquier County (#413): the model read the P under C-1 as MDP's."""
+    table = "| Use | GA | MDP | C-1 | BP | Notes |\n| Day Care Center | SP | SP | P | A (administrative permit) | See 5-503 |"
+    assert resolve_use_column(table, "MDP").split("\n")[1] == "| Day Care Center | See 5-503 | [MDP = SP]"
 
 
 def test_a_parent_column_serves_its_subdistrict() -> None:
@@ -25,7 +31,7 @@ def test_two_label_columns() -> None:
 def test_a_later_band_without_the_district_is_not_read_with_the_first_bands_columns() -> None:
     """Manassas: R-1 is in the residential band only."""
     table = "| A-1 | R-1 | R-2 | |\nDetached | P | P | P | |\n| B-3 | B-4 | I-1 | |\nDetached | P | | | |"
-    assert resolve_use_column(table, "R1").split("\n")[1::2] == ["Detached | P | P | P | | [R1 = P]", "Detached | P | | | |"]
+    assert resolve_use_column(table, "R1").split("\n")[1::2] == ["Detached | | [R1 = P]", "Detached | P | | | |"]
 
 
 def test_leaves_what_it_cannot_read_alone() -> None:
@@ -65,7 +71,7 @@ def test_outline_numbers_and_footnotes_do_not_hide_the_column() -> None:
         "Hotel | P | | C | 38-42 |"  # the extra cell is on the right, so the marks can't be placed
     )
     assert resolve_use_column(table, "RM-8").split("\n")[1:] == [
-        "| | 1. | Duplex dwelling | P | | SUP(2) | [RM-8 = SUP(2)]",
+        "| | 1. | Duplex dwelling | [RM-8 = SUP(2)]",
         "Hotel | P | | C | 38-42 |",
     ]
     assert "[RM-8-PUD = SUP(2)]" in resolve_use_column(table, "RM-8-PUD")
@@ -74,7 +80,7 @@ def test_outline_numbers_and_footnotes_do_not_hide_the_column() -> None:
 def test_a_one_letter_district_is_read_only_when_no_mark_shares_its_letter():
     table = "Uses | A | RC | NB | CC |\nHotel | | | C | P |\nFarm | R | R | | |"
     assert resolve_use_column(table, "A").split("\n")[1:] == [
-        "Hotel | | | C | P | [A = blank]", "Farm | R | R | | | [A = R]"]
+        "Hotel | [A = blank]", "Farm | [A = R]"]
     headless = "Hotel | | P | C | |\nFarm | P | | P | |"  # a chunk that lost its header: "C" is a mark
     assert resolve_use_column(headless, "C") == headless
     accessory = "Uses | A | RC | NB | CC |\nBarn | P | A | | |"  # here "A" is also the mark for an accessory use

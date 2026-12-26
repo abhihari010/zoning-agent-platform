@@ -494,7 +494,7 @@ def test_rows_cut_off_from_their_accessory_heading_are_marked() -> None:
     # rows past the next heading are not accessory
     citation = citation.model_copy(update={"excerpt": marked[2].chunk_text})
     text = _excerpts_for_analysis([citation], "CG")[0]
-    assert "| Employee cafeteria | C | C | [CG = C, accessory use only]" in text and "| Carnival | C | C | [CG = C]" in text
+    assert "| Employee cafeteria | [CG = C, accessory use only]" in text and "| Carnival | [CG = C]" in text
 
 
 def replace_index(chunk: SourceChunk, index: int) -> SourceChunk:
