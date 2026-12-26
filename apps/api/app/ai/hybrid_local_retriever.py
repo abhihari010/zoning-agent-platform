@@ -995,8 +995,12 @@ _TABLE_KEY_PATTERN = re.compile(
 
 
 # Ordinances list the activity, projects name the building. Only these two: folding every
-# "-ing" would make parking a park and housing a house.
-_ACTIVITY_WORDS = {"warehousing": "warehouse", "wholesaling": "wholesale"}
+# "-ing" would make parking a park and housing a house. "Theatre" is only a spelling.
+_ACTIVITY_WORDS = {"warehousing": "warehouse", "wholesaling": "wholesale", "theatre": "theater", "theatres": "theater"}
+
+# What tables call an everyday business none of their rows names: Fauquier County's bank is
+# a "Financial institution" and its hair salon a "Barber/beauty shop".
+_EVERYDAY_NAMES = {"bank": {"financial", "institution"}, "salon": {"barber", "beauty"}}
 
 
 def _stem(token: str) -> str:
@@ -1071,8 +1075,12 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
         ({_stem(t) for t in _tokens(term) if len(t) >= 3}, {_stem(t) for t in _tokens(body)})
         for text in glossary
         for term, body in _DEFINITION_PATTERN.findall(text)
+        # Rules for districts, not a defined use: Fauquier County's "5. All Commercial and
+        # Industrial 1 Districts:" made a junkyard an industrial use.
+        if not term.rstrip().lower().endswith("districts:")
     ]
     for word in unlabelled:
+        wanted |= _EVERYDAY_NAMES.get(word, set())
         terms = [term for term, body in definitions if word in body]
         if 0 < len(terms) <= 3:
             wanted |= set().union(*terms)
