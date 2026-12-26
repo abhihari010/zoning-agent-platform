@@ -1691,6 +1691,30 @@
         "ERC": "commercial-employment"
       },
       "curated": true
+    },
+    "columbia-tn": {
+      "provider": "arcgis",
+      "url": "https://services6.arcgis.com/ubRvNDgGwwJuZMcL/arcgis/rest/services/Zoning_VL/FeatureServer/20",
+      "attribution": "City of Columbia, TN GIS zoning layer",
+      "zoning_field": "New_Zone",
+      "ordinance_codes": {
+        "SD-IN": "SD-INT",
+        "SD-RMHP": "SD-MHP",
+        "MUNIC_or_CIVIC": "CV"
+      },
+      "district_categories": {
+        "CD-2": "residential-low-density",
+        "CD-3L": "residential-low-density",
+        "CD-3": "residential-low-density",
+        "CD-4": "mixed-use-core",
+        "CD-4C": "mixed-use-core",
+        "CD-5": "mixed-use-core",
+        "SD-RMHP": "residential-low-density",
+        "SD-IN": "commercial-employment",
+        "SD-LI": "industrial-zone",
+        "SD-HI": "industrial-zone"
+      },
+      "curated": true
     }
   }
 }

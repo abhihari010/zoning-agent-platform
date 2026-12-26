@@ -1,0 +1,325 @@
+[
+  {
+    "id": "columbia-tn-cd2-bed-and-breakfast",
+    "address": "1171 Bear Creek Pike, Columbia, TN 38401",
+    "project_description": "Open a bed and breakfast with four guest rooms in the house where the owner lives; 1 employee, breakfast served 7am to 10am, interior renovation only.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd2-restaurant",
+    "address": "1642 Hampshire Pike, Columbia, TN 38401",
+    "project_description": "Open a sit-down restaurant with 60 seats and no drive-through; 12 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd3l-duplex",
+    "address": "416 W Burt Dr, Columbia, TN 38401",
+    "project_description": "Build one duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd3l-church",
+    "address": "318 Theta Pike, Columbia, TN 38401",
+    "project_description": "Build a small church with a 100-seat worship hall; 2 employees, services 9am to 12pm on Sundays, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd3-office",
+    "address": "2508 Wyatt Ct, Columbia, TN 38401",
+    "project_description": "Convert a house into an accounting office for five accountants, with nobody living there; 5 employees, open 9am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd3-cell-tower",
+    "address": "2790 Belle Meade Pl, Columbia, TN 38401",
+    "project_description": "Build a 120-foot wireless communication tower with equipment cabinets for a cell phone carrier; no employees on site, operating 24 hours a day, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd4-restaurant",
+    "address": "2408 Nashville Hwy, Columbia, TN 38401",
+    "project_description": "Open a full-service sit-down restaurant with 80 seats and no drive-through; 18 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd4-body-shop",
+    "address": "211 Avra Ct, Columbia, TN 38401",
+    "project_description": "Open an auto body shop that paints cars and repairs collision damage; 6 employees, open 8am to 5pm weekdays, renovation of an existing building.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd4c-vet-clinic",
+    "address": "170 Bear Creek Pike, Columbia, TN 38401",
+    "project_description": "Open a veterinary clinic for cats and dogs in an existing commercial building; 8 employees, open 8am to 6pm weekdays, interior renovation only.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd4c-self-storage",
+    "address": "1508 Nashville Hwy, Columbia, TN 38401",
+    "project_description": "Build a self-storage facility with 200 rental units; 2 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd5-office",
+    "address": "302 W 2Nd St, Columbia, TN 38401",
+    "project_description": "Open a law office for four lawyers in an existing building; 7 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-cd5-vape-shop",
+    "address": "415 N Garden St, Columbia, TN 38401",
+    "project_description": "Open a vape and tobacco shop; 3 employees, open 10am to 9pm daily, interior renovation of an existing storefront.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdint-extended-stay-hotel",
+    "address": "1543 Bear Creek Pike, Columbia, TN 38401",
+    "project_description": "Build an 80-room extended stay hotel entered from a public street, with no restaurant or outdoor recreation and no homes or residential zoning next to it; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdint-warehouse",
+    "address": "1564 Bear Creek Pike, Columbia, TN 38401",
+    "project_description": "Build a warehouse for indoor storage of furniture and appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdli-brewery",
+    "address": "1217 Tradewinds Dr, Columbia, TN 38401",
+    "project_description": "Open a brewery that makes and bottles beer for distribution, all inside an existing building, with no restaurant; 12 employees, open 7am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdli-house",
+    "address": "1108 S Garden St, Columbia, TN 38401",
+    "project_description": "Build one new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdhi-petroleum-storage",
+    "address": "717 W 11Th St, Columbia, TN 38401",
+    "project_description": "Build a bulk petroleum storage terminal with six fuel tanks; 10 employees, operating 24 hours a day, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdhi-sawmill",
+    "address": "701 W 11Th St, Columbia, TN 38401",
+    "project_description": "Build a sawmill that cuts logs into lumber; 25 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "columbia-tn-sdmhp-office",
+    "address": "703 W 12Th St, Columbia, TN 38401",
+    "project_description": "Open an insurance office for six agents in a new office building; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "columbia-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§4.3.9 Table 4.3.9.A-1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

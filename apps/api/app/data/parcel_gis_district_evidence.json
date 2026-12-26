@@ -1155,5 +1155,17 @@
     "MXD2": "curated: Art. 18.2, Sec. 1: \"residential, retail, shopkeeper, commercial office and light industrial to co-exist\"",
     "MXD3": "curated: Art. 18.3, Sec. 1: \"mixture of diverse land uses on large tracts of land\"",
     "ERC": "curated: Art. 18.4, Sec. 1: \"entertainment and/or casino gaming establishment\""
+  },
+  "columbia-tn": {
+    "CD-2": "curated: §4.3.2 Table 4.3.1-A: \"low density single-family detached Residential areas\"",
+    "CD-3L": "curated: §4.3.2 Table 4.3.1-B: \"The CD-3L Neighborhood Large Lot Character District consist of primarily a low density single-family detached Residential area in which House is the predominant Building type.\"",
+    "CD-3": "curated: §4.3.2 Table 4.3.1-C: \"primarily medium density single-family detached Residential area\"",
+    "CD-4": "curated: §4.3.2 Table 4.3.1-D: \"a mix of Building Types and primarily Residential, Retail/ Personal Service/ Artisan, Office, Lodging and Civic Uses\"",
+    "CD-4C": "curated: §4.3.2 Table 4.3.1-E: \"a mix of Building Types and primarily Residential, Retail/ Personal Service/ Artisan, Office, Lodging and Civic Uses\"",
+    "CD-5": "curated: §4.3.2 Table 4.3.1-F: \"medium to high density Mixed Use areas\"",
+    "SD-RMHP": "curated: §4.3.2 Table 4.3.1-H: \"suitable areas for Manufactured Home Parks\"",
+    "SD-IN": "curated: §4.3.2 Table 4.3.1-I: \"an environment of general Commercial and Mixed Use activity\"",
+    "SD-LI": "curated: §4.3.2 Table 4.3.1-J: \"wholesale trade, warehousing of a wide variety of products or materials, manufacturing processes\"",
+    "SD-HI": "curated: §4.3.2 Table 4.3.1-K: \"suitable areas for intense or potentially noxious Industrial operations\""
   }
 }
