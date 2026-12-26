@@ -108,3 +108,13 @@ def test_code_chapter_without_page_numbers_splits_at_its_own_headings():
 
     assert [(r.section_ref, r.url) for r in records] == [("§22-12", "u#page=2"), ("§22-12.1", "u#page=2")]
     assert "2. Hotels" in records[1].text
+
+
+def test_code_headings_with_a_subsection_number_or_a_dash_before_the_title():
+    # Bedford County, VA prints both "Sec. 30-79. - Uses" and "Sec. 30-79-2. Use table."
+    pages = ["Sec. 30-79. - Permitted uses by district.\nSec. 30-79-1. Purpose.\nShows uses.\nSec. 30-79-2. Permitted use table.\n| Use | AP |"]
+
+    records = split_sections(pages, url="u")
+
+    assert [r.section_ref for r in records] == ["§30-79", "§30-79-1", "§30-79-2"]
+    assert records[0].heading == "§30-79. Permitted uses by district."

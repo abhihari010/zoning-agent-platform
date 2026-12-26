@@ -1,0 +1,393 @@
+[
+  {
+    "id": "bedford-county-va-ap-veterinary-clinic",
+    "address": "16450 Stewartsville Rd, Vinton, VA 24179",
+    "project_description": "Open a veterinary clinic that treats cats, dogs and farm animals; 8 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-ap-sawmill",
+    "address": "1086 Worrells Way, Montvale, VA 24122",
+    "project_description": "Build a sawmill that cuts logs into lumber; 10 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-ap-hotel",
+    "address": "1457 Overhill Trl, Montvale, VA 24122",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-ar-auction-house",
+    "address": "1050 Menefee Dr, Goode, VA 24556",
+    "project_description": "Open an auction house that sells furniture and household goods; 4 employees, auctions 10am to 4pm on Saturdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-ar-dog-boarding-kennel",
+    "address": "1179 Twin Lake Dr, Bedford, VA 24523",
+    "project_description": "Open a commercial kennel that boards 30 dogs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-ar-warehouse",
+    "address": "1040 Heightview Dr, Goode, VA 24556",
+    "project_description": "Build a warehouse for storing and distributing furniture and appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-av-retail-store",
+    "address": "1929 Thaxton School Rd, Thaxton, VA 24174",
+    "project_description": "Open a retail store that sells clothing and shoes; 4 employees, open 10am to 6pm Monday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-av-car-wash",
+    "address": "2901 Goode Station Rd, Goode, VA 24556",
+    "project_description": "Build an automatic car wash with one enclosed wash bay; 3 employees, open 7am to 8pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r1-house",
+    "address": "209 Ivy West Ct, Forest, VA 24551",
+    "project_description": "Build one new detached single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r1-bed-and-breakfast",
+    "address": "203 Ivy West Ct, Forest, VA 24551",
+    "project_description": "Open a bed and breakfast with three guest rooms in the single-family house where the owner lives; 1 employee, breakfast served 7am to 10am to registered guests only, interior renovation only.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r1-restaurant",
+    "address": "103 Ivy West Ct, Forest, VA 24551",
+    "project_description": "Open a sit-down restaurant with 60 seats that serves dinner and alcohol; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r2-townhouses",
+    "address": "301 Snug Harbor Trl, Moneta, VA 24121",
+    "project_description": "Build a row of six townhouses; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r2-tattoo-parlor",
+    "address": "305 Snug Harbor Trl, Moneta, VA 24121",
+    "project_description": "Open a tattoo parlor with three stations; 3 employees, open noon to 8pm Tuesday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-r3-boarding-house",
+    "address": "407 Homestead Dr, Forest, VA 24551",
+    "project_description": "Open a boarding house that rents six rooms by the month with shared meals; 1 employee, no business hours, interior renovation of an existing building.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-c1-retail-store",
+    "address": "101 Yukon Dr, Forest, VA 24551",
+    "project_description": "Open a retail store that sells clothing and shoes; 4 employees, open 10am to 6pm Monday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-c1-funeral-home",
+    "address": "100 Greentree Dr, Forest, VA 24551",
+    "project_description": "Open a funeral home with a viewing room and no crematory; 5 employees, open 9am to 5pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-c2-indoor-theater",
+    "address": "1067 Grant Rd, Forest, VA 24551",
+    "project_description": "Open an indoor movie theater with four screens; 12 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-c2-dance-hall",
+    "address": "1200 Edwards Dr, Bedford, VA 24523",
+    "project_description": "Open a dance hall that holds public dances with live bands; 8 employees, open 7pm to midnight Friday and Saturday, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-nc-consumer-repair",
+    "address": "1040 Dixie Ln, Goode, VA 24556",
+    "project_description": "Open a shop that repairs shoes, watches and small household appliances; 2 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-nc-gas-station",
+    "address": "8924 Dickerson Mill Rd, Moneta, VA 24121",
+    "project_description": "Build a gasoline station with four pumps; 4 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-i1-warehouse",
+    "address": "1067 Winewood Rd, Forest, VA 24551",
+    "project_description": "Build a warehouse for storing and distributing furniture and appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-i1-house",
+    "address": "1147 Commerce Rd, Forest, VA 24551",
+    "project_description": "Build one new detached single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bedford-county-va-i2-scrap-yard",
+    "address": "1263 Patterson Mill Rd, Bedford, VA 24523",
+    "project_description": "Open a scrap and salvage yard that buys and sorts scrap metal; 8 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "bedford-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§30-79-2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

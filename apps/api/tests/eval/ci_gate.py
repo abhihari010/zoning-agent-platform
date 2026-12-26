@@ -499,6 +499,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-24 (#362): culpeper-county-va, 13 scenarios, each citing the parcel district's own list
     # (Appendix A).
     "culpeper-county-va": 0.85,
+    # 2026-12-26 (#411): bedford-county-va, 23 scenarios, each citing the permitted use
+    # table (Sec. 30-79-2).
+    "bedford-county-va": 0.85,
     # 2026-12-26 (#407): campbell-county-va, 23 scenarios, each citing the use list that
     # decides it.
     "campbell-county-va": 0.85,
