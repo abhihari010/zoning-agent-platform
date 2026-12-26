@@ -1208,6 +1208,24 @@
     "R-SF": "curated: §22-9: \"medium to high-density single family residential development\"",
     "R-SF,C": "curated: §22-9: \"medium to high-density single family residential development\""
   },
+  "bedford-county-va": {
+    "AP": "curated: §30-32-1: \"land primarily used as farmland, woodlands\"",
+    "AR": "curated: §30-34-1: \"very low density residential and institutional uses mixed with smaller parcels that have historically contained agricultural uses\"",
+    "AV": "curated: §30-36-1: \"focal point for cultural and commercial activity of the rural service areas\"",
+    "R-1": "curated: §30-41-1: \"existing low-middle density residential development\"",
+    "R-2": "curated: §30-42-1: \"existing low-middle to middle density residential development\"",
+    "R-3": "curated: §30-45-1: \"existing middle-high density residential development\"",
+    "R-4": "curated: §30-46-1: \"existing high density residential development\"",
+    "PRD": "curated: §30-47-1: \"development of planned residential communities\"",
+    "C-1": "curated: §30-53-1: \"attractive and efficient office uses\"",
+    "C-2": "curated: §30-54-1: \"a variety of commercial and service related activities\"",
+    "NC": "curated: §30-51-1: \"low intensity retail sales and service establishments\"",
+    "PCD": "curated: §30-57-1: \"planned commercial development (PCD) district is to promote the efficient use of commercial land\"",
+    "I-1": "curated: §30-61-1: \"less intensive industrial activities\"",
+    "I-2": "curated: §30-62-1: \"existing more intensive industrial uses\"",
+    "PID": "curated: §30-63-1: \"light and medium industrial uses\"",
+    "EP": "curated: §30-69-1: \"family destination resort\""
+  },
   "fauquier-county-va": {
     "RC": "curated: §3-200: \"mountains which are environmentally sensitive, have physical limitations and contain much of the County's timber resource\"",
     "RA": "curated: §3-200: \"agriculture and forestry are the predominant uses\"",

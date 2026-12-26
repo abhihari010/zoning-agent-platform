@@ -1,0 +1,196 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#411). One permitted use table (Sec. 30-79-2) marks every district R (by right) or S (special use), with * for extra standards in article IV; a blank cell means not permitted. The PDF holds one invisible S in the Pawn Shop row under R-2 that is not printed on the page, so it is left out. Transportation Terminal is printed twice, the second time only for EP; the two rows are joined. PD-1 parcels stay unmapped: their uses are only those in each approved master plan (Sec. 30-67-2). PRD, PCD and PID parcels may need planning commission approval even for R uses. The corridor overlay can add uses by special use permit within 200 feet of Routes 24, 43, 122, 221, 460 and 501 (Sec. 30-77-4).",
+  "rules": [
+    {
+      "title_contains": "Permitted use table - uses by district",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§30-28. Definitions",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": ". Use standards - ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": ". AP Agricultural/rural preserve district - ",
+      "districts": [
+        "agricultural",
+        "AP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". AR Agricultural/residential district - ",
+      "districts": [
+        "agricultural",
+        "AR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". AV Agricultural village center district - ",
+      "districts": [
+        "agricultural",
+        "AV"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". R-1 Low density residential district - ",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". R-2 Medium density residential district - ",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". R-3 Medium density multifamily residential district - ",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". R-4 High density multifamily residential district - ",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". PRD Planned residential development district - ",
+      "districts": [
+        "residential-low-density",
+        "PRD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". NC Neighborhood commercial district - ",
+      "districts": [
+        "commercial-employment",
+        "NC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". C-1 Office district - ",
+      "districts": [
+        "commercial-employment",
+        "C-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". C-2 General commercial district - ",
+      "districts": [
+        "commercial-employment",
+        "C-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". PCD Planned commercial development district - ",
+      "districts": [
+        "commercial-employment",
+        "PCD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". I-1 Low-intensity industrial district - ",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". I-2 Higher-intensity industrial district - ",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". PID Planned industrial development district - ",
+      "districts": [
+        "industrial-zone",
+        "PID"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": ". EP Explore Park district - ",
+      "districts": [
+        "commercial-employment",
+        "EP"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
