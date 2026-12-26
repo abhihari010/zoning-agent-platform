@@ -4211,5 +4211,148 @@
     "method": "gis_verified",
     "zoning_code": "WD",
     "source": "Chesterfield County Planning_ProdA/FeatureServer/34 intersect at lat:37.357804 lon:-77.393876 (county address point) returning ZoningDistrict='WD'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2810 brierwood road",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1A",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.189834 lon:-77.409053 (OpenStreetMap address point) returning Zoning='R-1A'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2317 walton street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-1",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.205079 lon:-77.368085 (OpenStreetMap address point) returning Zoning='R-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "547 bellevue avenue",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-2",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.21837 lon:-77.385853 (OpenStreetMap address point) returning Zoning='R-2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1135 willcox street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-3",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.219447 lon:-77.420021 (OpenStreetMap address point) returning Zoning='R-3'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "737 kirkham street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-3",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.21011 lon:-77.410663 (OpenStreetMap address point) returning Zoning='R-3'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1550 south sycamore street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R-4",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.210808 lon:-77.397527 (OpenStreetMap address point) returning Zoning='R-4'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "121 south market street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "RB",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.224904 lon:-77.405662 (OpenStreetMap address point) returning Zoning='RB'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2540 south crater road",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.197934 lon:-77.377441 (OpenStreetMap address point) returning Zoning='B-2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "946 east wythe street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-2",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.23224 lon:-77.386873 (OpenStreetMap address point) returning Zoning='B-2'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "130 north union street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "B-3",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.229568 lon:-77.405874 (OpenStreetMap address point) returning Zoning='B-3'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "1781 anchor avenue",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.219717 lon:-77.434192 (OpenStreetMap address point) returning Zoning='M-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "890 east bank street",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-1",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.234653 lon:-77.388898 (OpenStreetMap address point) returning Zoning='M-1'; address matched by the US Census geocoder"
+  },
+  {
+    "address_pattern": "2851 frontage road",
+    "jurisdiction_id": "petersburg-va",
+    "parcel_id": null,
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M-2",
+    "source": "City of Petersburg Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2 intersect at lat:37.195328 lon:-77.359131 (OpenStreetMap address point) returning Zoning='M-2'; address matched by the US Census geocoder"
   }
 ]

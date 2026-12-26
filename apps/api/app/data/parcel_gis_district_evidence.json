@@ -1134,5 +1134,26 @@
     "EC": "curated: Sec. 19.2-19: \"oriented toward professional and administrative offices, research and technology, and light industrial uses\"",
     "EG": "curated: Sec. 19.2-20: \"The Employment General (EG) District provides for larger and more intense land uses that may be located on individual parcels or on a lot within an employment park.\"",
     "WD": "curated: Sec. 19.2-21: \"development of warehouse, outdoor storage, distribution, trucking, and related uses\""
+  },
+  "petersburg-va": {
+    "A": "curated: Art. 4-A, Sec. 1: \"activities generally considered rural in nature\"",
+    "R-1A": "curated: Art. 5, Sec. 1: \"single-family residential development of relatively more spacious character\"",
+    "R-1": "curated: Art. 6, Sec. 1: \"single-family residential development of relatively spacious character\"",
+    "R-2": "curated: Art. 7, Sec. 1: \"single-family residential facilities and accessory uses\"",
+    "RMH": "curated: Art. 7-A, Sec. 1: \"well-designed mobile home parks or subdivisions\"",
+    "R-3": "curated: Art. 8, Sec. 1: \"generally spacious residential environment\"",
+    "R-4": "curated: Art. 9, Sec. 1: \"medium-density, multiple-family residence\"",
+    "R-5": "curated: Art. 10, Sec. 1: \"highest density multiple-family residence\"",
+    "RTH": "curated: Art. 12, Sec. 1: \"\"RTH\" Residential Town House District\"",
+    "RB": "curated: Art. 13, Sec. 1: \"encourage office development of high character\"",
+    "B-1": "curated: Art. 14, Sec. 1: \"attractive and efficient retail shopping facilities\"",
+    "B-2": "curated: Art. 15, Sec. 1: \"all types of commercial and miscellaneous service activities\"",
+    "B-3": "curated: Art. 16, Sec. 1: \"shopping and office core of the central business district\"",
+    "M-1": "curated: Art. 17, Sec. 1: \"primarily for light manufacturing, fabricating, warehousing and wholesale distributing\"",
+    "M-2": "curated: Art. 18, Sec. 1: \"provides for industrial operations of all types\"",
+    "MXD1": "curated: Art. 18.1, Sec. 1: \"mixture of residential, retail, shopkeeper and commercial office uses\"",
+    "MXD2": "curated: Art. 18.2, Sec. 1: \"residential, retail, shopkeeper, commercial office and light industrial to co-exist\"",
+    "MXD3": "curated: Art. 18.3, Sec. 1: \"mixture of diverse land uses on large tracts of land\"",
+    "ERC": "curated: Art. 18.4, Sec. 1: \"entertainment and/or casino gaming establishment\""
   }
 }

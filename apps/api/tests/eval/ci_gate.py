@@ -511,6 +511,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-24 (#376): hanover-county-va, 19 scenarios, each citing the list that names the use
     # (Chapter 26, Article 3, or the county's PDF of older districts).
     "hanover-county-va": 0.85,
+    # 2026-12-26 (#399): petersburg-va, 13 scenarios, each citing its district's use list or the
+    # city-wide special use list (Appendix B).
+    "petersburg-va": 0.85,
     # 2026-12-20 (#355): harrisonburg-va, 13 scenarios, each citing the parcel district's own list
     # (Title 10, Chapter 3).
     "harrisonburg-va": 0.85,

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "petersburg-va-r1a-single-family",
+    "address": "2810 Brierwood Road, Petersburg, VA 23805",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 5, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-r1-child-care-center",
+    "address": "2317 Walton Street, Petersburg, VA 23805",
+    "project_description": "Open a commercial child care center for 40 children in an existing building; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 23, Sec. 4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-r2-restaurant",
+    "address": "547 Bellevue Avenue, Petersburg, VA 23803",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 7, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-r3-duplex",
+    "address": "1135 Willcox Street, Petersburg, VA 23803",
+    "project_description": "Tear down the existing house and build a new duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 8, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-r3-bed-and-breakfast",
+    "address": "737 Kirkham Street, Petersburg, VA 23803",
+    "project_description": "Open a bed and breakfast inn with 4 guest rooms in an existing house, with a resident manager; 2 employees, check-in hours 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 23, Sec. 4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-r4-apartments",
+    "address": "1550 South Sycamore Street, Petersburg, VA 23805",
+    "project_description": "Build a new three-story apartment building with 24 rental units; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 9, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-rb-office",
+    "address": "121 South Market Street, Petersburg, VA 23803",
+    "project_description": "Open an accounting office in an existing office building; 6 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 13, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-b2-bowling-alley",
+    "address": "2540 South Crater Road, Petersburg, VA 23805",
+    "project_description": "Open a bowling alley with 16 lanes in an existing commercial building; 12 employees, open noon to 11pm daily, interior renovation.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 15, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-b2-auto-repair",
+    "address": "946 East Wythe Street, Petersburg, VA 23803",
+    "project_description": "Open a stand-alone automobile repair shop with 4 service bays in an existing building, not part of a car dealership; 5 employees, open 8am to 6pm Monday to Saturday, interior renovation.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 23, Sec. 4"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-b3-hotel",
+    "address": "130 North Union Street, Petersburg, VA 23803",
+    "project_description": "Build a new 90-room hotel; 25 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 15, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-m1-truck-terminal",
+    "address": "1781 Anchor Avenue, Petersburg, VA 23803",
+    "project_description": "Open a freight truck terminal with 20 loading docks; 30 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 17, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-m1-apartments",
+    "address": "890 East Bank Street, Petersburg, VA 23803",
+    "project_description": "Build a new three-story apartment building with 40 rental units and no commercial space; new construction, 1 employee, no public business hours.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 17, Sec. 2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "petersburg-va-m2-foundry",
+    "address": "2851 Frontage Road, Petersburg, VA 23805",
+    "project_description": "Open a foundry that casts iron parts; 25 employees, open 7am to 5pm weekdays, new construction of a foundry building.",
+    "jurisdiction_id": "petersburg-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. 18, Sec. 3"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
