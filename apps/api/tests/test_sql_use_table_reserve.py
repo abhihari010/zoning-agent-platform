@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+import pytest
+
 from app.ai.hybrid_local_retriever import HybridLocalRetrievalProvider
 from app.ai.interfaces import RetrievalProviderRequest
 from app.models import SourceChunk
@@ -442,6 +444,27 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
     nested = _chunk("nested", f"{header}| | 2. | Animal care | P | |", "6-102", tagged)
     fit = _table_row_fit(replace(request, project_description="Open an animal clinic."), [rows[0], nested])
     assert fit(nested) > fit(rows[0])
+
+
+@pytest.mark.parametrize(("project", "row"), [
+    ("Open a bank branch with no drive-through.", "Financial institutions"),
+    ("Open a hair salon with five chairs.", "Barber/beauty shop"),
+    ("Open an indoor movie theater with four screens.", "Theatre, indoor"),
+    ("Open a junkyard that buys wrecked cars.", "Junkyard/automobile graveyard"),
+])
+def test_everyday_names_find_the_row_the_table_words_differently(project: str, row: str) -> None:
+    """Fauquier County (#416): none of these rows reached the model."""
+    from app.ai.hybrid_local_retriever import _table_row_fit
+
+    names = ["Financial institutions", "Barber/beauty shop", "Theatre, indoor", "Junkyard/automobile graveyard",
+             "Drive-in recreation", "Vehicle Storage, Indoor", "General Industrial Use, commercial"]
+    rows = {n: _chunk(n, f"| Use | C-1 | I-2 |\n| {n} | P | |", "3-313", ["general", "principal_uses"]) for n in names}
+    request = RetrievalProviderRequest(
+        district="commercial-employment", inferred_use="general", project_description=project,
+        jurisdiction_id="testville", district_code="C-1",
+    )
+    heading = "5. All Commercial and Industrial 1 Districts:\nStorage of wrecked vehicles shall be screened."
+    assert max(rows.values(), key=_table_row_fit(request, list(rows.values()), glossary=[heading])).chunk_id == row
 
 
 def test_rows_cut_off_from_their_accessory_heading_are_marked() -> None:
