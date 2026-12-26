@@ -1869,8 +1869,8 @@
     "county_fips": "730",
     "place_fips": "61832",
     "jurisdiction_type": "independent_city",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "locality_and_county",
     "locality_names": [
       "Petersburg"
