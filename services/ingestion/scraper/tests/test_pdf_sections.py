@@ -63,3 +63,17 @@ def test_effective_date_from_cover():
     assert effective_date("Zoning Ordinance\n2026\nEffective June 13, 2026") == "2026-06-13"
     assert effective_date("ADOPTED | DECEMBER 18, 2023\nAMENDED | FEBRUARY 17, 2026") == "2026-02-17"
     assert effective_date("no date here") is None
+
+
+def test_section_prefix_and_missing_final_dot():
+    # Columbia, TN prints "SECTION 4.3 BUILDING STANDARD" and "4.3.9 USES".
+    pages = [
+        "SECTION 4.3 BUILDING STANDARD ........ 46\n4.3.9 USES ........ 213\n4.3.10 ENCROACHMENTS ........ 262",
+        "SECTION 4.3 BUILDING STANDARD\nx\n4.3.9 USES\nsubject to\n4.3.9 and Table 4.3.9.A-1\nend",
+        "4.3.10 ENCROACHMENTS\ny",
+    ]
+
+    records = split_sections(pages, url="u")
+
+    assert [r.node_id for r in records] == ["4.3", "4.3.9", "4.3.10"]
+    assert records[1].text.endswith("end")

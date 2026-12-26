@@ -29,10 +29,11 @@ from .base import FetchResult, SectionRecord
 # Running header and footer bands (points from the top / bottom edge).
 _TOP_MARGIN = 60.0
 _BOTTOM_MARGIN = 57.0
-# "§5.6." (Arlington) or "3.2.2." (Charlottesville): the § is optional, so a
+# "§5.6." (Arlington), "3.2.2." (Charlottesville), "SECTION 4.3" or "4.3.9" (Columbia):
+# the § and the final dot are optional, so a
 # number only becomes a heading when the TOC lists it with the same title.
-_TOC_ENTRY_RE = re.compile(r"^§?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
-_HEADING_RE = re.compile(r"^§?\s*(\d+\.\d+(?:\.\d+)?)\.\s+(.+)$")
+_TOC_ENTRY_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+?)\s*(?:\.\s?){3,}\s*\S+$")
+_HEADING_RE = re.compile(r"^(?:§|SECTION\s)?\s*(\d+\.\d+(?:\.\d+)?)\.?\s+(.+)$")
 # "Effective June 13, 2026" (Arlington) or "AMENDED | FEBRUARY 17, 2026" (Charlottesville).
 _EFFECTIVE_RE = re.compile(r"\b(?:Effective|AMENDED\s*\|)\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})")
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july",

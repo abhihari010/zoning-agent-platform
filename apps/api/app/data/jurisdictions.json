@@ -1860,5 +1860,37 @@
     },
     "last_verified_at": "2026-12-26",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "columbia-tn",
+    "name": "Columbia, TN",
+    "state": "TN",
+    "state_fips": "47",
+    "county_fips": "119",
+    "place_fips": "16540",
+    "jurisdiction_type": "municipality",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality",
+    "locality_names": [
+      "Columbia"
+    ],
+    "county_names": [
+      "Maury County"
+    ],
+    "state_names": [
+      "TN",
+      "Tennessee"
+    ],
+    "official_source_urls": [
+      "https://www.columbiatn.gov/DocumentCenter/View/3246/Zoning-Ordinance-4400-April-2025",
+      "https://www.columbiatn.gov/789/Zoning-Administration"
+    ],
+    "zoning_map_url": "https://services6.arcgis.com/ubRvNDgGwwJuZMcL/arcgis/rest/services/Zoning_VL/FeatureServer/20",
+    "planning_contact": {
+      "url": "https://www.columbiatn.gov/789/Zoning-Administration"
+    },
+    "last_verified_at": null,
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

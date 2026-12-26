@@ -1,0 +1,195 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#401). One principal use table, Table 4.3.9.A-1, marks every district P (by right), PL (permitted, subject to the use's own standards in Sec. 4.3.9.E.6), CU (conditional use) or NP (not permitted). The PDF's Sec. 4.3.2 and 4.3.9 are split into one section per district, table and use. PUD parcels follow their own approved plan.",
+  "rules": [
+    {
+      "title_contains": "Table 4.3.9.A-1. PRINCIPAL USES",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "9.3. DEFINED TERMS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Use Standards - ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "4.3.9.C. Required Uses",
+      "districts": [
+        "mixed-use-core",
+        "CD-4C",
+        "CD-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "3.3.3. SURVIVAL OF PUD",
+      "districts": [
+        "PUD",
+        "PUD-R",
+        "PUD-MU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-2 Rural Character District Standards",
+      "districts": [
+        "residential-low-density",
+        "CD-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-3L Neighborhood Large Lot Character District Standards",
+      "districts": [
+        "residential-low-density",
+        "CD-3L"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-3 Neighborhood Character District Standards",
+      "districts": [
+        "residential-low-density",
+        "CD-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-4 General Urban Character District Standards",
+      "districts": [
+        "mixed-use-core",
+        "CD-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-4C General Urban Corridor Character District Standards",
+      "districts": [
+        "mixed-use-core",
+        "CD-4C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-5 Urban Center Character District Standards",
+      "districts": [
+        "mixed-use-core",
+        "CD-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CD-5C Urban Center Corridor Character District Standards",
+      "districts": [
+        "mixed-use-core",
+        "CD-5C"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "SD-MHP Manufactured Home Park Residential Special District Standards",
+      "districts": [
+        "residential-low-density",
+        "SD-MHP"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "SD-INT Interstate Service Special District Standards",
+      "districts": [
+        "commercial-employment",
+        "SD-INT"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "SD-LI Light Industrial Special District Standards",
+      "districts": [
+        "industrial-zone",
+        "SD-LI"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "SD-HI Heavy Industrial Special District Standards",
+      "districts": [
+        "industrial-zone",
+        "SD-HI"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "PUD-R Planned Unit Development Residential District Standards",
+      "districts": [
+        "PUD-R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "PUD-MU Planned Unit Development - Mixed Use Standards",
+      "districts": [
+        "PUD-MU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "CV Civic District Standards",
+      "districts": [
+        "CV"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
