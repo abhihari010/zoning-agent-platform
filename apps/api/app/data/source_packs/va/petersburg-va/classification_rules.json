@@ -1,0 +1,509 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#399). Appendix B gives each district an article whose Section 2 is its use list; those, M-2's list of uses that need council approval (Art. 18, Sec. 3) and the city-wide special use list (Art. 23, Sec. 4) are principal_uses. Most lists take in another district's (R-1 and R-2 are the same as R-1A; B-2 takes in B-1 and R-3; M-1 takes in B-2 except housing), so a list also carries the codes that take it in. Unmapped in parcel_gis_sources.json: PUD, whose uses are set by each approved plan; codes ending in C, whose conditions can narrow the uses; and R-6, whose purpose section does not say what it is for.",
+  "rules": [
+    {
+      "title_contains": "Section 2. - Definitions.",
+      "article_contains": "DEFINITIONS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"A\" AGRICULTURAL DISTRICT REGULATIONS",
+      "districts": [
+        "agricultural",
+        "A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-1A\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-1A",
+        "R-1",
+        "R-2",
+        "RMH",
+        "R-3",
+        "R-4",
+        "R-5",
+        "RTH",
+        "RB"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-1\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1",
+        "RMH",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-2\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Permitted uses. - \"RMH\" RESIDENTIAL MOBILE HOMES DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RMH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-3\" TWO-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-3",
+        "R-5",
+        "RB",
+        "B-2",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-4\" MULTIPLE DWELLING DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-5\" MULTIPLE DWELLING DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "R-5",
+        "RB",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"R-6\" HIGH RISE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"RTH\" RESIDENTIAL TOWN HOUSE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RTH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"RB\" OFFICE-APARTMENT DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "residential-low-density",
+        "RB",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"B-1\" SHOPPING CENTER DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-1",
+        "B-2",
+        "B-3",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"B-2\" GENERAL COMMERCIAL DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-2",
+        "B-3",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"B-3\" CENTRAL COMMERCIAL DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"M-1\" LIGHT INDUSTRIAL DISTRICT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "M-1",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"M-2\" HEAVY INDUSTRIAL DISTRICT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 3. - Objectionable uses. - \"M-2\" HEAVY INDUSTRIAL DISTRICT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"MXD-1\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-1",
+        "MXD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"MXD-2\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"MXD-3\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 2. - Use regulations. - \"ERC\" ENTERTAINMENT AND RESORT CASINO DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "ERC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Section 4. - Special uses enumerated.",
+      "districts": [
+        "residential-low-density",
+        "commercial-employment",
+        "industrial-zone",
+        "mixed-use-core",
+        "R-1A",
+        "R-1",
+        "R-2",
+        "RMH",
+        "R-3",
+        "R-4",
+        "R-5",
+        "RTH",
+        "RB",
+        "B-1",
+        "B-2",
+        "B-3",
+        "M-1",
+        "M-2",
+        "MXD-1",
+        "MXD-2",
+        "MXD-3",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "article_contains": "\"A\" AGRICULTURAL DISTRICT REGULATIONS",
+      "districts": [
+        "agricultural",
+        "A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-1A\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-1\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-2\" SINGLE-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"RMH\" RESIDENTIAL MOBILE HOMES DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RMH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-3\" TWO-FAMILY RESIDENCE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-4\" MULTIPLE DWELLING DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-5\" MULTIPLE DWELLING DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"R-6\" HIGH RISE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"RTH\" RESIDENTIAL TOWN HOUSE DISTRICT REGULATIONS",
+      "districts": [
+        "residential-low-density",
+        "RTH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"RB\" OFFICE-APARTMENT DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "RB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"B-1\" SHOPPING CENTER DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"B-2\" GENERAL COMMERCIAL DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"B-3\" CENTRAL COMMERCIAL DISTRICT REGULATIONS",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"M-1\" LIGHT INDUSTRIAL DISTRICT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"M-2\" HEAVY INDUSTRIAL DISTRICT REGULATIONS",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"MXD-1\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"MXD-2\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"MXD-3\" MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MXD-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "article_contains": "\"ERC\" ENTERTAINMENT AND RESORT CASINO DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "ERC"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

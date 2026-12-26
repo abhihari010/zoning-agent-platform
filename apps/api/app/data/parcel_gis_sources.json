@@ -1625,6 +1625,48 @@
         "T6": "mixed-use-core"
       },
       "curated": true
+    },
+    "petersburg-va": {
+      "provider": "arcgis",
+      "url": "https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2",
+      "attribution": "City of Petersburg, VA parcel zoning",
+      "zoning_field": "Zoning",
+      "parcel_id_field": "Parcel",
+      "outside_boundary": {
+        "url": "https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Petersburg_Jurisdictional_Boundary/FeatureServer/0",
+        "name_field": "Location",
+        "own_name": "City of Petersburg",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "ordinance_codes": {
+        "MXD1": "MXD-1",
+        "MXD2": "MXD-2",
+        "MXD3": "MXD-3",
+        "R1A": "R-1A"
+      },
+      "district_categories": {
+        "A": "agricultural",
+        "R-1A": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "RMH": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-5": "residential-low-density",
+        "RTH": "residential-low-density",
+        "RB": "commercial-employment",
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "M-1": "industrial-zone",
+        "M-2": "industrial-zone",
+        "MXD1": "mixed-use-core",
+        "MXD2": "mixed-use-core",
+        "MXD3": "mixed-use-core",
+        "ERC": "commercial-employment"
+      },
+      "curated": true
     }
   }
 }
