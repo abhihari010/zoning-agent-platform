@@ -1,0 +1,546 @@
+[
+  {
+    "id": "james-city-county-va-a1-animal-hospital",
+    "address": "3303 Rochambeau Dr, Toano, VA 23168",
+    "project_description": "Open an animal hospital that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, new construction of a 4,000 square foot building.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-212 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-a1-greenhouse",
+    "address": "227 Gate House Blvd, Williamsburg, VA 23185",
+    "project_description": "Build a 5,000 square foot commercial greenhouse that grows flowers; 3 employees, open 8am to 5pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-212"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-a1-bank",
+    "address": "131 Smokehouse Ln, Williamsburg, VA 23185",
+    "project_description": "Open a bank branch of 3,000 square feet; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-212"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r1-day-care",
+    "address": "139 Norman Davis Dr, Toano, VA 23168",
+    "project_description": "Open a child day care center for 40 children; 7 employees, open 6:30am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-232 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r1-auto-repair",
+    "address": "102 Fern Ct, Williamsburg, VA 23185",
+    "project_description": "Open an automobile repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-232"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r2-library",
+    "address": "3903 Matthew Cir, Williamsburg, VA 23185",
+    "project_description": "Open a library with a reading room; 3 employees, open 10am to 6pm Monday to Saturday, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-252 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r2-hotel",
+    "address": "4440 Ironbound Rd, Williamsburg, VA 23188",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-252"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r3-apartments",
+    "address": "6043 Richmond Rd, Williamsburg, VA 23188",
+    "project_description": "Build an apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-273.2"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r3-offices",
+    "address": "101 Neighbors Dr, Williamsburg, VA 23188",
+    "project_description": "Open an accounting office in its own building; 5 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-273.2 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r4-bank",
+    "address": "5374 Centerville Rd, Williamsburg, VA 23188",
+    "project_description": "Open a bank branch of 3,000 square feet; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-281"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r5-apartments",
+    "address": "8919 Cocos Path, Toano, VA 23168",
+    "project_description": "Build an apartment building with 30 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-305"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r5-hospital",
+    "address": "2901 Snuggles Ct, Toano, VA 23168",
+    "project_description": "Build a hospital with 60 beds; 200 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-305 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r5-funeral-home",
+    "address": "2905 Snuggles Ct, Toano, VA 23168",
+    "project_description": "Open a funeral home with a chapel; 5 employees, open 9am to 6pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-305"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r6-house",
+    "address": "2102 Jolly Pond Rd, Williamsburg, VA 23188",
+    "project_description": "Build one new single-family house for the owner to live in on a three-acre lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-328"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r6-golf-course",
+    "address": "2304 Jolly Pond Rd, Williamsburg, VA 23188",
+    "project_description": "Build an 18-hole golf course; 15 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-329"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r8-kennel",
+    "address": "2730 Chickahominy Rd, Toano, VA 23168",
+    "project_description": "Open a dog kennel that boards 30 dogs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-348 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r8-duplex",
+    "address": "2584 Little Creek Dam Rd, Toano, VA 23168",
+    "project_description": "Build one duplex, a two-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-348 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-r8-movie-theater",
+    "address": "3970 John Tyler Hwy, Williamsburg, VA 23188",
+    "project_description": "Open an indoor movie theater with four screens; 12 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-348"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-lb-funeral-home",
+    "address": "5525 Centerville Rd, Williamsburg, VA 23188",
+    "project_description": "Open a funeral home in a 6,000 square foot building; 5 employees, open 9am to 6pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-368"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-lb-hotel",
+    "address": "151 Kristiansand Dr, Williamsburg, VA 23188",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-368"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-b1-bank",
+    "address": "8554 Richmond Rd, Toano, VA 23168",
+    "project_description": "Open a bank branch of 3,000 square feet with no drive-through; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-390"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-b1-school",
+    "address": "4124 Ironbound Rd, Williamsburg, VA 23188",
+    "project_description": "Open a private school for 120 students; 14 employees, open 8am to 4pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-390 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-b1-large-grocery",
+    "address": "8581 Richmond Rd, Toano, VA 23168",
+    "project_description": "Build a 45,000 square foot grocery store; 60 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-11"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-b1-apartments",
+    "address": "8555 Richmond Rd, Toano, VA 23168",
+    "project_description": "Build an apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-390"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-m1-machine-shop",
+    "address": "5239 Monticello Ave, Williamsburg, VA 23188",
+    "project_description": "Open a welding and machine shop in a fully enclosed 8,000 square foot building; 6 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-411"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-m1-fast-food",
+    "address": "5231 Monticello Ave, Williamsburg, VA 23188",
+    "project_description": "Open a fast food restaurant of 2,500 square feet; 12 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-411 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-m2-distribution-center",
+    "address": "8017 Hankins Industrial Park Rd, Toano, VA 23168",
+    "project_description": "Build a 60,000 square foot warehouse and distribution center; 30 employees, open 6am to 10pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-436"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-m2-chemical-plant",
+    "address": "8013 Hankins Industrial Park Rd, Toano, VA 23168",
+    "project_description": "Build a plant that manufactures and compounds chemicals; 40 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-436 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-mu-restaurant",
+    "address": "9690 Old Stage Rd, Toano, VA 23168",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-518"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-mu-campground",
+    "address": "9686 Old Stage Rd, Toano, VA 23168",
+    "project_description": "Open a campground with 50 tent and trailer sites; 6 employees, open 24 hours a day from April to October, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-518 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-pud-c-warehouse",
+    "address": "3820 Rochambeau Dr, Williamsburg, VA 23188",
+    "project_description": "Build a wholesale warehouse with all storage inside a fully enclosed building; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-493"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "james-city-county-va-eo-apartments",
+    "address": "9400 Barnes Rd, Toano, VA 23168",
+    "project_description": "Build an apartment building with 40 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "james-city-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§24-536.4 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

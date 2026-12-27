@@ -1,0 +1,420 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-26 (#421). Article V gives each district its own use list with a Permitted and a Specially Permitted column; each is written here as two plain lists, one per column, as R-6 and PL print theirs. A use on neither list is not permitted. PUD-C's list takes in PUD-R's commercial, civic and utility uses by its own words, so those rows are written out. A communications row printed once with each mark is on both lists. PL (publicly owned land) stays unmapped because it fits no district family, so its lists are reference text, not principal use tables. RT is in the ordinance but not on the map. The map's AA and SR endings are the airport approach and scenic roadway overlays on the same district.",
+  "rules": [
+    {
+      "title_contains": "§24-2. ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§24-11. ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§24-212. Uses permitted by right - General Agricultural District A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-212 (special use permit). Conditional uses requiring a special use permit - General Agricultural District A-1",
+      "districts": [
+        "agricultural",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-232. Uses permitted by right - Limited Residential District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-232 (special use permit). Conditional uses requiring a special use permit - Limited Residential District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-252. Uses permitted by right - General Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-252 (special use permit). Conditional uses requiring a special use permit - General Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-273.2. Uses permitted by right - Residential Redevelopment District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-273.2 (special use permit). Conditional uses requiring a special use permit - Residential Redevelopment District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-281. Uses permitted by right - Residential Planned Community District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-281 (special use permit). Conditional uses requiring a special use permit - Residential Planned Community District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-305. Uses permitted by right - Multifamily Residential District R-5",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-305 (special use permit). Conditional uses requiring a special use permit - Multifamily Residential District R-5",
+      "districts": [
+        "residential-low-density",
+        "R-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-328. Uses permitted by right - Low-Density Residential District R-6",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-329. Conditional uses requiring a special use permit - Low-Density Residential District R-6",
+      "districts": [
+        "residential-low-density",
+        "R-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-348. Uses permitted by right - Rural Residential District R-8",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-348 (special use permit). Conditional uses requiring a special use permit - Rural Residential District R-8",
+      "districts": [
+        "residential-low-density",
+        "R-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-368. Uses permitted by right - Limited Business District LB",
+      "districts": [
+        "commercial-employment",
+        "LB"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-368 (special use permit). Conditional uses requiring a special use permit - Limited Business District LB",
+      "districts": [
+        "commercial-employment",
+        "LB"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-390. Uses permitted by right - General Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-390 (special use permit). Conditional uses requiring a special use permit - General Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-411. Uses permitted by right - Limited Business/Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-411 (special use permit). Conditional uses requiring a special use permit - Limited Business/Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-436. Uses permitted by right - General Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-436 (special use permit). Conditional uses requiring a special use permit - General Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-461. Uses permitted by right - Research and Technology District RT",
+      "districts": [
+        "commercial-employment",
+        "RT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-461 (special use permit). Conditional uses requiring a special use permit - Research and Technology District RT",
+      "districts": [
+        "commercial-employment",
+        "RT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-493. Uses permitted by right - Planned Unit Development, Residential District PUD-R",
+      "districts": [
+        "residential-low-density",
+        "PUD-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-493 (special use permit). Conditional uses requiring a special use permit - Planned Unit Development, Residential District PUD-R",
+      "districts": [
+        "residential-low-density",
+        "PUD-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-493. Uses permitted by right - Planned Unit Development, Commercial District PUD-C",
+      "districts": [
+        "commercial-employment",
+        "PUD-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-493 (special use permit). Conditional uses requiring a special use permit - Planned Unit Development, Commercial District PUD-C",
+      "districts": [
+        "commercial-employment",
+        "PUD-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-518. Uses permitted by right - Mixed Use District MU",
+      "districts": [
+        "mixed-use-core",
+        "MU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-518 (special use permit). Conditional uses requiring a special use permit - Mixed Use District MU",
+      "districts": [
+        "mixed-use-core",
+        "MU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-535.1. Uses permitted by right - Public Land District PL",
+      "districts": [
+        "unknown",
+        "PL"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§24-535.2. Conditional uses requiring a special use permit - Public Land District PL",
+      "districts": [
+        "unknown",
+        "PL"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§24-536.4. Uses permitted by right - Economic Opportunity District EO",
+      "districts": [
+        "commercial-employment",
+        "EO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§24-536.4 (special use permit). Conditional uses requiring a special use permit - Economic Opportunity District EO",
+      "districts": [
+        "commercial-employment",
+        "EO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}
