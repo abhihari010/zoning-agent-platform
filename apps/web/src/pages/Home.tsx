@@ -12,6 +12,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useAuth } from "../auth/AuthContext";
 import { useCoverage } from "../hooks/useCoverage";
 import { DISCLAIMER } from "../constants/legal";
+import { CoverageSection } from "../features/landing/CoverageSection";
 import { DeterminationCard } from "../features/landing/DeterminationCard";
 import { Reveal } from "../features/landing/Reveal";
 import { useGsap, gsap } from "../lib/gsap";
@@ -582,77 +583,3 @@ const CITATION_POINTS = [
   "Retrieval date and source on every excerpt.",
   "No cited source means no confident answer, by design.",
 ];
-
-function NameFlow({ names, tone }: { names: string[]; tone: string }) {
-  return (
-    <p className={`font-mono text-[13px] leading-8 ${tone}`}>
-      {names.map((name, index) => (
-        <Fragment key={name}>
-          {index > 0 && <span className="px-2 text-dusk-line">·</span>}
-          {name}
-        </Fragment>
-      ))}
-    </p>
-  );
-}
-
-function CoverageSection() {
-  const { publicSupportedCoverage, indexedCoverage, coverageMessage } =
-    useCoverage();
-  const supported = publicSupportedCoverage.map((item) => item.name);
-  const indexing = indexedCoverage.slice(0, 12).map((item) => item.name);
-
-  return (
-    <section id="coverage" className="border-t border-dusk-line">
-      <div className="mx-auto max-w-shell px-4 py-20 md:px-8 md:py-28">
-        <Reveal>
-          <h2 className="max-w-2xl font-display text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.05] tracking-display text-paper">
-            Honest about what we can and can&rsquo;t answer.
-          </h2>
-          <p className="mt-5 max-w-xl text-[16px] font-normal leading-[1.8] text-dusk-soft">
-            Each jurisdiction is only marked supported once its ordinance is
-            ingested and QA-checked. The rest are in progress, and you can
-            request the ones you need.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 space-y-10">
-          <Reveal>
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-label text-verdict-ok">
-              <span className="h-1.5 w-1.5 rounded-full bg-verdict-ok" />
-              Supported now
-            </p>
-            <div className="mt-3 max-w-3xl">
-              {supported.length > 0 ? (
-                <NameFlow names={supported} tone="text-paper" />
-              ) : (
-                <p className="text-sm text-dusk-soft">
-                  {coverageMessage || "Loading coverage…"}
-                </p>
-              )}
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <p className="font-mono text-[11px] uppercase tracking-label text-dusk-faint">
-              Being prepared
-            </p>
-            <div className="mt-3 max-w-3xl">
-              <NameFlow names={indexing} tone="text-dusk-soft" />
-            </div>
-            <p className="mt-5 text-sm text-dusk-soft">
-              Don&rsquo;t see your city?{" "}
-              <Link
-                to="/signup?next=/request-coverage"
-                className="font-medium text-spruce-bright underline-offset-2 hover:underline"
-              >
-                Request coverage
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}

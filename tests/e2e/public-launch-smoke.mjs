@@ -468,9 +468,25 @@ async function runWorkspaceFlow() {
 
 async function runCoverageRequestFlow() {
   await page.goto(new URL("/#coverage", baseUrl).href, { waitUntil: "networkidle", timeout: 30_000 });
+  const coverage = page.locator("#coverage");
+  await coverage.getByText("Montgomery County", { exact: true }).waitFor({ state: "hidden" });
+  await coverage.locator("summary", { hasText: "Virginia" }).click();
+  await coverage.getByText("Montgomery County", { exact: true }).waitFor({ timeout: 10_000 });
+
+  const search = page.getByLabel("Is your area covered?");
+  const results = coverage.getByRole("status");
+  await search.fill("blacksburg virginia");
+  await results.getByText("Supported", { exact: true }).waitFor({ timeout: 10_000 });
+  // Words can be apart in the full name, as in "Nashville-Davidson County (Metro), TN".
+  await search.fill("montgomery, va");
+  await results.getByText("Montgomery County, VA").waitFor({ timeout: 10_000 });
+  await search.fill("christians");
+  await results.getByText("Being prepared", { exact: true }).waitFor({ timeout: 10_000 });
+  await search.fill("Asheville, nc");
+  await results.getByText("isn’t on our list yet").waitFor({ timeout: 10_000 });
+
+  // The searched place carries over, so the form is ready to send.
   await page.getByRole("link", { name: "Request coverage" }).click();
-  await page.getByLabel("City, town, or county").fill("Asheville");
-  await page.getByLabel("State").fill("nc");
   const sent = page.waitForRequest(
     (request) => request.method() === "POST" && request.url().endsWith("/jurisdiction-requests"),
   );

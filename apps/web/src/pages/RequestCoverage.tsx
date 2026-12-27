@@ -1,12 +1,17 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { requestJurisdictionSupport } from "../api";
 import { useCoverage } from "../hooks/useCoverage";
 
 export function RequestCoverage() {
   const { coverageByJurisdictionName } = useCoverage();
-  const [place, setPlace] = useState("");
-  const [state, setState] = useState("");
+  // Filled from the coverage search on the landing page, e.g. ?place=Asheville, NC
+  const [params] = useSearchParams();
+  const searched = params.get("place") ?? "";
+  const [place, setPlace] = useState(searched.replace(/,.*$/, "").trim());
+  const [state, setState] = useState(
+    /,\s*([A-Za-z]{2})\s*$/.exec(searched)?.[1].toUpperCase() ?? "",
+  );
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
