@@ -2114,8 +2114,8 @@
     "county_fips": "157",
     "place_fips": "16420",
     "jurisdiction_type": "municipality",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "locality",
     "locality_names": [
       "Collierville"
@@ -2134,7 +2134,7 @@
     "planning_contact": {
       "url": "https://codelibrary.amlegal.com/codes/collierville/latest/collierv_tn/0-0-0-42140"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-27",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]
