@@ -1,6 +1,6 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-26 (#421). Article V gives each district its own use list with a Permitted and a Specially Permitted column; each is written here as two plain lists, one per column, as R-6 and PL print theirs. A use on neither list is not permitted. PUD-C's list takes in PUD-R's commercial, civic and utility uses by its own words, so those rows are written out. A communications row printed once with each mark is on both lists. PL (publicly owned land) stays unmapped because it fits no district family. RT is in the ordinance but not on the map. The map's AA and SR endings are the airport approach and scenic roadway overlays on the same district.",
+  "_notes": "Human-authored 2026-12-26 (#421). Article V gives each district its own use list with a Permitted and a Specially Permitted column; each is written here as two plain lists, one per column, as R-6 and PL print theirs. A use on neither list is not permitted. PUD-C's list takes in PUD-R's commercial, civic and utility uses by its own words, so those rows are written out. A communications row printed once with each mark is on both lists. PL (publicly owned land) stays unmapped because it fits no district family, so its lists are reference text, not principal use tables. RT is in the ordinance but not on the map. The map's AA and SR endings are the airport approach and scenic roadway overlays on the same district.",
   "rules": [
     {
       "title_contains": "§24-2. ",
@@ -377,21 +377,21 @@
     {
       "title_contains": "§24-535.1. Uses permitted by right - Public Land District PL",
       "districts": [
+        "unknown",
         "PL"
       ],
       "uses": [
-        "general",
-        "principal_uses"
+        "general"
       ]
     },
     {
       "title_contains": "§24-535.2. Conditional uses requiring a special use permit - Public Land District PL",
       "districts": [
+        "unknown",
         "PL"
       ],
       "uses": [
-        "general",
-        "principal_uses"
+        "general"
       ]
     },
     {
