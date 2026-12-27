@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 # Status marks, never districts: the parent of "SC-1" is not the mark "SC".
-_MARKS = {"SC", "SE", "SZ", "SP", "SU", "CU"}
+_MARKS = {"SC", "SE", "SZ", "SP", "SU", "CU", "CUP", "SUP"}
 _WORD = re.compile(r"[a-z]{3}")
 _FOOTNOTE = re.compile(r"\s*\(\d+\)\s*$")
 

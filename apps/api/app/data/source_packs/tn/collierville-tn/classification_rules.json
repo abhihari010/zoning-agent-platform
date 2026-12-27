@@ -1,0 +1,385 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#428). One use table (Sec. 151.021) marks 22 districts X (by right) or CUP (conditional use permit), or with a footnote number alone, which its key says is by right subject to that footnote. Each cell here says so in words: each footnote is shortened beside its number, with the full text in the section's own source, and footnote 13 prohibits short-term rentals everywhere. The table prints \"XUP\" for service stations in CB; it is read as CUP, as in the rows for gas stations. Wholesale and manufacturing rows carry their heading's words, because names such as \"Drug products\" also describe shops. Planned developments keep the base district's rules unless their approved plan changed them (Sec. 151.152).",
+  "rules": [
+    {
+      "title_contains": "§151.003. DEFINITIONS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§151.021 (use table). USES PERMITTED IN EACH ZONING DISTRICT - use table of principal uses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§151.024(A). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Conditional use permit criteria",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.024(B). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Auto body repair and paint shops",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(C). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Gas stations and service stations",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(D). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Electric production facilities",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(E). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Restaurants or coffee shops with a drive through",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(F). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Places of public assembly, including places of worship, in residential districts",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(G). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Wireless communications facilities",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(H). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Animal hospitals and clinics in MPO districts",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(I). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Sexually oriented businesses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(J). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Auto dealerships",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(K). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Taxidermy services in GC districts",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(L). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Bed and breakfast homestays",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(M). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Accessory residential uses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.024(N). SPECIFIC PROVISIONS FOR CONDITIONAL USES - Farmers markets",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§151.036. R-1 LOW DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.037. R-1A LOW DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.038. R-2 MEDIUM DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.039. R-2A MEDIUM DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-2A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.040. R-3 HIGH DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.041. R-3A HIGH DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-3A"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.042. R-4 MULTI FAMILY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.043. T-MOBILE HOME PARK RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "T"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.044. R-TH TOWNHOUSE RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-TH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.045. R-L LARGE LOT/ESTATE DEVELOPMENT RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-L"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.046. R-L1 LARGE LOT/ONE ACRE RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-L1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.047. R-25 LOW DENSITY RESIDENTIAL DISTRICTS",
+      "districts": [
+        "residential-low-density",
+        "R-25"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.048. FAR FOREST - AGRICULTURAL - RESIDENTIAL DISTRICTS",
+      "districts": [
+        "agricultural",
+        "FAR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.049. TN TRADITIONAL NEIGHBORHOOD DISTRICT",
+      "districts": [
+        "residential-low-density",
+        "TN"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.050. MU MIXED USE DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "MU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.061. NC NEIGHBORHOOD COMMERCIAL DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "NC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.062. MPO MEDICAL - PROFESSIONAL OFFICE DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "MPO"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.063. SCC SHOPPING CENTER COMMERCIAL DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "SCC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.064. CB CENTRAL BUSINESS DISTRICT",
+      "districts": [
+        "mixed-use-core",
+        "CB"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.065. GC GENERAL COMMERCIAL DISTRICT",
+      "districts": [
+        "commercial-employment",
+        "GC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.076. RI - RESTRICTIVE INDUSTRIAL DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "RI"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§151.077. GI - GENERAL INDUSTRIAL DISTRICT",
+      "districts": [
+        "industrial-zone",
+        "GI"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
