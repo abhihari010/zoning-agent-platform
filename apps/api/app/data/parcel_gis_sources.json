@@ -1945,6 +1945,38 @@
       },
       "curated": true
     },
+    "bristol-va": {
+      "provider": "arcgis",
+      "url": "https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/Zoning_221215/FeatureServer/0",
+      "attribution": "City of Bristol, VA zoning map",
+      "zoning_field": "ZONING_PRI",
+      "parcel_id_field": "Parcel_No",
+      "outside_boundary": {
+        "url": "https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/City_Boundary_072225_BRVA/FeatureServer/0",
+        "name_field": "LAYER",
+        "own_name": "CITY_BOUNDARY_2017",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "district_categories": {
+        "R-1A": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "GCR": "residential-low-density",
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "O-I": "commercial-employment",
+        "M-1": "industrial-zone",
+        "M-2": "industrial-zone",
+        "A": "agricultural",
+        "FRD": "mixed-use-core"
+      },
+      "map_note": "Bristol's zoning map and its parcel records show different districts for about 200 of 13,500 properties, some of them rezoned recently. Confirm the property's district with the city.",
+      "curated": true
+    },
     "hopewell-va": {
       "provider": "arcgis",
       "url": "https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/Zoning_Map___10_2_2026_WFL1/FeatureServer/10",

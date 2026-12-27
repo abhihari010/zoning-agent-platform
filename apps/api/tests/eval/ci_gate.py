@@ -502,6 +502,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-26 (#411): bedford-county-va, 23 scenarios, each citing the permitted use
     # table (Sec. 30-79-2).
     "bedford-county-va": 0.85,
+    # 2026-12-27 (#433): bristol-va, 36 scenarios, each citing the parcel
+    # district's own use list (Sec. 50-31, 50-32 or 50-107).
+    "bristol-va": 0.85,
     # 2026-12-27 (#435): hopewell-va, 38 scenarios, each citing the parcel
     # district's own use list (Section A of its article).
     "hopewell-va": 0.85,

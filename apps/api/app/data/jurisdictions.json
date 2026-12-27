@@ -2138,6 +2138,38 @@
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
+    "jurisdiction_id": "bristol-va",
+    "name": "Bristol, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "520",
+    "place_fips": "09816",
+    "jurisdiction_type": "independent_city",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality_and_county",
+    "locality_names": [
+      "Bristol"
+    ],
+    "county_names": [
+      "Bristol City",
+      "City of Bristol"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/bristol/codes/code_of_ordinances?nodeId=PTIICO_CH50LAUS_ARTIIZO"
+    ],
+    "zoning_map_url": "https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/Zoning_221215/FeatureServer/0",
+    "planning_contact": {
+      "url": "https://library.municode.com/va/bristol/codes/code_of_ordinances?nodeId=PTIICO_CH50LAUS_ARTIIZO"
+    },
+    "last_verified_at": null,
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
     "jurisdiction_id": "hopewell-va",
     "name": "Hopewell, VA",
     "state": "VA",

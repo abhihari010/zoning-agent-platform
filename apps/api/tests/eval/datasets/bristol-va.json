@@ -1,0 +1,614 @@
+[
+  {
+    "id": "bristol-va-r1a-house",
+    "address": "238 Brookdale Cir, Bristol, VA 24201",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(1)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r1a-day-care",
+    "address": "215 Haverhill Rd, Bristol, VA 24201",
+    "project_description": "Open a child day care center for 30 children in an existing building; 6 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(1) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r1a-duplex",
+    "address": "1685 Overhill Rd, Bristol, VA 24201",
+    "project_description": "Tear down the existing house and build a duplex, a two-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(1)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r1-private-school",
+    "address": "269 Heritage Dr, Bristol, VA 24201",
+    "project_description": "Open a private elementary school for 80 students; 10 employees, open 8am to 4pm weekdays, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(2) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r1-restaurant",
+    "address": "137 Concord Cir, Bristol, VA 24201",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 8 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(2)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r2-duplex",
+    "address": "113 Carmack Dr, Bristol, VA 24201",
+    "project_description": "Tear down the existing house and build a duplex, a two-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(3)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r2-bed-and-breakfast",
+    "address": "206 Johnson St, Bristol, VA 24201",
+    "project_description": "Open a bed and breakfast with 4 guest rooms in a house the owner lives in; 1 employee, check-in 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(3) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r2-apartments",
+    "address": "940 Park St, Bristol, VA 24201",
+    "project_description": "Build an apartment building with 16 units, a multi-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(3)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r3-day-care",
+    "address": "904 Buckner St, Bristol, VA 24201",
+    "project_description": "Open a child day care center for 40 children in an existing building; 7 employees, open 6:30am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(4)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r3-museum",
+    "address": "709 Russell St, Bristol, VA 24201",
+    "project_description": "Open a small local history museum in an existing house; 2 employees, open 10am to 5pm Tuesday to Saturday, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(4) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r3-auto-repair",
+    "address": "729 Moore St, Bristol, VA 24201",
+    "project_description": "Open an automotive repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(4)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r4-apartments",
+    "address": "1345 Mary St, Bristol, VA 24201",
+    "project_description": "Build a high-density apartment building with 40 units, a multi-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(5)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-r4-elderly-care",
+    "address": "1309 Mary St, Bristol, VA 24201",
+    "project_description": "Open a licensed elderly care facility with 30 residents; 15 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(5) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-gcr-townhouses",
+    "address": "149 Acorn Ln, Bristol, VA 24202",
+    "project_description": "Build a row of four townhouses for sale; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(6)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-gcr-hotel",
+    "address": "152 Acorn Ln, Bristol, VA 24202",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-31(6)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b1-medical-office",
+    "address": "641 Piedmont Ave, Bristol, VA 24201",
+    "project_description": "Open a medical office with two doctors; 7 employees, open 8am to 5pm weekdays, interior renovation of an existing office.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(1)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b1-gas-station",
+    "address": "1475 Valley Dr, Bristol, VA 24201",
+    "project_description": "Build a gas station with six pumps and a small convenience store; 6 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(1) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b1-hotel",
+    "address": "403 Lee St, Bristol, VA 24201",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(1)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b2-micro-brewery",
+    "address": "310 Piedmont Ave, Bristol, VA 24201",
+    "project_description": "Open a micro-brewery with a public tasting room; 8 employees, open noon to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(2)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b2-self-storage",
+    "address": "123 Moore St, Bristol, VA 24201",
+    "project_description": "Convert an existing building to a self-storage facility with 90 units; 2 employees, open 7am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(2) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b2-auto-repair",
+    "address": "251 Piedmont Ave, Bristol, VA 24201",
+    "project_description": "Open an automotive repair shop that rebuilds engines; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(2)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b3-hotel",
+    "address": "2420 Lee Hwy, Bristol, VA 24201",
+    "project_description": "Build a 90-room hotel for overnight guests; 25 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(3)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b3-vet-clinic",
+    "address": "295 Bristol East Rd, Bristol, VA 24202",
+    "project_description": "Open a veterinary clinic that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(3)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b3-apartments",
+    "address": "736 Commonwealth Ave, Bristol, VA 24201",
+    "project_description": "Build an apartment building with 30 units, a multi-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(3) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-b3-foundry",
+    "address": "170 Blevins Blvd, Bristol, VA 24202",
+    "project_description": "Open a foundry that casts iron parts; 25 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(3)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-oi-bank",
+    "address": "1000 Moore St, Bristol, VA 24201",
+    "project_description": "Open a bank branch of 3,000 square feet; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(4)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-oi-testing-lab",
+    "address": "245 North St, Bristol, VA 24201",
+    "project_description": "Open a laboratory for products testing and research; 12 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(4) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-oi-restaurant",
+    "address": "808 Moore St, Bristol, VA 24201",
+    "project_description": "Open a sit-down restaurant with 50 seats and table service; 10 employees, open 11am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(4)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m1-metalworking",
+    "address": "360 Bob Morrison Blvd, Bristol, VA 24201",
+    "project_description": "Open a metalworking shop that does fabrication and welding indoors; 10 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(5)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m1-day-care",
+    "address": "159 Wagner Rd, Bristol, VA 24201",
+    "project_description": "Open a child day care center for 50 children; 9 employees, open 6:30am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(5) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m1-hotel",
+    "address": "1312 Newton St, Bristol, VA 24201",
+    "project_description": "Build a 70-room hotel for overnight guests; 18 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(5)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m2-foundry",
+    "address": "495 Williams St, Bristol, VA 24201",
+    "project_description": "Open a foundry that casts iron parts; 25 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(6)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m2-fast-food",
+    "address": "530 Washington St, Bristol, VA 24201",
+    "project_description": "Open a fast food restaurant with a drive-through; 14 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(6) (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-m2-apartments",
+    "address": "581 Old Airport Rd, Bristol, VA 24201",
+    "project_description": "Build an apartment building with 40 units, a multi-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-32(6)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-frd-hotel",
+    "address": "245 Alexis Dr, Bristol, VA 24202",
+    "project_description": "Build a 90-room hotel for overnight guests; 25 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-107"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "bristol-va-frd-call-center",
+    "address": "950 Fairview St, Bristol, VA 24201",
+    "project_description": "Open a call center with 60 employees answering customer calls; open 8am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "bristol-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 50-107 (special use permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
