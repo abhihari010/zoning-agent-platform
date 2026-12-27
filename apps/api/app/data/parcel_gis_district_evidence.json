@@ -1309,5 +1309,20 @@
     "M-2": "curated: Sec. 50-22: \"development of heavy industrial uses\"",
     "A": "curated: Sec. 50-22: \"rural, open type uses, including farming operations\"",
     "FRD": "curated: Sec. 50-22: \"allowing a mix of compatible land uses\""
+  },
+  "hopewell-va": {
+    "R-1": "curated: Art. III, Statement of intent: \"single-family district area with low population density\"",
+    "R-1A": "curated: Art. III-A, Statement of intent: \"single-family residential area with low population density\"",
+    "R-2": "curated: Art. IV, Statement of intent: \"single-family residential area with low to medium population density\"",
+    "R-3": "curated: Art. V, Statement of intent: \"residential area with a medium to high population density\"",
+    "R-4": "curated: Art. VI, Statement of intent: \"high density, multifamily district\"",
+    "RO-4": "curated: Art. VII-A, Statement of intent: \"integration of professional offices and high density multifamily residential dwellings\"",
+    "B-1": "curated: Art. IX-A, Statement of intent: \"city's historic downtown business core\"",
+    "B-2": "curated: Art. X, Statement of intent: \"only certain commercial uses which will not cause an increase in traffic volumes\"",
+    "B-3": "curated: Art. XI, Statement of intent: \"wide variety of commercial and miscellaneous service activities\"",
+    "B-4": "curated: Art. XI-A, Statement of intent: \"variety of commercial, office and professional uses and financial institutions\"",
+    "M-1": "curated: Art. XII, Statement of intent: \"certain types of industrial uses, relatively free from offense\"",
+    "M-2": "curated: Art. XIII, Statement of intent: \"intensive industrial operations\"",
+    "TH-1": "curated: Art. XIV-B, Statement of intent: \"network of commercial and residential entities\""
   }
 }
