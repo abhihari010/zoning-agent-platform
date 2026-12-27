@@ -1,0 +1,335 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#435). Section A of each district article is its use list, written here as one list by right and one for uses that name a permit. Unmapped in parcel_gis_sources.json: PUD (each development's plan sets its uses) and C-1 (a buffer district with no matching family). RO-1 is in the ordinance but not on the map.",
+  "rules": [
+    {
+      "title_contains": "Definitions - DEFINITIONS",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Art. III, Sec. A. Uses permitted by right - Residential, Low Density District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. III, Sec. A (permit required). Conditional uses requiring a special permit - Residential, Low Density District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. III-A, Sec. A. Uses permitted by right - Residential, Low Density District R-1A",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. III-A, Sec. A (permit required). Conditional uses requiring a special permit - Residential, Low Density District R-1A",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. IV, Sec. A. Uses permitted by right - Residential, Medium Density District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. IV, Sec. A (permit required). Conditional uses requiring a special permit - Residential, Medium Density District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. V, Sec. A. Uses permitted by right - Residential, High Density District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. V, Sec. A (permit required). Conditional uses requiring a special permit - Residential, High Density District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. VI, Sec. A. Uses permitted by right - Residential Apartment District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. VI, Sec. A (permit required). Conditional uses requiring a special permit - Residential Apartment District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. VII, Sec. A. Uses permitted by right - Residential Office District RO-1",
+      "districts": [
+        "residential-low-density",
+        "RO-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. VII-A, Sec. A. Uses permitted by right - Residential High Density-Offices District RO-4",
+      "districts": [
+        "residential-low-density",
+        "RO-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. VII-A, Sec. A (permit required). Conditional uses requiring a special permit - Residential High Density-Offices District RO-4",
+      "districts": [
+        "residential-low-density",
+        "RO-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. IX-A, Sec. A. Uses permitted by right - Downtown Central Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. IX-A, Sec. A (permit required). Conditional uses requiring a special permit - Downtown Central Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. X, Sec. A. Uses permitted by right - Limited Commercial District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. X, Sec. A (permit required). Conditional uses requiring a special permit - Limited Commercial District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XI, Sec. A. Uses permitted by right - Highway Commercial District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XI, Sec. A (permit required). Conditional uses requiring a special permit - Highway Commercial District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XI-A, Sec. A. Uses permitted by right - Corridor Development District B-4",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XI-A, Sec. A (permit required). Conditional uses requiring a special permit - Corridor Development District B-4",
+      "districts": [
+        "commercial-employment",
+        "B-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XII, Sec. A. Uses permitted by right - Limited Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XII, Sec. A (permit required). Conditional uses requiring a special permit - Limited Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XIII, Sec. A. Uses permitted by right - Intensive Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XIII, Sec. A (permit required). Conditional uses requiring a special permit - Intensive Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XIV-B, Sec. A. Uses permitted by right - Tourist/Historic District TH-1",
+      "districts": [
+        "mixed-use-core",
+        "TH-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XIV-B, Sec. A (permit required). Conditional uses requiring a special permit - Tourist/Historic District TH-1",
+      "districts": [
+        "mixed-use-core",
+        "TH-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XV-B, Sec. A. Uses permitted by right - Conservation District C-1",
+      "districts": [
+        "agricultural",
+        "C-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Art. XV-B, Sec. A (permit required). Conditional uses requiring a special permit - Conservation District C-1",
+      "districts": [
+        "agricultural",
+        "C-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}

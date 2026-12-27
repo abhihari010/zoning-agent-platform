@@ -1944,6 +1944,37 @@
         "TN": "residential-low-density"
       },
       "curated": true
+    },
+    "hopewell-va": {
+      "provider": "arcgis",
+      "url": "https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/Zoning_Map___10_2_2026_WFL1/FeatureServer/10",
+      "attribution": "City of Hopewell, VA zoning map",
+      "zoning_field": "Zoning",
+      "parcel_id_field": "Zone_ID",
+      "outside_boundary": {
+        "url": "https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/City_Boundary_gdb/FeatureServer/0",
+        "name_field": "HW_BDRY_ID",
+        "own_name": "2",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "district_categories": {
+        "R-1": "residential-low-density",
+        "R-1A": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-4": "residential-low-density",
+        "RO-4": "residential-low-density",
+        "B-1": "commercial-employment",
+        "B-2": "commercial-employment",
+        "B-3": "commercial-employment",
+        "B-4": "commercial-employment",
+        "M-1": "industrial-zone",
+        "M-2": "industrial-zone",
+        "TH-1": "mixed-use-core"
+      },
+      "map_note": "Hopewell's zoning map and its parcel records show different districts for about 90 of 10,400 addresses. Confirm the property's district with the city.",
+      "curated": true
     }
   }
 }

@@ -1,0 +1,648 @@
+[
+  {
+    "id": "hopewell-va-r1-house",
+    "address": "3013 Grace St, Hopewell, VA 23860",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r1-bed-and-breakfast",
+    "address": "616 Mansion Dr, Hopewell, VA 23860",
+    "project_description": "Open a bed and breakfast with 5 guest rooms in a house the owner lives in; 1 employee, check-in 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r1-day-care",
+    "address": "3313 Norton St, Hopewell, VA 23860",
+    "project_description": "Open a child day care center for 40 children in an existing building; 7 employees, open 6:30am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r1a-day-care",
+    "address": "3915 Jamestown Dr, Hopewell, VA 23860",
+    "project_description": "Open a child day care center for 40 children in an existing building; 7 employees, open 6:30am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r1a-outbuilding-business",
+    "address": "2903 Atlantic St, Hopewell, VA 23860",
+    "project_description": "Run a home occupation, a one-person pottery studio, in a detached out building behind the house where the owner lives; no outside employees, open 10am to 4pm weekdays, interior renovation of the out building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III-A, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r1a-restaurant",
+    "address": "3504 Portsmouth St, Hopewell, VA 23860",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 8 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. III-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r2-church",
+    "address": "316 Wagner Ave, Hopewell, VA 23860",
+    "project_description": "Build a church with a 150-seat sanctuary; 3 employees, services Sunday morning and Wednesday evening, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IV, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r2-duplex",
+    "address": "2608 Grant St, Hopewell, VA 23860",
+    "project_description": "Tear down the existing house and build a duplex, a two-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IV, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r2-apartments",
+    "address": "2502 Bluefield St, Hopewell, VA 23860",
+    "project_description": "Build an apartment building with 16 units, a multifamily dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IV, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r3-apartments",
+    "address": "110 S 9th Ave, Hopewell, VA 23860",
+    "project_description": "Build an apartment building with 12 units, a multifamily dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. V, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r3-accessory-apartment",
+    "address": "1400 Carolina Ave, Hopewell, VA 23860",
+    "project_description": "Add an accessory apartment inside the owner's single-family house for a relative; interior renovation, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. V, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r3-auto-repair",
+    "address": "2404 Courthouse Rd, Hopewell, VA 23860",
+    "project_description": "Open an automobile repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. V, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r4-apartments",
+    "address": "800 Chestnut St, Hopewell, VA 23860",
+    "project_description": "Build an apartment building with 30 units, a multifamily dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VI, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r4-museum",
+    "address": "802 Elm St, Hopewell, VA 23860",
+    "project_description": "Open a small local history museum in an existing house; 2 employees, open 10am to 5pm Tuesday to Saturday, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VI, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-r4-hotel",
+    "address": "902 Elm St, Hopewell, VA 23860",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VI, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-ro4-law-office",
+    "address": "402 N 5th Ave, Hopewell, VA 23860",
+    "project_description": "Convert a house to a law office for two lawyers; 5 employees, open 9am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VII-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-ro4-boarding-house",
+    "address": "410 N 4th Ave, Hopewell, VA 23860",
+    "project_description": "Open a boarding house with lodging and meals for 8 people in an existing house; 1 employee, open 24 hours a day, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VII-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-ro4-restaurant",
+    "address": "408 N 6th Ave, Hopewell, VA 23860",
+    "project_description": "Open a sit-down restaurant with 40 seats and table service; 8 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. VII-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b1-coffee-shop",
+    "address": "333 E Poythress St, Hopewell, VA 23860",
+    "project_description": "Open a coffee shop with 25 seats in an existing storefront; 5 employees, open 6am to 6pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IX-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b1-private-school",
+    "address": "435 E Broadway Ave, Hopewell, VA 23860",
+    "project_description": "Open a private elementary school for 80 students in an existing building; 10 employees, open 8am to 4pm weekdays, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IX-A, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b1-auto-repair",
+    "address": "408 E Cawson St, Hopewell, VA 23860",
+    "project_description": "Open an automobile repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. IX-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b2-grocery",
+    "address": "707 W City Point Rd, Hopewell, VA 23860",
+    "project_description": "Open a neighborhood grocery store of 6,000 square feet in an existing building; 9 employees, open 7am to 10pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. X, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b2-drive-thru",
+    "address": "909 W City Point Rd, Hopewell, VA 23860",
+    "project_description": "Open a restaurant with a drive-thru window; 14 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. X, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b2-hotel",
+    "address": "800 W City Point Rd, Hopewell, VA 23860",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. X, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b3-hotel",
+    "address": "5303 Oaklawn Blvd, Hopewell, VA 23860",
+    "project_description": "Build a 90-room hotel for overnight guests; 25 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b3-vet-hospital",
+    "address": "2501 Oaklawn Blvd, Hopewell, VA 23860",
+    "project_description": "Open a veterinary hospital that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b3-self-storage",
+    "address": "801 Winston Churchill Dr, Hopewell, VA 23860",
+    "project_description": "Build a self-service storage facility with 200 units inside one enclosed building; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b3-foundry",
+    "address": "709 N 7th Ave, Hopewell, VA 23860",
+    "project_description": "Open a foundry that casts metal parts; 25 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b4-car-wash",
+    "address": "3701 Woodlawn St, Hopewell, VA 23860",
+    "project_description": "Build an automatic car wash; 4 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b4-self-storage",
+    "address": "2903 Oaklawn Blvd, Hopewell, VA 23860",
+    "project_description": "Build a self-storage facility with 150 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI-A, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-b4-funeral-home",
+    "address": "3507 Woodlawn St, Hopewell, VA 23860",
+    "project_description": "Open a funeral home with a chapel; 6 employees, open 8am to 6pm daily, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XI-A, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m1-machine-shop",
+    "address": "602 Elm Ct, Hopewell, VA 23860",
+    "project_description": "Open a metal fabrication and welding shop indoors, with no punch press or drop hammer; 10 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XII, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m1-boarding-kennel",
+    "address": "710 S 6th Ave, Hopewell, VA 23860",
+    "project_description": "Open a boarding kennel for 40 dogs in a soundproof building; 6 employees, open 7am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XII, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m1-hotel",
+    "address": "809 Elm St, Hopewell, VA 23860",
+    "project_description": "Build a 70-room hotel for overnight guests; 18 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XII, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m2-sawmill",
+    "address": "1102 Plant St, Hopewell, VA 23860",
+    "project_description": "Open a sawmill that cuts logs into lumber; 20 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XIII, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m2-body-shop",
+    "address": "622 S 6th Ave, Hopewell, VA 23860",
+    "project_description": "Open an automobile body and fender shop with a paint booth; 7 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XIII, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-m2-day-care",
+    "address": "209A Hummel Ross Rd, Hopewell, VA 23860",
+    "project_description": "Open a child day care center for 40 children; 7 employees, open 6:30am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XIII, Sec. A"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "hopewell-va-th1-bed-and-breakfast",
+    "address": "516 Water St, Hopewell, VA 23860",
+    "project_description": "Open a bed and breakfast with 5 guest rooms in a house the owner lives in; 1 employee, check-in 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "hopewell-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Art. XIV-B, Sec. A (permit required)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
