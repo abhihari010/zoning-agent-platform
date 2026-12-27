@@ -1293,5 +1293,21 @@
     "NC": "curated: §151.061: \"a variety of goods and services for immediate residential neighborhoods\"",
     "MU": "curated: §151.050: \"quality mixed-use development\"",
     "TN": "curated: §151.049: \"both detached and attached residential dwellings\""
+  },
+  "bristol-va": {
+    "R-1A": "curated: Sec. 50-22: \"protect single-family uses in areas of established development\"",
+    "R-1": "curated: Sec. 50-22: \"low-density, single-family residential uses\"",
+    "R-2": "curated: Sec. 50-22: \"moderate-density residential uses and structures\"",
+    "R-3": "curated: Sec. 50-22: \"single-family attached dwellings or townhouses\"",
+    "R-4": "curated: Sec. 50-22: \"moderate- to high-density residential uses\"",
+    "GCR": "curated: Sec. 50-22: \"golf course and residential development\"",
+    "B-1": "curated: Sec. 50-22: \"office buildings and restricted commercial uses\"",
+    "B-2": "curated: Sec. 50-22: \"retail and commercial enterprise in the central business district\"",
+    "B-3": "curated: Sec. 50-22: \"business uses that do not require a central location\"",
+    "O-I": "curated: Sec. 50-22: \"development of office and institutional uses\"",
+    "M-1": "curated: Sec. 50-22: \"commercial and light manufacturing industries\"",
+    "M-2": "curated: Sec. 50-22: \"development of heavy industrial uses\"",
+    "A": "curated: Sec. 50-22: \"rural, open type uses, including farming operations\"",
+    "FRD": "curated: Sec. 50-22: \"allowing a mix of compatible land uses\""
   }
 }
