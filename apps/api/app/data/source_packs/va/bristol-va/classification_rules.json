@@ -1,0 +1,341 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#433). Sec. 50-31 and 50-32 print one table per district with a Permitted by Right column and a Permitted with Special Use Permit column; each column is written here as its own list. A use on neither list is prohibited. FRD's lists are Sec. 50-107(b) and (c). Unmapped in parcel_gis_sources.json: codes ending in C, C-1 or C-2, whose rezoning conditions can narrow the uses, and RAIL.",
+  "rules": [
+    {
+      "title_contains": "Sec. 50-242. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-135. - Residential uses in business and industrial zones.",
+      "districts": [
+        "commercial-employment",
+        "industrial-zone",
+        "B-1",
+        "B-2",
+        "B-3",
+        "O-I",
+        "M-1",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(1). Uses permitted by right - Single-Family Residential (Limited) District R-1A",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(1) (special use permit). Conditional uses requiring a special use permit - Single-Family Residential (Limited) District R-1A",
+      "districts": [
+        "residential-low-density",
+        "R-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(2). Uses permitted by right - Single-Family Residential (General) District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(2) (special use permit). Conditional uses requiring a special use permit - Single-Family Residential (General) District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(3). Uses permitted by right - Single- and Two-Family Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(3) (special use permit). Conditional uses requiring a special use permit - Single- and Two-Family Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(4). Uses permitted by right - Moderate-Density Residential District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(4) (special use permit). Conditional uses requiring a special use permit - Moderate-Density Residential District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(5). Uses permitted by right - High-Density Multi-Family Residential District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(5) (special use permit). Conditional uses requiring a special use permit - High-Density Multi-Family Residential District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(6). Uses permitted by right - Golf Course Residential District GCR",
+      "districts": [
+        "residential-low-density",
+        "GCR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-31(7). Uses permitted by right - Manufactured Home Park Residential District R-MH",
+      "districts": [
+        "residential-low-density",
+        "R-MH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(1). Uses permitted by right - Neighborhood Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(1) (special use permit). Conditional uses requiring a special use permit - Neighborhood Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(2). Uses permitted by right - Central Business District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(2) (special use permit). Conditional uses requiring a special use permit - Central Business District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(3). Uses permitted by right - General Business District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(3) (special use permit). Conditional uses requiring a special use permit - General Business District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(4). Uses permitted by right - Office and Institutional District O-I",
+      "districts": [
+        "commercial-employment",
+        "O-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(4) (special use permit). Conditional uses requiring a special use permit - Office and Institutional District O-I",
+      "districts": [
+        "commercial-employment",
+        "O-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(5). Uses permitted by right - Light Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(5) (special use permit). Conditional uses requiring a special use permit - Light Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(6). Uses permitted by right - General Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(6) (special use permit). Conditional uses requiring a special use permit - General Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(7). Uses permitted by right - Agricultural District A",
+      "districts": [
+        "agricultural",
+        "A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-32(7) (special use permit). Conditional uses requiring a special use permit - Agricultural District A",
+      "districts": [
+        "agricultural",
+        "A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-107. Uses permitted by right - Flexible Redevelopment District FRD",
+      "districts": [
+        "mixed-use-core",
+        "FRD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 50-107 (special use permit). Conditional uses requiring a special use permit - Flexible Redevelopment District FRD",
+      "districts": [
+        "mixed-use-core",
+        "FRD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}
