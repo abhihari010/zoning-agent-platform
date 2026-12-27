@@ -466,6 +466,27 @@ async function runWorkspaceFlow() {
   await expectBodyIncludes("Christiansburg, VA", "Sources indexed", "Request coverage");
 }
 
+async function runCoverageRequestFlow() {
+  await page.goto(new URL("/#coverage", baseUrl).href, { waitUntil: "networkidle", timeout: 30_000 });
+  await page.getByRole("link", { name: "Request coverage" }).click();
+  await page.getByLabel("City, town, or county").fill("Asheville");
+  await page.getByLabel("State").fill("nc");
+  const sent = page.waitForRequest(
+    (request) => request.method() === "POST" && request.url().endsWith("/jurisdiction-requests"),
+  );
+  await page.getByRole("button", { name: "Send request" }).click();
+  const body = (await sent).postDataJSON();
+  if (body.jurisdiction_name !== "Asheville, NC" || body.normalized_address !== "Asheville, NC") {
+    throw new Error(`Unexpected coverage request: ${JSON.stringify(body)}`);
+  }
+  await page.getByText("Request received for Asheville, NC.").waitFor({ timeout: 10_000 });
+
+  await page.getByLabel("City, town, or county").fill("blacksburg");
+  await page.getByLabel("State").fill("VA");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await page.getByText("Blacksburg, VA is already covered").waitFor({ timeout: 10_000 });
+}
+
 // /demo is a static-fixture replay (Workflow 2): it must never call /analyze.
 // Runs with NO api mocks installed — any accidental network call 404s.
 async function checkDemoPage(demoPage) {
@@ -528,6 +549,7 @@ try {
       throw new Error("Old three-agent copy is still visible.");
     }
     await runWorkspaceFlow();
+    await runCoverageRequestFlow();
     assertNoBrowserErrors();
     console.log(`Public launch browser smoke passed for ${baseUrl}`);
   }
