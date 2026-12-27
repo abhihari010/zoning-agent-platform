@@ -85,3 +85,16 @@ def test_a_one_letter_district_is_read_only_when_no_mark_shares_its_letter():
     assert resolve_use_column(headless, "C") == headless
     accessory = "Uses | A | RC | NB | CC |\nBarn | P | A | | |"  # here "A" is also the mark for an accessory use
     assert resolve_use_column(accessory, "A") == accessory
+
+
+def test_a_use_with_one_cup_mark_and_a_footnote_is_a_row_not_a_new_header() -> None:
+    """Collierville's "Auto dealership | CUP (26) | (26) ..." ended the table, hiding the rows below it (#428)."""
+    table = (
+        "| Use | MPO | SCC | GC | Footnotes |\n"
+        "| Auto dealership |  |  | CUP (26) | (26) See Section 151.024. |\n"
+        "| Auto rental |  | CUP | CUP |  |"
+    )
+    assert [line.rsplit(" ", 3)[-3:] for line in resolve_use_column(table, "SCC").split("\n")[1:]] == [
+        ["[SCC", "=", "blank]"],
+        ["[SCC", "=", "CUP]"],
+    ]

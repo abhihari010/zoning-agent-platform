@@ -999,8 +999,14 @@ _TABLE_KEY_PATTERN = re.compile(
 _ACTIVITY_WORDS = {"warehousing": "warehouse", "wholesaling": "wholesale", "theatre": "theater", "theatres": "theater"}
 
 # What tables call an everyday business none of their rows names: Fauquier County's bank is
-# a "Financial institution" and its hair salon a "Barber/beauty shop".
-_EVERYDAY_NAMES = {"bank": {"financial", "institution"}, "salon": {"barber", "beauty"}}
+# a "Financial institution" and its hair salon a "Barber/beauty shop". Collierville lists the
+# people: "Dentists", "Veterinarians" (#428).
+_EVERYDAY_NAMES = {
+    "bank": {"financial", "institution"},
+    "salon": {"barber", "beauty"},
+    "dental": {"dentist"},
+    "veterinary": {"veterinarian"},
+}
 
 
 def _stem(token: str) -> str:

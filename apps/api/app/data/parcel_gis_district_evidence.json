@@ -1269,5 +1269,29 @@
     "R6": "curated: §24-327: \"low-density residential character has already been established\"",
     "R8": "curated: §24-347: \"low-density rural residence\"",
     "R8AA": "curated: §24-347: \"low-density rural residence\""
+  },
+  "collierville-tn": {
+    "FAR": "curated: §151.048: \"areas characterized primarily by agricultural, forestry, open space and undeveloped land\"",
+    "R-L": "curated: §151.045: \"large lot, low density residential development\"",
+    "R-L1": "curated: §151.046: \"suitable transition areas between large lot estate residential areas and low density residential areas\"",
+    "R-25": "curated: §151.047: \"low-density residential development\"",
+    "R-1": "curated: §151.036: \"low density residential development\"",
+    "R-1A": "curated: §151.037: \"low density residential development\"",
+    "R-2": "curated: §151.038: \"medium density residential development\"",
+    "R-2A": "curated: §151.039: \"medium density residential development\"",
+    "R-3": "curated: §151.040: \"high density residential development\"",
+    "R-3A": "curated: §151.041: \"high density residential development\"",
+    "R-4": "curated: §151.042: \"multi family residential developments\"",
+    "R-TH": "curated: §151.044: \"providing for Townhouse districts\"",
+    "T": "curated: §151.043: \"mobile home park residential development\"",
+    "MPO": "curated: §151.062: \"professional and business offices\"",
+    "SCC": "curated: §151.063: \"development of shopping and commercial centers\"",
+    "GC": "curated: §151.065: \"a wide variety of uses, including commercial trade and service uses\"",
+    "RI": "curated: §151.076: \"a wide range of industrial and related uses\"",
+    "GI": "curated: §151.077: \"a wide range of industrial and related uses\"",
+    "CB": "curated: §151.064: \"a wide range of retail, office, amusement, accessory residential, attached residential, institutional and service uses\"",
+    "NC": "curated: §151.061: \"a variety of goods and services for immediate residential neighborhoods\"",
+    "MU": "curated: §151.050: \"quality mixed-use development\"",
+    "TN": "curated: §151.049: \"both detached and attached residential dwellings\""
   }
 }

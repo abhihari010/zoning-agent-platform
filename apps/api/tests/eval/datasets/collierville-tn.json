@@ -1,0 +1,546 @@
+[
+  {
+    "id": "collierville-tn-far-stables",
+    "address": "3005 Shea Rd, Collierville, TN 38017",
+    "project_description": "Open a horse stable that boards 12 horses; 3 employees, open 7am to 7pm daily, new construction of a barn.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-far-house",
+    "address": "10365 Frank Rd, Collierville, TN 38017",
+    "project_description": "Build one new single-family detached house for the owner to live in on a six-acre lot; new construction, no employees, no business hours.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-rl-day-care",
+    "address": "10125 Frank Rd, Collierville, TN 38017",
+    "project_description": "Open a day care center for 40 children; 7 employees, open 6:30am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r1-short-term-rental",
+    "address": "209 Schrader Ln, Collierville, TN 38017",
+    "project_description": "Rent out the whole house to vacation guests for a few nights at a time as a short-term rental; no employees, guests check in after 3pm, no construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r1-restaurant",
+    "address": "273 S Mt Pleasant Rd, Collierville, TN 38017",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r2-duplex",
+    "address": "1079 Verlington Dr, Collierville, TN 38017",
+    "project_description": "Build a duplex with two side-by-side units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r2-church",
+    "address": "404 Easonwood Ave, Collierville, TN 38017",
+    "project_description": "Build a church with a 150-seat worship hall; 2 employees, services 9am to 12pm on Sundays, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r3-duplex",
+    "address": "358 Homeville Rd, Collierville, TN 38017",
+    "project_description": "Build a duplex with two side-by-side units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-r4-apartments",
+    "address": "461 W Poplar Ave, Collierville, TN 38017",
+    "project_description": "Build a multiple family building with 24 apartments; 2 employees, leasing office open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-rth-townhouses",
+    "address": "1157 Clear Creek Rd, Collierville, TN 38017",
+    "project_description": "Build a row of six townhouses; new construction, no employees, no business hours.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-tn-accountant",
+    "address": "270 Washington St, Collierville, TN 38017",
+    "project_description": "Open an accounting office for three accountants in an existing historic house; 4 employees, open 9am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-tn-supermarket",
+    "address": "262 Washington St, Collierville, TN 38017",
+    "project_description": "Build a supermarket of 20,000 square feet; 40 employees, open 7am to 10pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-mpo-dentist",
+    "address": "490 W Poplar Ave, Collierville, TN 38017",
+    "project_description": "Open a dental office with four treatment rooms; 8 employees, open 8am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-mpo-vet-clinic",
+    "address": "4203 Bailey Station Rd, Collierville, TN 38017",
+    "project_description": "Open a veterinary clinic that treats dogs and cats indoors; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-mpo-hardware-store",
+    "address": "134 W South St, Collierville, TN 38017",
+    "project_description": "Open a hardware store of 6,000 square feet; 8 employees, open 8am to 7pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-scc-restaurant",
+    "address": "240 New Byhalia Rd, Collierville, TN 38017",
+    "project_description": "Open a sit-down restaurant with 80 seats and no drive-through; 18 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-scc-drive-through-restaurant",
+    "address": "279 Market Blvd, Collierville, TN 38017",
+    "project_description": "Open a coffee shop with a drive-through window; 10 employees, open 5am to 8pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-scc-tire-shop",
+    "address": "940 W Poplar Ave, Collierville, TN 38017",
+    "project_description": "Open a tire shop that sells and installs tires; 7 employees, open 8am to 6pm Monday to Saturday, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-scc-warehouse",
+    "address": "356 New Byhalia Rd, Collierville, TN 38017",
+    "project_description": "Build a self-storage warehouse with 200 indoor units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-gc-funeral-home",
+    "address": "390 E Poplar Ave, Collierville, TN 38017",
+    "project_description": "Open a funeral home with a chapel; 5 employees, open 9am to 6pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-gc-furniture-store",
+    "address": "562 S Center St, Collierville, TN 38017",
+    "project_description": "Open a furniture store of 10,000 square feet; 6 employees, open 10am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-gc-apartments",
+    "address": "748 Chaney Dr, Collierville, TN 38017",
+    "project_description": "Build a multiple family building with 24 apartments; 2 employees, leasing office open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-cb-antique-store",
+    "address": "116 N Main St, Collierville, TN 38017",
+    "project_description": "Open an antique store; 2 employees, open 10am to 6pm Tuesday to Saturday, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-cb-billiard-parlor",
+    "address": "99 N Center St, Collierville, TN 38017",
+    "project_description": "Open a billiard parlor with eight pool tables; 4 employees, open noon to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-nc-bakery",
+    "address": "307 W Poplar Ave, Collierville, TN 38017",
+    "project_description": "Open a retail bakery that sells bread and cakes; 4 employees, open 7am to 3pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-nc-hotel",
+    "address": "357 E Poplar Ave, Collierville, TN 38017",
+    "project_description": "Build a 40-room hotel for overnight guests; 12 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-mu-movie-theater",
+    "address": "175 N Main St, Collierville, TN 38017",
+    "project_description": "Open a movie theater with two screens; 10 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-mu-bowling-alley",
+    "address": "156 E South St, Collierville, TN 38017",
+    "project_description": "Open a bowling alley with 16 lanes; 12 employees, open 11am to 11pm daily, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-ri-warehouse",
+    "address": "415 Halley St, Collierville, TN 38017",
+    "project_description": "Build a warehouse for indoor storage of appliances; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-ri-shooting-range",
+    "address": "314 S Mt Pleasant Rd, Collierville, TN 38017",
+    "project_description": "Open an indoor shooting range with ten lanes; 6 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-gi-welding-shop",
+    "address": "456 Keough Rd, Collierville, TN 38017",
+    "project_description": "Open a welding shop in an existing building; 5 employees, open 7am to 5pm weekdays, interior renovation only.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "collierville-tn-gi-house",
+    "address": "202 Industrial Park Dr, Collierville, TN 38017",
+    "project_description": "Build one new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "collierville-tn",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§151.021 (use table)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

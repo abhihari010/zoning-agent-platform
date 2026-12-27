@@ -449,6 +449,8 @@ def test_activity_types_name_rows_that_start_with_outline_numbers() -> None:
 @pytest.mark.parametrize(("project", "row"), [
     ("Open a bank branch with no drive-through.", "Financial institutions"),
     ("Open a hair salon with five chairs.", "Barber/beauty shop"),
+    ("Open a dental office with four treatment rooms.", "Dentists"),
+    ("Open a veterinary clinic that treats dogs and cats.", "Veterinarians - animal clinic"),
     ("Open an indoor movie theater with four screens.", "Theatre, indoor"),
     ("Open a junkyard that buys wrecked cars.", "Junkyard/automobile graveyard"),
 ])
@@ -457,7 +459,8 @@ def test_everyday_names_find_the_row_the_table_words_differently(project: str, r
     from app.ai.hybrid_local_retriever import _table_row_fit
 
     names = ["Financial institutions", "Barber/beauty shop", "Theatre, indoor", "Junkyard/automobile graveyard",
-             "Drive-in recreation", "Vehicle Storage, Indoor", "General Industrial Use, commercial"]
+             "Drive-in recreation", "Vehicle Storage, Indoor", "General Industrial Use, commercial",
+             "Dentists", "Veterinarians - animal clinic"]
     rows = {n: _chunk(n, f"| Use | C-1 | I-2 |\n| {n} | P | |", "3-313", ["general", "principal_uses"]) for n in names}
     request = RetrievalProviderRequest(
         district="commercial-employment", inferred_use="general", project_description=project,

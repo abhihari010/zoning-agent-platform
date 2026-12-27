@@ -1912,6 +1912,38 @@
         "R8AA": "residential-low-density"
       },
       "curated": true
+    },
+    "collierville-tn": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/sRmcNvrTVX9Y0AgX/arcgis/rest/services/Zoning_Features/FeatureServer/1",
+      "attribution": "Town of Collierville, TN GIS zoning layer",
+      "map_note": "Many Collierville properties are in a planned development, and its approved plan can change the uses and standards of the zoning district. Ask the town whether one covers this property.",
+      "zoning_field": "ZONECLASS",
+      "district_categories": {
+        "FAR": "agricultural",
+        "R-L": "residential-low-density",
+        "R-L1": "residential-low-density",
+        "R-25": "residential-low-density",
+        "R-1": "residential-low-density",
+        "R-1A": "residential-low-density",
+        "R-2": "residential-low-density",
+        "R-2A": "residential-low-density",
+        "R-3": "residential-low-density",
+        "R-3A": "residential-low-density",
+        "R-4": "residential-low-density",
+        "R-TH": "residential-low-density",
+        "T": "residential-low-density",
+        "MPO": "commercial-employment",
+        "SCC": "commercial-employment",
+        "GC": "commercial-employment",
+        "RI": "industrial-zone",
+        "GI": "industrial-zone",
+        "CB": "mixed-use-core",
+        "NC": "commercial-employment",
+        "MU": "mixed-use-core",
+        "TN": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }
