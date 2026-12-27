@@ -1244,5 +1244,30 @@
     "BP": "curated: §3-200: \"a broad mix of commercial business uses\"",
     "I-1": "curated: §3-200: \"designed for industrial uses\"",
     "I-2": "curated: §3-200: \"the full range of industrial uses\""
+  },
+  "james-city-county-va": {
+    "A1": "curated: §24-211: \"rural areas of the county\"",
+    "A1SR": "curated: §24-211: \"rural areas of the county\"",
+    "B1": "curated: §24-389: \"the conduct of general business\"",
+    "B1AA": "curated: §24-389: \"the conduct of general business\"",
+    "EO": "curated: §24-536: \"facilitate economic development, increase the non-residential tax base, and create jobs\"",
+    "LB": "curated: §24-367: \"a limited range of office, retail and service establishments\"",
+    "M1": "curated: §24-410: \"limited business/industrial operations\"",
+    "M2": "curated: §24-435: \"the principal use of land is for industrial operations\"",
+    "MU": "curated: §24-514: \"promote a broad spectrum of land uses in more intensive developments\"",
+    "PUD-C": "curated: §24-483: \"commercial (PUD-C)\"",
+    "PUD-R": "curated: §24-483: \"residential (PUD-R)\"",
+    "R1": "curated: §24-231: \"quiet, low-density residential areas\"",
+    "R1AA": "curated: §24-231: \"quiet, low-density residential areas\"",
+    "R2": "curated: §24-251: \"quiet, low-density residential areas\"",
+    "R2AA": "curated: §24-251: \"quiet, low-density residential areas\"",
+    "R3": "curated: §24-273: \"accommodate new residential development\"",
+    "R4": "curated: §24-274: \"may include a variety of residential accommodations and light commercial activity\"",
+    "R4AA": "curated: §24-274: \"may include a variety of residential accommodations and light commercial activity\"",
+    "R5": "curated: §24-304: \"moderate to high-density residential areas\"",
+    "R5AA": "curated: §24-304: \"moderate to high-density residential areas\"",
+    "R6": "curated: §24-327: \"low-density residential character has already been established\"",
+    "R8": "curated: §24-347: \"low-density rural residence\"",
+    "R8AA": "curated: §24-347: \"low-density rural residence\""
   }
 }

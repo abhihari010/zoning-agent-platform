@@ -1852,6 +1852,66 @@
         "I-2": "industrial-zone"
       },
       "curated": true
+    },
+    "james-city-county-va": {
+      "provider": "arcgis",
+      "url": "https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/35",
+      "attribution": "James City County, VA GIS zoning layer",
+      "zoning_field": "CODE",
+      "outside_boundary": {
+        "url": "https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/23",
+        "name_field": "County",
+        "own_name": "James City County",
+        "own_limits_only": true,
+        "name": "outside the county limits"
+      },
+      "ordinance_codes": {
+        "A1": "A-1",
+        "A1SR": "A-1",
+        "B1": "B-1",
+        "B1AA": "B-1",
+        "M1": "M-1",
+        "M2": "M-2",
+        "PLAA": "PL",
+        "R1": "R-1",
+        "R2": "R-2",
+        "R3": "R-3",
+        "R4": "R-4",
+        "R5": "R-5",
+        "R6": "R-6",
+        "R8": "R-8",
+        "R1AA": "R-1",
+        "R2AA": "R-2",
+        "R4AA": "R-4",
+        "R5AA": "R-5",
+        "R8AA": "R-8"
+      },
+      "district_categories": {
+        "A1": "agricultural",
+        "A1SR": "agricultural",
+        "B1": "commercial-employment",
+        "B1AA": "commercial-employment",
+        "EO": "commercial-employment",
+        "LB": "commercial-employment",
+        "M1": "industrial-zone",
+        "M2": "industrial-zone",
+        "MU": "mixed-use-core",
+        "PUD-C": "commercial-employment",
+        "PUD-R": "residential-low-density",
+        "R1": "residential-low-density",
+        "R1AA": "residential-low-density",
+        "R2": "residential-low-density",
+        "R2AA": "residential-low-density",
+        "R3": "residential-low-density",
+        "R4": "residential-low-density",
+        "R4AA": "residential-low-density",
+        "R5": "residential-low-density",
+        "R5AA": "residential-low-density",
+        "R6": "residential-low-density",
+        "R8": "residential-low-density",
+        "R8AA": "residential-low-density"
+      },
+      "curated": true
     }
   }
 }
