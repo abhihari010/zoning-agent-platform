@@ -190,7 +190,7 @@ export function Signup() {
       <p className="mt-5 text-center text-sm text-dusk-soft">
         Already have an account?{" "}
         <Link
-          to="/login"
+          to={`/login?next=${encodeURIComponent(postTarget)}`}
           className="font-semibold text-spruce-bright hover:underline"
         >
           Log in

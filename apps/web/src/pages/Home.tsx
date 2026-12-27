@@ -643,7 +643,7 @@ function CoverageSection() {
             <p className="mt-5 text-sm text-dusk-soft">
               Don&rsquo;t see your city?{" "}
               <Link
-                to="/signup?intent=review"
+                to="/signup?next=/request-coverage"
                 className="font-medium text-spruce-bright underline-offset-2 hover:underline"
               >
                 Request coverage

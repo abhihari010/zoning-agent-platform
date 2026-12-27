@@ -11,6 +11,7 @@ import { DemoPage } from "./pages/DemoPage";
 import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
+import { RequestCoverage } from "./pages/RequestCoverage";
 import { ResetPassword } from "./pages/ResetPassword";
 import { NotFound } from "./pages/NotFound";
 import "./styles.css";
@@ -73,6 +74,14 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="reset-password" element={<ResetPassword />} />
+              <Route
+                path="request-coverage"
+                element={
+                  <RequireAuth>
+                    <RequestCoverage />
+                  </RequireAuth>
+                }
+              />
             </Route>
 
             <Route
