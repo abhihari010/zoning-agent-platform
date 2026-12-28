@@ -456,6 +456,7 @@ class HybridLocalRetrievalProvider:
         # use-permissibility queries are unaffected.
         top = _ensure_dimensional_rows(top, ranked, request)
         top = _mark_lists_taken_in(top, lists, request)
+        top = _note_lines_naming_the_use(top, lists, request)
         top = _mark_accessory_rows(top, [chunk for _, chunk in ranked + tables])
         return RetrievalProviderResult(
             citations=[
@@ -759,6 +760,78 @@ def _ensure_use_named_elsewhere(
         *((score, picked.get(chunk.chunk_id, chunk)) for score, chunk in top),
         *((0.0, chunk) for cid, chunk in picked.items() if cid not in existing),
     ]
+
+
+# Alone, these name no use: "Services, general", "Business/trade schools".
+_NOT_A_USE = frozenset(
+    "accessory building business commercial community custom detached facility family general home indoor industrial large "
+    "limited live major minor multi outdoor private professional public residential retail sale service single small use".split()
+)
+
+
+# "All B-1 general business district uses in sections 90-392 and 90-393", "Any B-2 or B-3 use"
+_REFERS_TO_A_LIST = re.compile(
+    r"^(?=.*\b(?:[Aa]ll|[Aa]ny|same)\b)(?=.*\buses?\b)(?=.*(?:\b[Dd]istricts?\b|\b[A-Z]{1,3}-\d))", re.MULTILINE
+)
+
+
+def _note_lines_naming_the_use(
+    top: list[tuple[float, "SourceChunk"]],
+    lists: list["SourceChunk"],
+    request: "RetrievalProviderRequest",
+) -> list[tuple[float, "SourceChunk"]]:
+    """Record which retrieved lines name the use outright, so the analysis can point at them (#457).
+
+    The model misreads long lists: it overlooked "Restaurant, general" in Isle of Wight's VC
+    list 12 times in 12, and read another district's hotel line as Herndon CO's 15 in 20.
+    ``lines_naming_use`` marks the parcel's own list, if only one uses the word. ``named_only_here`` marks another
+    district's, only when no line of the parcel's lists names the use, shares those words, or
+    takes in other lists by reference.
+    """
+    own = [c for c in lists if _code_matches(request.district_code, c.districts)]
+    if not own:
+        return top
+    wanted = _project_words(request)
+    for word in wanted & _ORDINANCE_NAMES.keys():
+        wanted = (wanted - {"rental"}) | _ORDINANCE_NAMES[word]
+
+    def stems(text: str) -> set[str]:
+        return {_stem(t) for t in _tokens(text)}
+
+    def naming(chunk: "SourceChunk") -> dict[str, set[str]]:
+        """Lines with a name made only of project words ("Hotel" in "Hotel, Motel, Inn") -> those words."""
+        found: dict[str, set[str]] = {}
+        for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
+            line = line.strip()
+            # A heading ends in a colon, and a long sentence is a standard, not a name.
+            if not line or line.endswith(":") or len(line) > 120:
+                continue
+            for name in re.split(r"[,/]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
+                words = stems(name)
+                if words and words <= wanted and words - _NOT_A_USE:
+                    found[line] = found.get(line, set()) | words
+        return found
+
+    own_ids = {c.chunk_id for c in own}
+    own_words = set().union(*(stems(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text)) for c in own))
+    own_covers_more = any(naming(c) or _REFERS_TO_A_LIST.search(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text)) for c in own)
+    # Where a by-right and a conditional list both use the word, the line that decides may be the
+    # longer one: James City's "Grocery stores" beside a permit for large buildings. Say nothing.
+    named = set().union(*(words for c in own for words in naming(c).values())) - _NOT_A_USE
+    one_list = len({c.title for c in own if named & stems(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text))}) == 1
+    marked = []
+    for score, chunk in top:
+        mark: dict[str, object] = {}
+        if chunk.chunk_id in own_ids and one_list:
+            if found := naming(chunk):
+                mark = {"lines_naming_use": list(found)[:3]}
+        elif chunk.metadata.get("other_district_list") and not own_covers_more:
+            for line, words in naming(chunk).items():
+                if not (words - _NOT_A_USE) & own_words:
+                    mark = {"named_only_here": {"words": sorted(words - _NOT_A_USE), "line": line}}
+                    break
+        marked.append((score, chunk.model_copy(update={"metadata": {**chunk.metadata, **mark}}) if mark else chunk))
+    return marked
 
 
 # "Principal and conditional uses in the VC District", "All uses permitted in the R-1 District"

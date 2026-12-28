@@ -66,8 +66,12 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
             for text, citation in zip(excerpts, citations)
         ]
     others = {i for i, citation in enumerate(citations) if citation.metadata.get("other_district_list")}
-    if not code or not others:
+    if not code:
         return excerpts
+    # Goes last too: attached to the list itself, it was right 6 times in 20, last 16 in 16 (#457).
+    found = _word_match_note(citations, code)
+    if not others:
+        return [*excerpts, *found]
     return [
         *(f"{text}\n[Another district's list, not {code}'s.]" if i in others else text for i, text in enumerate(excerpts)),
         f"[Note on the use lists above: read {code}'s own lists first. If they name or plainly cover the "
@@ -75,7 +79,23 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
         f"district's list names it, the use is covered by the ordinance but not permitted in {code}: "
         f"'restricted', not unlisted. {code}'s site plan, development plan and bulk rules apply only to uses "
         f"its lists allow, so they do not make a use its lists leave out 'conditional'.]",
+        *found,
     ]
+
+
+def _word_match_note(citations: list[SourceCitation], code: str) -> list[str]:
+    """One closing note saying which list line names the use, read by code (#457)."""
+    elsewhere = [(c, named) for c in citations if (named := c.metadata.get("named_only_here"))]
+    if elsewhere:
+        words = ", ".join(f'"{word}"' for word in dict.fromkeys(w for _, named in elsewhere for w in named["words"]))
+        where = "; ".join(f'"{named["line"]}" in "{c.title}"' for c, named in elsewhere)
+        return [f"[Found by word match: no line of {code}'s own lists contains {words}. Another district's list does: {where}.]"]
+    own = [(c, lines) for c in citations if (lines := c.metadata.get("lines_naming_use"))]
+    if not own:
+        return []
+    # Lines first, list last ("X" and "Y" in "Sec. 4") was read right only 12 times in 24; this way, 24.
+    where = "; ".join(f'"{c.title}" contains ' + " and ".join(f'"{line}"' for line in lines) for c, lines in own)
+    return [f"[Found by word match in {code}'s own lists: {where}.]"]
 
 
 @dataclass
