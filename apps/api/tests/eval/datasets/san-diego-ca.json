@@ -1,0 +1,785 @@
+[
+  {
+    "id": "san-diego-ca-rs17-house",
+    "address": "6818 El Banquero Pl, San Diego, CA 92119",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rs17-restaurant",
+    "address": "5477 Lodi St, San Diego, CA 92117",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rs17-child-care-center",
+    "address": "891 Sunnyside Ave, San Diego, CA 92114",
+    "project_description": "Open a child care center for 60 children; 10 employees, open 7am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rs17-adu",
+    "address": "8540 Wade St, San Diego, CA 92114",
+    "project_description": "Build one detached accessory dwelling unit of 750 square feet behind the existing house; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed",
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, uses permitted with limitations)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rs114-apartments",
+    "address": "14470 Meadowrun St, San Diego, CA 92129",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rs114-golf-course",
+    "address": "11570 Alkaid Dr, San Diego, CA 92126",
+    "project_description": "Build a nine-hole golf course with a small clubhouse; 10 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rx11-house",
+    "address": "13064 Chambord Way, San Diego, CA 92130",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RS-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rt12-hotel",
+    "address": "4815 Jutland Dr, San Diego, CA 92117",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RT-1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm11-apartments",
+    "address": "1829 Thomas Ave, San Diego, CA 92109",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm25-apartments",
+    "address": "5376 Renaissance Ave, San Diego, CA 92122",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-2-4 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm25-auto-repair",
+    "address": "11305 Affinity Ct, San Diego, CA 92131",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-2-4 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm37-hospital",
+    "address": "3212 Loma Riviera Dr, San Diego, CA 92110",
+    "project_description": "Build a hospital with 120 beds; 300 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-3-7 and others, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm39-apartments",
+    "address": "3028 Madison Ave, San Diego, CA 92116",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-3-7 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rm512-hotel",
+    "address": "626 Missouri St, San Diego, CA 92109",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0422 (RM-5-12, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cn13-restaurant",
+    "address": "3012 Myrtle Ave, San Diego, CA 92104",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CN-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cn13-service-station",
+    "address": "2977 Upas St, San Diego, CA 92104",
+    "project_description": "Build an automobile service station with eight fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CN-1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cr11-clothing-store",
+    "address": "2965 Historic Decatur Rd, San Diego, CA 92106",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CR-1-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cr21-apartments",
+    "address": "4450 Camino De La Plaza, San Diego, CA 92173",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CR-2-1, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cr21-hotel",
+    "address": "7087 Friars Rd, San Diego, CA 92108",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CR-2-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-co12-office",
+    "address": "2132 Garnet Ave, San Diego, CA 92109",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CO-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-co12-hotel",
+    "address": "2115 Garnet Ave, San Diego, CA 92109",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CO-1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-co21-veterinary",
+    "address": "3350 Market St, San Diego, CA 92102",
+    "project_description": "Open a veterinary clinic with four exam rooms; 7 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CO-2-1 and others, uses requiring a Neighborhood Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-co31-mixed-use",
+    "address": "9545 Kearny Villa Rd, San Diego, CA 92126",
+    "project_description": "Build a mixed-use building with shops on the ground floor and 24 multifamily dwelling units on the floors above; 6 shop employees, shops open 10am to 7pm daily, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CO-3-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cv11-hotel",
+    "address": "13130 Rancho Penasquitos Blvd, San Diego, CA 92129",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CV-1-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cv12-office",
+    "address": "2424 Hotel Circle North, San Diego, CA 92108",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CV-1-2, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cp11-parking",
+    "address": "1234 Hornblend St, San Diego, CA 92109",
+    "project_description": "Build a permanent parking garage as the primary use, with 150 spaces; 2 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CP-1-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc13-auto-repair",
+    "address": "11608 Carmel Mountain Rd, San Diego, CA 92128",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc23-apartments",
+    "address": "17070 Bernardo Center Dr, San Diego, CA 92128",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-2-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc34-clothing-store",
+    "address": "186 W San Ysidro Blvd, San Diego, CA 92173",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-3-4 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc34-service-station",
+    "address": "111 West Olive Dr, San Diego, CA 92173",
+    "project_description": "Build an automobile service station with eight fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-3-4 and others, uses requiring a Neighborhood Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc310-auto-repair",
+    "address": "5141 Campanile Dr, San Diego, CA 92115",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-3-10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc42-funeral-home",
+    "address": "2018 Garnet Ave, San Diego, CA 92109",
+    "project_description": "Open a funeral home with a chapel for funeral and mortuary services; 6 employees, open 9am to 6pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-4-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cc54-cemetery",
+    "address": "4877 University Ave, San Diego, CA 92105",
+    "project_description": "Build a cemetery with a mausoleum; 6 employees, open 8am to 5pm daily, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0522 (CC-5-1 and others, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ip11-clothing-store",
+    "address": "7626 Panasonic Way, San Diego, CA 92154",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IP-1-1, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ip21-office",
+    "address": "4411 Morena Blvd, San Diego, CA 92117",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IP-2-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-il21-light-manufacturing",
+    "address": "9610 Ridgehaven Ct, San Diego, CA 92123",
+    "project_description": "Open a light manufacturing shop that assembles electronic parts; 15 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IL-2-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-il31-warehouse",
+    "address": "8353 Otay Mesa Rd, San Diego, CA 92154",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IL-3-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-il31-junk-yard",
+    "address": "11585 Sorrento Valley Rd, San Diego, CA 92121",
+    "project_description": "Open a junk yard for scrap metal; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IL-3-1, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ih11-heavy-manufacturing",
+    "address": "6933 Calle De Linea, San Diego, CA 92154",
+    "project_description": "Build a heavy manufacturing plant that makes steel parts from raw materials; 60 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IH-1-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ih21-apartments",
+    "address": "4292 Ruffin Rd, San Diego, CA 92123",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IH-2-1, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-is11-heavy-manufacturing",
+    "address": "9252 Chesapeake Dr, San Diego, CA 92123",
+    "project_description": "Build a heavy manufacturing plant that makes steel parts from raw materials; 60 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IS-1-1, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ibt11-warehouse",
+    "address": "8835 Airway Rd, San Diego, CA 92154",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0622 (IBT-1-1, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-rmx1-apartments",
+    "address": "4915 Catoctin Dr, San Diego, CA 92115",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0707 (RMX-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-emx1-research-lab",
+    "address": "6769 Mira Mesa Blvd, San Diego, CA 92121",
+    "project_description": "Open a research and development laboratory for medical devices; 30 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0707 (EMX-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ar11-house",
+    "address": "9308 Maler Rd, San Diego, CA 92129",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0322 (AR-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-or11-house",
+    "address": "4501 Rhode Island St, San Diego, CA 92116",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 131.0222 (OR-1-1 and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

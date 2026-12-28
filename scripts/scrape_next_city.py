@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from datetime import date
@@ -36,9 +37,10 @@ def looks_like_zoning(manifest: Path) -> bool:
     """A Municode code with no zoning chapter still yields a draft (Chesterfield's
     is "Chapter 19 - RESERVED", so the fetcher took the Charter's "Planning and
     Zoning"). Every live pack has 360k+ characters and "district" in 12%+ of its
-    sections (section counts vary too much: Franklin is 25 long ones)."""
+    sections (section counts vary too much: Franklin is 25 long ones). California codes
+    say "zone" where Virginia's say "district" (San Diego, #461)."""
     texts = [s.get("full_text") or "" for s in json.loads(manifest.read_text(encoding="utf-8"))["sources"]]
-    return sum(map(len, texts)) >= 150_000 and sum("district" in t.lower() for t in texts) >= 0.1 * len(texts)
+    return sum(map(len, texts)) >= 150_000 and sum(bool(re.search(r"district|\bzones?\b", t.lower())) for t in texts) >= 0.1 * len(texts)
 
 
 def missing_sections(manifest: Path) -> str:
