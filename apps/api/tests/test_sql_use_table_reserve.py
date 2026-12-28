@@ -759,6 +759,56 @@ def test_another_districts_list_is_labelled_for_the_model() -> None:
     assert not other.metadata.get("other_district_list")  # the stored chunk is untouched
 
 
+def _closing_note(description: str, lists: list[SourceChunk], code: str = "C-3") -> str | None:
+    """The word-match note the model gets when every list is retrieved."""
+    from app.ai.hybrid_local_retriever import _ensure_use_named_elsewhere, _note_lines_naming_the_use
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    request = RetrievalProviderRequest(
+        district="commercial-employment", inferred_use="general", project_description=description,
+        jurisdiction_id="testville", district_code=code,
+    )  # fmt: skip
+    top = _ensure_use_named_elsewhere([(1.0, c) for c in lists if code in c.districts], lists, request)
+    top = _note_lines_naming_the_use(top, lists, request)
+    citations = [
+        SourceCitation(source_id=c.source_id, title=c.title, excerpt=c.chunk_text, section_ref="1", metadata=c.metadata)
+        for _, c in top
+    ]
+    last = _excerpts_for_analysis(citations, code)[-1]
+    return last if last.startswith("[Found by word match") else None
+
+
+def test_a_closing_note_says_which_list_names_the_use() -> None:
+    """#457: the model overlooked "Restaurant, general" in the parcel's own long list, and read
+    another district's hotel line as the parcel's."""
+    own, r8, other = _prose_lists()
+    lists = [own, r8, other]
+    assert _closing_note("Build an 80-room hotel for overnight guests.", lists) == (
+        '[Found by word match in C-3\'s own lists: "Permitted uses. - (C-3) DISTRICT" contains "Hotel".]'
+    )
+    no_hotel = own.model_copy(update={"chunk_text": own.chunk_text.replace("\nHotel;", "")})
+    assert _closing_note("Build an 80-room hotel for overnight guests.", [no_hotel, r8, other]) == (
+        '[Found by word match: no line of C-3\'s own lists contains "hotel". '
+        'Another district\'s list does: "Hotel" in "Permitted uses. - (MU) DISTRICT".]'
+    )
+
+
+def test_no_closing_note_when_word_match_cannot_tell() -> None:
+    own, r8, other = _prose_lists()
+    bare = own.chunk_text.replace("\nHotel;", "")
+    # Prince George's M-1 allows "All B-1 general business district uses" by special exception.
+    takes_in = own.model_copy(update={"chunk_text": f"{bare}\nAll MU mixed use district uses;"})
+    assert _closing_note("Build an 80-room hotel.", [takes_in, r8, other]) is None
+    # A second list of the parcel's own uses the word too: which one decides needs reading.
+    permit = own.model_copy(update={"chunk_id": "c3-permit", "title": "Special uses. - (C-3) DISTRICT", "chunk_text": "Hotel over 60 rooms;"})
+    assert _closing_note("Build an 80-room hotel.", [own, permit, r8, other]) is None
+    # "Business/trade schools" and "Vehicle sales (new)" don't name a home business with new sales.
+    vague = other.model_copy(update={"chunk_text": "Business/trade schools;\nVehicle sales (new);\nServices, general;"})
+    no_hotel = own.model_copy(update={"chunk_text": bare})
+    assert _closing_note("Run a new home business with services and sales.", [no_hotel, r8, vague]) is None
+
+
 def test_apartments_find_the_list_that_runs_its_uses_into_one_sentence() -> None:
     """Germantown (#383): "30 rental units" brought SC-1's "rental and leasing services", and
     R-T's "multifamily dwellings" was lost in one long sentence."""
