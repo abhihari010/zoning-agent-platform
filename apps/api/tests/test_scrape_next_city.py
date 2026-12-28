@@ -84,3 +84,13 @@ def test_every_live_pack_looks_like_zoning() -> None:
     packs = sorted((job.ROOT / "apps" / "api" / "app" / "data" / "source_packs").glob("*/*/manifest.json"))
     assert len(packs) >= 30
     assert [p.parent.name for p in packs if not job.looks_like_zoning(p)] == []
+
+
+def test_a_charter_does_not_look_like_zoning(tmp_path) -> None:
+    def pack(text: str):
+        path = tmp_path / "manifest.json"
+        path.write_text(json.dumps({"sources": [{"full_text": text * 2000}] * 20}), encoding="utf-8")
+        return path
+
+    assert not job.looks_like_zoning(pack("The board of supervisors shall appoint a clerk. "))
+    assert job.looks_like_zoning(pack("Uses allowed in the commercial zones. "))

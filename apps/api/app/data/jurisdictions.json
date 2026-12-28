@@ -2398,5 +2398,38 @@
     },
     "last_verified_at": "2026-12-28",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "san-diego-ca",
+    "name": "San Diego, CA",
+    "state": "CA",
+    "state_fips": "06",
+    "county_fips": "073",
+    "place_fips": "66000",
+    "jurisdiction_type": "municipality",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "locality",
+    "locality_names": [
+      "San Diego",
+      "La Jolla",
+      "San Ysidro"
+    ],
+    "county_names": [
+      "San Diego County"
+    ],
+    "state_names": [
+      "CA",
+      "California"
+    ],
+    "official_source_urls": [
+      "https://www.sandiego.gov/city-clerk/officialdocs/municipal-code/chapter-13"
+    ],
+    "zoning_map_url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Zoning_Base/MapServer/0",
+    "planning_contact": {
+      "url": "https://www.sandiego.gov/development-services"
+    },
+    "last_verified_at": null,
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]
