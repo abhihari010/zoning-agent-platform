@@ -1,0 +1,448 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-28 (#454). Every district has a section of permitted uses and one of conditional uses; a use on neither is not allowed (Sec. 83-110). Unmapped in parcel_gis_sources.json: VR-PD, VC-PD and CC-PD, whose uses follow each approved plan. A-20 is not on the county's map.",
+  "rules": [
+    {
+      "title_contains": "Sec. 83-521. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-431. - Principal uses and structures.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-432. - Standards for specific principal uses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-436. - General standards for all accessory uses and structures.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-438. - Standards for specific accessory uses and structures.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-443. - General standards for all temporary uses and structures.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-445. - Standards for specific temporary uses and structures.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-480. - Large retail establishment standards.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-482. - Industrial development standards.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-211. Uses permitted by right - Single-family Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-212. Conditional uses requiring a conditional use permit - Single-family Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-221. Uses permitted by right - Village Residential District VR",
+      "districts": [
+        "residential-low-density",
+        "VR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-222. Conditional uses requiring a conditional use permit - Village Residential District VR",
+      "districts": [
+        "residential-low-density",
+        "VR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-231. Uses permitted by right - Village Center District VC",
+      "districts": [
+        "mixed-use-core",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-232. Conditional uses requiring a conditional use permit - Village Center District VC",
+      "districts": [
+        "mixed-use-core",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-236. Uses permitted by right - Courthouse Square Center District CHSC",
+      "districts": [
+        "mixed-use-core",
+        "CHSC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-237. Conditional uses requiring a conditional use permit - Courthouse Square Center District CHSC",
+      "districts": [
+        "mixed-use-core",
+        "CHSC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-241. Uses permitted by right - Commerce Center District CC",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-242. Conditional uses requiring a conditional use permit - Commerce Center District CC",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-251. Uses permitted by right - Light Industrial District I-1",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-252. Conditional uses requiring a conditional use permit - Light Industrial District I-1",
+      "districts": [
+        "industrial-zone",
+        "I-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-261. Uses permitted by right - Heavy Industrial District I-2",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-262. Conditional uses requiring a conditional use permit - Heavy Industrial District I-2",
+      "districts": [
+        "industrial-zone",
+        "I-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-271. Uses permitted by right - Mining and Mineral Extraction District M",
+      "districts": [
+        "industrial-zone",
+        "M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-272. Conditional uses requiring a conditional use permit - Mining and Mineral Extraction District M",
+      "districts": [
+        "industrial-zone",
+        "M"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-161. Uses permitted by right - Agricultural District A-10",
+      "districts": [
+        "residential-low-density",
+        "A-10"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-162. Conditional uses requiring a conditional use permit - Agricultural District A-10",
+      "districts": [
+        "residential-low-density",
+        "A-10"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-171. Uses permitted by right - Agricultural/Animal Confinement District A-C",
+      "districts": [
+        "residential-low-density",
+        "A-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-172. Conditional uses requiring a conditional use permit - Agricultural/Animal Confinement District A-C",
+      "districts": [
+        "residential-low-density",
+        "A-C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-177. Uses permitted by right - Rural Residential District R-R",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-178. Conditional uses requiring a conditional use permit - Rural Residential District R-R",
+      "districts": [
+        "residential-low-density",
+        "R-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-181. Uses permitted by right - Rural Residential District RR-5",
+      "districts": [
+        "residential-low-density",
+        "RR-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-182. Conditional uses requiring a conditional use permit - Rural Residential District RR-5",
+      "districts": [
+        "residential-low-density",
+        "RR-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-191. Uses permitted by right - Crossroads District CR",
+      "districts": [
+        "commercial-employment",
+        "CR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-192. Conditional uses requiring a conditional use permit - Crossroads District CR",
+      "districts": [
+        "commercial-employment",
+        "CR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-351. Uses permitted by right - Residential Utility District R-U",
+      "districts": [
+        "residential-low-density",
+        "R-U"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-352. Conditional uses requiring a conditional use permit - Residential Utility District R-U",
+      "districts": [
+        "residential-low-density",
+        "R-U"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-371. Uses permitted by right - Office District O",
+      "districts": [
+        "commercial-employment",
+        "O"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-372. Conditional uses requiring a conditional use permit - Office District O",
+      "districts": [
+        "commercial-employment",
+        "O"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-381. Uses permitted by right - General Commercial District C",
+      "districts": [
+        "commercial-employment",
+        "C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 83-382. Conditional uses requiring a conditional use permit - General Commercial District C",
+      "districts": [
+        "commercial-employment",
+        "C"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}

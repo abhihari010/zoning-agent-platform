@@ -2176,6 +2176,32 @@
       },
       "map_note": "This answer does not check for conditions attached to a rezoning or for overlay districts. In the Gateway Crossing Overlay District, around I-81 exit 150 and along U.S. Route 220 toward Daleville, Sec. 25-427 allows some uses that the base district does not and prohibits others. Confirm with the county.",
       "curated": true
+    },
+    "powhatan-county-va": {
+      "provider": "arcgis",
+      "url": "https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/Zoning_Layer_New/FeatureServer/0",
+      "attribution": "Powhatan County, VA zoning",
+      "zoning_field": "ZONING",
+      "district_categories": {
+        "A-10": "residential-low-density",
+        "A-C": "residential-low-density",
+        "R-R": "residential-low-density",
+        "RR-5": "residential-low-density",
+        "CR": "commercial-employment",
+        "R-2": "residential-low-density",
+        "VR": "residential-low-density",
+        "VC": "mixed-use-core",
+        "CHSC": "mixed-use-core",
+        "CC": "commercial-employment",
+        "I-1": "industrial-zone",
+        "I-2": "industrial-zone",
+        "M": "industrial-zone",
+        "R-U": "residential-low-density",
+        "O": "commercial-employment",
+        "C": "commercial-employment"
+      },
+      "map_note": "This answer does not check for conditions (proffers) attached to a rezoning or for the historic, floodplain and other overlay districts. Confirm with the county.",
+      "curated": true
     }
   }
 }
