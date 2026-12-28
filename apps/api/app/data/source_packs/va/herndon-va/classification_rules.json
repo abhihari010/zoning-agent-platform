@@ -1,0 +1,654 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#444). Every district section prints its own use table; each mark (P, S, Z, D) is written as its own list. A use on none of a district's lists is not allowed. Unmapped in parcel_gis_sources.json: PD-W (Worldgate), whose uses follow the plans Fairfax County approved before 2005.",
+  "rules": [
+    {
+      "title_contains": "Sec. 78-180. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.1. - Residential use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.2. - Education use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.3. - Government facilities use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.4. - Institutional and community service use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.5. - Small scale alcohol production facilities use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.6. - Eating establishments use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.7. - Office use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.8. - Indoor entertainment use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.9. - Outdoor entertainment use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.10. - Personal services and retail sales use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.11. - Vehicles sales and service use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.12. - Lodging businesses use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.13. - Commercial utilities use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.14. - Industrial service use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.15. - Light manufacturing use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.16. - Self-service storage use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.17. - Transportation and parking use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.18. - Warehousing use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-71.19. - Wholesale sales use category.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.1(c). Uses permitted by right - Residential Single-Family - 15 District R-15",
+      "districts": [
+        "residential-low-density",
+        "R-15"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.1(c) (special exception). Conditional uses requiring a special exception - Residential Single-Family - 15 District R-15",
+      "districts": [
+        "residential-low-density",
+        "R-15"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.2(c). Uses permitted by right - Residential Single-Family - 10 District R-10",
+      "districts": [
+        "residential-low-density",
+        "R-10"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.2(c) (special exception). Conditional uses requiring a special exception - Residential Single-Family - 10 District R-10",
+      "districts": [
+        "residential-low-density",
+        "R-10"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.3(c). Uses permitted by right - Residential Townhouse Cluster District RTC",
+      "districts": [
+        "residential-low-density",
+        "RTC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.3(c) (special exception). Conditional uses requiring a special exception - Residential Townhouse Cluster District RTC",
+      "districts": [
+        "residential-low-density",
+        "RTC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.4(c). Uses permitted by right - Residential Multi-Family District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.4(c) (special exception). Conditional uses requiring a special exception - Residential Multi-Family District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.1(c). Uses permitted by right - Central Commercial District CC",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.1(c) (special exception). Conditional uses requiring a special exception - Central Commercial District CC",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.2(c). Uses permitted by right - Commercial Services District CS",
+      "districts": [
+        "commercial-employment",
+        "CS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.2(c) (special exception). Conditional uses requiring a special exception - Commercial Services District CS",
+      "districts": [
+        "commercial-employment",
+        "CS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.3(c). Uses permitted by right - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.3(c) (special exception). Conditional uses requiring a special exception - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.4(c). Uses permitted by right - Office and Light Industrial District O&LI",
+      "districts": [
+        "industrial-zone",
+        "O&LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.4(c) (special exception). Conditional uses requiring a special exception - Office and Light Industrial District O&LI",
+      "districts": [
+        "industrial-zone",
+        "O&LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.4(c) (zoning map amendment). Conditional uses requiring a zoning map amendment - Planned Development - Residential District PD-R",
+      "districts": [
+        "residential-low-density",
+        "PD-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.5(c). Uses permitted by right - Planned Development - Business District PD-B",
+      "districts": [
+        "commercial-employment",
+        "PD-B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.5(c) (zoning map amendment). Conditional uses requiring a zoning map amendment - Planned Development - Business District PD-B",
+      "districts": [
+        "commercial-employment",
+        "PD-B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.5(c) (special exception or zoning map amendment). Conditional uses requiring a special exception or zoning map amendment - Planned Development - Business District PD-B",
+      "districts": [
+        "commercial-employment",
+        "PD-B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.6(c). Uses permitted by right - Planned Development - Downtown District PD-D",
+      "districts": [
+        "mixed-use-core",
+        "PD-D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.6(c) (zoning map amendment). Conditional uses requiring a zoning map amendment - Planned Development - Downtown District PD-D",
+      "districts": [
+        "mixed-use-core",
+        "PD-D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.7(c). Uses permitted by right - Planned Development - Traditional Downtown District PD-TD",
+      "districts": [
+        "mixed-use-core",
+        "PD-TD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.7(c) (zoning map amendment). Conditional uses requiring a zoning map amendment - Planned Development - Traditional Downtown District PD-TD",
+      "districts": [
+        "mixed-use-core",
+        "PD-TD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.8(c). Uses permitted by right - Planned Development - Transit Oriented Core District PD-TOC",
+      "districts": [
+        "mixed-use-core",
+        "PD-TOC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.8(c) (development plan). Conditional uses requiring a development plan - Planned Development - Transit Oriented Core District PD-TOC",
+      "districts": [
+        "mixed-use-core",
+        "PD-TOC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.8(c) (special exception or development plan). Conditional uses requiring a special exception or development plan - Planned Development - Transit Oriented Core District PD-TOC",
+      "districts": [
+        "mixed-use-core",
+        "PD-TOC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-51.1(c) (zoning map amendment). Conditional uses requiring a zoning map amendment - Planned Development - Urban Residential District PD-UR",
+      "districts": [
+        "residential-low-density",
+        "PD-UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.1(d). Accessory uses - Residential Single-Family - 15 District R-15",
+      "districts": [
+        "residential-low-density",
+        "R-15"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.2(d). Accessory uses - Residential Single-Family - 10 District R-10",
+      "districts": [
+        "residential-low-density",
+        "R-10"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.3(d). Accessory uses - Residential Townhouse Cluster District RTC",
+      "districts": [
+        "residential-low-density",
+        "RTC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-30.4(d). Accessory uses - Residential Multi-Family District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.1(d). Accessory uses - Central Commercial District CC",
+      "districts": [
+        "commercial-employment",
+        "CC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.2(d). Accessory uses - Commercial Services District CS",
+      "districts": [
+        "commercial-employment",
+        "CS"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.3(d). Accessory uses - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-40.4(d). Accessory uses - Office and Light Industrial District O&LI",
+      "districts": [
+        "industrial-zone",
+        "O&LI"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.4(d). Accessory uses - Planned Development - Residential District PD-R",
+      "districts": [
+        "residential-low-density",
+        "PD-R"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.5(d). Accessory uses - Planned Development - Business District PD-B",
+      "districts": [
+        "commercial-employment",
+        "PD-B"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.6(d). Accessory uses - Planned Development - Downtown District PD-D",
+      "districts": [
+        "mixed-use-core",
+        "PD-D"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.7(d). Accessory uses - Planned Development - Traditional Downtown District PD-TD",
+      "districts": [
+        "mixed-use-core",
+        "PD-TD"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-50.8(d). Accessory uses - Planned Development - Transit Oriented Core District PD-TOC",
+      "districts": [
+        "mixed-use-core",
+        "PD-TOC"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 78-51.1(d). Accessory uses - Planned Development - Urban Residential District PD-UR",
+      "districts": [
+        "residential-low-density",
+        "PD-UR"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}

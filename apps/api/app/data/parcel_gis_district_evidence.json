@@ -1340,5 +1340,21 @@
     "IL": "curated: §3.2.1: \"areas for light industrial use\"",
     "IH": "curated: §3.2.1: \"areas for general industrial uses\"",
     "AC": "curated: §3.2.4: \"supports mixed-use, pedestrian-oriented environments\""
+  },
+  "herndon-va": {
+    "R-15": "curated: Sec. 78-30.1: \"the principal use of land is single-family detached residential development\"",
+    "R-10": "curated: Sec. 78-30.2: \"principal use of land is\"",
+    "RTC": "curated: Sec. 78-30.3: \"principal use of land is\"",
+    "RM": "curated: Sec. 78-30.4: \"principal use of land is\"",
+    "CC": "curated: Sec. 78-20.1: \"Central Commercial District\"",
+    "CS": "curated: Sec. 78-20.1: \"Commercial Services District\"",
+    "CO": "curated: Sec. 78-20.1: \"Commercial Office District\"",
+    "O&LI": "curated: Sec. 78-20.1: \"Office and Light Industrial District\"",
+    "PD-R": "curated: Sec. 78-50.4: \"mix of residential uses and dwelling unit types\"",
+    "PD-B": "curated: Sec. 78-20.1: \"Planned Development - Business\"",
+    "PD-D": "curated: Sec. 78-50.6: \"revitalization and creative design for residential and commercial lands\"",
+    "PD-TD": "curated: Sec. 78-50.7: \"traditional downtown form\"",
+    "PD-TOC": "curated: Sec. 78-20.1: \"Planned Development - Transit Oriented Core\"",
+    "PD-UR": "curated: Sec. 78-51.1: \"creative new residential development\""
   }
 }

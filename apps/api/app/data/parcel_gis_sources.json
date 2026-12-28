@@ -303,6 +303,9 @@
         "R-C": "residential-low-density",
         "R-E": "residential-low-density",
         "R-MHP": "residential-low-density"
+      },
+      "outside_fallback": {
+        "TOWN OF HERNDON": "herndon-va"
       }
     },
     "fredericksburg-va": {
@@ -2038,6 +2041,39 @@
         "AC": "mixed-use-core"
       },
       "map_note": "The city's map may also show an overlay district (Old Town Fairfax's add some uses and prohibit others, §3.7), a second zoning district or proffered conditions on this property. Confirm them with the city.",
+      "curated": true
+    },
+    "herndon-va": {
+      "provider": "arcgis",
+      "url": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Zoning/FeatureServer/0",
+      "attribution": "Fairfax County, VA zoning districts, Town of Herndon",
+      "zoning_field": "ZONECODE",
+      "jurisdiction_field": "JURISDICTION",
+      "jurisdiction_value": "TOWN OF HERNDON",
+      "outside_jurisdiction_values": [
+        "FAIRFAX COUNTY",
+        "TOWN OF VIENNA"
+      ],
+      "outside_fallback": {
+        "FAIRFAX COUNTY": "fairfax-county-va"
+      },
+      "district_categories": {
+        "R-15": "residential-low-density",
+        "R-10": "residential-low-density",
+        "RTC": "residential-low-density",
+        "RM": "residential-low-density",
+        "CC": "commercial-employment",
+        "CS": "commercial-employment",
+        "CO": "commercial-employment",
+        "O&LI": "industrial-zone",
+        "PD-R": "residential-low-density",
+        "PD-B": "commercial-employment",
+        "PD-D": "mixed-use-core",
+        "PD-TD": "mixed-use-core",
+        "PD-TOC": "mixed-use-core",
+        "PD-UR": "residential-low-density"
+      },
+      "map_note": "Properties in the Historic District Overlay need a separate review of exterior changes (Sec. 78-60.3), and some rezoned properties carry proffered conditions. The map used here does not show either, so confirm them with the town.",
       "curated": true
     }
   }
