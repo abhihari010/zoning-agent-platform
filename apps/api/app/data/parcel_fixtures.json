@@ -10118,5 +10118,203 @@
     "method": "gis_verified",
     "zoning_code": "OR-1-1",
     "source": "Zoning_Base/MapServer/0 intersect at lat:32.75818951 lon:-117.15626592 (city address point) returning ZONE_NAME='OR-1-1'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "1262 kettner blvd",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CCPD-CORE",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71857642 lon:-117.16946546 (city address point) returning ZONE_NAME='CCPD-CORE'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "330 a st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CCPD-CORE",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71911437 lon:-117.16142071 (city address point) returning ZONE_NAME='CCPD-CORE'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "1617 state st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CCPD-RE",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.72226709 lon:-117.16621997 (city address point) returning ZONE_NAME='CCPD-RE'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "2059 india st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CCPD-NC",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.72626134 lon:-117.16908716 (city address point) returning ZONE_NAME='CCPD-NC'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "930 s 16th st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CCPD-MC",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.704483 lon:-117.14995985 (city address point) returning ZONE_NAME='CCPD-MC'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "414 e st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "GQPD-GASLAMP-QTR",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71498527 lon:-117.16078955 (city address point) returning ZONE_NAME='GQPD-GASLAMP-QTR'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "400 e st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "GQPD-GASLAMP-QTR",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71498527 lon:-117.16078955 (city address point) returning ZONE_NAME='GQPD-GASLAMP-QTR'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "6559 el cajon blvd",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CUPD-CU-2-3",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.76667344 lon:-117.05741024 (city address point) returning ZONE_NAME='CUPD-CU-2-3'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "3332 fairmount ave",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CUPD-CU-3-6",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.74105101 lon:-117.10130057 (city address point) returning ZONE_NAME='CUPD-CU-3-6'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "4268 menlo ave",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CUPD-CT-2-3",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.75478897 lon:-117.09476536 (city address point) returning ZONE_NAME='CUPD-CT-2-3'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "4906 coach horse ct",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CVPD-SF3",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.9237919 lon:-117.21242288 (city address point) returning ZONE_NAME='CVPD-SF3'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "3763 carmel view rd",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CVPD-NC",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.94041899 lon:-117.23114526 (city address point) returning ZONE_NAME='CVPD-NC'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "2533 congress st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "OTCC-2-2",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.75214481 lon:-117.19626902 (city address point) returning ZONE_NAME='OTCC-2-2'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "3939 hortensia st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "OTRM-2-1",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.7487416 lon:-117.19094723 (city address point) returning ZONE_NAME='OTRM-2-1'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "1137 prospect st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LJPD-1",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.84838702 lon:-117.27284005 (city address point) returning ZONE_NAME='LJPD-1'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "8931 caminito fresco",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "LJSPD-SF",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.86967097 lon:-117.23883742 (city address point) returning ZONE_NAME='LJSPD-SF'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "4050 mission blvd",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "MBPD-VC-N",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.79039975 lon:-117.25390502 (city address point) returning ZONE_NAME='MBPD-VC-N'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "5164 cass st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CSPD-CASS-STREET",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.80881546 lon:-117.25553404 (city address point) returning ZONE_NAME='CSPD-CASS-STREET'; address matched by the US Census geocoder inside the city"
   }
 ]

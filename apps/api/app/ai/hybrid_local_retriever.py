@@ -765,7 +765,7 @@ def _ensure_use_named_elsewhere(
 # Alone, these name no use: "Services, general", "Business/trade schools".
 _NOT_A_USE = frozenset(
     "accessory building business commercial community custom detached facility family general home indoor industrial large "
-    "limited live major minor multi outdoor private professional public residential retail sale service single small use".split()
+    "limited live major minor multi outdoor personal private professional public residential retail sale service single small use".split()
 )
 
 
@@ -773,6 +773,10 @@ _NOT_A_USE = frozenset(
 _REFERS_TO_A_LIST = re.compile(
     r"^(?=.*\b(?:[Aa]ll|[Aa]ny|same)\b)(?=.*\buses?\b)(?=.*(?:\b[Dd]istricts?\b|\b[A-Z]{1,3}-\d))", re.MULTILINE
 )
+
+
+# "Distribution Facilities - Uses engaged in the commercial storage and distribution of goods."
+_DESCRIBED_USE = re.compile(r"^([^\n|:;.]{3,80}?) - [A-Z][^\n]{40,}$", re.MULTILINE)
 
 
 def _note_lines_naming_the_use(
@@ -796,13 +800,13 @@ def _note_lines_naming_the_use(
         wanted = (wanted - {"rental"}) | _ORDINANCE_NAMES[word]
 
     def stems(text: str) -> set[str]:
-        return {_stem(t) for t in _tokens(text)}
+        return {"facility" if t == "facilities" else _stem(t) for t in _tokens(text)}
 
     def naming(chunk: "SourceChunk") -> dict[str, set[str]]:
         """Lines with a name made only of project words ("Hotel" in "Hotel, Motel, Inn") -> those words."""
         found: dict[str, set[str]] = {}
         for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
-            line = line.strip()
+            line = _DESCRIBED_USE.sub(r"\1", line.strip())
             # A heading ends in a colon, and a long sentence is a standard, not a name.
             if not line or line.endswith(":") or len(line) > 120:
                 continue
@@ -810,6 +814,9 @@ def _note_lines_naming_the_use(
                 words = stems(name)
                 if words and words <= wanted and words - _NOT_A_USE:
                     found[line] = found.get(line, set()) | words
+                # One phrase, not two words: "Multiple Dwelling Units" is no single-family house (#463).
+                elif words == {"single", "dwelling", "unit"} and {"single", "family"} <= wanted:
+                    found[line] = found.get(line, set()) | {"single dwelling"}
         return found
 
     own_ids = {c.chunk_id for c in own}
@@ -818,11 +825,24 @@ def _note_lines_naming_the_use(
     # Where a by-right and a conditional list both use the word, the line that decides may be the
     # longer one: James City's "Grocery stores" beside a permit for large buildings. Say nothing.
     named = set().union(*(words for c in own for words in naming(c).values())) - _NOT_A_USE
-    one_list = len({c.title for c in own if named & stems(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text))}) == 1
+    one_list = len({
+        c.title for c in own
+        if named & stems(_TITLE_PREFIX_PATTERN.sub("", c.chunk_text)).union(*naming(c).values())
+    }) == 1
+
+    def described(chunk: "SourceChunk") -> list[str]:
+        """Whole names of uses the code describes. Such a name sits on one list, whatever words others share (#463)."""
+        names = _DESCRIBED_USE.findall(_TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text))
+        return [n for n in names if (words := stems(n)) <= wanted and words - _NOT_A_USE]
+
+    one_described = len({c.title for c in own if described(c)}) == 1
     marked = []
     for score, chunk in top:
         mark: dict[str, object] = {}
-        if chunk.chunk_id in own_ids and one_list:
+        if chunk.chunk_id in own_ids and one_described:
+            if names := described(chunk):
+                mark = {"lines_naming_use": names[:3]}
+        elif chunk.chunk_id in own_ids and one_list:
             if found := naming(chunk):
                 mark = {"lines_naming_use": list(found)[:3]}
         elif chunk.metadata.get("other_district_list") and not own_covers_more:
