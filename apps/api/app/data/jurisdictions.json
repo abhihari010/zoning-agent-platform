@@ -2342,8 +2342,8 @@
     "county_fips": "023",
     "place_fips": null,
     "jurisdiction_type": "county",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "county",
     "locality_names": [
       "Daleville",
@@ -2365,7 +2365,7 @@
     "planning_contact": {
       "url": "https://library.municode.com/va/botetourt_county/codes/code_of_ordinances?nodeId=COCO_CH25ZO"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-28",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   },
   {
@@ -2376,8 +2376,8 @@
     "county_fips": "145",
     "place_fips": null,
     "jurisdiction_type": "county",
-    "coverage_status": "source_indexed",
-    "supported": false,
+    "coverage_status": "public_supported",
+    "supported": true,
     "match_strategy": "county",
     "locality_names": [
       "Powhatan"
@@ -2396,7 +2396,7 @@
     "planning_contact": {
       "url": "https://library.municode.com/va/powhatan_county/codes/code_of_ordinances?nodeId=CO_CH83ZOOR"
     },
-    "last_verified_at": null,
+    "last_verified_at": "2026-12-28",
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]
