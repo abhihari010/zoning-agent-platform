@@ -1375,5 +1375,17 @@
     "PD-CP": "curated: Sec. 4-17001: \"development of commercial uses\"",
     "PD-MX": "curated: Sec. 4-18001: \"integrating housing into the overall design of commercial\"",
     "PD-IP": "curated: Sec. 4-19001: \"areas devoted to industrial uses\""
+  },
+  "new-kent-county-va": {
+    "BUS": "curated: Sec. 98-501: \"The business district is intended to provide opportunities for larger-scale retail, office and service uses located along major thoroughfares and designed to serve the motoring public.\"",
+    "EO": "curated: Sec. 98-581: \"The economic opportunity district is intended to provide opportunities to create mixed-use commercial and employment centers that will provide employment for county residents and a positive fiscal impact to the community\"",
+    "IND": "curated: Sec. 98-661: \"The Industrial district is intended to provide opportunities where industry can thrive while maintaining a sensitive balance of aesthetic appeal and environmental protection.\"",
+    "C1": "curated: Sec. 98-171: \"This C-1 district is established to protect environmentally fragile or significant areas.\"",
+    "A1": "curated: Sec. 98-211: \"This A-1 district is established to protect woodlands and agricultural lands from the premature or unnecessary conversion to more intense land uses.\"",
+    "R1": "curated: Sec. 98-291: \"This R-O, R-OA, R-1 and R-1A district is composed of certain quiet, low-density, residential areas plus certain areas where similar residential development appears likely to occur.\"",
+    "ROA": "curated: Sec. 98-291: \"This R-O, R-OA, R-1 and R-1A district is composed of certain quiet, low-density, residential areas plus certain areas where similar residential development appears likely to occur.\"",
+    "R2": "curated: Sec. 98-331: \"This R-2, R-2A district is composed of certain medium and high concentration residential uses, plus certain areas where similar development appears likely to occur.\"",
+    "R3": "curated: Sec. 98-371: \"This R-3 multiple-family residential district is composed of higher density residential development in the form of apartments or condominiums in areas appropriately located for such uses.\"",
+    "CHDD": "curated: Sec. 98-541: \"The courthouse development district is intended to create within the village designation around New Kent Courthouse in the adopted New Kent County Comprehensive Plan a mixed-use, mixed-income community where people can l\""
   }
 }

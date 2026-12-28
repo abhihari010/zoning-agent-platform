@@ -1,0 +1,495 @@
+[
+  {
+    "id": "new-kent-county-va-a1-house",
+    "address": "5703 Emmaus Church Rd, Providence Forge, VA 23140",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (A1, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-a1-commercial-kennel",
+    "address": "7479 Olivet Church Rd, New Kent, VA 23124",
+    "project_description": "Open a commercial kennel that boards 30 dogs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (A1, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-a1-restaurant",
+    "address": "3400 Mount Pleasant Rd, Providence Forge, VA 23140",
+    "project_description": "Open a sit-down restaurant with 60 seats; 10 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (A1, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r1-house",
+    "address": "7337 Longview Dr, Quinton, VA 23141",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R1, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r1-child-care-center",
+    "address": "3680 Bailey Rd, Providence Forge, VA 23140",
+    "project_description": "Open a childcare center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R1, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r1-retail",
+    "address": "2932 Brook Blvd, Quinton, VA 23141",
+    "project_description": "Open a retail store selling clothing and gifts; 4 employees, open 10am to 8pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R1, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-roa-house",
+    "address": "15309 Moysonike Ct, Lanexa, VA 23089",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (ROA, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-roa-car-wash",
+    "address": "7490 Airport Rd, Quinton, VA 23141",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (ROA, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r2-house",
+    "address": "6708 Davis Rd, Quinton, VA 23141",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R2, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r2-child-care-center",
+    "address": "7241 Lakeshore Dr, Quinton, VA 23141",
+    "project_description": "Open a childcare center for 50 children; 9 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R2, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r2-restaurant",
+    "address": "6334 Lakeside Dr, Quinton, VA 23141",
+    "project_description": "Open a sit-down restaurant with 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R2, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r3-apartments",
+    "address": "8104 N Henpeck Rd, Quinton, VA 23141",
+    "project_description": "Build an apartment building with 16 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R3, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-r3-office",
+    "address": "8096 N Henpeck Rd, Quinton, VA 23141",
+    "project_description": "Open a professional office for an accounting firm; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (R3, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-bus-restaurant",
+    "address": "5208 New Kent Hwy, Quinton, VA 23141",
+    "project_description": "Open a sit-down restaurant with table service and 70 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (BUS, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-bus-auto-repair",
+    "address": "9080 Pocahontas Trl, Providence Forge, VA 23140",
+    "project_description": "Open an automobile repair garage with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (BUS, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-bus-mini-storage",
+    "address": "15321 Pocahontas Trl, Lanexa, VA 23089",
+    "project_description": "Build a mini-storage warehouse, a self-storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (BUS, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-bus-body-shop",
+    "address": "8601 Airport Rd, Quinton, VA 23141",
+    "project_description": "Open an auto body and painting shop; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (BUS, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-bus-house",
+    "address": "8935 Boulevard Rd, Providence Forge, VA 23140",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (BUS, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-eo-warehouse",
+    "address": "14981 Eltham Rd, Lanexa, VA 23089",
+    "project_description": "Build a warehouse for the storage of goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (EO, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-eo-apartments",
+    "address": "15005 Eltham Rd, Lanexa, VA 23089",
+    "project_description": "Build an apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (EO, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-eo-salvage-yard",
+    "address": "3501 New Kent Hwy, Quinton, VA 23141",
+    "project_description": "Open a salvage yard, an automobile graveyard for wrecked cars; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (EO, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-ind-manufacturing",
+    "address": "2315 Pocahontas Trl, Quinton, VA 23141",
+    "project_description": "Open a general manufacturing plant that makes metal parts; 40 employees, open 6am to 10pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (IND, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-ind-asphalt-plant",
+    "address": "3565 Olivet Church Rd, Providence Forge, VA 23140",
+    "project_description": "Build an asphalt mixing plant; 12 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (IND, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-ind-hotel",
+    "address": "9200 S Courthouse Rd, Providence Forge, VA 23140",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (IND, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-c1-campground",
+    "address": "1974 Railway Ln, Lanexa, VA 23089",
+    "project_description": "Open a campground with 40 tent and RV sites; 4 employees, open daily from April to October, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (C1, C)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-c1-hotel",
+    "address": "1976 Railway Ln, Lanexa, VA 23089",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-62 (C1, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-chdd-restaurant",
+    "address": "12010 New Kent Hwy, New Kent, VA 23124",
+    "project_description": "Open a sit-down restaurant with table service and 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-541 (CHDD, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-chdd-house",
+    "address": "7737 Leeds Castle Ln, New Kent, VA 23124",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-541 (CHDD, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-kent-county-va-chdd-warehouse",
+    "address": "11833 Aspengraf Ln, New Kent, VA 23124",
+    "project_description": "Build a warehouse for the storage of goods; 15 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-kent-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 98-541 (CHDD, P)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

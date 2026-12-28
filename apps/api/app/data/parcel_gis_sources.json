@@ -2107,6 +2107,26 @@
       },
       "map_note": "The county's map may also mark this property conditional (rezoned with proffers) or place it in an overlay district, which this answer does not check. A use on neither of the district's lists may still be allowed by a special use permit from the board of supervisors (Sec. 1-1018). Confirm with the county.",
       "curated": true
+    },
+    "new-kent-county-va": {
+      "provider": "arcgis",
+      "url": "https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/PermittingAGO/FeatureServer/4",
+      "attribution": "New Kent County, VA zoning",
+      "zoning_field": "ZONING",
+      "district_categories": {
+        "BUS": "commercial-employment",
+        "EO": "commercial-employment",
+        "IND": "industrial-zone",
+        "C1": "residential-low-density",
+        "A1": "residential-low-density",
+        "R1": "residential-low-density",
+        "ROA": "residential-low-density",
+        "R2": "residential-low-density",
+        "R3": "residential-low-density",
+        "CHDD": "mixed-use-core"
+      },
+      "map_note": "The county may also have proffered conditions, an overlay district or a second zoning district on this property, which this answer does not check. A use that is not listed for the district may still be allowed by a conditional use permit from the board of supervisors (Sec. 98-61). Confirm with the county.",
+      "curated": true
     }
   }
 }
