@@ -1324,5 +1324,21 @@
     "M-1": "curated: Art. XII, Statement of intent: \"certain types of industrial uses, relatively free from offense\"",
     "M-2": "curated: Art. XIII, Statement of intent: \"intensive industrial operations\"",
     "TH-1": "curated: Art. XIV-B, Statement of intent: \"network of commercial and residential entities\""
+  },
+  "fairfax-va": {
+    "RL": "curated: §3.2.1: \"single-family detached residences with a minimum lot area of 20,000 square feet\"",
+    "RM": "curated: §3.2.1: \"single-family detached residences with a minimum lot area of 7,500 square feet\"",
+    "RH": "curated: §3.2.1: \"single-family detached residences with a minimum lot area of 6,000 square feet\"",
+    "RT-6": "curated: §3.2.1: \"maintain the character of low-density residential areas\"",
+    "RT": "curated: §3.2.1: \"to provide areas for townhouse residences\"",
+    "RMF": "curated: §3.2.1: \"areas for multifamily residences\"",
+    "CL": "curated: §3.2.1: \"limited, low intensity office development\"",
+    "CO": "curated: §3.2.1: \"areas for offices for business, governmental and professional uses\"",
+    "CR": "curated: §3.2.1: \"office and general business and retail establishments\"",
+    "CU": "curated: §3.2.1: \"urban, mixed use development option\"",
+    "CG": "curated: §3.2.1: \"general retail, automobile-related uses\"",
+    "IL": "curated: §3.2.1: \"areas for light industrial use\"",
+    "IH": "curated: §3.2.1: \"areas for general industrial uses\"",
+    "AC": "curated: §3.2.4: \"supports mixed-use, pedestrian-oriented environments\""
   }
 }

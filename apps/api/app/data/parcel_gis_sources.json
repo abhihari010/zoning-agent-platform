@@ -2007,6 +2007,38 @@
       },
       "map_note": "Hopewell's zoning map and its parcel records show different districts for about 90 of 10,400 addresses. Confirm the property's district with the city.",
       "curated": true
+    },
+    "fairfax-va": {
+      "provider": "arcgis",
+      "url": "https://services2.arcgis.com/DANcyjLcCCpGk8Ri/arcgis/rest/services/Parcels/FeatureServer/0",
+      "attribution": "City of Fairfax, VA parcel zoning",
+      "zoning_field": "ZONE1",
+      "parcel_id_field": "PIN",
+      "outside_boundary": {
+        "url": "https://services2.arcgis.com/DANcyjLcCCpGk8Ri/arcgis/rest/services/City_Boundary/FeatureServer/0",
+        "name_field": "BOUNDARY",
+        "own_name": "CITY OF FAIRFAX",
+        "own_limits_only": true,
+        "name": "outside the city limits"
+      },
+      "district_categories": {
+        "RL": "residential-low-density",
+        "RM": "residential-low-density",
+        "RH": "residential-low-density",
+        "RT-6": "residential-low-density",
+        "RT": "residential-low-density",
+        "RMF": "residential-low-density",
+        "CL": "commercial-employment",
+        "CO": "commercial-employment",
+        "CR": "commercial-employment",
+        "CU": "mixed-use-core",
+        "CG": "commercial-employment",
+        "IL": "industrial-zone",
+        "IH": "industrial-zone",
+        "AC": "mixed-use-core"
+      },
+      "map_note": "The city's map may also show an overlay district (Old Town Fairfax's add some uses and prohibit others, §3.7), a second zoning district or proffered conditions on this property. Confirm them with the city.",
+      "curated": true
     }
   }
 }

@@ -1,0 +1,682 @@
+[
+  {
+    "id": "fairfax-va-rl-house",
+    "address": "9714 Barlow Rd, Fairfax, VA 22031",
+    "project_description": "Tear down the existing house and build one new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rl-bed-and-breakfast",
+    "address": "4024 Whitacre Rd, Fairfax, VA 22032",
+    "project_description": "Open a bed and breakfast with four guest rooms in the owner's house; 1 employee, guests arrive from 3pm to 8pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RL, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rl-restaurant",
+    "address": "10514 Norman Ave, Fairfax, VA 22030",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rm-day-care",
+    "address": "4114 Orchard Dr, Fairfax, VA 22032",
+    "project_description": "Open a child day care center for 50 children; 9 employees, open 6:30am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RM, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rm-greenhouse",
+    "address": "3614 Mason St, Fairfax, VA 22030",
+    "project_description": "Open a plant nursery with two greenhouses; 4 employees, open 8am to 5pm daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RM, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rm-duplex",
+    "address": "3749 Chain Bridge Rd, Fairfax, VA 22030",
+    "project_description": "Build one duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RM)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rh-house",
+    "address": "3705 Burrows Ave, Fairfax, VA 22030",
+    "project_description": "Build one new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RH)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rh-art-gallery",
+    "address": "4042 Maple St, Fairfax, VA 22030",
+    "project_description": "Open an art gallery that shows and sells paintings; 2 employees, open 10am to 5pm Tuesday to Saturday, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RH, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rh-law-office",
+    "address": "10807 Warwick Ave, Fairfax, VA 22030",
+    "project_description": "Open a law office with a separate building of 3,000 square feet; 6 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RH)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rt-townhouses",
+    "address": "10530 Assembly Dr, Fairfax, VA 22030",
+    "project_description": "Build a row of six townhouses; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RT)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rt-church",
+    "address": "3879 Wilcoxson Dr, Fairfax, VA 22031",
+    "project_description": "Build a church with 150 seats; 4 employees, services Sunday 9am to noon and Wednesday 7pm to 9pm, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RT, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rt-apartments",
+    "address": "3260 Cambridge Ct, Fairfax, VA 22030",
+    "project_description": "Build a multifamily apartment building with 24 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RT)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rmf-apartments",
+    "address": "9838 Fairfax Sq, Fairfax, VA 22031",
+    "project_description": "Build a multifamily apartment building with 40 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RMF)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rmf-nursing-home",
+    "address": "9820 Main St, Fairfax, VA 22031",
+    "project_description": "Build a nursing home with 60 beds; 45 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RMF)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rmf-adult-day-care",
+    "address": "11113 Fairhaven Ct, Fairfax, VA 22030",
+    "project_description": "Open an adult day care center for 30 older adults; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RMF, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-rmf-grocery",
+    "address": "10728 West Dr, Fairfax, VA 22030",
+    "project_description": "Open a grocery store of 12,000 square feet; 25 employees, open 7am to 10pm daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (RMF)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cl-law-office",
+    "address": "10511 Judicial Dr, Fairfax, VA 22030",
+    "project_description": "Open a law office; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing office suite.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cl-dentist",
+    "address": "4118 Leonard Dr, Fairfax, VA 22030",
+    "project_description": "Open a dentist's office of 2,000 square feet; 6 employees, open 8am to 5pm weekdays, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cl-day-care",
+    "address": "4122 Leonard Dr, Fairfax, VA 22030",
+    "project_description": "Open a child day care center for 40 children; 8 employees, open 6:30am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CL, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cl-clothing-store",
+    "address": "10603 Judicial Dr, Fairfax, VA 22030",
+    "project_description": "Open a retail clothing store of 2,500 square feet; 4 employees, open 10am to 8pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-co-animal-clinic",
+    "address": "4000 Williamsburg Ct, Fairfax, VA 22032",
+    "project_description": "Open a veterinary clinic that treats cats and dogs; 6 employees, open 8am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CO)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-co-funeral-home",
+    "address": "10100 Main St, Fairfax, VA 22031",
+    "project_description": "Open a funeral home with a chapel; 5 employees, open 9am to 6pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CO)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-co-convenience-store",
+    "address": "4032 Williamsburg Ct, Fairfax, VA 22032",
+    "project_description": "Open a convenience store of 2,400 square feet with no fuel pumps; 5 employees, open 6am to 11pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CO, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-co-hotel",
+    "address": "4036 Williamsburg Ct, Fairfax, VA 22032",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CO)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cr-hardware-store",
+    "address": "10020 Main St, Fairfax, VA 22031",
+    "project_description": "Open a hardware store of 6,000 square feet; 8 employees, open 8am to 8pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CR)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cr-hotel",
+    "address": "9865 Fairfax Blvd, Fairfax, VA 22030",
+    "project_description": "Build a 90-room hotel for overnight guests; 22 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CR, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cr-gas-station",
+    "address": "3240 Old Pickett Rd, Fairfax, VA 22031",
+    "project_description": "Build a gas station with eight fuel pumps; 6 employees, open 5am to midnight daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CR, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cr-bakery",
+    "address": "3906 Oak St, Fairfax, VA 22030",
+    "project_description": "Open a bakery and coffee shop with 20 seats; 6 employees, open 6am to 4pm daily, interior renovation.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CR)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cr-warehouse",
+    "address": "3900 Jermantown Rd, Fairfax, VA 22030",
+    "project_description": "Build a 40,000 square foot warehouse for general freight storage; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CR)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cu-apartments",
+    "address": "10350 Eaton Pl, Fairfax, VA 22030",
+    "project_description": "Build a multifamily apartment building with 120 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CU, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cg-auto-repair",
+    "address": "10775 Fairfax Blvd, Fairfax, VA 22030",
+    "project_description": "Open a vehicle repair shop with four service bays; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CG)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cg-car-dealer",
+    "address": "10874 Fairfax Blvd, Fairfax, VA 22030",
+    "project_description": "Open a car dealership that sells new and used cars; 18 employees, open 9am to 8pm Monday to Saturday, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CG, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-cg-apartments",
+    "address": "9571 Fairfax Blvd, Fairfax, VA 22031",
+    "project_description": "Build a multifamily apartment building with 60 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (CG)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-il-towing-yard",
+    "address": "9830 Fairfax Blvd, Fairfax, VA 22030",
+    "project_description": "Open a towing company with a lot that stores impounded vehicles; 7 employees, open 24 hours a day, new construction of a small office.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IL)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-il-self-storage",
+    "address": "3255 Stafford Dr, Fairfax, VA 22030",
+    "project_description": "Build a self-service storage facility with 300 units; 3 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IL, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-ih-warehouse",
+    "address": "9555 Colonial Ave, Fairfax, VA 22031",
+    "project_description": "Build a 50,000 square foot warehouse for general freight storage; 25 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IH)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-ih-self-storage",
+    "address": "3765 Pickett Rd, Fairfax, VA 22031",
+    "project_description": "Build a self-service storage facility with 400 units; 3 employees, open 6am to 10pm daily, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IH)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-ih-crematorium",
+    "address": "3807 Pickett Rd, Fairfax, VA 22031",
+    "project_description": "Open a crematorium; 4 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IH, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-ih-furniture-factory",
+    "address": "3164 Campbell Dr, Fairfax, VA 22031",
+    "project_description": "Open a general manufacturing plant that makes wood furniture; 30 employees, open 7am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IH, special use)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "fairfax-va-ih-townhouses",
+    "address": "3801 Pickett Rd, Fairfax, VA 22031",
+    "project_description": "Build a row of eight townhouses; new construction, no employees, no business hours.",
+    "jurisdiction_id": "fairfax-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "§3.3.1 (IH)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

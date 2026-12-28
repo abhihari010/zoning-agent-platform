@@ -1,0 +1,1064 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#440). The §3.3.1 principal use table is written as two lists for each district, uses by right (P) and special uses (S); the §3.5.5.C accessory table as one list for each. A use on neither principal list is not allowed. Unmapped in parcel_gis_sources.json: PD-R, PD-M, PD-C and PD-I, where §3.8 leaves the uses to each master development plan. AC is in the ordinance but not yet on the map.",
+  "rules": [
+    {
+      "title_contains": "§9.3.1. ",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.1. Community services - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.2. Medical care facilities - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.3. Parks and open areas - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.4. Religious institutions - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.5. Social service delivery, major - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.6. Social service delivery, minor - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.7. Utilities, major - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.E.8. Utilities, minor - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.1. Kennels - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.2. Offices, general - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.3. Offices, medical - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.4. Recreation, indoor - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.5. Recreation, outdoor - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.6. Research and development - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.7. Restaurants or food services - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.8. Retail, general - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.9. Services, general - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.10. Services, personal - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.11. Vehicle sales and leasing - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.12. Vehicle service - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.13. Vehicle repair - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.F.14. Veterinary clinics - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.G.1. Manufacturing, general - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.G.2. Manufacturing, heavy - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.G.3. Manufacturing, limited - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.G.4. Warehouse and freight movement - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.G.5. Waste service - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.H.1. Retail, convenience - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.4.1.H.2. Services, convenience - what the use group includes",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "§3.5.1.A. Single-family detached - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.1.B. Single-family attached - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.1.C. Townhouses - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.1.D. Upper story residential/mixed uses - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.1.E. Nonprofit affordable housing/mixed use - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.A. Congregate living facilities - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.B. Day care centers - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.C. Group homes/statutory - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.D. Hospitals - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.E. Medical care facilities - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.F. Nursery schools - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.G. Schools, elementary, middle or high - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.H. Social service delivery - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.2.I. Telecommunications facilities - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.A. Adult uses - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.B. Auction houses - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.C. Bed and breakfasts - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.D. Hotels, extended-stay - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.E. Kennels and veterinary clinics - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.F. Restaurants or food services - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.G. Schools, technical, trade and business - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.H. Tobacco and smoke shops - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.I. Urban agriculture - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.J. Vehicle sales and leasing - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.3.K. Vehicle service and vehicle repair - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.A. Fuel sales, residential - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.B. Manufacturing, general - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.C. Manufacturing, heavy - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.D. Manufacturing, limited - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.E. Vehicle storage and towing - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.5.4.F. Waste service - specific use standards",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RL). Uses permitted by right - Residential Low District RL",
+      "districts": [
+        "residential-low-density",
+        "RL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RL, special use). Conditional uses requiring a special use permit - Residential Low District RL",
+      "districts": [
+        "residential-low-density",
+        "RL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RL). Accessory uses - Residential Low District RL",
+      "districts": [
+        "residential-low-density",
+        "RL"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RM). Uses permitted by right - Residential Medium District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RM, special use). Conditional uses requiring a special use permit - Residential Medium District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RM). Accessory uses - Residential Medium District RM",
+      "districts": [
+        "residential-low-density",
+        "RM"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RH). Uses permitted by right - Residential High District RH",
+      "districts": [
+        "residential-low-density",
+        "RH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RH, special use). Conditional uses requiring a special use permit - Residential High District RH",
+      "districts": [
+        "residential-low-density",
+        "RH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RH). Accessory uses - Residential High District RH",
+      "districts": [
+        "residential-low-density",
+        "RH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RT-6). Uses permitted by right - Residential Townhouse District RT-6",
+      "districts": [
+        "residential-low-density",
+        "RT-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RT-6, special use). Conditional uses requiring a special use permit - Residential Townhouse District RT-6",
+      "districts": [
+        "residential-low-density",
+        "RT-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RT-6). Accessory uses - Residential Townhouse District RT-6",
+      "districts": [
+        "residential-low-density",
+        "RT-6"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RT). Uses permitted by right - Residential Townhouse District RT",
+      "districts": [
+        "residential-low-density",
+        "RT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RT, special use). Conditional uses requiring a special use permit - Residential Townhouse District RT",
+      "districts": [
+        "residential-low-density",
+        "RT"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RT). Accessory uses - Residential Townhouse District RT",
+      "districts": [
+        "residential-low-density",
+        "RT"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RMF). Uses permitted by right - Residential Multifamily District RMF",
+      "districts": [
+        "residential-low-density",
+        "RMF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (RMF, special use). Conditional uses requiring a special use permit - Residential Multifamily District RMF",
+      "districts": [
+        "residential-low-density",
+        "RMF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (RMF). Accessory uses - Residential Multifamily District RMF",
+      "districts": [
+        "residential-low-density",
+        "RMF"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CL). Uses permitted by right - Commercial Limited District CL",
+      "districts": [
+        "commercial-employment",
+        "CL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CL, special use). Conditional uses requiring a special use permit - Commercial Limited District CL",
+      "districts": [
+        "commercial-employment",
+        "CL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (CL). Accessory uses - Commercial Limited District CL",
+      "districts": [
+        "commercial-employment",
+        "CL"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CO). Uses permitted by right - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CO, special use). Conditional uses requiring a special use permit - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (CO). Accessory uses - Commercial Office District CO",
+      "districts": [
+        "commercial-employment",
+        "CO"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CR). Uses permitted by right - Commercial Retail District CR",
+      "districts": [
+        "commercial-employment",
+        "CR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CR, special use). Conditional uses requiring a special use permit - Commercial Retail District CR",
+      "districts": [
+        "commercial-employment",
+        "CR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (CR). Accessory uses - Commercial Retail District CR",
+      "districts": [
+        "commercial-employment",
+        "CR"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CU). Uses permitted by right - Commercial Urban District CU",
+      "districts": [
+        "mixed-use-core",
+        "CU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CU, special use). Conditional uses requiring a special use permit - Commercial Urban District CU",
+      "districts": [
+        "mixed-use-core",
+        "CU"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (CU). Accessory uses - Commercial Urban District CU",
+      "districts": [
+        "mixed-use-core",
+        "CU"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CG). Uses permitted by right - Commercial General District CG",
+      "districts": [
+        "commercial-employment",
+        "CG"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (CG, special use). Conditional uses requiring a special use permit - Commercial General District CG",
+      "districts": [
+        "commercial-employment",
+        "CG"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (CG). Accessory uses - Commercial General District CG",
+      "districts": [
+        "commercial-employment",
+        "CG"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (IL). Uses permitted by right - Industrial Light District IL",
+      "districts": [
+        "industrial-zone",
+        "IL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (IL, special use). Conditional uses requiring a special use permit - Industrial Light District IL",
+      "districts": [
+        "industrial-zone",
+        "IL"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (IL). Accessory uses - Industrial Light District IL",
+      "districts": [
+        "industrial-zone",
+        "IL"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (IH). Uses permitted by right - Industrial Heavy District IH",
+      "districts": [
+        "industrial-zone",
+        "IH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (IH, special use). Conditional uses requiring a special use permit - Industrial Heavy District IH",
+      "districts": [
+        "industrial-zone",
+        "IH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (IH). Accessory uses - Industrial Heavy District IH",
+      "districts": [
+        "industrial-zone",
+        "IH"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (AC). Uses permitted by right - Activity Center District AC",
+      "districts": [
+        "mixed-use-core",
+        "AC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.3.1 (AC, special use). Conditional uses requiring a special use permit - Activity Center District AC",
+      "districts": [
+        "mixed-use-core",
+        "AC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "§3.5.5.C (AC). Accessory uses - Activity Center District AC",
+      "districts": [
+        "mixed-use-core",
+        "AC"
+      ],
+      "uses": [
+        "general"
+      ]
+    }
+  ]
+}
