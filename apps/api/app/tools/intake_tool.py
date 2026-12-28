@@ -63,6 +63,9 @@ class IntakeTool:
             address_result.lng if address_result else None,
             jurisdiction_result.jurisdiction_id or context.jurisdiction_id or "",
         )
+        jurisdiction_result, parcel_result = service_helpers.follow_outside_fallback(
+            address_result, jurisdiction_result, parcel_result, self.jurisdiction_tool, self.parcel_tool
+        )
         context.address_confidence = address_result.confidence if address_result else 0.0
         if address_result is not None:
             context.normalized_address = address_result.normalized_address

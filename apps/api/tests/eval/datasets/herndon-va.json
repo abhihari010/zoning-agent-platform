@@ -1,0 +1,580 @@
+[
+  {
+    "id": "herndon-va-r15-house",
+    "address": "701 Huntsman Pl, Herndon, VA 20170",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.1(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-r15-day-care",
+    "address": "716 Huntsman Pl, Herndon, VA 20170",
+    "project_description": "Open a childcare center for 40 children in an existing building; 8 employees, open 7am to 6pm weekdays, interior renovation.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.1(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-r15-duplex",
+    "address": "1122 Devon St, Herndon, VA 20170",
+    "project_description": "Tear down the existing house and build a duplex, a two-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.1(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-r10-house",
+    "address": "857 Park Ave, Herndon, VA 20170",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.2(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-r10-private-school",
+    "address": "494 Fillmore St, Herndon, VA 20170",
+    "project_description": "Open a private elementary school for 80 students; 12 employees, open 8am to 4pm weekdays, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.2(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-r10-restaurant",
+    "address": "513 Alabama Dr, Herndon, VA 20170",
+    "project_description": "Open a sit-down restaurant with 40 seats in a converted house; 8 employees, open 11am to 9pm daily, interior renovation.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.2(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rtc-townhouse",
+    "address": "476 Virginia Ave, Herndon, VA 20170",
+    "project_description": "Build a row of four townhouses for sale; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.3(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rtc-community-center",
+    "address": "1002 Charles St, Herndon, VA 20170",
+    "project_description": "Open a neighborhood community center with a meeting hall; 3 employees, open 9am to 9pm daily, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.3(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rtc-office",
+    "address": "1197 Dublin Pl, Herndon, VA 20170",
+    "project_description": "Open an accounting office for clients; 5 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.3(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rm-apartments",
+    "address": "524 Florida Ave, Herndon, VA 20170",
+    "project_description": "Build an apartment building with 12 units on one acre, a multi-family dwelling at 12 dwellings per acre; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.4(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rm-government-office",
+    "address": "504 Florida Ave, Herndon, VA 20170",
+    "project_description": "Build a town government service building; 10 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.4(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-rm-retail",
+    "address": "1129 Cypress Tree Pl, Herndon, VA 20170",
+    "project_description": "Open a clothing store that sells retail goods to the public; 4 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-30.4(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cc-restaurant",
+    "address": "771 Center St, Herndon, VA 20170",
+    "project_description": "Open a sit-down restaurant with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.1(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cc-day-care",
+    "address": "709 Pine St, Herndon, VA 20170",
+    "project_description": "Open a childcare center for 50 children; 9 employees, open 7am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.1(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cc-vehicle-repair",
+    "address": "697 Spring St, Herndon, VA 20170",
+    "project_description": "Open a vehicle repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.1(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cs-vet-clinic",
+    "address": "1121 Elden St, Herndon, VA 20170",
+    "project_description": "Open a veterinary clinic that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.2(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cs-vehicle-repair",
+    "address": "496 Elden St, Herndon, VA 20170",
+    "project_description": "Open a vehicle repair shop with four service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.2(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cs-hotel",
+    "address": "1064 Elden St, Herndon, VA 20170",
+    "project_description": "Build a 90-room hotel for overnight guests; 25 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.2(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-cs-warehouse",
+    "address": "1114 Herndon Pkwy, Herndon, VA 20170",
+    "project_description": "Build a warehouse for storage of goods; 10 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.2(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-co-bank",
+    "address": "1241 Elden St, Herndon, VA 20170",
+    "project_description": "Open a bank branch of 3,000 square feet; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.3(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-co-restaurant",
+    "address": "381 Elden St, Herndon, VA 20170",
+    "project_description": "Open a sit-down restaurant with 50 seats and table service; 10 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.3(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-co-hotel",
+    "address": "950 Herndon Pkwy, Herndon, VA 20170",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.3(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-oli-research-lab",
+    "address": "203 Elden St, Herndon, VA 20170",
+    "project_description": "Open a scientific research and development laboratory; 20 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.4(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-oli-self-storage",
+    "address": "151 Spring St, Herndon, VA 20170",
+    "project_description": "Build a self-service storage facility with 300 units; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-40.4(c) (special exception)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdr-townhouses",
+    "address": "1100 Hertford St, Herndon, VA 20170",
+    "project_description": "Build a row of six townhouses for sale; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.4(c) (zoning map amendment)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdr-restaurant",
+    "address": "404 Maple Ct, Herndon, VA 20170",
+    "project_description": "Open a sit-down restaurant with 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.4(c) (zoning map amendment)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdb-brewery",
+    "address": "309 Spring St, Herndon, VA 20170",
+    "project_description": "Open a craft brewery with a public tasting room; 8 employees, open noon to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.5(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdb-office",
+    "address": "254 Sunset Park Dr, Herndon, VA 20170",
+    "project_description": "Build a new three-story office building for a software company; 60 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.5(c) (zoning map amendment)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdb-apartments",
+    "address": "310 Victory Dr, Herndon, VA 20170",
+    "project_description": "Build an apartment building with 40 units, a multi-family dwelling; new construction, no employees, no business hours.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.5(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdd-hotel",
+    "address": "204 Herndon Station Sq, Herndon, VA 20170",
+    "project_description": "Build a 70-room hotel for overnight guests; 18 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.6(c) (zoning map amendment)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdd-vehicle-repair",
+    "address": "129 Anthem Ave, Herndon, VA 20170",
+    "project_description": "Open a vehicle repair shop with three service bays; 4 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.6(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdtd-brewpub",
+    "address": "770 Elden St, Herndon, VA 20170",
+    "project_description": "Open a brewpub that brews beer and serves food; 15 employees, open 11am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.7(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdtoc-office",
+    "address": "593 Herndon Pkwy, Herndon, VA 20170",
+    "project_description": "Open an office for an engineering company; 40 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.8(c)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "herndon-va-pdtoc-restaurant",
+    "address": "535 Herndon Pkwy, Herndon, VA 20170",
+    "project_description": "Open a sit-down restaurant with 80 seats; 15 employees, open 11am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "herndon-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 78-50.8(c) (special exception or development plan)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

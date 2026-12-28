@@ -594,3 +594,48 @@ def test_normalize_address_rejects_a_satellite_city_parcel_labelled_nashville(
     assert result.support_status == "unsupported"
     assert result.zoning_code == "Satellite City"
     assert result.jurisdiction_name == "Outside Nashville-Davidson County (Metro), TN"
+
+
+def test_normalize_address_answers_for_the_county_outside_herndon_town(monkeypatch: pytest.MonkeyPatch) -> None:
+    # "Herndon" is the postal name of a town and of the Fairfax County land around it.
+    from app.models import ParcelResult
+    from app.tools.parcel_tool import ParcelTool
+
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "demo-key")
+    _mock_google_address(
+        monkeypatch,
+        {
+            "formatted_address": "2500 Example Rd, Herndon, VA 20171, USA",
+            "place_id": "place-herndon",
+            "address_components": [
+                {"long_name": "Herndon", "types": ["locality"]},
+                {"long_name": "Fairfax County", "types": ["administrative_area_level_2"]},
+                {"long_name": "Virginia", "short_name": "VA", "types": ["administrative_area_level_1"]},
+                {"long_name": "United States", "short_name": "US", "types": ["country"]},
+            ],
+            "geometry": {"location": {"lat": 38.9296, "lng": -77.4030}},
+        },
+    )
+    asked: list[str] = []
+
+    def lookup(self, address, lat, lng, jurisdiction_id):
+        asked.append(jurisdiction_id)
+        if jurisdiction_id == "herndon-va":
+            return ParcelResult(zoning_code=outside, method="gis_outside_jurisdiction")
+        return ParcelResult(
+            zoning_district="residential-low-density", zoning_code="R-3", method="gis_lookup", confidence=0.9
+        )
+
+    monkeypatch.setattr(ParcelTool, "lookup", lookup)
+
+    outside = "FAIRFAX COUNTY"
+    result = services.normalize_address("2500 Example Rd, Herndon, VA 20171")
+    assert asked == ["herndon-va", "fairfax-county-va"]
+    assert result.is_valid is True
+    assert result.jurisdiction_id == "fairfax-county-va"
+    assert result.zoning_code == "R-3"
+
+    # Vienna zones its own land and is not covered, so nothing answers for it.
+    outside = "TOWN OF VIENNA"
+    result = services.normalize_address("2500 Example Rd, Herndon, VA 20171")
+    assert result.support_status == "unsupported"

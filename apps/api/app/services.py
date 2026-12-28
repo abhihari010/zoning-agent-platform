@@ -188,6 +188,20 @@ def suggest_addresses(query: str, session_token: str | None = None) -> list[str]
     return suggestions[:6]
 
 
+def follow_outside_fallback(address_result, jurisdiction, parcel, jurisdiction_tool, parcel_tool):
+    """Answer for the surrounding jurisdiction when the matched one's map says the parcel is not its own."""
+
+    from app.tools import parcel_gis
+
+    if parcel.method != "gis_outside_jurisdiction" or address_result is None:
+        return jurisdiction, parcel
+    fallback = parcel_gis.outside_fallback(jurisdiction.jurisdiction_id, parcel.zoning_code)
+    if not fallback:
+        return jurisdiction, parcel
+    location = (address_result.normalized_address, address_result.lat, address_result.lng)
+    return jurisdiction_tool.resolve(*location, fallback), parcel_tool.lookup(*location, fallback)
+
+
 def normalize_address(address: str) -> AddressNormalizationResult:
     from app.tools import AddressTool, JurisdictionTool, ParcelTool
 
@@ -238,6 +252,7 @@ def normalize_address(address: str) -> AddressNormalizationResult:
         address_result.lng,
         jurisdiction.jurisdiction_id or "",
     )
+    jurisdiction, parcel = follow_outside_fallback(address_result, jurisdiction, parcel, JurisdictionTool(), ParcelTool())
     if parcel.method == "gis_outside_jurisdiction":
         # Geocoders label satellite-city addresses with the surrounding city's name
         # ("Belle Meade" comes back as "Nashville"), so only the jurisdiction's own

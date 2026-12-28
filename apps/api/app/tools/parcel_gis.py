@@ -85,6 +85,17 @@ def map_note(jurisdiction_id: str | None) -> str | None:
     return (load_gis_sources().get(jurisdiction_id or "") or {}).get("map_note")
 
 
+def outside_fallback(jurisdiction_id: str | None, outside_name: str | None) -> str | None:
+    """The covered jurisdiction that zones a parcel this one's layer marks as outside, if any.
+
+    "Herndon" is the postal name of a town and of a wide area of Fairfax County around it,
+    so an address outside the town is the county's to answer, not an unsupported place.
+    """
+
+    config = load_gis_sources().get(jurisdiction_id or "") or {}
+    return (config.get("outside_fallback") or {}).get(outside_name or "")
+
+
 def clear_cache() -> None:
     _lookup_cached.cache_clear()
     _load_zoning_map.cache_clear()
