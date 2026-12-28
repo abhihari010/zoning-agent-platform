@@ -2127,6 +2127,55 @@
       },
       "map_note": "The county may also have proffered conditions, an overlay district or a second zoning district on this property, which this answer does not check. A use that is not listed for the district may still be allowed by a conditional use permit from the board of supervisors (Sec. 98-61). Confirm with the county.",
       "curated": true
+    },
+    "botetourt-county-va": {
+      "provider": "arcgis",
+      "url": "https://services6.arcgis.com/6h5xc2eGkGuRiFia/arcgis/rest/services/Zoning_/FeatureServer/8",
+      "attribution": "Botetourt County, VA zoning",
+      "zoning_field": "ZONING",
+      "ordinance_codes": {
+        "A1": "A-1",
+        "R1": "R-1",
+        "R2": "R-2",
+        "R3": "R-3",
+        "R4": "R-4",
+        "B1": "B-1",
+        "B2": "B-2",
+        "B3": "B-3",
+        "M1": "M-1",
+        "M2": "M-2",
+        "M3": "M-3",
+        "AR": "RR"
+      },
+      "outside_boundary": {
+        "url": "https://services6.arcgis.com/6h5xc2eGkGuRiFia/arcgis/rest/services/Town_Boundary/FeatureServer/0",
+        "name_field": "Town",
+        "check_first": true
+      },
+      "outside_jurisdiction_codes": [
+        "TOWN"
+      ],
+      "district_categories": {
+        "A1": "residential-low-density",
+        "FC": "residential-low-density",
+        "RR": "residential-low-density",
+        "R1": "residential-low-density",
+        "R2": "residential-low-density",
+        "R3": "residential-low-density",
+        "R4": "residential-low-density",
+        "B1": "commercial-employment",
+        "B2": "commercial-employment",
+        "B3": "commercial-employment",
+        "SC": "commercial-employment",
+        "POP": "commercial-employment",
+        "M1": "industrial-zone",
+        "M2": "industrial-zone",
+        "M3": "industrial-zone",
+        "RAM": "industrial-zone",
+        "AR": "residential-low-density"
+      },
+      "map_note": "This answer does not check for conditions attached to a rezoning or for overlay districts. In the Gateway Crossing Overlay District, around I-81 exit 150 and along U.S. Route 220 toward Daleville, Sec. 25-427 allows some uses that the base district does not and prohibits others. Confirm with the county.",
+      "curated": true
     }
   }
 }

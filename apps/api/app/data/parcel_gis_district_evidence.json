@@ -1387,5 +1387,24 @@
     "R2": "curated: Sec. 98-331: \"This R-2, R-2A district is composed of certain medium and high concentration residential uses, plus certain areas where similar development appears likely to occur.\"",
     "R3": "curated: Sec. 98-371: \"This R-3 multiple-family residential district is composed of higher density residential development in the form of apartments or condominiums in areas appropriately located for such uses.\"",
     "CHDD": "curated: Sec. 98-541: \"The courthouse development district is intended to create within the village designation around New Kent Courthouse in the adopted New Kent County Comprehensive Plan a mixed-use, mixed-income community where people can l\""
+  },
+  "botetourt-county-va": {
+    "A1": "curated: Sec. 25-71: \"The Agricultural District A-1 is intended to preserve and enhance the rural character and natural resources of those portions of the county where agriculture, forest, rural residential and open space uses predominate, an\"",
+    "FC": "curated: Sec. 25-91: \"The Forest Conservation District FC is intended to preserve and enhance the natural appearance and function of the county's ridges, valleys and forest lands, to maintain the high quality of air and water resources, and l\"",
+    "RR": "curated: Sec. 25-111: \"The Rural Residential District (RR) is established to allow a mix of rural residential and limited agricultural uses that will not threaten the rural residential character of the area.\"",
+    "R1": "curated: Sec. 25-121: \"The Residential District R-1 is established as a district in which the principal use of land is for single-family dwellings.\"",
+    "R2": "curated: Sec. 25-141: \"The Residential District R-2 is established to provide residential opportunities at a higher density than R-1, but yet in a quiet residential character with a mix of different residential types.\"",
+    "R3": "curated: Sec. 25-161: \"The Residential District R-3 is established to provide residential opportunities at a higher density than the R-1 and R-2 districts, but yet in a quiet residential character with a mix of different residential types.\"",
+    "R4": "curated: Sec. 25-167: \"The Residential District R-4 is established to provide residential opportunities at a higher density than the R-1, R-2 and R-3 districts, but yet in a quiet residential character with a mix of different residential types\"",
+    "B1": "curated: Sec. 25-221: \"The intent of Business District B-1 is to provide an area for local and neighborhood shopping where retail and personal service business interests as well as for occupations of a professional nature.\"",
+    "B2": "curated: Sec. 25-241: \"The Business District B-2 is established to provide suitable areas for community shopping and service businesses.\"",
+    "B3": "curated: Sec. 25-261: \"The intent of Business District B-3 is to provide suitable areas for the conduct of heavy commercial business.\"",
+    "SC": "curated: Sec. 25-281: \"The Shopping Center District SC is created to permit the development of neighborhood, community and regional shopping centers in scale with surrounding market areas, as recommended in the county land use plan and in acco\"",
+    "POP": "curated: Sec. 25-301: \"A Planned Office Park District is established primarily for administrative, business and professional offices and necessary supporting accessory uses and facilities, designed, constructed and maintained with a park-like \"",
+    "M1": "curated: Sec. 25-321: \"The intent of Industrial District M-1 is to establish and preserve areas for industrial uses of such a nature that they do not create serious problems of compatibility with other kinds of land uses.\"",
+    "M2": "curated: Sec. 25-341: \"The intent of Industrial District M-2 is to establish and preserve areas for industrial and related uses of such a nature that they require isolation from many other types of land uses because of traffic or nuisance fact\"",
+    "M3": "curated: Sec. 25-361: \"The intent of Industrial District M-3 is to establish areas for industrial uses which, because of their nature and operations, exhibit such noticeable characteristics as noise, glare, smoke, fumes and odors.\"",
+    "RAM": "curated: Sec. 25-391: \"The research and advanced manufacturing district is established primarily for research, engineering, testing, development, light industry and manufacturing uses with supporting accessory uses and facilities.\"",
+    "AR": "curated: Sec. 25-111 (Sec. 25-57: RR, formerly AR): \"The Rural Residential District (RR) is established to allow a mix of rural residential and limited agricultural uses that will not threaten the rural residential character of the area.\""
   }
 }
