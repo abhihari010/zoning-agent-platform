@@ -508,6 +508,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-27 (#435): hopewell-va, 38 scenarios, each citing the parcel
     # district's own use list (Section A of its article).
     "hopewell-va": 0.85,
+    # 2026-12-27 (#440): fairfax-va, 40 scenarios, each citing the parcel
+    # district's own list from the §3.3.1 principal use table.
+    "fairfax-va": 0.85,
     # 2026-12-27 (#428): collierville-tn, 32 scenarios, each citing the use table
     # (Sec. 151.021).
     "collierville-tn": 0.85,
