@@ -2075,6 +2075,38 @@
       },
       "map_note": "Properties in the Historic District Overlay need a separate review of exterior changes (Sec. 78-60.3), and some rezoned properties carry proffered conditions. The map used here does not show either, so confirm them with the town.",
       "curated": true
+    },
+    "isle-of-wight-county-va": {
+      "provider": "arcgis",
+      "url": "https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/IOW_Parcels/FeatureServer/0",
+      "attribution": "Isle of Wight County, VA zoning by tax parcel",
+      "zoning_field": "ZONING",
+      "outside_boundary": {
+        "url": "https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/Town_Boundaries/FeatureServer/0",
+        "name_field": "Name",
+        "check_first": true
+      },
+      "district_categories": {
+        "RAC": "residential-low-density",
+        "RR": "residential-low-density",
+        "VC": "residential-low-density",
+        "NC": "residential-low-density",
+        "SE": "residential-low-density",
+        "SR": "residential-low-density",
+        "UR": "residential-low-density",
+        "LC": "commercial-employment",
+        "GC": "commercial-employment",
+        "LI": "industrial-zone",
+        "GI": "industrial-zone",
+        "GIC": "industrial-zone",
+        "PD-R": "residential-low-density",
+        "PD-MH": "residential-low-density",
+        "PD-CP": "commercial-employment",
+        "PD-MX": "mixed-use-core",
+        "PD-IP": "industrial-zone"
+      },
+      "map_note": "The county's map may also mark this property conditional (rezoned with proffers) or place it in an overlay district, which this answer does not check. A use on neither of the district's lists may still be allowed by a special use permit from the board of supervisors (Sec. 1-1018). Confirm with the county.",
+      "curated": true
     }
   }
 }

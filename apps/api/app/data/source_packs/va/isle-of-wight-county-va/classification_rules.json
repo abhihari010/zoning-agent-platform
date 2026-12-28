@@ -1,0 +1,530 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#446). Every district has its own section of permitted uses and section of conditional uses. A use on neither is not allowed unless the board grants a special use permit (Sec. 1-1018).",
+  "rules": [
+    {
+      "title_contains": "Sec. 2-1002. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-2000. - Agricultural use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-3000. - Residential use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-4000. - Civic use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-5000. - Office use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-6000. - Commercial use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-7000. - Industrial use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 3-8000. - Miscellaneous use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5001. - Supplementary use regulations for agricultural use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5002. - Supplementary use regulations for residential use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5003. - Supplementary use regulations for civic use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5004. - Supplementary use regulations for office use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5005. - Supplementary use regulations for commercial use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5006. - Supplementary use regulations for industrial use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 5-5007. - Supplementary use regulations for miscellaneous use types.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-2002. Uses permitted by right - Rural Agricultural Conservation District RAC",
+      "districts": [
+        "residential-low-density",
+        "RAC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-2003. Conditional uses requiring a conditional use permit - Rural Agricultural Conservation District RAC",
+      "districts": [
+        "residential-low-density",
+        "RAC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-3002. Uses permitted by right - Rural Residential District RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-3003. Conditional uses requiring a conditional use permit - Rural Residential District RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-4002. Uses permitted by right - Village Center District VC",
+      "districts": [
+        "residential-low-density",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-4003. Conditional uses requiring a conditional use permit - Village Center District VC",
+      "districts": [
+        "residential-low-density",
+        "VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-5002. Uses permitted by right - Neighborhood Conservation District NC",
+      "districts": [
+        "residential-low-density",
+        "NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-5003. Conditional uses requiring a conditional use permit - Neighborhood Conservation District NC",
+      "districts": [
+        "residential-low-density",
+        "NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-6002. Uses permitted by right - Suburban Estate District SE",
+      "districts": [
+        "residential-low-density",
+        "SE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-6003. Conditional uses requiring a conditional use permit - Suburban Estate District SE",
+      "districts": [
+        "residential-low-density",
+        "SE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-7002. Uses permitted by right - Suburban Residential District SR",
+      "districts": [
+        "residential-low-density",
+        "SR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-7003. Conditional uses requiring a conditional use permit - Suburban Residential District SR",
+      "districts": [
+        "residential-low-density",
+        "SR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-8002. Uses permitted by right - Urban Residential District UR",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-8003. Conditional uses requiring a conditional use permit - Urban Residential District UR",
+      "districts": [
+        "residential-low-density",
+        "UR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-9002. Uses permitted by right - Limited Commercial District LC",
+      "districts": [
+        "commercial-employment",
+        "LC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-9003. Conditional uses requiring a conditional use permit - Limited Commercial District LC",
+      "districts": [
+        "commercial-employment",
+        "LC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-10002. Uses permitted by right - General Commercial District GC",
+      "districts": [
+        "commercial-employment",
+        "GC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-10003. Conditional uses requiring a conditional use permit - General Commercial District GC",
+      "districts": [
+        "commercial-employment",
+        "GC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-11002. Uses permitted by right - Limited Industrial District LI",
+      "districts": [
+        "industrial-zone",
+        "LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-11003. Conditional uses requiring a conditional use permit - Limited Industrial District LI",
+      "districts": [
+        "industrial-zone",
+        "LI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-12002. Uses permitted by right - General Industrial District GI",
+      "districts": [
+        "industrial-zone",
+        "GI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-12003. Conditional uses requiring a conditional use permit - General Industrial District GI",
+      "districts": [
+        "industrial-zone",
+        "GI"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-13002. Uses permitted by right - General Industrial Conservation District GIC",
+      "districts": [
+        "industrial-zone",
+        "GIC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-13003. Conditional uses requiring a conditional use permit - General Industrial Conservation District GIC",
+      "districts": [
+        "industrial-zone",
+        "GIC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-15002. Uses permitted by right - Planned Development Residential District PD-R",
+      "districts": [
+        "residential-low-density",
+        "PD-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-15003. Conditional uses requiring a conditional use permit - Planned Development Residential District PD-R",
+      "districts": [
+        "residential-low-density",
+        "PD-R"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-16002. Uses permitted by right - Planned Development Manufactured Home Park District PD-MH",
+      "districts": [
+        "residential-low-density",
+        "PD-MH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-16003. Conditional uses requiring a conditional use permit - Planned Development Manufactured Home Park District PD-MH",
+      "districts": [
+        "residential-low-density",
+        "PD-MH"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-17002. Uses permitted by right - Planned Development Commercial Park District PD-CP",
+      "districts": [
+        "commercial-employment",
+        "PD-CP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-17003. Conditional uses requiring a conditional use permit - Planned Development Commercial Park District PD-CP",
+      "districts": [
+        "commercial-employment",
+        "PD-CP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-18002. Uses permitted by right - Planned Development Mixed-Use District PD-MX",
+      "districts": [
+        "mixed-use-core",
+        "PD-MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-18003. Conditional uses requiring a conditional use permit - Planned Development Mixed-Use District PD-MX",
+      "districts": [
+        "mixed-use-core",
+        "PD-MX"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-19002. Uses permitted by right - Planned Development Industrial Park District PD-IP",
+      "districts": [
+        "industrial-zone",
+        "PD-IP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 4-19003. Conditional uses requiring a conditional use permit - Planned Development Industrial Park District PD-IP",
+      "districts": [
+        "industrial-zone",
+        "PD-IP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}

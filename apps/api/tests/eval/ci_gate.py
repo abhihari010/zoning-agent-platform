@@ -514,6 +514,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-27 (#444): herndon-va, 34 scenarios, each citing the parcel
     # district's own use list (Sec. 78-30.1 to 78-51.1).
     "herndon-va": 0.85,
+    # 2026-12-27 (#446): isle-of-wight-county-va, 34 scenarios, each citing the parcel
+    # district's own use list (Sec. 4-2002 to 4-19003).
+    "isle-of-wight-county-va": 0.85,
     # 2026-12-27 (#428): collierville-tn, 32 scenarios, each citing the use table
     # (Sec. 151.021).
     "collierville-tn": 0.85,

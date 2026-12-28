@@ -1,0 +1,580 @@
+[
+  {
+    "id": "isle-of-wight-county-va-rac-house",
+    "address": "12440 Rocky Rd, Carrollton, VA 23314",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-2002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-rac-event-center",
+    "address": "16434 Longview Dr, Smithfield, VA 23430",
+    "project_description": "Open an event center for weddings and parties with up to 150 guests; 6 employees, open 10am to 10pm on weekends, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-2003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-rac-restaurant",
+    "address": "21413 Lankford Ln, Smithfield, VA 23430",
+    "project_description": "Open a sit-down restaurant with 60 seats; 10 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-2002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-rr-house",
+    "address": "10226 Wrenns Mill Rd, Smithfield, VA 23430",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-3002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-rr-child-care-center",
+    "address": "8023 Fire Tower Rd, Zuni, VA 23898",
+    "project_description": "Open a child care center for 30 children; 6 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-3003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-rr-car-wash",
+    "address": "7415 Maple Hall Ln, Windsor, VA 23487",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-3002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-vc-house",
+    "address": "5333 Windsor Blvd, Zuni, VA 23898",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-4002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-vc-restaurant",
+    "address": "4583 Old Stage Hwy, Smithfield, VA 23430",
+    "project_description": "Open a sit-down restaurant with table service and 50 seats; 9 employees, open 11am to 9pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-4003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-vc-mini-warehouse",
+    "address": "10301 Newport St, Battery Park, VA 23304",
+    "project_description": "Build a mini-warehouse, a self-storage facility with 100 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-4002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-nc-house",
+    "address": "3437 Longwood Dr, Smithfield, VA 23430",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-5002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-nc-bed-and-breakfast",
+    "address": "3235 Poplar Dr, Smithfield, VA 23430",
+    "project_description": "Turn the existing house into a bed and breakfast with four guest rooms; 2 employees, open daily, interior renovation.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-5003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-nc-retail",
+    "address": "3294 S Shore Dr, Smithfield, VA 23430",
+    "project_description": "Open a retail store selling clothing and gifts; 4 employees, open 10am to 8pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-5002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-sr-house",
+    "address": "1031 Whippingham Pkwy, Carrollton, VA 23314",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-7002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-sr-child-care-center",
+    "address": "14182 Bartlett Cir, Carrollton, VA 23314",
+    "project_description": "Open a child care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-7003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-sr-office",
+    "address": "14174 Booker T Dr, Carrollton, VA 23314",
+    "project_description": "Build a general office building for an accounting firm; 10 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-7002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-ur-apartments",
+    "address": "2109 Queen Annes Ct, Carrollton, VA 23314",
+    "project_description": "Build a multifamily dwelling, an apartment building with 16 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-8002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-ur-restaurant",
+    "address": "2112 Victoria Ct, Carrollton, VA 23314",
+    "project_description": "Open a sit-down restaurant with table service and 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-8003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-ur-car-wash",
+    "address": "2117 Queen Annes Ct, Carrollton, VA 23314",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-8002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gc-restaurant",
+    "address": "15311 Carrollton Blvd, Carrollton, VA 23314",
+    "project_description": "Open a sit-down restaurant with table service and 80 seats; 15 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-10002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gc-vet-clinic",
+    "address": "14173 Carrollton Blvd, Carrollton, VA 23314",
+    "project_description": "Open a veterinary clinic that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-10002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gc-mini-warehouse",
+    "address": "11417 Magnet Dr, Smithfield, VA 23430",
+    "project_description": "Build a mini-warehouse, a self-storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-10003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gc-gas-station",
+    "address": "15201 Carrollton Blvd, Carrollton, VA 23314",
+    "project_description": "Build a gasoline station with eight pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-10003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gc-house",
+    "address": "6143 Old Stage Hwy, Smithfield, VA 23430",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-10002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-li-warehouse",
+    "address": "15711 Carrollton Blvd, Carrollton, VA 23314",
+    "project_description": "Build a warehouse and distribution building; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-11002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-li-restaurant",
+    "address": "9572 Windsor Blvd, Windsor, VA 23487",
+    "project_description": "Open a sit-down restaurant with table service and 50 seats; 10 employees, open 11am to 9pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-11003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-li-house",
+    "address": "8450 Windsor Blvd, Windsor, VA 23487",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-11002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gi-warehouse",
+    "address": "22073 Brewers Neck Blvd, Carrollton, VA 23314",
+    "project_description": "Build a warehouse and distribution building; 25 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-12002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gi-scrap-yard",
+    "address": "33241 Lees Mill Rd, Franklin, VA 23851",
+    "project_description": "Open a scrap metal yard, a scrap and salvage service; 8 employees, open 7am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-12003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gi-hotel",
+    "address": "1578 Carrsville Hwy, Franklin, VA 23851",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-12002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-gic-warehouse",
+    "address": "34240 Butler Farm Rd, Franklin, VA 23851",
+    "project_description": "Build a warehouse and distribution building; 25 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-13002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-pdmh-class-a-home",
+    "address": "22 Clydes Ln, Windsor, VA 23487",
+    "project_description": "Place a new Class A manufactured home on the lot for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-16002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-pdmh-restaurant",
+    "address": "19089 White Oak Dr, Smithfield, VA 23430",
+    "project_description": "Open a sit-down restaurant with 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-16002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-pdmx-house",
+    "address": "128 Bridger Dr, Smithfield, VA 23430",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-18002"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "isle-of-wight-county-va-pdmx-child-care-center",
+    "address": "307 Oak Hill Ln, Smithfield, VA 23430",
+    "project_description": "Open a child care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "isle-of-wight-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 4-18003"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

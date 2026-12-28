@@ -1356,5 +1356,24 @@
     "PD-TD": "curated: Sec. 78-50.7: \"traditional downtown form\"",
     "PD-TOC": "curated: Sec. 78-20.1: \"Planned Development - Transit Oriented Core\"",
     "PD-UR": "curated: Sec. 78-51.1: \"creative new residential development\""
+  },
+  "isle-of-wight-county-va": {
+    "RAC": "curated: Sec. 4-2001: \"predominantly in agricultural use\"",
+    "RR": "curated: Sec. 4-3001: \"limited and low-density residential development\"",
+    "VC": "curated: Sec. 4-4001: \"low to medium density residential development\"",
+    "NC": "curated: Sec. 4-5001: \"preserve the character of existing neighborhoods\"",
+    "SE": "curated: Sec. 4-6001: \"suburban living\"",
+    "SR": "curated: Sec. 4-7001: \"majority of residential development\"",
+    "UR": "curated: Sec. 4-8001: \"residential development at high densities\"",
+    "LC": "curated: Sec. 4-9001: \"low intensity commercial use\"",
+    "GC": "curated: Sec. 4-10001: \"full range of commercial activities\"",
+    "LI": "curated: Sec. 4-11001: \"suitable for industrial activities\"",
+    "GI": "curated: Sec. 4-12001: \"industrial activities which may produce moderate nuisances\"",
+    "GIC": "curated: Sec. 4-13001: \"heavy industrial operations\"",
+    "PD-R": "curated: Sec. 4-15001: \"creative design of residential development\"",
+    "PD-MH": "curated: Sec. 4-16001: \"planned manufactured home residential developments\"",
+    "PD-CP": "curated: Sec. 4-17001: \"development of commercial uses\"",
+    "PD-MX": "curated: Sec. 4-18001: \"integrating housing into the overall design of commercial\"",
+    "PD-IP": "curated: Sec. 4-19001: \"areas devoted to industrial uses\""
   }
 }
