@@ -1,0 +1,468 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-28 (#452). Every district has a section of uses by right and one of uses by special exception; a use on neither is not allowed (Sec. 25-33). Unmapped in parcel_gis_sources.json: TND, whose uses follow each approved plan. PUD and PIP are not on the county's map.",
+  "rules": [
+    {
+      "title_contains": "Sec. 25-601. - Definitions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-431. - Accessory uses and structures; parcel limitations.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-432. - Adult uses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-433. - Automobile graveyards and junkyards.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-434. - Bed and breakfast and short-term rental establishments.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-435. - Home occupations, home businesses, and rural home businesses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-437. - Mobile homes (manufactured homes).",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-438. - Recycling facilities.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-439. - Sawmills and chipmills.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-440. - Slaughter houses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-445. - Large format retail uses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-72. Uses permitted by right - Agricultural District A-1",
+      "districts": [
+        "residential-low-density",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-73. Uses requiring a special exception - Agricultural District A-1",
+      "districts": [
+        "residential-low-density",
+        "A-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-92. Uses permitted by right - Forest Conservation District FC",
+      "districts": [
+        "residential-low-density",
+        "FC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-93. Uses requiring a special exception - Forest Conservation District FC",
+      "districts": [
+        "residential-low-density",
+        "FC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-112. Uses permitted by right - Rural Residential District RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-113. Uses requiring a special exception - Rural Residential District RR",
+      "districts": [
+        "residential-low-density",
+        "RR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-122. Uses permitted by right - Low Density Residential District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-123. Uses requiring a special exception - Low Density Residential District R-1",
+      "districts": [
+        "residential-low-density",
+        "R-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-142. Uses permitted by right - Low-Medium Density Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-143. Uses requiring a special exception - Low-Medium Density Residential District R-2",
+      "districts": [
+        "residential-low-density",
+        "R-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-162. Uses permitted by right - Medium Density Residential District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-163. Uses requiring a special exception - Medium Density Residential District R-3",
+      "districts": [
+        "residential-low-density",
+        "R-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-168. Uses permitted by right - High Density Residential District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-169. Uses requiring a special exception - High Density Residential District R-4",
+      "districts": [
+        "residential-low-density",
+        "R-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-222. Uses permitted by right - Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-223. Uses requiring a special exception - Business District B-1",
+      "districts": [
+        "commercial-employment",
+        "B-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-242. Uses permitted by right - Business District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-243. Uses requiring a special exception - Business District B-2",
+      "districts": [
+        "commercial-employment",
+        "B-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-262. Uses permitted by right - Business District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-263. Uses requiring a special exception - Business District B-3",
+      "districts": [
+        "commercial-employment",
+        "B-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-282. Uses permitted by right - Shopping Center District SC",
+      "districts": [
+        "commercial-employment",
+        "SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-283. Uses requiring a special exception - Shopping Center District SC",
+      "districts": [
+        "commercial-employment",
+        "SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-302. Uses permitted by right - Planned Office Park District POP",
+      "districts": [
+        "commercial-employment",
+        "POP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-303. Uses requiring a special exception - Planned Office Park District POP",
+      "districts": [
+        "commercial-employment",
+        "POP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-322. Uses permitted by right - Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-323. Uses requiring a special exception - Industrial District M-1",
+      "districts": [
+        "industrial-zone",
+        "M-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-342. Uses permitted by right - Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-343. Uses requiring a special exception - Industrial District M-2",
+      "districts": [
+        "industrial-zone",
+        "M-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-362. Uses permitted by right - Industrial District M-3",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-363. Uses requiring a special exception - Industrial District M-3",
+      "districts": [
+        "industrial-zone",
+        "M-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-392. Uses permitted by right - Research and Advanced Manufacturing District RAM",
+      "districts": [
+        "industrial-zone",
+        "RAM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 25-393. Uses requiring a special exception - Research and Advanced Manufacturing District RAM",
+      "districts": [
+        "industrial-zone",
+        "RAM"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}

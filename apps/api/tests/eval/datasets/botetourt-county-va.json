@@ -1,0 +1,818 @@
+[
+  {
+    "id": "botetourt-county-va-a1-house",
+    "address": "3468 Haymakertown Rd, Troutville, VA 24175",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-72"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-a1-commercial-kennel",
+    "address": "1686 Chestnut Run Rd, Buchanan, VA 24066",
+    "project_description": "Open a commercial kennel that boards 30 dogs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-73"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-a1-wedding-venue",
+    "address": "319 Thrasher Rd, Buchanan, VA 24066",
+    "project_description": "Open a special events facility that rents a barn for weddings of up to 150 guests; 6 employees, open 10am to 10pm on weekends, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-73"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-a1-restaurant",
+    "address": "597 Dawnridge Ln, Troutville, VA 24175",
+    "project_description": "Open a sit-down restaurant with 60 seats; 10 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-72"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-fc-house",
+    "address": "11282 Catawba Rd, Troutville, VA 24175",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-92"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-fc-campground",
+    "address": "377 Argyle Ln, Eagle Rock, VA 24085",
+    "project_description": "Open a campground with 40 tent and RV sites; 4 employees, open daily from April to October, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-93"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-fc-day-care-center",
+    "address": "13795 Craig Creek Rd, Eagle Rock, VA 24085",
+    "project_description": "Open a day care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-92"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ar-house",
+    "address": "2329 Springwood Rd, Fincastle, VA 24090",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-112"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ar-bed-and-breakfast",
+    "address": "2807 Stoney Battery Rd, Troutville, VA 24175",
+    "project_description": "Turn the existing house into a bed and breakfast with four guest rooms; 2 employees, open daily, interior renovation.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-113"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ar-restaurant",
+    "address": "357 Frontage Rd, Buchanan, VA 24066",
+    "project_description": "Open a sit-down restaurant with 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-112"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-rr-house",
+    "address": "4519 Catawba Rd, Troutville, VA 24175",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-112"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-rr-commercial-stable",
+    "address": "1611 Country Club Rd, Troutville, VA 24175",
+    "project_description": "Open a commercial stable that boards 12 horses; 2 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-113"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-rr-campground",
+    "address": "260 Laymantown Rd, Troutville, VA 24175",
+    "project_description": "Open a campground with 40 tent and RV sites; 4 employees, open daily from April to October, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-112"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r1-house",
+    "address": "33 Hill Dr, Fincastle, VA 24090",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-122"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r1-day-care-center",
+    "address": "1210 Blacksburg Rd, Fincastle, VA 24090",
+    "project_description": "Open a day care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-123"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r1-office",
+    "address": "532 Greenfield St, Daleville, VA 24083",
+    "project_description": "Build a general office building for an accounting firm; 10 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-122"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r2-duplex",
+    "address": "342 Ridge Rd, Troutville, VA 24175",
+    "project_description": "Build a duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-142"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r2-nursing-home",
+    "address": "23527 Botetourt Rd, Eagle Rock, VA 24085",
+    "project_description": "Build a nursing home with 60 beds; 40 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-143"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r2-retail",
+    "address": "85 Main St, Eagle Rock, VA 24085",
+    "project_description": "Open a retail store selling clothing and gifts; 4 employees, open 10am to 8pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-142"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r3-duplex",
+    "address": "183 Catawba Rd, Daleville, VA 24083",
+    "project_description": "Tear down the existing house and build a duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-162"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r3-funeral-home",
+    "address": "130 Catawba Rd, Daleville, VA 24083",
+    "project_description": "Open a funeral home with a chapel; 5 employees, open 9am to 6pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-163"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-r3-car-wash",
+    "address": "200 Birchwood Ln, Cloverdale, VA 24077",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-162"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b1-restaurant",
+    "address": "4596 Blue Ridge Blvd, Blue Ridge, VA 24064",
+    "project_description": "Open a sit-down restaurant with table service and 50 seats; 9 employees, open 11am to 9pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-222"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b1-office",
+    "address": "4450 Roanoke Rd, Daleville, VA 24083",
+    "project_description": "Open an office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-222"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b1-convenience-store",
+    "address": "8351 Lee Hwy, Troutville, VA 24175",
+    "project_description": "Open a convenience store selling snacks, drinks and groceries, with no fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-223"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b1-hotel",
+    "address": "14604 Church St, Eagle Rock, VA 24085",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-222"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b2-hotel",
+    "address": "8071 Lee Hwy, Troutville, VA 24175",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-242"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b2-car-wash",
+    "address": "8876 Cloverdale Rd, Troutville, VA 24175",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-243"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b2-bowling-alley",
+    "address": "15378 Lee Hwy, Buchanan, VA 24066",
+    "project_description": "Open a bowling alley with 16 lanes; 10 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-243"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b2-house",
+    "address": "6843 Roanoke Rd, Fincastle, VA 24090",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-242"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b3-building-supplies",
+    "address": "2991 Roanoke Rd, Daleville, VA 24083",
+    "project_description": "Open a lumber and building supplies store; 12 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-262"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b3-mini-warehouses",
+    "address": "2655 Blue Ridge Blvd, Blue Ridge, VA 24064",
+    "project_description": "Build mini-warehouses, a self-storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-263"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-b3-house",
+    "address": "6055 Lee Hwy, Troutville, VA 24175",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-262"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-sc-clothing-store",
+    "address": "1673 Blue Ridge Blvd, Troutville, VA 24175",
+    "project_description": "Open a retail store selling clothing and home furnishings; 6 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-282"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-sc-bowling-alley",
+    "address": "3521 Blue Ridge Blvd, Blue Ridge, VA 24064",
+    "project_description": "Open a bowling alley with 16 lanes; 10 employees, open noon to 11pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-283"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-sc-mini-warehouses",
+    "address": "3609 Blue Ridge Blvd, Blue Ridge, VA 24064",
+    "project_description": "Build mini-warehouses, a self-storage facility with 100 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-282"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m1-mini-warehouses",
+    "address": "214 Simmons Dr, Cloverdale, VA 24077",
+    "project_description": "Build mini-warehouses, a self-storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-322"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m1-hotel",
+    "address": "1796 Lee Hwy, Cloverdale, VA 24077",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-323"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m1-house",
+    "address": "2151 Lee Hwy, Cloverdale, VA 24077",
+    "project_description": "Tear down the existing house and build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-322"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m2-welding-shop",
+    "address": "357 Simmons Dr, Cloverdale, VA 24077",
+    "project_description": "Open a welding shop that repairs metal parts; 6 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-342"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m2-truck-terminal",
+    "address": "221 Precast Way, Troutville, VA 24175",
+    "project_description": "Build a truck terminal with 40 loading docks; 30 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-343"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m2-apartments",
+    "address": "21170 Lee Hwy, Buchanan, VA 24066",
+    "project_description": "Build a multi-family dwelling, an apartment building with 16 units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-342"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m3-animal-hospital",
+    "address": "326 Olde Route 604, Troutville, VA 24175",
+    "project_description": "Open an animal hospital that treats dogs and cats; 6 employees, open 8am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-362"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m3-junkyard",
+    "address": "6077 Blacksburg Rd, Troutville, VA 24175",
+    "project_description": "Open a junkyard for scrap metal; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-363"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-m3-hotel",
+    "address": "148 Catawba Creek Rd, Fincastle, VA 24090",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-362"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ram-data-center",
+    "address": "888 International Pkwy, Daleville, VA 24083",
+    "project_description": "Build a data center; 50 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-392"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ram-hospital",
+    "address": "234 International Pkwy, Daleville, VA 24083",
+    "project_description": "Build a hospital with 100 beds; 300 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-393"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "botetourt-county-va-ram-house",
+    "address": "60 International Pkwy, Daleville, VA 24083",
+    "project_description": "Build a new single-family house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "botetourt-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 25-392"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
