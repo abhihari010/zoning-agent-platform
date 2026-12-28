@@ -2367,5 +2367,36 @@
     },
     "last_verified_at": null,
     "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
+  },
+  {
+    "jurisdiction_id": "powhatan-county-va",
+    "name": "Powhatan County, VA",
+    "state": "VA",
+    "state_fips": "51",
+    "county_fips": "145",
+    "place_fips": null,
+    "jurisdiction_type": "county",
+    "coverage_status": "source_indexed",
+    "supported": false,
+    "match_strategy": "county",
+    "locality_names": [
+      "Powhatan"
+    ],
+    "county_names": [
+      "Powhatan County"
+    ],
+    "state_names": [
+      "VA",
+      "Virginia"
+    ],
+    "official_source_urls": [
+      "https://library.municode.com/va/powhatan_county/codes/code_of_ordinances?nodeId=CO_CH83ZOOR"
+    ],
+    "zoning_map_url": "https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/Zoning_Layer_New/FeatureServer/0",
+    "planning_contact": {
+      "url": "https://library.municode.com/va/powhatan_county/codes/code_of_ordinances?nodeId=CO_CH83ZOOR"
+    },
+    "last_verified_at": null,
+    "district_mapping_strategy": "source_indexed_until_city_zoning_code_and_gis_layers_qa_pass"
   }
 ]

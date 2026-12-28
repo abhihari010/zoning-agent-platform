@@ -523,6 +523,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-28 (#452): botetourt-county-va, 48 scenarios, each citing the parcel
     # district's own use list (Sec. 25-72 to 25-393).
     "botetourt-county-va": 0.85,
+    # 2026-12-28 (#454): powhatan-county-va, 43 scenarios, each citing the parcel
+    # district's own use list (Sec. 83-161 to 83-382).
+    "powhatan-county-va": 0.85,
     # 2026-12-27 (#428): collierville-tn, 32 scenarios, each citing the use table
     # (Sec. 151.021).
     "collierville-tn": 0.85,

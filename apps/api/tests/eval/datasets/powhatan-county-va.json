@@ -1,0 +1,733 @@
+[
+  {
+    "id": "powhatan-county-va-a10-house",
+    "address": "3383 Duke Rd, Powhatan, VA 23139",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-161"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-a10-child-day-care-center",
+    "address": "3885 Howell Rd, Powhatan, VA 23139",
+    "project_description": "Open a child day care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-161"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-a10-commercial-kennel",
+    "address": "2750 Academy Rd, Powhatan, VA 23139",
+    "project_description": "Open a commercial kennel that boards 30 dogs; 4 employees, open 7am to 7pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-162"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-a10-wedding-venue",
+    "address": "3449 Goodwyn Rd, Powhatan, VA 23139",
+    "project_description": "Open a rural event venue that hosts weddings of up to 150 guests; 6 employees, open 10am to 10pm on weekends, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-162"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-a10-restaurant",
+    "address": "4257 Lockin Rd, Powhatan, VA 23139",
+    "project_description": "Open a sit-down restaurant with 60 seats; 10 employees, open 11am to 10pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-161"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr-house",
+    "address": "2364 Huguenot Trl, Powhatan, VA 23139",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-177"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr-country-inn",
+    "address": "3394 Judes Ferry Rd, Powhatan, VA 23139",
+    "project_description": "Open a country inn with 12 guest rooms; 6 employees, open daily, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-178"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr-retail",
+    "address": "3307 John Tree Hill Rd, Powhatan, VA 23139",
+    "project_description": "Open a retail store selling clothing and gifts; 4 employees, open 10am to 8pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-177"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr5-house",
+    "address": "3958 Lost Mill Rd, Powhatan, VA 23139",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-181"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr5-church",
+    "address": "3835 Mill Mount Dr, Powhatan, VA 23139",
+    "project_description": "Build a church, a place of worship with 200 seats; 3 employees, open Sundays and Wednesday evenings, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-182"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-rr5-car-wash",
+    "address": "3303 Pineacre Dr, Powhatan, VA 23139",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-181"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cr-art-gallery",
+    "address": "5750 Cartersville Rd, Powhatan, VA 23139",
+    "project_description": "Open an art gallery; 2 employees, open 10am to 6pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-191"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cr-convenience-store",
+    "address": "2425 Robert E Lee Rd, Powhatan, VA 23139",
+    "project_description": "Open a convenience store selling snacks and drinks, with no fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-192"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cr-self-storage",
+    "address": "2434 Robert E Lee Rd, Powhatan, VA 23139",
+    "project_description": "Build a self-service storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-191"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-r2-duplex",
+    "address": "4178 Pierce Rd, Powhatan, VA 23139",
+    "project_description": "Tear down the existing house and build a duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-211"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-r2-child-day-care-center",
+    "address": "3707 Maidens Rd, Powhatan, VA 23139",
+    "project_description": "Open a child day care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-212"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-r2-office",
+    "address": "2379 Graceland Dr, Powhatan, VA 23139",
+    "project_description": "Build a professional office building for an accounting firm; 10 employees, open 9am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-211"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-vr-townhouses",
+    "address": "3845 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Build six townhouse dwellings; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-221"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-vc-restaurant",
+    "address": "3841 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Open a sit-down restaurant without a drive-through, with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-231"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-vc-nursing-home",
+    "address": "3977 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Build a nursing home with 60 beds; 40 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-232"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-chsc-office",
+    "address": "3810 Courthouse Tavern Ln, Powhatan, VA 23139",
+    "project_description": "Open a professional office for a law firm; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-236"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-chsc-hotel",
+    "address": "3852 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Build a 60-room hotel for overnight guests; 15 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-237"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-chsc-car-wash",
+    "address": "3860 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Build a car wash with four bays; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-236"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cc-gas-station",
+    "address": "1664 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Build a gas station with eight pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-241"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cc-hotel",
+    "address": "3229 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-241"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cc-self-storage",
+    "address": "2407 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Build a self-service storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-242"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-cc-house",
+    "address": "2434 New Dorset Cir, Powhatan, VA 23139",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-241"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i1-warehouse",
+    "address": "1551 Oak Bridge Ter, Powhatan, VA 23139",
+    "project_description": "Build a warehouse for the storage and distribution of goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-251"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i1-self-storage",
+    "address": "4012 Jefferson Park, Powhatan, VA 23139",
+    "project_description": "Build a self-service storage facility with 200 units; 2 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-251"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i1-junkyard",
+    "address": "4020 Jefferson Park, Powhatan, VA 23139",
+    "project_description": "Open a junkyard, a salvage yard for scrap metal; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-252"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i1-house",
+    "address": "1980 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-251"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i2-concrete-plant",
+    "address": "2191 Carter Gallier Blvd, Powhatan, VA 23139",
+    "project_description": "Build a concrete plant; 12 employees, open 6am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-261"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i2-truck-stop",
+    "address": "2120 Carter Gallier Blvd, Powhatan, VA 23139",
+    "project_description": "Build a truck stop with fuel pumps and overnight truck parking; 15 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-262"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-i2-hotel",
+    "address": "2122 Carter Gallier Blvd, Powhatan, VA 23139",
+    "project_description": "Build an 80-room hotel for overnight guests; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-261"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-ru-duplex",
+    "address": "2191 Mountain View Rd, Powhatan, VA 23139",
+    "project_description": "Tear down the existing house and build a duplex with two dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-351"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-ru-child-day-care-center",
+    "address": "2207 Overlook Rd, Powhatan, VA 23139",
+    "project_description": "Open a child day care center for 40 children; 8 employees, open 7am to 6pm weekdays, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-352"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-ru-restaurant",
+    "address": "2104 Bienvenue Pl, Powhatan, VA 23139",
+    "project_description": "Open a sit-down restaurant with 40 seats; 8 employees, open 11am to 9pm daily, new construction.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-351"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-o-office",
+    "address": "3812 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Open a professional office for a real estate firm; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-371"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-o-dental-clinic",
+    "address": "3832 Old Buckingham Rd, Powhatan, VA 23139",
+    "project_description": "Open a dental clinic with four treatment rooms; 7 employees, open 8am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-372"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-c-office",
+    "address": "4491 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Open a professional office for an accounting firm; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-381"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-c-grocery-store",
+    "address": "4601 Anderson Hwy, Powhatan, VA 23139",
+    "project_description": "Open a grocery store; 15 employees, open 7am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-382"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-c-auto-repair",
+    "address": "922 Dorset Rd, Powhatan, VA 23139",
+    "project_description": "Open an automotive repair shop with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-382"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "powhatan-county-va-c-house",
+    "address": "2001 New Dorset Rd, Powhatan, VA 23139",
+    "project_description": "Build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "powhatan-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 83-381"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]
