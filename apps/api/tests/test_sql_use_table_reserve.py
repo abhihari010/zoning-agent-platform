@@ -794,6 +794,15 @@ def test_a_closing_note_says_which_list_names_the_use() -> None:
     )
 
 
+def test_apartments_are_found_as_multiple_dwelling_units() -> None:
+    """San Diego (#463): without this note the model called apartments allowed in CC-2-3, where they're prohibited."""
+    own, r8, other = _prose_lists()
+    banned = own.model_copy(update={"title": "Uses not permitted. - (C-3) DISTRICT", "chunk_text": "Multiple Dwelling Units"})
+    assert _closing_note("Build an apartment building with 24 multifamily dwelling units.", [banned, r8, other]) == (
+        '[Found by word match in C-3\'s own lists: "Uses not permitted. - (C-3) DISTRICT" contains "Multiple Dwelling Units".]'
+    )
+
+
 def test_no_closing_note_when_word_match_cannot_tell() -> None:
     own, r8, other = _prose_lists()
     bare = own.chunk_text.replace("\nHotel;", "")

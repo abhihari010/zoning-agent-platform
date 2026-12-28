@@ -697,7 +697,7 @@ def _incorporating_lists(
 
 
 # What ordinances call these: "Two-family and multi-family dwellings".
-_ORDINANCE_NAMES = {"apartment": {"multi", "family", "multifamily", "dwelling"}, "duplex": {"two", "family", "dwelling"}}
+_ORDINANCE_NAMES = {"apartment": {"multi", "multiple", "family", "multifamily", "dwelling"}, "duplex": {"two", "family", "dwelling"}}
 
 
 def _title_districts(chunk: "SourceChunk") -> set[str]:
