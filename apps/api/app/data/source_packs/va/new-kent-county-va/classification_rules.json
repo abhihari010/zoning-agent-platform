@@ -1,0 +1,396 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-27 (#448). The Sec. 98-62 table is written as lists for each district the county map uses. A use on none of them is not allowed unless the board grants a conditional use permit (Sec. 98-61). Unmapped in parcel_gis_sources.json: PUD, whose uses follow each approved plan.",
+  "rules": [
+    {
+      "title_contains": "Sec. 98-2. - Definitions and rules of construction.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-745. - Specific use conditions.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-871. - Specific conditions applicable to business, commercial and service uses in business, economic opportunity, and industrial zoned classifications.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-872. - Specific conditions applicable to manufacturing, industrial, and storage uses in business and manufacturing zoned classifications.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-873. - Specific conditions applicable to public, semi-public, institutional, educational and recreational uses and facilities.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-874. - Specific conditions applicable to transportation uses and facilities.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-875. - Specific conditions applicable to utilities uses and facilities.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-876. - Specific conditions applicable to temporary uses.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-877. - Specific conditions applicable to forestry uses in the business, economic opportunity, and industrial zoning classification.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-878. - Specific conditions applicable to energy storage projects and solar generation facilities.",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (BUS, P). Uses permitted by right - Business District, county map District BUS",
+      "districts": [
+        "commercial-employment",
+        "BUS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (BUS, C). Conditional uses requiring a conditional use permit - Business District, county map District BUS",
+      "districts": [
+        "commercial-employment",
+        "BUS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (EO, P). Uses permitted by right - Economic Opportunity District, county map District EO",
+      "districts": [
+        "commercial-employment",
+        "EO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (EO, C). Conditional uses requiring a conditional use permit - Economic Opportunity District, county map District EO",
+      "districts": [
+        "commercial-employment",
+        "EO"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (EO, A). Accessory uses only - Economic Opportunity District, county map District EO",
+      "districts": [
+        "commercial-employment",
+        "EO"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (IND, P). Uses permitted by right - Industrial District, county map District IND",
+      "districts": [
+        "industrial-zone",
+        "IND"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (IND, C). Conditional uses requiring a conditional use permit - Industrial District, county map District IND",
+      "districts": [
+        "industrial-zone",
+        "IND"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (IND, A). Accessory uses only - Industrial District, county map District IND",
+      "districts": [
+        "industrial-zone",
+        "IND"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (C1, P). Uses permitted by right - Conservation District C-1, county map District C1",
+      "districts": [
+        "residential-low-density",
+        "C1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (C1, C). Conditional uses requiring a conditional use permit - Conservation District C-1, county map District C1",
+      "districts": [
+        "residential-low-density",
+        "C1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (A1, P). Uses permitted by right - Agricultural District A-1, county map District A1",
+      "districts": [
+        "residential-low-density",
+        "A1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (A1, C). Conditional uses requiring a conditional use permit - Agricultural District A-1, county map District A1",
+      "districts": [
+        "residential-low-density",
+        "A1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (A1, A). Accessory uses only - Agricultural District A-1, county map District A1",
+      "districts": [
+        "residential-low-density",
+        "A1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R1, P). Uses permitted by right - Single-Family Residential Districts R-1 and R-1A, county map District R1",
+      "districts": [
+        "residential-low-density",
+        "R1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R1, C). Conditional uses requiring a conditional use permit - Single-Family Residential Districts R-1 and R-1A, county map District R1",
+      "districts": [
+        "residential-low-density",
+        "R1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R1, A). Accessory uses only - Single-Family Residential Districts R-1 and R-1A, county map District R1",
+      "districts": [
+        "residential-low-density",
+        "R1"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (ROA, P). Uses permitted by right - Single-Family Residential District R-OA, county map District ROA",
+      "districts": [
+        "residential-low-density",
+        "ROA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (ROA, C). Conditional uses requiring a conditional use permit - Single-Family Residential District R-OA, county map District ROA",
+      "districts": [
+        "residential-low-density",
+        "ROA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (ROA, A). Accessory uses only - Single-Family Residential District R-OA, county map District ROA",
+      "districts": [
+        "residential-low-density",
+        "ROA"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R2, P). Uses permitted by right - General Residential Districts R-2 and R-2A, county map District R2",
+      "districts": [
+        "residential-low-density",
+        "R2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R2, C). Conditional uses requiring a conditional use permit - General Residential Districts R-2 and R-2A, county map District R2",
+      "districts": [
+        "residential-low-density",
+        "R2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R2, A). Accessory uses only - General Residential Districts R-2 and R-2A, county map District R2",
+      "districts": [
+        "residential-low-density",
+        "R2"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R3, P). Uses permitted by right - Multiple-Family Residential District R-3, county map District R3",
+      "districts": [
+        "residential-low-density",
+        "R3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R3, C). Conditional uses requiring a conditional use permit - Multiple-Family Residential District R-3, county map District R3",
+      "districts": [
+        "residential-low-density",
+        "R3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-62 (R3, A). Accessory uses only - Multiple-Family Residential District R-3, county map District R3",
+      "districts": [
+        "residential-low-density",
+        "R3"
+      ],
+      "uses": [
+        "general"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-541 (CHDD, P). Uses permitted by right - Courthouse Development District, county map District CHDD",
+      "districts": [
+        "mixed-use-core",
+        "CHDD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 98-541 (CHDD, C). Conditional uses requiring a conditional use permit - Courthouse Development District, county map District CHDD",
+      "districts": [
+        "mixed-use-core",
+        "CHDD"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    }
+  ]
+}
