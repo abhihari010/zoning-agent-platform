@@ -1228,6 +1228,24 @@
     }
   },
   {
+    "id": "new-york-city-ny-hillsides-r32-medical-office",
+    "address": "755 Narrows Road North, Staten Island, NY 10304",
+    "project_description": "Open a medical office where doctors treat outpatients, 1,400 square feet; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-2 and others, uses permitted as-of-right)",
+        "Sec. 119-312"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
     "id": "new-york-city-ny-hillsides-c22-grocery",
     "address": "488 Jersey Street, Staten Island, NY 10301",
     "project_description": "Open a supermarket selling groceries in 8,000 square feet; 20 employees, open 7am to 11pm daily, interior renovation of an existing building.",

@@ -11154,6 +11154,17 @@
     "source": "City tax lot record (PLUTO, BBL 5006270132) at lat:40.6137344 lon:-74.0892524; the City's nyzd, nyco and nysp layers return R3A in the Special Hillsides Preservation District there"
   },
   {
+    "address_pattern": "755 narrows road north, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5006317501",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3-2 in the Special Hillsides Preservation District",
+    "source": "City tax lot record (PLUTO, BBL 5006317501) at lat:40.6108027 lon:-74.0930014; the City's nyzd, nyco and nysp layers return R3-2 in the Special Hillsides Preservation District there"
+  },
+  {
     "address_pattern": "488 jersey street, staten island",
     "jurisdiction_id": "new-york-city-ny",
     "parcel_id": "5001050125",
