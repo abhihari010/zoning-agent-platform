@@ -2440,7 +2440,7 @@
     "county_fips": null,
     "place_fips": "51000",
     "jurisdiction_type": "municipality",
-    "coverage_status": "source_indexed",
+    "coverage_status": "public_supported",
     "supported": true,
     "match_strategy": "county",
     "locality_names": [
