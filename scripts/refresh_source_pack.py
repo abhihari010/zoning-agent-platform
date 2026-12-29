@@ -6,8 +6,8 @@ sources pass 90 days, so every live pack is periodically rescraped with
 ``run_scrape.py`` / ``batch_scrape.py`` into a draft tree. This merges a draft
 back into the curated pack **field by field**:
 
-- matching section (by URL, else by ``source_id`` + title): refresh ``title``, ``section_ref``, ``full_text``, ``excerpt``, ``retrieved_at``,
-  ``effective_date`` and merge ``metadata``; keep ``districts``, ``uses`` and
+- matching section (by URL, else by ``source_id`` + title): refresh ``title``, ``section_ref``, ``url``,
+  ``full_text``, ``excerpt``, ``retrieved_at``, ``effective_date`` and merge ``metadata``; keep ``districts``, ``uses`` and
   every other hand-set field.
 - in the draft only: appended as scraped (a section added upstream).
 - in the curated pack only: kept untouched (reference links, curated-only
@@ -29,7 +29,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PACK_ROOT = REPO_ROOT / "apps" / "api" / "app" / "data" / "source_packs"
-REFRESHED = ("title", "section_ref", "full_text", "excerpt", "retrieved_at", "effective_date")
+REFRESHED = ("title", "section_ref", "url", "full_text", "excerpt", "retrieved_at", "effective_date")
 # Dates the scraper falls back to when the page states none; never let one
 # overwrite a real date the curated pack already carries.
 WEAK_DATE_SOURCES = {None, "unknown", "retrieval_date"}

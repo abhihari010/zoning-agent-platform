@@ -102,3 +102,13 @@ def test_refresh_matches_by_url_when_ids_swap() -> None:
     )
     assert (subdivision["source_id"], subdivision["full_text"]) == ("w-5-1-12", "mutual v2")
     assert report["added"] == [] and report["kept_unscraped"] == []
+
+
+def test_refresh_follows_a_republished_document_to_its_new_url() -> None:
+    # Arlington publishes each amended ordinance as a new PDF; the old link dies.
+    curated = {"jurisdiction": {}, "sources": [_source("a", url="https://example.test/june.pdf#page=9")]}
+    draft = {"jurisdiction": {}, "sources": [_source("a", url="https://example.test/december.pdf#page=10")]}
+
+    refresher.refresh(curated, draft)
+
+    assert [s["url"] for s in curated["sources"]] == ["https://example.test/december.pdf#page=10"]
