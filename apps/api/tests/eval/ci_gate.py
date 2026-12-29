@@ -526,6 +526,9 @@ CI_RECALL_FLOORS: dict[str, float] = {
     # 2026-12-28 (#461): san-diego-ca, 46 scenarios, each citing the parcel
     # zone's own list for the table symbol that decides the use.
     "san-diego-ca": 0.85,
+    # 2026-12-28 (#466): new-york-city-ny, 51 scenarios, each citing the parcel
+    # district's own list for the kind of permission that decides the use.
+    "new-york-city-ny": 0.85,
     # 2026-12-28 (#454): powhatan-county-va, 43 scenarios, each citing the parcel
     # district's own use list (Sec. 83-161 to 83-382).
     "powhatan-county-va": 0.85,

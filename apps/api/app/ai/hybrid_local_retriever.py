@@ -664,7 +664,23 @@ def _lines_naming_the_use(
     lines = {c.chunk_id: [wanted & {_stem(t) for t in _tokens(x)} for x in c.chunk_text.splitlines()] for _, c in own}
     df = Counter(word for shared in lines.values() for word in set().union(*shared))
     fit = {cid: max((sum(1 / df[w] for w in shared) for shared in found), default=0.0) for cid, found in lines.items()}
-    return sorted((item for item in own if fit[item[1].chunk_id] > 0), key=lambda i: fit[i[1].chunk_id], reverse=True)[:limit]
+    picked = sorted((item for item in own if fit[item[1].chunk_id] > 0), key=lambda i: fit[i[1].chunk_id], reverse=True)[:limit]
+    # New York's bare "Warehouses" lost to its long lines of conditions (#466), so add the lines
+    # that come closest to naming the use, with or without what follows the name. Two, because a
+    # shop with apartments above is two uses.
+    for word in wanted & _ORDINANCE_NAMES.keys():
+        wanted = wanted | _ORDINANCE_NAMES[word]
+    names = {
+        c.chunk_id: max(
+            _label_score(wanted, {_stem(t) for t in _tokens(x)}, df)
+            for line in _TITLE_PREFIX_PATTERN.sub("", c.chunk_text).splitlines() or [""]
+            for x in (line, re.split(r" - | \(", line)[0])
+        )
+        for _, c in own
+    }
+    closest = sorted((item for item in own if names[item[1].chunk_id] > 0), key=lambda i: names[i[1].chunk_id], reverse=True)
+    picked += [item for item in closest[:2] if item not in picked]
+    return picked
 
 
 # "All uses permitted in the R-3 Medium Density Residential District", or "Principal uses

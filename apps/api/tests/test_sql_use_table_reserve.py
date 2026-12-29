@@ -973,3 +973,20 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
     assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
     assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"
     assert ComplianceTool().analyze(context, Model("unknown"), [own, other], district_override="unknown").decision == "unknown"
+
+
+def test_a_bare_use_name_is_not_lost_to_long_lines_of_conditions():
+    """New York's C1 lists: two theater and parking lines shared more words than "Warehouses" (#466)."""
+    from app.ai.hybrid_local_retriever import _lines_naming_the_use
+
+    wordy = "(no facility may ship goods nearer to a side yard than the district requires, unless a high wall screens the residences)"
+    own = [
+        (1.0, _chunk("theater", f"Theaters {wordy}", "Sec. 1", ["principal_uses"])),
+        (1.0, _chunk("parking", f"Public parking lots {wordy}", "Sec. 1", ["principal_uses"])),
+        (1.0, _chunk("bare", "Trucking terminals\nWarehouses\nLumber yard", "Sec. 2", ["principal_uses"])),
+    ]
+    request = replace(_request(), project_description="Build a warehouse for a distribution facility that stores and ships goods")
+
+    picked = [chunk.chunk_id for _, chunk in _lines_naming_the_use(request, own)]
+    assert picked[:2] == ["theater", "parking"]
+    assert "bare" in picked

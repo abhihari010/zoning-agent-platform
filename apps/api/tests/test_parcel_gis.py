@@ -504,3 +504,29 @@ def test_danville_map_codes_become_the_ordinances_own():
     assert parcel_gis.ordinance_code("danville-va", None) is None
     assert parcel_gis.ordinance_code("norfolk-va", "SF-6") == "SF-6"
     assert {parcel_gis.ordinance_code("danville-va", c) for c in config["district_categories"]} <= ordinance
+
+
+def test_new_york_overlay_and_special_district_maps_decide_over_the_base_district(monkeypatch):
+    maps = {"nyzd": {"ZONEDIST": "R6"}, "nyco": {}, "nysp": {}}
+
+    def fake_get(url, params=None, timeout=None, headers=None):
+        found = maps[next(name for name in maps if f"/{name}/" in url)]
+        if found is None:
+            raise httpx.ConnectError("down")
+        payload = {"features": [{"attributes": found}] if found else []}
+        return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+
+    def lookup():
+        parcel_gis.clear_cache()
+        return parcel_gis.lookup("new-york-city-ny", 40.7, -73.9)
+
+    assert (lookup().zoning_code, lookup().district) == ("R6", "residential-low-density")
+    maps["nyco"] = {"OVERLAY": "C2-4"}
+    assert (lookup().zoning_code, lookup().district) == ("C2-4", "commercial-employment")
+    maps["nysp"] = {"SDNAME": "Special Clinton District"}
+    assert (lookup().zoning_code, lookup().district) == ("R6 in the Special Clinton District", None)
+    # A map that is down must not leave the base district's rules standing.
+    maps["nysp"] = None
+    assert lookup() is None
