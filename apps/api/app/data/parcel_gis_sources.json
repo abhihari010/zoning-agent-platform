@@ -2646,9 +2646,24 @@
         "R4 in the Special Hillsides Preservation District": "residential-low-density",
         "R5 in the Special Hillsides Preservation District": "residential-low-density",
         "R6 in the Special Hillsides Preservation District": "residential-low-density",
-        "R7-3 in the Special Hillsides Preservation District": "residential-low-density"
+        "R7-3 in the Special Hillsides Preservation District": "residential-low-density",
+        "C1-1 in the Special Natural Area District-1": "commercial-employment",
+        "C1-2 in the Special Natural Area District-1": "commercial-employment",
+        "C1-3 in the Special Natural Area District-1": "commercial-employment",
+        "R1-1 in the Special Natural Area District-1": "residential-low-density",
+        "R1-2 in the Special Natural Area District-1": "residential-low-density",
+        "R2 in the Special Natural Area District-1": "residential-low-density",
+        "R3-1 in the Special Natural Area District-1": "residential-low-density",
+        "R3-2 in the Special Natural Area District-1": "residential-low-density",
+        "R3X in the Special Natural Area District-1": "residential-low-density",
+        "R1-1 in the Special Natural Area District-2": "residential-low-density",
+        "R1-2 in the Special Natural Area District-2": "residential-low-density",
+        "R2 in the Special Natural Area District-2": "residential-low-density",
+        "R4 in the Special Natural Area District-2": "residential-low-density",
+        "R6A in the Special Natural Area District-2": "residential-low-density",
+        "R1-2 in the Special Natural Area District-3": "residential-low-density"
       },
-      "map_note": "This answer covers the zoning district on the City's map, or the C1 or C2 commercial overlay drawn over it. In the Special Midtown District it also shows that district's own use rules, but it does not work out which subdistrict (such as Theater or Fifth Avenue) a parcel is in. It does the same in the Special South Richmond Development, Ocean Parkway, Bay Ridge and Hillsides Preservation Districts, without checking for designated open space, Area M, the Ocean Parkway Subdistrict or steep slopes. Other special purpose districts and districts that pair a manufacturing with a residence district have rules of their own, and parcels there get no answer yet. It does not check split lots, historic districts, flood zones, or floor area and height limits. Confirm with the New York City Department of City Planning or Department of Buildings.",
+      "map_note": "This answer covers the zoning district on the City's map, or the C1 or C2 commercial overlay drawn over it. In the Special Midtown District it also shows that district's own use rules, but it does not work out which subdistrict (such as Theater or Fifth Avenue) a parcel is in. It does the same in the Special South Richmond Development, Ocean Parkway, Bay Ridge and Hillsides Preservation Districts, without checking for designated open space, Area M, the Ocean Parkway Subdistrict or steep slopes. In Special Natural Area Districts 1 to 3 a new building or enlargement needs City Planning Commission review unless the lot is 10,000 square feet or less, slopes less than 10 percent on average, has no significant natural features and no recorded restriction, and the building covers 2,500 square feet or less; the app does not check these. Other special purpose districts and districts that pair a manufacturing with a residence district have rules of their own, and parcels there get no answer yet. It does not check split lots, historic districts, flood zones, or floor area and height limits. Confirm with the New York City Department of City Planning or Department of Buildings.",
       "curated": true
     }
   }

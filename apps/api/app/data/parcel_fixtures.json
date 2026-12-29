@@ -11174,5 +11174,71 @@
     "method": "gis_verified",
     "zoning_code": "C2-2 in the Special Hillsides Preservation District",
     "source": "City tax lot record (PLUTO, BBL 5001050125) at lat:40.6366393 lon:-74.0860944; the City's nyzd, nyco and nysp layers return C2-2 in the Special Hillsides Preservation District there, C2-2 being a commercial overlay on R5"
+  },
+  {
+    "address_pattern": "1537 manor road, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5009370046",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1-1 in the Special Natural Area District-1",
+    "source": "City tax lot record (PLUTO, BBL 5009370046) at lat:40.5891709 lon:-74.1273738; the City's nyzd, nyco and nysp layers return R1-1 in the Special Natural Area District-1 there"
+  },
+  {
+    "address_pattern": "6031 riverdale avenue, bronx",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "2059570413",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1-2 in the Special Natural Area District-2",
+    "source": "City tax lot record (PLUTO, BBL 2059570413) at lat:40.9094418 lon:-73.9037841; the City's nyzd, nyco and nysp layers return R1-2 in the Special Natural Area District-2 there"
+  },
+  {
+    "address_pattern": "5 arthur kill road, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5022940070",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3-2 in the Special Natural Area District-1",
+    "source": "City tax lot record (PLUTO, BBL 5022940070) at lat:40.5728925 lon:-74.1472197; the City's nyzd, nyco and nysp layers return R3-2 in the Special Natural Area District-1 there"
+  },
+  {
+    "address_pattern": "2 meeker street, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5023060525",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1-2 in the Special Natural Area District-1",
+    "source": "City tax lot record (PLUTO, BBL 5023060525) at lat:40.5813844 lon:-74.1341558; the City's nyzd, nyco and nysp layers return R1-2 in the Special Natural Area District-1 there"
+  },
+  {
+    "address_pattern": "110 wadsworth road, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5030660375",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R1-2 in the Special Natural Area District-3",
+    "source": "City tax lot record (PLUTO, BBL 5030660375) at lat:40.6084013 lon:-74.0594716; the City's nyzd, nyco and nysp layers return R1-2 in the Special Natural Area District-3 there"
+  },
+  {
+    "address_pattern": "17 aultman avenue, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5022610001",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C1-1 in the Special Natural Area District-1",
+    "source": "City tax lot record (PLUTO, BBL 5022610001) at lat:40.5734661 lon:-74.1361557; the City's nyzd, nyco and nysp layers return C1-1 in the Special Natural Area District-1 there, C1-1 being a commercial overlay on R1-2"
   }
 ]
