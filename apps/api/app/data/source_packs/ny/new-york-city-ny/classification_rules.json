@@ -1,0 +1,1938 @@
+{
+  "schema_version": "source-classification-rules/v1",
+  "_notes": "Human-authored 2026-12-28 (#466). Each group of districts with the same uses has one list per kind of permission. R11 and R12 are left out of the notes: the map has them only in paired districts, and the app reads R1-2 and R12 as the same code.",
+  "rules": [
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C1-6, C1-6A, C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C1-5.",
+      "districts": [
+        "commercial-employment",
+        "C1-6",
+        "C1-6A",
+        "C1-7",
+        "C1-7A",
+        "C1-8",
+        "C1-8A",
+        "C1-8X",
+        "C1-9",
+        "C1-9A",
+        "C1-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C1-6, C1-6A, C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C1-5.",
+      "districts": [
+        "commercial-employment",
+        "C1-6",
+        "C1-6A",
+        "C1-7",
+        "C1-7A",
+        "C1-8",
+        "C1-8A",
+        "C1-8X",
+        "C1-9",
+        "C1-9A",
+        "C1-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C1-6, C1-6A, C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C1-5.",
+      "districts": [
+        "commercial-employment",
+        "C1-6",
+        "C1-6A",
+        "C1-7",
+        "C1-7A",
+        "C1-8",
+        "C1-8A",
+        "C1-8X",
+        "C1-9",
+        "C1-9A",
+        "C1-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C1-6, C1-6A, C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C1-5.",
+      "districts": [
+        "commercial-employment",
+        "C1-6",
+        "C1-6A",
+        "C1-7",
+        "C1-7A",
+        "C1-8",
+        "C1-8A",
+        "C1-8X",
+        "C1-9",
+        "C1-9A",
+        "C1-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C2-6, C2-6A, C2-7, C2-7A, C2-8, C2-8A, C2-5.",
+      "districts": [
+        "commercial-employment",
+        "C2-6",
+        "C2-6A",
+        "C2-7",
+        "C2-7A",
+        "C2-8",
+        "C2-8A",
+        "C2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C2-6, C2-6A, C2-7, C2-7A, C2-8, C2-8A, C2-5.",
+      "districts": [
+        "commercial-employment",
+        "C2-6",
+        "C2-6A",
+        "C2-7",
+        "C2-7A",
+        "C2-8",
+        "C2-8A",
+        "C2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C2-6, C2-6A, C2-7, C2-7A, C2-8, C2-8A, C2-5.",
+      "districts": [
+        "commercial-employment",
+        "C2-6",
+        "C2-6A",
+        "C2-7",
+        "C2-7A",
+        "C2-8",
+        "C2-8A",
+        "C2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C2-6, C2-6A, C2-7, C2-7A, C2-8, C2-8A, C2-5.",
+      "districts": [
+        "commercial-employment",
+        "C2-6",
+        "C2-6A",
+        "C2-7",
+        "C2-7A",
+        "C2-8",
+        "C2-8A",
+        "C2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C3.",
+      "districts": [
+        "commercial-employment",
+        "C3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C3.",
+      "districts": [
+        "commercial-employment",
+        "C3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C3.",
+      "districts": [
+        "commercial-employment",
+        "C3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C3A.",
+      "districts": [
+        "commercial-employment",
+        "C3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C3A.",
+      "districts": [
+        "commercial-employment",
+        "C3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C3A.",
+      "districts": [
+        "commercial-employment",
+        "C3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C4-1.",
+      "districts": [
+        "commercial-employment",
+        "C4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C4-1.",
+      "districts": [
+        "commercial-employment",
+        "C4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C4-1.",
+      "districts": [
+        "commercial-employment",
+        "C4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C4-1.",
+      "districts": [
+        "commercial-employment",
+        "C4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C4-2, C4-2A, C4-2F, C4-3, C4-3A, C4-4, C4-4A, C4-4D, C4-4L, C4-5, C4-5A, C4-5D, C4-5X, C4-6, C4-6A, C4-7.",
+      "districts": [
+        "commercial-employment",
+        "C4-2",
+        "C4-2A",
+        "C4-2F",
+        "C4-3",
+        "C4-3A",
+        "C4-4",
+        "C4-4A",
+        "C4-4D",
+        "C4-4L",
+        "C4-5",
+        "C4-5A",
+        "C4-5D",
+        "C4-5X",
+        "C4-6",
+        "C4-6A",
+        "C4-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C4-2, C4-2A, C4-2F, C4-3, C4-3A, C4-4, C4-4A, C4-4D, C4-4L, C4-5, C4-5A, C4-5D, C4-5X, C4-6, C4-6A, C4-7.",
+      "districts": [
+        "commercial-employment",
+        "C4-2",
+        "C4-2A",
+        "C4-2F",
+        "C4-3",
+        "C4-3A",
+        "C4-4",
+        "C4-4A",
+        "C4-4D",
+        "C4-4L",
+        "C4-5",
+        "C4-5A",
+        "C4-5D",
+        "C4-5X",
+        "C4-6",
+        "C4-6A",
+        "C4-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C4-2, C4-2A, C4-2F, C4-3, C4-3A, C4-4, C4-4A, C4-4D, C4-4L, C4-5, C4-5A, C4-5D, C4-5X, C4-6, C4-6A, C4-7.",
+      "districts": [
+        "commercial-employment",
+        "C4-2",
+        "C4-2A",
+        "C4-2F",
+        "C4-3",
+        "C4-3A",
+        "C4-4",
+        "C4-4A",
+        "C4-4D",
+        "C4-4L",
+        "C4-5",
+        "C4-5A",
+        "C4-5D",
+        "C4-5X",
+        "C4-6",
+        "C4-6A",
+        "C4-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C4-2, C4-2A, C4-2F, C4-3, C4-3A, C4-4, C4-4A, C4-4D, C4-4L, C4-5, C4-5A, C4-5D, C4-5X, C4-6, C4-6A, C4-7.",
+      "districts": [
+        "commercial-employment",
+        "C4-2",
+        "C4-2A",
+        "C4-2F",
+        "C4-3",
+        "C4-3A",
+        "C4-4",
+        "C4-4A",
+        "C4-4D",
+        "C4-4L",
+        "C4-5",
+        "C4-5A",
+        "C4-5D",
+        "C4-5X",
+        "C4-6",
+        "C4-6A",
+        "C4-7"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C5-1, C5-1A, C5-2, C5-2.5, C5-2A, C5-3, C5-4, C5-5, C5-P.",
+      "districts": [
+        "commercial-employment",
+        "C5-1",
+        "C5-1A",
+        "C5-2",
+        "C5-2.5",
+        "C5-2A",
+        "C5-3",
+        "C5-4",
+        "C5-5",
+        "C5-P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C5-1, C5-1A, C5-2, C5-2.5, C5-2A, C5-3, C5-4, C5-5, C5-P.",
+      "districts": [
+        "commercial-employment",
+        "C5-1",
+        "C5-1A",
+        "C5-2",
+        "C5-2.5",
+        "C5-2A",
+        "C5-3",
+        "C5-4",
+        "C5-5",
+        "C5-P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C5-1, C5-1A, C5-2, C5-2.5, C5-2A, C5-3, C5-4, C5-5, C5-P.",
+      "districts": [
+        "commercial-employment",
+        "C5-1",
+        "C5-1A",
+        "C5-2",
+        "C5-2.5",
+        "C5-2A",
+        "C5-3",
+        "C5-4",
+        "C5-5",
+        "C5-P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C5-1, C5-1A, C5-2, C5-2.5, C5-2A, C5-3, C5-4, C5-5, C5-P.",
+      "districts": [
+        "commercial-employment",
+        "C5-1",
+        "C5-1A",
+        "C5-2",
+        "C5-2.5",
+        "C5-2A",
+        "C5-3",
+        "C5-4",
+        "C5-5",
+        "C5-P"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C6-1, C6-11, C6-12, C6-1A, C6-1G, C6-2, C6-2A, C6-2G, C6-2M, C6-3, C6-3A, C6-3D, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C6-9.",
+      "districts": [
+        "commercial-employment",
+        "C6-1",
+        "C6-11",
+        "C6-12",
+        "C6-1A",
+        "C6-1G",
+        "C6-2",
+        "C6-2A",
+        "C6-2G",
+        "C6-2M",
+        "C6-3",
+        "C6-3A",
+        "C6-3D",
+        "C6-3X",
+        "C6-4",
+        "C6-4.5",
+        "C6-4A",
+        "C6-4M",
+        "C6-4X",
+        "C6-5",
+        "C6-5.5",
+        "C6-6",
+        "C6-6.5",
+        "C6-7",
+        "C6-7T",
+        "C6-9"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C6-1, C6-11, C6-12, C6-1A, C6-1G, C6-2, C6-2A, C6-2G, C6-2M, C6-3, C6-3A, C6-3D, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C6-9.",
+      "districts": [
+        "commercial-employment",
+        "C6-1",
+        "C6-11",
+        "C6-12",
+        "C6-1A",
+        "C6-1G",
+        "C6-2",
+        "C6-2A",
+        "C6-2G",
+        "C6-2M",
+        "C6-3",
+        "C6-3A",
+        "C6-3D",
+        "C6-3X",
+        "C6-4",
+        "C6-4.5",
+        "C6-4A",
+        "C6-4M",
+        "C6-4X",
+        "C6-5",
+        "C6-5.5",
+        "C6-6",
+        "C6-6.5",
+        "C6-7",
+        "C6-7T",
+        "C6-9"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C6-1, C6-11, C6-12, C6-1A, C6-1G, C6-2, C6-2A, C6-2G, C6-2M, C6-3, C6-3A, C6-3D, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C6-9.",
+      "districts": [
+        "commercial-employment",
+        "C6-1",
+        "C6-11",
+        "C6-12",
+        "C6-1A",
+        "C6-1G",
+        "C6-2",
+        "C6-2A",
+        "C6-2G",
+        "C6-2M",
+        "C6-3",
+        "C6-3A",
+        "C6-3D",
+        "C6-3X",
+        "C6-4",
+        "C6-4.5",
+        "C6-4A",
+        "C6-4M",
+        "C6-4X",
+        "C6-5",
+        "C6-5.5",
+        "C6-6",
+        "C6-6.5",
+        "C6-7",
+        "C6-7T",
+        "C6-9"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C6-1, C6-11, C6-12, C6-1A, C6-1G, C6-2, C6-2A, C6-2G, C6-2M, C6-3, C6-3A, C6-3D, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C6-9.",
+      "districts": [
+        "commercial-employment",
+        "C6-1",
+        "C6-11",
+        "C6-12",
+        "C6-1A",
+        "C6-1G",
+        "C6-2",
+        "C6-2A",
+        "C6-2G",
+        "C6-2M",
+        "C6-3",
+        "C6-3A",
+        "C6-3D",
+        "C6-3X",
+        "C6-4",
+        "C6-4.5",
+        "C6-4A",
+        "C6-4M",
+        "C6-4X",
+        "C6-5",
+        "C6-5.5",
+        "C6-6",
+        "C6-6.5",
+        "C6-7",
+        "C6-7T",
+        "C6-9"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C7, C7-1.",
+      "districts": [
+        "commercial-employment",
+        "C7",
+        "C7-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C7, C7-1.",
+      "districts": [
+        "commercial-employment",
+        "C7",
+        "C7-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C7, C7-1.",
+      "districts": [
+        "commercial-employment",
+        "C7",
+        "C7-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C7, C7-1.",
+      "districts": [
+        "commercial-employment",
+        "C7",
+        "C7-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C8-1, C8-2, C8-3, C8-4.",
+      "districts": [
+        "commercial-employment",
+        "C8-1",
+        "C8-2",
+        "C8-3",
+        "C8-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C8-1, C8-2, C8-3, C8-4.",
+      "districts": [
+        "commercial-employment",
+        "C8-1",
+        "C8-2",
+        "C8-3",
+        "C8-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C8-1, C8-2, C8-3, C8-4.",
+      "districts": [
+        "commercial-employment",
+        "C8-1",
+        "C8-2",
+        "C8-3",
+        "C8-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C8-1, C8-2, C8-3, C8-4.",
+      "districts": [
+        "commercial-employment",
+        "C8-1",
+        "C8-2",
+        "C8-3",
+        "C8-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M1-1, M1-2, M1-3, M1-5, M1-6.",
+      "districts": [
+        "industrial-zone",
+        "M1-1",
+        "M1-2",
+        "M1-3",
+        "M1-5",
+        "M1-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M1-1, M1-2, M1-3, M1-5, M1-6.",
+      "districts": [
+        "industrial-zone",
+        "M1-1",
+        "M1-2",
+        "M1-3",
+        "M1-5",
+        "M1-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M1-1, M1-2, M1-3, M1-5, M1-6.",
+      "districts": [
+        "industrial-zone",
+        "M1-1",
+        "M1-2",
+        "M1-3",
+        "M1-5",
+        "M1-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M1-1, M1-2, M1-3, M1-5, M1-6.",
+      "districts": [
+        "industrial-zone",
+        "M1-1",
+        "M1-2",
+        "M1-3",
+        "M1-5",
+        "M1-6"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M1-1D, M1-2D, M1-4D.",
+      "districts": [
+        "industrial-zone",
+        "M1-1D",
+        "M1-2D",
+        "M1-4D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M1-1D, M1-2D, M1-4D.",
+      "districts": [
+        "industrial-zone",
+        "M1-1D",
+        "M1-2D",
+        "M1-4D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M1-1D, M1-2D, M1-4D.",
+      "districts": [
+        "industrial-zone",
+        "M1-1D",
+        "M1-2D",
+        "M1-4D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M1-1D, M1-2D, M1-4D.",
+      "districts": [
+        "industrial-zone",
+        "M1-1D",
+        "M1-2D",
+        "M1-4D"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M1-2A, M1-3A, M1-4A, M1-5A, M1-6A, M1-9A.",
+      "districts": [
+        "industrial-zone",
+        "M1-2A",
+        "M1-3A",
+        "M1-4A",
+        "M1-5A",
+        "M1-6A",
+        "M1-9A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M1-2A, M1-3A, M1-4A, M1-5A, M1-6A, M1-9A.",
+      "districts": [
+        "industrial-zone",
+        "M1-2A",
+        "M1-3A",
+        "M1-4A",
+        "M1-5A",
+        "M1-6A",
+        "M1-9A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M1-2A, M1-3A, M1-4A, M1-5A, M1-6A, M1-9A.",
+      "districts": [
+        "industrial-zone",
+        "M1-2A",
+        "M1-3A",
+        "M1-4A",
+        "M1-5A",
+        "M1-6A",
+        "M1-9A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M1-2A, M1-3A, M1-4A, M1-5A, M1-6A, M1-9A.",
+      "districts": [
+        "industrial-zone",
+        "M1-2A",
+        "M1-3A",
+        "M1-4A",
+        "M1-5A",
+        "M1-6A",
+        "M1-9A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M1-4.",
+      "districts": [
+        "industrial-zone",
+        "M1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M1-4.",
+      "districts": [
+        "industrial-zone",
+        "M1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M1-4.",
+      "districts": [
+        "industrial-zone",
+        "M1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M1-4.",
+      "districts": [
+        "industrial-zone",
+        "M1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M2-1, M2-2, M2-3, M2-4.",
+      "districts": [
+        "industrial-zone",
+        "M2-1",
+        "M2-2",
+        "M2-3",
+        "M2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M2-1, M2-2, M2-3, M2-4.",
+      "districts": [
+        "industrial-zone",
+        "M2-1",
+        "M2-2",
+        "M2-3",
+        "M2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M2-1, M2-2, M2-3, M2-4.",
+      "districts": [
+        "industrial-zone",
+        "M2-1",
+        "M2-2",
+        "M2-3",
+        "M2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M2-1, M2-2, M2-3, M2-4.",
+      "districts": [
+        "industrial-zone",
+        "M2-1",
+        "M2-2",
+        "M2-3",
+        "M2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M2-3A.",
+      "districts": [
+        "industrial-zone",
+        "M2-3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M2-3A.",
+      "districts": [
+        "industrial-zone",
+        "M2-3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M2-3A.",
+      "districts": [
+        "industrial-zone",
+        "M2-3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M2-3A.",
+      "districts": [
+        "industrial-zone",
+        "M2-3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M3-1, M3-2.",
+      "districts": [
+        "industrial-zone",
+        "M3-1",
+        "M3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M3-1, M3-2.",
+      "districts": [
+        "industrial-zone",
+        "M3-1",
+        "M3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M3-1, M3-2.",
+      "districts": [
+        "industrial-zone",
+        "M3-1",
+        "M3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M3-1, M3-2.",
+      "districts": [
+        "industrial-zone",
+        "M3-1",
+        "M3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted as-of-right - Manufacturing Districts M3-2A.",
+      "districts": [
+        "industrial-zone",
+        "M3-2A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses permitted only in limited cases - Manufacturing Districts M3-2A.",
+      "districts": [
+        "industrial-zone",
+        "M3-2A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses allowed only by special permit - Manufacturing Districts M3-2A.",
+      "districts": [
+        "industrial-zone",
+        "M3-2A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 42-10. Uses not permitted - Manufacturing Districts M3-2A.",
+      "districts": [
+        "industrial-zone",
+        "M3-2A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R10, R10A, R5, R5B, R5D, R6, R6-1, R6A, R6B, R6D, R7-1, R7-2, R7-3, R7A, R7B, R7D, R7X, R8, R8A, R8B, R8X, R9, R9-1, R9A, R9X.",
+      "districts": [
+        "residential-low-density",
+        "R10",
+        "R10A",
+        "R5",
+        "R5B",
+        "R5D",
+        "R6",
+        "R6-1",
+        "R6A",
+        "R6B",
+        "R6D",
+        "R7-1",
+        "R7-2",
+        "R7-3",
+        "R7A",
+        "R7B",
+        "R7D",
+        "R7X",
+        "R8",
+        "R8A",
+        "R8B",
+        "R8X",
+        "R9",
+        "R9-1",
+        "R9A",
+        "R9X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R10, R10A, R5, R5B, R5D, R6, R6-1, R6A, R6B, R6D, R7-1, R7-2, R7-3, R7A, R7B, R7D, R7X, R8, R8A, R8B, R8X, R9, R9-1, R9A, R9X.",
+      "districts": [
+        "residential-low-density",
+        "R10",
+        "R10A",
+        "R5",
+        "R5B",
+        "R5D",
+        "R6",
+        "R6-1",
+        "R6A",
+        "R6B",
+        "R6D",
+        "R7-1",
+        "R7-2",
+        "R7-3",
+        "R7A",
+        "R7B",
+        "R7D",
+        "R7X",
+        "R8",
+        "R8A",
+        "R8B",
+        "R8X",
+        "R9",
+        "R9-1",
+        "R9A",
+        "R9X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R10, R10A, R5, R5B, R5D, R6, R6-1, R6A, R6B, R6D, R7-1, R7-2, R7-3, R7A, R7B, R7D, R7X, R8, R8A, R8B, R8X, R9, R9-1, R9A, R9X.",
+      "districts": [
+        "residential-low-density",
+        "R10",
+        "R10A",
+        "R5",
+        "R5B",
+        "R5D",
+        "R6",
+        "R6-1",
+        "R6A",
+        "R6B",
+        "R6D",
+        "R7-1",
+        "R7-2",
+        "R7-3",
+        "R7A",
+        "R7B",
+        "R7D",
+        "R7X",
+        "R8",
+        "R8A",
+        "R8B",
+        "R8X",
+        "R9",
+        "R9-1",
+        "R9A",
+        "R9X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R10H.",
+      "districts": [
+        "residential-low-density",
+        "R10H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R10H.",
+      "districts": [
+        "residential-low-density",
+        "R10H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R10H.",
+      "districts": [
+        "residential-low-density",
+        "R10H"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R1-1, R1-2, R1-2A, R2, R2A, R2X.",
+      "districts": [
+        "residential-low-density",
+        "R1-1",
+        "R1-2",
+        "R1-2A",
+        "R2",
+        "R2A",
+        "R2X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R1-1, R1-2, R1-2A, R2, R2A, R2X.",
+      "districts": [
+        "residential-low-density",
+        "R1-1",
+        "R1-2",
+        "R1-2A",
+        "R2",
+        "R2A",
+        "R2X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R1-1, R1-2, R1-2A, R2, R2A, R2X.",
+      "districts": [
+        "residential-low-density",
+        "R1-1",
+        "R1-2",
+        "R1-2A",
+        "R2",
+        "R2A",
+        "R2X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R1-1, R1-2, R1-2A, R2, R2A, R2X.",
+      "districts": [
+        "residential-low-density",
+        "R1-1",
+        "R1-2",
+        "R1-2A",
+        "R2",
+        "R2A",
+        "R2X"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R3-1.",
+      "districts": [
+        "residential-low-density",
+        "R3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R3-1.",
+      "districts": [
+        "residential-low-density",
+        "R3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R3-1.",
+      "districts": [
+        "residential-low-density",
+        "R3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R3-1.",
+      "districts": [
+        "residential-low-density",
+        "R3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R3-2, R4.",
+      "districts": [
+        "residential-low-density",
+        "R3-2",
+        "R4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R3-2, R4.",
+      "districts": [
+        "residential-low-density",
+        "R3-2",
+        "R4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R3-2, R4.",
+      "districts": [
+        "residential-low-density",
+        "R3-2",
+        "R4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R3A.",
+      "districts": [
+        "residential-low-density",
+        "R3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R3A.",
+      "districts": [
+        "residential-low-density",
+        "R3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R3A.",
+      "districts": [
+        "residential-low-density",
+        "R3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R3A.",
+      "districts": [
+        "residential-low-density",
+        "R3A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R3X, R4A.",
+      "districts": [
+        "residential-low-density",
+        "R3X",
+        "R4A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R3X, R4A.",
+      "districts": [
+        "residential-low-density",
+        "R3X",
+        "R4A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R3X, R4A.",
+      "districts": [
+        "residential-low-density",
+        "R3X",
+        "R4A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R3X, R4A.",
+      "districts": [
+        "residential-low-density",
+        "R3X",
+        "R4A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R4-1.",
+      "districts": [
+        "residential-low-density",
+        "R4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R4-1.",
+      "districts": [
+        "residential-low-density",
+        "R4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R4-1.",
+      "districts": [
+        "residential-low-density",
+        "R4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R4-1.",
+      "districts": [
+        "residential-low-density",
+        "R4-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R4B.",
+      "districts": [
+        "residential-low-density",
+        "R4B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R4B.",
+      "districts": [
+        "residential-low-density",
+        "R4B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R4B.",
+      "districts": [
+        "residential-low-density",
+        "R4B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R4B.",
+      "districts": [
+        "residential-low-density",
+        "R4B"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted as-of-right - Residence Districts R5A.",
+      "districts": [
+        "residential-low-density",
+        "R5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses permitted only in limited cases - Residence Districts R5A.",
+      "districts": [
+        "residential-low-density",
+        "R5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses allowed only by special permit - Residence Districts R5A.",
+      "districts": [
+        "residential-low-density",
+        "R5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 22-10. Uses not permitted - Residence Districts R5A.",
+      "districts": [
+        "residential-low-density",
+        "R5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C1-1, C1-2, C1-3, C1-4.",
+      "districts": [
+        "commercial-employment",
+        "C1-1",
+        "C1-2",
+        "C1-3",
+        "C1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C1-1, C1-2, C1-3, C1-4.",
+      "districts": [
+        "commercial-employment",
+        "C1-1",
+        "C1-2",
+        "C1-3",
+        "C1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C1-1, C1-2, C1-3, C1-4.",
+      "districts": [
+        "commercial-employment",
+        "C1-1",
+        "C1-2",
+        "C1-3",
+        "C1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C1-1, C1-2, C1-3, C1-4.",
+      "districts": [
+        "commercial-employment",
+        "C1-1",
+        "C1-2",
+        "C1-3",
+        "C1-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted as-of-right - Commercial Districts C2-1, C2-2, C2-3, C2-4.",
+      "districts": [
+        "commercial-employment",
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses permitted only in limited cases - Commercial Districts C2-1, C2-2, C2-3, C2-4.",
+      "districts": [
+        "commercial-employment",
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses allowed only by special permit - Commercial Districts C2-1, C2-2, C2-3, C2-4.",
+      "districts": [
+        "commercial-employment",
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 32-10. Uses not permitted - Commercial Districts C2-1, C2-2, C2-3, C2-4.",
+      "districts": [
+        "commercial-employment",
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of accessory use, or accessory",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of Amusement or recreation facilities",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of ancillary dwelling unit",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of automotive service station",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of dwelling unit",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of energy infrastructure equipment",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of health and fitness establishments",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of home occupation",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of hotel, apartment",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of hotel, transient",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of motel or tourist cabin",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of multiple dwelling residence",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of public parking garage",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of public parking lot",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of qualifying residential site",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of residence, or residential",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of school",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of Select commercial overlay",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of Select entertainment facilities",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of self-service storage facility",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of semi-detached (building)",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    },
+    {
+      "title_contains": "Sec. 12-10. Definition of zero lot line building",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_definitions"
+      ]
+    }
+  ]
+}

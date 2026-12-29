@@ -1,0 +1,872 @@
+[
+  {
+    "id": "new-york-city-ny-r2-house",
+    "address": "3077 Hylan Boulevard, Staten Island, NY 10306",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r2-apartments",
+    "address": "118 Champlain Avenue, Staten Island, NY 10306",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional",
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R1-1 and others, uses permitted only in limited cases)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r2-child-care",
+    "address": "3109 Hylan Boulevard, Staten Island, NY 10306",
+    "project_description": "Open a child care center for 60 children; 10 employees, open 7am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r1-restaurant",
+    "address": "164 West Cedarview Ave, Staten Island, NY 10306",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r3x-apartments",
+    "address": "133 Brook Avenue, Staten Island, NY 10306",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional",
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3X and others, uses permitted only in limited cases)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r3x-house",
+    "address": "32 Aviston Street, Staten Island, NY 10306",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3X and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r31-medical-office",
+    "address": "144 Brook Avenue, Staten Island, NY 10306",
+    "project_description": "Open a medical office where doctors treat outpatients, 1,400 square feet; 6 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-1, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r32-apartments",
+    "address": "486 Tarrytown Avenue, Staten Island, NY 10306",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-2 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r4b-warehouse",
+    "address": "3-03 Beach 102 Street, Queens, NY 11694",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R4B, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r5-apartments",
+    "address": "220 Seaver Avenue, Staten Island, NY 10305",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r5-auto-repair",
+    "address": "127 Zoe Street, Staten Island, NY 10305",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r6-apartments",
+    "address": "140 Park Hill Avenue, Staten Island, NY 10304",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r6-hotel",
+    "address": "2-08 Beach 79 Street, Queens, NY 11693",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r6b-office",
+    "address": "104-18 101 Avenue, Queens, NY 11416",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r7a-grocery",
+    "address": "124-10 Ocean Promenade, Queens, NY 11694",
+    "project_description": "Open a supermarket selling groceries in 8,000 square feet; 20 employees, open 7am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r72-hospital",
+    "address": "107-02 Merrick Boulevard, Queens, NY 11433",
+    "project_description": "Build a non-profit hospital with 120 beds; 300 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r8b-apartments",
+    "address": "85-49 Eliot Avenue, Queens, NY 11374",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-r10a-restaurant",
+    "address": "953 West End Avenue, New York, NY 10025",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c13-restaurant",
+    "address": "877 Father Capodanno Bl, Staten Island, NY 10305",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c13-auto-repair",
+    "address": "40 Grove Avenue, Staten Island, NY 10302",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c14-mixed-use",
+    "address": "177-08 105 Avenue, Queens, NY 11433",
+    "project_description": "Build a mixed-use building with a clothing store on the ground floor and 24 multifamily dwelling units on the floors above; 6 store employees, store open 10am to 7pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c24-restaurant",
+    "address": "133 Beach 116th Street, Queens, NY 11694",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c24-auto-repair",
+    "address": "208 Beach 42 Street, Queens, NY 11691",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c22-grocery",
+    "address": "360 New Dorp Lane, Staten Island, NY 10306",
+    "project_description": "Open a supermarket selling groceries in 8,000 square feet; 20 employees, open 7am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c23-hair-salon",
+    "address": "221 Canal Street, Staten Island, NY 10304",
+    "project_description": "Open a hair salon with six chairs; 5 employees, open 10am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c12-warehouse",
+    "address": "1910 Hylan Boulevard, Staten Island, NY 10305",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c19-office",
+    "address": "750 Columbus Avenue, New York, NY 10025",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-6 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c26-hotel",
+    "address": "315 West 23 Street, New York, NY 10011",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-6 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c3a-clothing-store",
+    "address": "179 Robinson Avenue, Bronx, NY 10465",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C3A, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c43-clothing-store",
+    "address": "1745 South Avenue, Staten Island, NY 10314",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C4-2 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c44-hotel",
+    "address": "173 Beach 38th Street, Queens, NY 11691",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C4-2 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c42-gas-station",
+    "address": "304 Port Richmond Avenue, Staten Island, NY 10302",
+    "project_description": "Build an automobile service station with eight fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C4-2 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c44a-apartments",
+    "address": "49-18 Queens Boulevard, Queens, NY 11377",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C4-2 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c53-office",
+    "address": "9 Park Avenue, New York, NY 10016",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C5-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c62-restaurant",
+    "address": "292 Kent Avenue, Brooklyn, NY 11249",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c62a-warehouse",
+    "address": "236 Gold Street, Brooklyn, NY 11201",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c81-auto-repair",
+    "address": "2595 Hylan Boulevard, Staten Island, NY 10306",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C8-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c82-apartments",
+    "address": "1599 Flatbush Avenue, Brooklyn, NY 11210",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C8-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c82-self-storage",
+    "address": "2515 86 Street, Brooklyn, NY 11214",
+    "project_description": "Build a self-service storage facility with 300 storage units; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C8-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-c81-gas-station",
+    "address": "1642 Hylan Boulevard, Staten Island, NY 10305",
+    "project_description": "Build an automobile service station with eight fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C8-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m11-warehouse",
+    "address": "18 Ledyard Place, Staten Island, NY 10305",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m11-apartments",
+    "address": "98 Wakefield Avenue, Staten Island, NY 10314",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m12-hotel",
+    "address": "350 Beach 79 Street, Queens, NY 11692",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m11-restaurant",
+    "address": "3812 Victory Boulevard, Staten Island, NY 10314",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m14-gym",
+    "address": "15-14 Cooper Avenue, Queens, NY 11385",
+    "project_description": "Open a gym, a health and fitness establishment with weights and exercise equipment; 6 employees, open 6am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-4, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m11d-apartments",
+    "address": "58-73 Grand Avenue, Queens, NY 11378",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional",
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1D and others, uses permitted only in limited cases)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m15-apparel-making",
+    "address": "87-17 120 Street, Queens, NY 11418",
+    "project_description": "Open a workshop that makes clothing and other apparel; 15 employees, open 7am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m21-clothing-store",
+    "address": "130 Edgewater Street, Staten Island, NY 10305",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M2-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m31-junk-yard",
+    "address": "376 Tompkins Avenue, Staten Island, NY 10305",
+    "project_description": "Open a junk yard for scrap metal; 6 employees, open 8am to 5pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M3-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m31-hotel",
+    "address": "149 Willow Avenue, Staten Island, NY 10305",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M3-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-m31-apartments",
+    "address": "4431 Victory Boulevard, Staten Island, NY 10314",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M3-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  }
+]

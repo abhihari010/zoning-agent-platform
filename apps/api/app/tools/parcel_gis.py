@@ -127,6 +127,12 @@ def _lookup_cached(
             attributes = _query_stored_map(config, lat, lng)
         else:
             attributes = _query_arcgis(config, lat, lng, timeout_seconds)
+        # New York City draws two more maps over its districts (#466). If either fails,
+        # no answer beats the base district's.
+        special, overlay = (
+            _layer_value(config.get(layer), lat, lng, timeout_seconds) if attributes else None
+            for layer in ("special_district", "commercial_overlay")
+        )
     except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
         logger.warning("Parcel GIS lookup failed for %s", jurisdiction_id, exc_info=True)
         return None
@@ -162,6 +168,13 @@ def _lookup_cached(
     if not zoning_code:
         return None
 
+    if special:
+        # Its own chapter changes the base district's uses, so the code must match no category.
+        zoning_code = f"{zoning_code} in the {special}"
+    elif overlay:
+        # A C1 or C2 overlay sets the uses on the residence district's block it is drawn on.
+        zoning_code = overlay
+
     parcel_id_field = str(config.get("parcel_id_field", "")).strip()
     parcel_id = str(attributes.get(parcel_id_field) or "").strip() if parcel_id_field else ""
 
@@ -177,6 +190,13 @@ def _lookup_cached(
         attribution=str(config.get("attribution", "")).strip(),
         outside_jurisdiction=zoning_code in (config.get("outside_jurisdiction_codes") or []),
     )
+
+
+def _layer_value(layer: dict[str, Any] | None, lat: float, lng: float, timeout_seconds: float) -> str:
+    if not layer:
+        return ""
+    attributes = _query_arcgis(layer, lat, lng, timeout_seconds) or {}
+    return str(attributes.get(layer["zoning_field"]) or "").strip()
 
 
 def _lookup_outside_boundary(
