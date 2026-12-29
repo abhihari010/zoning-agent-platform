@@ -513,7 +513,8 @@ def test_new_york_overlay_and_special_district_maps_decide_over_the_base_distric
         found = maps[next(name for name in maps if f"/{name}/" in url)]
         if found is None:
             raise httpx.ConnectError("down")
-        payload = {"features": [{"attributes": found}] if found else []}
+        found = found if isinstance(found, list) else [found] if found else []
+        payload = {"features": [{"attributes": each} for each in found]}
         return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
 
     monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
@@ -526,7 +527,11 @@ def test_new_york_overlay_and_special_district_maps_decide_over_the_base_distric
     maps["nyco"] = {"OVERLAY": "C2-4"}
     assert (lookup().zoning_code, lookup().district) == ("C2-4", "commercial-employment")
     maps["nysp"] = {"SDNAME": "Special Clinton District"}
-    assert (lookup().zoning_code, lookup().district) == ("R6 in the Special Clinton District", None)
+    assert (lookup().zoning_code, lookup().district) == ("C2-4 in the Special Clinton District", None)
+    # Where two special districts overlap, both are named, so neither one's rules answer alone.
+    maps["nysp"] = [{"SDNAME": "Special Midtown District"}, {"SDNAME": "Special Clinton District "}]
+    assert lookup().zoning_code == "C2-4 in the Special Clinton District and the Special Midtown District"
+    assert lookup().district is None
     # A map that is down must not leave the base district's rules standing.
     maps["nysp"] = None
     assert lookup() is None

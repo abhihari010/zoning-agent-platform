@@ -868,5 +868,175 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c53-office",
+    "address": "515 Park Avenue, New York, NY 10022",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C5-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c53-warehouse",
+    "address": "633 3 Avenue, New York, NY 10016",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C5-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c525-restaurant",
+    "address": "116 East 60 Street, New York, NY 10022",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C5-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c645-hotel",
+    "address": "154 East 53 Street, New York, NY 10022",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c66-clothing-store",
+    "address": "231 East 55 Street, New York, NY 10022",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c67t-theater",
+    "address": "1619 Broadway, New York, NY 10019",
+    "project_description": "Open a theater for live plays with 300 seats; 20 employees, open 5pm to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c5p-apartments",
+    "address": "33 West 56 Street, New York, NY 10019",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C5-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c65-gas-station",
+    "address": "254 West 54 Street, New York, NY 10019",
+    "project_description": "Build an automobile service station with eight fuel pumps; 5 employees, open 6am to 11pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c655-self-storage",
+    "address": "142 West 49 Street, New York, NY 10019",
+    "project_description": "Build a self-service storage facility with 300 storage units; 3 employees, open 7am to 9pm daily, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-midtown-c67-gym",
+    "address": "330 West 42 Street, New York, NY 10036",
+    "project_description": "Open a gym, a health and fitness establishment with weights and exercise equipment; 6 employees, open 6am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

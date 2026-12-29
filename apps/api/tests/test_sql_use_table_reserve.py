@@ -189,6 +189,8 @@ def test_shipped_packs_never_tag_principal_uses_without_general() -> None:
             "general" not in entry.uses
             or not {"unknown", "*"}.intersection(entry.districts)
             and not _DISTRICT_CATEGORIES.intersection(entry.districts)
+            # A special district's own rules: _ensure_special_district_rules fetches them by code.
+            and ("principal_uses" in entry.uses or not all(" in the " in d for d in entry.districts))
         )
     ]
     assert offenders == []
@@ -1008,3 +1010,27 @@ def test_other_districts_lists_are_dropped_once_the_parcels_own_names_the_use():
     assert kept(hotel, lists) == [own.chunk_id]
     assert kept(hotel, [own, taken_in]) == [own.chunk_id, taken_in.chunk_id]
     assert kept("Open a falconry school.", lists) == [c.chunk_id for c in lists]  # not named: keep them all
+
+
+def test_special_district_parcel_reads_base_lists_and_its_own_rules() -> None:
+    inside = "C-1 in the Special Midtown District"
+    corpus = [
+        _chunk("list", "Automotive service stations", "Sec. 32. Uses allowed - C-1", ["general", "principal_uses"], ["commercial-employment", "C-1"]),
+        _chunk("rule", "No special permits for automotive service stations.", "Sec. 81-13", ["general", "use_standards"], [inside]),
+    ]
+
+    class Store:
+        def list_source_chunks_filtered(self, *, jurisdiction_id, district=None, use=None, use_tag=None):
+            return [c for c in corpus if (not district or district in c.districts) and (not use_tag or use_tag in c.uses)]
+
+    def refs(code: str) -> list[str]:
+        request = RetrievalProviderRequest(
+            jurisdiction_id="testville", district="commercial-employment", district_code=code,
+            inferred_use="general", project_description="Build an automotive service station",
+        )
+        chunks = Store().list_source_chunks_filtered(jurisdiction_id="testville", district=request.district)
+        result = HybridLocalRetrievalProvider(source_store=Store())._sql_keyword_retrieve(request, chunks, start=0.0)
+        return [c.section_ref for c in result.citations]
+
+    assert refs(inside) == ["Sec. 32. Uses allowed - C-1", "Sec. 81-13"]
+    assert refs("C-1") == ["Sec. 32. Uses allowed - C-1"]

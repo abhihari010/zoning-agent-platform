@@ -6,6 +6,7 @@ import json
 import math
 import re
 import time
+from dataclasses import replace
 from itertools import dropwhile
 
 from app.ai.embedding_provider import cosine_similarity
@@ -242,6 +243,9 @@ class HybridLocalRetrievalProvider:
         chunks: list[SourceChunk],
         start: float,
     ) -> RetrievalProviderResult:
+        # "C5-3 in the Special Midtown District" reads C5-3's use lists, then Midtown's own rules.
+        code = request.district_code
+        request = replace(request, district_code=code.split(" in the ")[0] if code else code)
         query = request.query
         query_tokens = _tokens(query)
         chunk_vectors = [[] for _ in chunks]
@@ -277,6 +281,7 @@ class HybridLocalRetrievalProvider:
         top = _ensure_use_table_rows(top, ranked, request=request)
         top = _ensure_defined_use_row(top, ranked, [c for _, c in ranked if "use_definitions" in c.uses], request)
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
+        top = _ensure_special_district_rules(top, self.source_store, request, code)
         top = _ensure_dimensional_rows(top, ranked, request)
         top = _mark_lists_taken_in(top, [c for c in chunks if "principal_uses" in c.uses], request)
         top = _mark_accessory_rows(top, chunks)
@@ -326,6 +331,9 @@ class HybridLocalRetrievalProvider:
         request: RetrievalProviderRequest,
         start: float,
     ) -> RetrievalProviderResult | None:
+        # "C5-3 in the Special Midtown District" reads C5-3's use lists, then Midtown's own rules.
+        code = request.district_code
+        request = replace(request, district_code=code.split(" in the ")[0] if code else code)
         if not self.embedding_provider:
             return None
 
@@ -448,6 +456,7 @@ class HybridLocalRetrievalProvider:
         # Guarantee the accessory / additional-standards section that qualifies the
         # use survives too: it is what separates "allowed" from "allowed, but".
         top = _ensure_use_table_rows(top, ranked, marker="use_standards", reserve=1)
+        top = _ensure_special_district_rules(top, self.source_store, request, code)
         # Guarantee a number-bearing chunk survives for a dimensional question
         # (minimum lot area, setback, height, ...). The target district section is
         # retrieved, but the chunk holding the literal measurement sentence often
@@ -650,6 +659,21 @@ def _ensure_use_table_rows(
         existing.add(chunk.chunk_id)
         need -= 1
     return augmented
+
+
+def _ensure_special_district_rules(
+    top: list[tuple[float, "SourceChunk"]], store: Any, request: "RetrievalProviderRequest", code: str | None
+) -> list[tuple[float, "SourceChunk"]]:
+    """Add the rules of the special district the parcel is in ("C5-3 in the Special Midtown District").
+
+    Its sections carry only such codes, never the district family, so a search returns
+    them for no parcel: not for one outside the district, nor, without this, for one inside.
+    """
+    if not code or " in the " not in code:
+        return top
+    rules = store.list_source_chunks_filtered(jurisdiction_id=request.jurisdiction_id, use_tag="use_standards")
+    own = [(3.0, chunk) for chunk in rules if _code_matches(code, chunk.districts)]
+    return [*top, *_lines_naming_the_use(request, own)]
 
 
 def _lines_naming_the_use(

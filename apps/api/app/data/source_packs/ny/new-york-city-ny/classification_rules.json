@@ -1933,6 +1933,246 @@
         "general",
         "use_definitions"
       ]
+    },
+    {
+      "title_contains": "Sec. 81-021. Applicability of underlying district regulations (applies only in the Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-11. Modifications of Use Regulations in Subdistricts (applies only in the Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-13. Special Permit Use Modifications (applies only in the Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-42. Retail Continuity Along Designated Streets (applies only in the Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-44. Curb Cut Restrictions (applies only in the Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-621. Location of uses in mixed buildings (applies only in the East Midtown Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-72. Use Regulations Modified (applies only in the Theater Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-721. Special ground floor street frontage restrictions (applies only in the Theater Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-723. Entertainment-related uses (applies only in the Theater Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-722. Requirements for entertainment-related uses (applies only in the Theater Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-82. Special Regulations on Permitted and Required Uses (applies only in the Fifth Avenue Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 81-84. Mandatory Regulations and Prohibitions (applies only in the Fifth Avenue Subdistrict, Special Midtown District)",
+      "districts": [
+        "C5-2.5 in the Special Midtown District",
+        "C5-3 in the Special Midtown District",
+        "C5-P in the Special Midtown District",
+        "C6-4 in the Special Midtown District",
+        "C6-4.5 in the Special Midtown District",
+        "C6-5 in the Special Midtown District",
+        "C6-5.5 in the Special Midtown District",
+        "C6-6 in the Special Midtown District",
+        "C6-6.5 in the Special Midtown District",
+        "C6-7 in the Special Midtown District",
+        "C6-7T in the Special Midtown District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@ def _lookup_cached(
         # New York City draws two more maps over its districts (#466). If either fails,
         # no answer beats the base district's.
         special, overlay = (
-            _layer_value(config.get(layer), lat, lng, timeout_seconds) if attributes else None
+            _layer_values(config.get(layer), lat, lng, timeout_seconds) if attributes else []
             for layer in ("special_district", "commercial_overlay")
         )
     except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
@@ -168,12 +168,14 @@ def _lookup_cached(
     if not zoning_code:
         return None
 
-    if special:
-        # Its own chapter changes the base district's uses, so the code must match no category.
-        zoning_code = f"{zoning_code} in the {special}"
-    elif overlay:
+    if overlay:
         # A C1 or C2 overlay sets the uses on the residence district's block it is drawn on.
-        zoning_code = overlay
+        zoning_code = overlay[0]
+    if special:
+        # Its own chapter can change the district's uses, so this is a code of its own. Every
+        # special district there is named: Midtown's edge also lies in the Clinton district,
+        # and a category for Midtown alone must not answer for both.
+        zoning_code = f"{zoning_code} in the {' and the '.join(sorted(special))}"
 
     parcel_id_field = str(config.get("parcel_id_field", "")).strip()
     parcel_id = str(attributes.get(parcel_id_field) or "").strip() if parcel_id_field else ""
@@ -192,11 +194,12 @@ def _lookup_cached(
     )
 
 
-def _layer_value(layer: dict[str, Any] | None, lat: float, lng: float, timeout_seconds: float) -> str:
+def _layer_values(layer: dict[str, Any] | None, lat: float, lng: float, timeout_seconds: float) -> list[str]:
     if not layer:
-        return ""
-    attributes = _query_arcgis(layer, lat, lng, timeout_seconds) or {}
-    return str(attributes.get(layer["zoning_field"]) or "").strip()
+        return []
+    found = _query_arcgis_all(layer, lat, lng, timeout_seconds)
+    values = (str(attributes.get(layer["zoning_field"]) or "").strip() for attributes in found)
+    return list(dict.fromkeys(value for value in values if value))
 
 
 def _lookup_outside_boundary(
@@ -358,6 +361,17 @@ def _query_arcgis(
     lng: float,
     timeout_seconds: float,
 ) -> dict[str, Any] | None:
+    found = _query_arcgis_all(config, lat, lng, timeout_seconds, limit=1)
+    return found[0] if found else None
+
+
+def _query_arcgis_all(
+    config: dict[str, Any],
+    lat: float,
+    lng: float,
+    timeout_seconds: float,
+    limit: int = 10,
+) -> list[dict[str, Any]]:
     out_fields = [
         str(config.get(field, "")).strip()
         for field in ("zoning_field", "parcel_id_field", "jurisdiction_field")
@@ -369,7 +383,7 @@ def _query_arcgis(
         "spatialRel": "esriSpatialRelIntersects",
         "outFields": ",".join(field for field in out_fields if field),
         "returnGeometry": "false",
-        "resultRecordCount": "1",
+        "resultRecordCount": str(limit),
         "f": "json",
     }
 
@@ -381,9 +395,5 @@ def _query_arcgis(
     if isinstance(payload, dict) and payload.get("error"):
         raise ValueError(f"ArcGIS query returned an error: {payload['error']}")
 
-    features = payload.get("features") if isinstance(payload, dict) else None
-    if not features:
-        return None
-
-    attributes = features[0].get("attributes")
-    return attributes if isinstance(attributes, dict) else None
+    features = (payload.get("features") if isinstance(payload, dict) else None) or []
+    return [f["attributes"] for f in features[:limit] if isinstance(f.get("attributes"), dict)]
