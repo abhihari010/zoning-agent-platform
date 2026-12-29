@@ -803,6 +803,19 @@ def test_apartments_are_found_as_multiple_dwelling_units() -> None:
     )
 
 
+def test_a_use_with_a_long_description_and_a_single_dwelling_are_found() -> None:
+    """San Diego (#463): both answers flipped between runs without the note."""
+    own, r8, other = _prose_lists()
+    described = "Distribution Facilities - Uses engaged in the commercial storage and distribution of goods."
+    lists = [own.model_copy(update={"title": "Uses permitted. - (C-3) DISTRICT", "chunk_text": f"{described}\nSingle Dwelling Units - Dwelling units where no more than one unit is located on a lot"}),
+             own.model_copy(update={"title": "Uses not permitted. - (C-3) DISTRICT", "chunk_id": "c3-no",
+                                    "chunk_text": "Multiple Dwelling Units\nEnergy Generation and Distribution Facilities"}), r8, other]
+    assert 'Uses permitted. - (C-3) DISTRICT" contains "Distribution Facilities' in _closing_note(
+        "Build a warehouse for a distribution facility that stores and ships goods.", lists)
+    assert 'Uses permitted. - (C-3) DISTRICT" contains "Single Dwelling Units"' in _closing_note(
+        "Build a new single-family detached house.", lists)
+
+
 def test_no_closing_note_when_word_match_cannot_tell() -> None:
     own, r8, other = _prose_lists()
     bare = own.chunk_text.replace("\nHotel;", "")

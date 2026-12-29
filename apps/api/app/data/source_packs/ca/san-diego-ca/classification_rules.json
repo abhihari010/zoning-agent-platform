@@ -1,6 +1,6 @@
 {
   "schema_version": "source-classification-rules/v1",
-  "_notes": "Human-authored 2026-12-28 (#461). Each group of zones with the same column in the use tables has one list per symbol (P, L, N, C and not permitted). Unmapped in parcel_gis_sources.json: the planned districts of Chapter 15 (downtown, Central Urbanized, Carmel Valley, La Jolla, Old Town and others), whose uses are not in this pack.",
+  "_notes": "Human-authored 2026-12-28 (#467). Each group of zones with the same column in the use tables has one list per symbol (P, L, N, C and not permitted). Planned districts of Chapter 15 added 2026-12-28 (#467).",
   "rules": [
     {
       "title_contains": "Sec. 131.0112. ",
@@ -1014,6 +1014,86 @@
     },
     {
       "title_contains": "Sec. 141.1010. Wrecking and Dismantling of Motor Vehicles",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0233. Exceptions to the Commercial Zones Development Regulations within the Central Urbanized Planned District",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0240. Additional Use Regulations of CU Zones",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0251. Separately Regulated Uses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0253. Supplemental Development Regulations",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0315. Separately Regulated Uses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0111. Separately Regulated Uses",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0135. Mixed Use Requirement",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0137. Active Ground Floor Use Requirement",
       "districts": [
         "unknown"
       ],
@@ -3636,6 +3716,2626 @@
         "EMX-1",
         "EMX-2",
         "EMX-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted by right - Central Urbanized Planned District zones CUPD-CU-1-1, CUPD-CU-1-2",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-1-1",
+        "CUPD-CU-1-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted with limitations - Central Urbanized Planned District zones CUPD-CU-1-1, CUPD-CU-1-2",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-1-1",
+        "CUPD-CU-1-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses requiring a Neighborhood Use Permit - Central Urbanized Planned District zones CUPD-CU-1-1, CUPD-CU-1-2",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-1-1",
+        "CUPD-CU-1-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Conditional uses requiring a Conditional Use Permit - Central Urbanized Planned District zones CUPD-CU-1-1, CUPD-CU-1-2",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-1-1",
+        "CUPD-CU-1-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses not permitted - Central Urbanized Planned District zones CUPD-CU-1-1, CUPD-CU-1-2",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-1-1",
+        "CUPD-CU-1-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted by right - Central Urbanized Planned District zones CUPD-CU-2-3",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted with limitations - Central Urbanized Planned District zones CUPD-CU-2-3",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses requiring a Neighborhood Use Permit - Central Urbanized Planned District zones CUPD-CU-2-3",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Conditional uses requiring a Conditional Use Permit - Central Urbanized Planned District zones CUPD-CU-2-3",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses not permitted - Central Urbanized Planned District zones CUPD-CU-2-3",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted by right - Central Urbanized Planned District zones CUPD-CU-2-4, CUPD-CU-2-5",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-4",
+        "CUPD-CU-2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted with limitations - Central Urbanized Planned District zones CUPD-CU-2-4, CUPD-CU-2-5",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-4",
+        "CUPD-CU-2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses requiring a Neighborhood Use Permit - Central Urbanized Planned District zones CUPD-CU-2-4, CUPD-CU-2-5",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-4",
+        "CUPD-CU-2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Conditional uses requiring a Conditional Use Permit - Central Urbanized Planned District zones CUPD-CU-2-4, CUPD-CU-2-5",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-4",
+        "CUPD-CU-2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses not permitted - Central Urbanized Planned District zones CUPD-CU-2-4, CUPD-CU-2-5",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-2-4",
+        "CUPD-CU-2-5"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted by right - Central Urbanized Planned District zones CUPD-CU-3-3, CUPD-CU-3-6, CUPD-CU-3-7, CUPD-CU-3-8",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-3-3",
+        "CUPD-CU-3-6",
+        "CUPD-CU-3-7",
+        "CUPD-CU-3-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses permitted with limitations - Central Urbanized Planned District zones CUPD-CU-3-3, CUPD-CU-3-6, CUPD-CU-3-7, CUPD-CU-3-8",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-3-3",
+        "CUPD-CU-3-6",
+        "CUPD-CU-3-7",
+        "CUPD-CU-3-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses requiring a Neighborhood Use Permit - Central Urbanized Planned District zones CUPD-CU-3-3, CUPD-CU-3-6, CUPD-CU-3-7, CUPD-CU-3-8",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-3-3",
+        "CUPD-CU-3-6",
+        "CUPD-CU-3-7",
+        "CUPD-CU-3-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Conditional uses requiring a Conditional Use Permit - Central Urbanized Planned District zones CUPD-CU-3-3, CUPD-CU-3-6, CUPD-CU-3-7, CUPD-CU-3-8",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-3-3",
+        "CUPD-CU-3-6",
+        "CUPD-CU-3-7",
+        "CUPD-CU-3-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0238. Uses not permitted - Central Urbanized Planned District zones CUPD-CU-3-3, CUPD-CU-3-6, CUPD-CU-3-7, CUPD-CU-3-8",
+      "districts": [
+        "mixed-use-core",
+        "CUPD-CU-3-3",
+        "CUPD-CU-3-6",
+        "CUPD-CU-3-7",
+        "CUPD-CU-3-8"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted by right - Old Town residential zones OTRS-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRS-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted with limitations - Old Town residential zones OTRS-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRS-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses requiring a Neighborhood Use Permit - Old Town residential zones OTRS-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRS-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Conditional uses requiring a Conditional Use Permit - Old Town residential zones OTRS-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRS-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses not permitted - Old Town residential zones OTRS-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRS-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted by right - Old Town residential zones OTRM-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRM-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted with limitations - Old Town residential zones OTRM-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRM-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses requiring a Neighborhood Use Permit - Old Town residential zones OTRM-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRM-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Conditional uses requiring a Conditional Use Permit - Old Town residential zones OTRM-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRM-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses not permitted - Old Town residential zones OTRM-1-1",
+      "districts": [
+        "residential-low-density",
+        "OTRM-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted by right - Old Town residential zones OTRM-2-1, OTRM-2-2",
+      "districts": [
+        "residential-low-density",
+        "OTRM-2-1",
+        "OTRM-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses permitted with limitations - Old Town residential zones OTRM-2-1, OTRM-2-2",
+      "districts": [
+        "residential-low-density",
+        "OTRM-2-1",
+        "OTRM-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses requiring a Neighborhood Use Permit - Old Town residential zones OTRM-2-1, OTRM-2-2",
+      "districts": [
+        "residential-low-density",
+        "OTRM-2-1",
+        "OTRM-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Conditional uses requiring a Conditional Use Permit - Old Town residential zones OTRM-2-1, OTRM-2-2",
+      "districts": [
+        "residential-low-density",
+        "OTRM-2-1",
+        "OTRM-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0112. Uses not permitted - Old Town residential zones OTRM-2-1, OTRM-2-2",
+      "districts": [
+        "residential-low-density",
+        "OTRM-2-1",
+        "OTRM-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-1-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-1-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-1-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-1-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-1-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-2-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-2-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-2-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-2-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-2-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-2-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-2-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-2-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-2-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-2-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-2-3",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-2-3",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-2-3",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-2-3",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-2-3",
+      "districts": [
+        "commercial-employment",
+        "OTCC-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-3-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-3-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-3-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-3-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-3-1",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTCC-3-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTCC-3-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTCC-3-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTCC-3-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTCC-3-2",
+      "districts": [
+        "commercial-employment",
+        "OTCC-3-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted by right - Old Town commercial zones OTMCR-1-1, OTMCR-1-2, OTMCR-1-3",
+      "districts": [
+        "mixed-use-core",
+        "OTMCR-1-1",
+        "OTMCR-1-2",
+        "OTMCR-1-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses permitted with limitations - Old Town commercial zones OTMCR-1-1, OTMCR-1-2, OTMCR-1-3",
+      "districts": [
+        "mixed-use-core",
+        "OTMCR-1-1",
+        "OTMCR-1-2",
+        "OTMCR-1-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses requiring a Neighborhood Use Permit - Old Town commercial zones OTMCR-1-1, OTMCR-1-2, OTMCR-1-3",
+      "districts": [
+        "mixed-use-core",
+        "OTMCR-1-1",
+        "OTMCR-1-2",
+        "OTMCR-1-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Conditional uses requiring a Conditional Use Permit - Old Town commercial zones OTMCR-1-1, OTMCR-1-2, OTMCR-1-3",
+      "districts": [
+        "mixed-use-core",
+        "OTMCR-1-1",
+        "OTMCR-1-2",
+        "OTMCR-1-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0117. Uses not permitted - Old Town commercial zones OTMCR-1-1, OTMCR-1-2, OTMCR-1-3",
+      "districts": [
+        "mixed-use-core",
+        "OTMCR-1-1",
+        "OTMCR-1-2",
+        "OTMCR-1-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses permitted by right - Old Town open space zones OTOP-1-1",
+      "districts": [
+        "agricultural",
+        "OTOP-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses permitted with limitations - Old Town open space zones OTOP-1-1",
+      "districts": [
+        "agricultural",
+        "OTOP-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses requiring a Neighborhood Use Permit - Old Town open space zones OTOP-1-1",
+      "districts": [
+        "agricultural",
+        "OTOP-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Conditional uses requiring a Conditional Use Permit - Old Town open space zones OTOP-1-1",
+      "districts": [
+        "agricultural",
+        "OTOP-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses not permitted - Old Town open space zones OTOP-1-1",
+      "districts": [
+        "agricultural",
+        "OTOP-1-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses permitted by right - Old Town open space zones OTOP-2-1",
+      "districts": [
+        "agricultural",
+        "OTOP-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses permitted with limitations - Old Town open space zones OTOP-2-1",
+      "districts": [
+        "agricultural",
+        "OTOP-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses requiring a Neighborhood Use Permit - Old Town open space zones OTOP-2-1",
+      "districts": [
+        "agricultural",
+        "OTOP-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Conditional uses requiring a Conditional Use Permit - Old Town open space zones OTOP-2-1",
+      "districts": [
+        "agricultural",
+        "OTOP-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1516.0122. Uses not permitted - Old Town open space zones OTOP-2-1",
+      "districts": [
+        "agricultural",
+        "OTOP-2-1"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-CORE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-CORE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-CORE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-CORE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-CORE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-CORE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-CORE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-CORE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-CORE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-CORE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-NC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-NC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-NC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-NC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-NC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-ER",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-ER"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-ER",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-ER"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-ER",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-ER"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-ER",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-ER"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-ER",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-ER"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-BP",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-BP",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-BP",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-BP",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-BP",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-BP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-RE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-RE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-RE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-RE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-RE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-RE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-RE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-RE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-RE",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-RE"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-I",
+      "districts": [
+        "industrial-zone",
+        "CCPD-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-I",
+      "districts": [
+        "industrial-zone",
+        "CCPD-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-I",
+      "districts": [
+        "industrial-zone",
+        "CCPD-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-I",
+      "districts": [
+        "industrial-zone",
+        "CCPD-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-I",
+      "districts": [
+        "industrial-zone",
+        "CCPD-I"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-T",
+      "districts": [
+        "industrial-zone",
+        "CCPD-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-T",
+      "districts": [
+        "industrial-zone",
+        "CCPD-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-T",
+      "districts": [
+        "industrial-zone",
+        "CCPD-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-T",
+      "districts": [
+        "industrial-zone",
+        "CCPD-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-T",
+      "districts": [
+        "industrial-zone",
+        "CCPD-T"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-PC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-PC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-PC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-PC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-PC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-PC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-PC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-PC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-PC",
+      "districts": [
+        "mixed-use-core",
+        "CCPD-PC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted by right - Centre City (downtown) Planned District zones CCPD-OS",
+      "districts": [
+        "agricultural",
+        "CCPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses permitted with limitations - Centre City (downtown) Planned District zones CCPD-OS",
+      "districts": [
+        "agricultural",
+        "CCPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses requiring a Neighborhood Use Permit - Centre City (downtown) Planned District zones CCPD-OS",
+      "districts": [
+        "agricultural",
+        "CCPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Conditional uses requiring a Conditional Use Permit - Centre City (downtown) Planned District zones CCPD-OS",
+      "districts": [
+        "agricultural",
+        "CCPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 156.0308. Uses not permitted - Centre City (downtown) Planned District zones CCPD-OS",
+      "districts": [
+        "agricultural",
+        "CCPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0110. Uses permitted by right - Gaslamp Quarter Planned District zones GQPD-GASLAMP-QTR",
+      "districts": [
+        "mixed-use-core",
+        "GQPD-GASLAMP-QTR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0110. Uses permitted with limitations - Gaslamp Quarter Planned District zones GQPD-GASLAMP-QTR",
+      "districts": [
+        "mixed-use-core",
+        "GQPD-GASLAMP-QTR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0110. Uses requiring a Neighborhood Use Permit - Gaslamp Quarter Planned District zones GQPD-GASLAMP-QTR",
+      "districts": [
+        "mixed-use-core",
+        "GQPD-GASLAMP-QTR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0110. Conditional uses requiring a Conditional Use Permit - Gaslamp Quarter Planned District zones GQPD-GASLAMP-QTR",
+      "districts": [
+        "mixed-use-core",
+        "GQPD-GASLAMP-QTR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 157.0110. Uses not permitted - Gaslamp Quarter Planned District zones GQPD-GASLAMP-QTR",
+      "districts": [
+        "mixed-use-core",
+        "GQPD-GASLAMP-QTR"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0302. Uses permitted by right - Carmel Valley single-family zones CVPD-SF, CVPD-SF1, CVPD-SF1A, CVPD-SF2, CVPD-SF3, CVPD-SF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-SF",
+        "CVPD-SF1",
+        "CVPD-SF1A",
+        "CVPD-SF2",
+        "CVPD-SF3",
+        "CVPD-SF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0302. Uses permitted with limitations - Carmel Valley single-family zones CVPD-SF, CVPD-SF1, CVPD-SF1A, CVPD-SF2, CVPD-SF3, CVPD-SF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-SF",
+        "CVPD-SF1",
+        "CVPD-SF1A",
+        "CVPD-SF2",
+        "CVPD-SF3",
+        "CVPD-SF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0302. Uses requiring a Neighborhood Use Permit - Carmel Valley single-family zones CVPD-SF, CVPD-SF1, CVPD-SF1A, CVPD-SF2, CVPD-SF3, CVPD-SF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-SF",
+        "CVPD-SF1",
+        "CVPD-SF1A",
+        "CVPD-SF2",
+        "CVPD-SF3",
+        "CVPD-SF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0302. Conditional uses requiring a Conditional Use Permit - Carmel Valley single-family zones CVPD-SF, CVPD-SF1, CVPD-SF1A, CVPD-SF2, CVPD-SF3, CVPD-SF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-SF",
+        "CVPD-SF1",
+        "CVPD-SF1A",
+        "CVPD-SF2",
+        "CVPD-SF3",
+        "CVPD-SF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0302. Uses not permitted - Carmel Valley single-family zones CVPD-SF, CVPD-SF1, CVPD-SF1A, CVPD-SF2, CVPD-SF3, CVPD-SF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-SF",
+        "CVPD-SF1",
+        "CVPD-SF1A",
+        "CVPD-SF2",
+        "CVPD-SF3",
+        "CVPD-SF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0303. Uses permitted by right - Carmel Valley multi-family zones CVPD-MFL, CVPD-MF1, CVPD-MF2, CVPD-MF3, CVPD-MF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-MFL",
+        "CVPD-MF1",
+        "CVPD-MF2",
+        "CVPD-MF3",
+        "CVPD-MF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0303. Uses permitted with limitations - Carmel Valley multi-family zones CVPD-MFL, CVPD-MF1, CVPD-MF2, CVPD-MF3, CVPD-MF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-MFL",
+        "CVPD-MF1",
+        "CVPD-MF2",
+        "CVPD-MF3",
+        "CVPD-MF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0303. Uses requiring a Neighborhood Use Permit - Carmel Valley multi-family zones CVPD-MFL, CVPD-MF1, CVPD-MF2, CVPD-MF3, CVPD-MF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-MFL",
+        "CVPD-MF1",
+        "CVPD-MF2",
+        "CVPD-MF3",
+        "CVPD-MF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0303. Conditional uses requiring a Conditional Use Permit - Carmel Valley multi-family zones CVPD-MFL, CVPD-MF1, CVPD-MF2, CVPD-MF3, CVPD-MF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-MFL",
+        "CVPD-MF1",
+        "CVPD-MF2",
+        "CVPD-MF3",
+        "CVPD-MF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0303. Uses not permitted - Carmel Valley multi-family zones CVPD-MFL, CVPD-MF1, CVPD-MF2, CVPD-MF3, CVPD-MF4",
+      "districts": [
+        "residential-low-density",
+        "CVPD-MFL",
+        "CVPD-MF1",
+        "CVPD-MF2",
+        "CVPD-MF3",
+        "CVPD-MF4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0304. Uses permitted by right - Carmel Valley neighborhood commercial zones CVPD-NC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0304. Uses permitted with limitations - Carmel Valley neighborhood commercial zones CVPD-NC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0304. Uses requiring a Neighborhood Use Permit - Carmel Valley neighborhood commercial zones CVPD-NC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0304. Conditional uses requiring a Conditional Use Permit - Carmel Valley neighborhood commercial zones CVPD-NC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0304. Uses not permitted - Carmel Valley neighborhood commercial zones CVPD-NC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-NC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0305. Uses permitted by right - Carmel Valley visitor commercial zones CVPD-VC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0305. Uses permitted with limitations - Carmel Valley visitor commercial zones CVPD-VC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0305. Uses requiring a Neighborhood Use Permit - Carmel Valley visitor commercial zones CVPD-VC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0305. Conditional uses requiring a Conditional Use Permit - Carmel Valley visitor commercial zones CVPD-VC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0305. Uses not permitted - Carmel Valley visitor commercial zones CVPD-VC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-VC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0311. Uses permitted by right - Carmel Valley mixed-use center zones CVPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CVPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0311. Uses permitted with limitations - Carmel Valley mixed-use center zones CVPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CVPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0311. Uses requiring a Neighborhood Use Permit - Carmel Valley mixed-use center zones CVPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CVPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0311. Conditional uses requiring a Conditional Use Permit - Carmel Valley mixed-use center zones CVPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CVPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0311. Uses not permitted - Carmel Valley mixed-use center zones CVPD-MC",
+      "districts": [
+        "mixed-use-core",
+        "CVPD-MC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0307. Uses permitted by right - Carmel Valley specialized commercial zones CVPD-SC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0307. Uses permitted with limitations - Carmel Valley specialized commercial zones CVPD-SC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0307. Uses requiring a Neighborhood Use Permit - Carmel Valley specialized commercial zones CVPD-SC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0307. Conditional uses requiring a Conditional Use Permit - Carmel Valley specialized commercial zones CVPD-SC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0307. Uses not permitted - Carmel Valley specialized commercial zones CVPD-SC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted by right - Central Urbanized transition zones CUPD-CT-5-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-5-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted with limitations - Central Urbanized transition zones CUPD-CT-5-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-5-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses requiring a Neighborhood Use Permit - Central Urbanized transition zones CUPD-CT-5-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-5-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Conditional uses requiring a Conditional Use Permit - Central Urbanized transition zones CUPD-CT-5-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-5-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses not permitted - Central Urbanized transition zones CUPD-CT-5-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-5-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted by right - Central Urbanized transition zones CUPD-CT-2-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted with limitations - Central Urbanized transition zones CUPD-CT-2-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses requiring a Neighborhood Use Permit - Central Urbanized transition zones CUPD-CT-2-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Conditional uses requiring a Conditional Use Permit - Central Urbanized transition zones CUPD-CT-2-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses not permitted - Central Urbanized transition zones CUPD-CT-2-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted by right - Central Urbanized transition zones CUPD-CT-2-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted with limitations - Central Urbanized transition zones CUPD-CT-2-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses requiring a Neighborhood Use Permit - Central Urbanized transition zones CUPD-CT-2-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Conditional uses requiring a Conditional Use Permit - Central Urbanized transition zones CUPD-CT-2-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses not permitted - Central Urbanized transition zones CUPD-CT-2-4",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-2-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted by right - Central Urbanized transition zones CUPD-CT-3-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-3-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses permitted with limitations - Central Urbanized transition zones CUPD-CT-3-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-3-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses requiring a Neighborhood Use Permit - Central Urbanized transition zones CUPD-CT-3-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-3-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Conditional uses requiring a Conditional Use Permit - Central Urbanized transition zones CUPD-CT-3-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-3-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 155.0236. Uses not permitted - Central Urbanized transition zones CUPD-CT-3-3",
+      "districts": [
+        "residential-low-density",
+        "CUPD-CT-3-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 154.0301. Uses permitted by right - Cass Street Commercial Planned District zones CSPD-CASS-STREET",
+      "districts": [
+        "commercial-employment",
+        "CSPD-CASS-STREET"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 154.0301. Uses requiring a Special Use Permit - Cass Street Commercial Planned District zones CSPD-CASS-STREET",
+      "districts": [
+        "commercial-employment",
+        "CSPD-CASS-STREET"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District zones LJPD-1, LJPD-1A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-1",
+        "LJPD-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District zones LJPD-1, LJPD-1A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-1",
+        "LJPD-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses not permitted - La Jolla Planned District zones LJPD-1, LJPD-1A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-1",
+        "LJPD-1A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District zones LJPD-2",
+      "districts": [
+        "commercial-employment",
+        "LJPD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District zones LJPD-2",
+      "districts": [
+        "commercial-employment",
+        "LJPD-2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District zones LJPD-3",
+      "districts": [
+        "commercial-employment",
+        "LJPD-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District zones LJPD-3",
+      "districts": [
+        "commercial-employment",
+        "LJPD-3"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District zones LJPD-4",
+      "districts": [
+        "commercial-employment",
+        "LJPD-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District zones LJPD-4",
+      "districts": [
+        "commercial-employment",
+        "LJPD-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses not permitted - La Jolla Planned District zones LJPD-4",
+      "districts": [
+        "commercial-employment",
+        "LJPD-4"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District multi-family zones LJPD-5, LJPD-5A",
+      "districts": [
+        "residential-low-density",
+        "LJPD-5",
+        "LJPD-5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District multi-family zones LJPD-5, LJPD-5A",
+      "districts": [
+        "residential-low-density",
+        "LJPD-5",
+        "LJPD-5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses not permitted - La Jolla Planned District multi-family zones LJPD-5, LJPD-5A",
+      "districts": [
+        "residential-low-density",
+        "LJPD-5",
+        "LJPD-5A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses permitted by right - La Jolla Planned District cultural zones LJPD-6, LJPD-6A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-6",
+        "LJPD-6A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses requiring a Special Use Permit - La Jolla Planned District cultural zones LJPD-6, LJPD-6A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-6",
+        "LJPD-6A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 159.0302. Uses not permitted - La Jolla Planned District cultural zones LJPD-6, LJPD-6A",
+      "districts": [
+        "commercial-employment",
+        "LJPD-6",
+        "LJPD-6A"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0303. Uses permitted by right - La Jolla Shores single-family zones LJSPD-SF",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-SF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0303. Uses permitted with limitations - La Jolla Shores single-family zones LJSPD-SF",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-SF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0303. Conditional uses requiring a Conditional Use Permit - La Jolla Shores single-family zones LJSPD-SF",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-SF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0305. Uses permitted by right - La Jolla Shores multi-family zones LJSPD-MF1, LJSPD-MF2",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-MF1",
+        "LJSPD-MF2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0305. Uses permitted with limitations - La Jolla Shores multi-family zones LJSPD-MF1, LJSPD-MF2",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-MF1",
+        "LJSPD-MF2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0305. Conditional uses requiring a Conditional Use Permit - La Jolla Shores multi-family zones LJSPD-MF1, LJSPD-MF2",
+      "districts": [
+        "residential-low-density",
+        "LJSPD-MF1",
+        "LJSPD-MF2"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0307. Uses permitted by right - La Jolla Shores visitor zones LJSPD-V",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-V"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0307. Uses permitted with limitations - La Jolla Shores visitor zones LJSPD-V",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-V"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0307. Conditional uses requiring a Conditional Use Permit - La Jolla Shores visitor zones LJSPD-V",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-V"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0309. Uses permitted by right - La Jolla Shores commercial center zones LJSPD-CC",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0309. Uses permitted with limitations - La Jolla Shores commercial center zones LJSPD-CC",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0309. Uses requiring a Neighborhood Use Permit - La Jolla Shores commercial center zones LJSPD-CC",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0309. Conditional uses requiring a Conditional Use Permit - La Jolla Shores commercial center zones LJSPD-CC",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-CC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0313. Uses permitted by right - La Jolla Shores private recreation zones LJSPD-PRF",
+      "districts": [
+        "agricultural",
+        "LJSPD-PRF"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1510.0312. Uses permitted by right - La Jolla Shores YMCA zones LJSPD-YMCA",
+      "districts": [
+        "commercial-employment",
+        "LJSPD-YMCA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1513.0303. Uses permitted by right - Mission Beach residential zones MBPD-R-N, MBPD-R-S",
+      "districts": [
+        "residential-low-density",
+        "MBPD-R-N",
+        "MBPD-R-S"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1513.0306. Uses permitted by right - Mission Beach neighborhood commercial zones MBPD-NC-N, MBPD-NC-S",
+      "districts": [
+        "commercial-employment",
+        "MBPD-NC-N",
+        "MBPD-NC-S"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1513.0306. Uses not permitted - Mission Beach neighborhood commercial zones MBPD-NC-N, MBPD-NC-S",
+      "districts": [
+        "commercial-employment",
+        "MBPD-NC-N",
+        "MBPD-NC-S"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1513.0306. Uses permitted by right - Mission Beach visitor commercial zones MBPD-VC-N, MBPD-VC-S",
+      "districts": [
+        "commercial-employment",
+        "MBPD-VC-N",
+        "MBPD-VC-S"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0306. Uses permitted by right - Carmel Valley town center zones CVPD-TC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-TC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0308. Uses permitted by right - Carmel Valley educational and park zones CVPD-EP",
+      "districts": [
+        "agricultural",
+        "CVPD-EP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0310. Uses permitted by right - Carmel Valley special use area zones CVPD-SP",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0310. Uses permitted with limitations - Carmel Valley special use area zones CVPD-SP",
+      "districts": [
+        "commercial-employment",
+        "CVPD-SP"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0309. Uses permitted by right - Carmel Valley employment center zones CVPD-EC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-EC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0309. Uses permitted with limitations - Carmel Valley employment center zones CVPD-EC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-EC"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0309. Uses not permitted - Carmel Valley employment center zones CVPD-EC",
+      "districts": [
+        "commercial-employment",
+        "CVPD-EC"
       ],
       "uses": [
         "general",

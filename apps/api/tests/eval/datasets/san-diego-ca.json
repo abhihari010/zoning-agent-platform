@@ -781,5 +781,311 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "san-diego-ca-core-office",
+    "address": "1262 Kettner Blvd, San Diego, CA 92101",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 156.0308 (CCPD-CORE, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-core-warehouse",
+    "address": "330 A St, San Diego, CA 92101",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 156.0308 (CCPD-CORE, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-re-apartments",
+    "address": "1617 State St, San Diego, CA 92101",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 156.0308 (CCPD-RE, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-nc-restaurant",
+    "address": "2059 India St, San Diego, CA 92101",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 156.0308 (CCPD-NC, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-mc-auto-repair",
+    "address": "930 S 16th St, San Diego, CA 92113",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 156.0308 (CCPD-MC, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-gaslamp-restaurant",
+    "address": "414 E St, San Diego, CA 92101",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 157.0110 (GQPD-GASLAMP-QTR, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-gaslamp-auto-repair",
+    "address": "400 E St, San Diego, CA 92101",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 157.0110 (GQPD-GASLAMP-QTR, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cu23-apartments",
+    "address": "6559 El Cajon Blvd, San Diego, CA 92115",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 155.0238 (CUPD-CU-2-3, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cu36-hospital",
+    "address": "3332 Fairmount Ave, San Diego, CA 92105",
+    "project_description": "Build a hospital with 120 beds; 300 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 155.0238 (CUPD-CU-3-3 and others, conditional uses requiring a Conditional Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-ct23-auto-repair",
+    "address": "4268 Menlo Ave, San Diego, CA 92115",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 155.0236 (CUPD-CT-2-3, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-carmel-sf3-house",
+    "address": "4906 Coach Horse Ct, San Diego, CA 92130",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 153.0302 (CVPD-SF and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-carmel-nc-restaurant",
+    "address": "3763 Carmel View Rd, San Diego, CA 92130",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 153.0304 (CVPD-NC, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-otcc22-restaurant",
+    "address": "2533 Congress St, San Diego, CA 92110",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1516.0117 (OTCC-2-2, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-otrm21-hotel",
+    "address": "3939 Hortensia St, San Diego, CA 92110",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1516.0112 (OTRM-2-1 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-lajolla1-hotel",
+    "address": "1137 Prospect St, La Jolla, CA 92037",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 159.0302 (LJPD-1 and others, uses requiring a Special Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-lajollashores-sf-restaurant",
+    "address": "8931 Caminito Fresco, La Jolla, CA 92037",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1510.0303 (LJSPD-SF, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-missionbeach-vcn-hotel",
+    "address": "4050 Mission Blvd, San Diego, CA 92109",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1513.0306 (MBPD-VC-N and others, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-cass-funeral-home",
+    "address": "5164 Cass St, San Diego, CA 92109",
+    "project_description": "Open a funeral home with a chapel for funeral and mortuary services; 6 employees, open 9am to 6pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 154.0301 (CSPD-CASS-STREET, uses requiring a Special Use Permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
