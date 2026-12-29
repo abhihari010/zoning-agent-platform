@@ -1087,5 +1087,73 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "san-diego-ca-marina-apartments",
+    "address": "680 Kettner Blvd, San Diego, CA 92101",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1511.0301 (MPD-MARINA, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-marina-restaurant",
+    "address": "727 W G St, San Diego, CA 92101",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1511.0301 (MPD-MARINA, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-marina-warehouse",
+    "address": "763 W G St, San Diego, CA 92101",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 1511.0301 (MPD-MARINA, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "san-diego-ca-carmel-os-apartments",
+    "address": "5569 Caminito Mundano, San Diego, CA 92130",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "san-diego-ca",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 153.0312 (CVPD-OS, uses permitted by right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

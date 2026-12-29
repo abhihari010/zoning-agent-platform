@@ -6341,6 +6341,39 @@
         "general",
         "principal_uses"
       ]
+    },
+    {
+      "title_contains": "Sec. 1511.0301. Uses permitted by right - Marina Planned District zones MPD-MARINA",
+      "districts": [
+        "mixed-use-core",
+        "MPD-MARINA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 1511.0301. Conditional uses requiring a Conditional Use Permit - Marina Planned District zones MPD-MARINA",
+      "districts": [
+        "mixed-use-core",
+        "MPD-MARINA"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
+    },
+    {
+      "title_contains": "Sec. 153.0312. Uses permitted by right - Carmel Valley open space zones CVPD-OS",
+      "districts": [
+        "agricultural",
+        "CVPD-OS"
+      ],
+      "uses": [
+        "general",
+        "principal_uses"
+      ]
     }
   ]
 }
