@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from app.ai.deterministic_provider import deterministic_feasibility
 from app.ai.interfaces import AnalysisProvider, AnalysisProviderRequest
 from app.ai.use_table import resolve_use_column
 from app.models import ComplianceFinding, ComplianceResult, DecisionType, SourceChunk, SourceCitation
 from app.orchestrator.pipeline_context import PipelineContext
+from app.tools import parcel_gis
 
 
 def _mark_accessory(text: str, code: str | None) -> str:
@@ -170,11 +171,16 @@ class ComplianceTool:
                 warnings=[f"{analysis_provider.name} analysis fallback engaged: {exc}"],
                 citations=citations,
             )
-            return ComplianceToolResult(
-                decision=fallback_decision,
-                summary=fallback_summary,
-                warnings=list(compliance.warnings),
-                compliance=compliance,
+            return _require_new_building_review(
+                ComplianceToolResult(
+                    decision=fallback_decision,
+                    summary=fallback_summary,
+                    warnings=list(compliance.warnings),
+                    compliance=compliance,
+                ),
+                context,
+                citations,
+                district_code,
             )
 
         compliance = provider_output.compliance or _legacy_compliance_result(
@@ -204,15 +210,56 @@ class ComplianceTool:
                 warnings=[*compliance.warnings, "Decided from the use lists: the model's answer was unknown."],
                 citations=citations,
             )
-        return ComplianceToolResult(
-            decision=decision,
-            summary=compliance.summary or provider_output.summary,
-            permits_override=compliance.required_permits,
-            follow_up_questions=list(provider_output.follow_up_questions),
-            warnings=list(compliance.warnings),
-            used_model=analysis_provider.name != "deterministic",
-            compliance=compliance,
+        return _require_new_building_review(
+            ComplianceToolResult(
+                decision=decision,
+                summary=compliance.summary or provider_output.summary,
+                permits_override=compliance.required_permits,
+                follow_up_questions=list(provider_output.follow_up_questions),
+                warnings=list(compliance.warnings),
+                used_model=analysis_provider.name != "deterministic",
+                compliance=compliance,
+            ),
+            context,
+            citations,
+            district_code,
         )
+
+
+def _require_new_building_review(
+    result: ComplianceToolResult,
+    context: PipelineContext,
+    citations: list[SourceCitation],
+    district_code: str | None,
+) -> ComplianceToolResult:
+    """Turn "allowed" into "conditional" for a new building where the district reviews every one.
+
+    New York's Natural Area districts (#479): told so by the excerpt, the model still answered
+    "allowed" about 1 time in 6. Only with the sections behind the rule among the citations.
+    """
+    if result.decision != "likely_allowed" or not context.intake or context.intake.construction_scope != "new_construction":
+        return result
+    rule = parcel_gis.new_building_review(context.jurisdiction_id, district_code)
+    if not rule:
+        return result
+    behind = [c for c in citations if c.section_ref in rule["section_refs"] and c.chunk_id]
+    if {c.section_ref for c in behind} != set(rule["section_refs"]):
+        return result
+    ids = [c.chunk_id for c in behind]
+    summary = rule["summary"]
+    finding = ComplianceFinding(category="general", status="conditional", summary=summary, citation_ids=ids, confidence=0.8)
+    warnings = [*result.warnings, "Decided from the district's review of new buildings: the use alone would be allowed."]
+    compliance = result.compliance.model_copy(
+        update={
+            "feasibility": "conditional",
+            "summary": summary,
+            "findings": [finding, *result.compliance.findings],
+            "permit_path": _permit_path_from_decision("conditional"),
+            "warnings": warnings,
+            "citation_chunk_ids": list(dict.fromkeys([*ids, *result.compliance.citation_chunk_ids])),
+        }
+    )
+    return replace(result, decision="conditional", summary=summary, warnings=warnings, compliance=compliance)
 
 
 def _legacy_compliance_result(

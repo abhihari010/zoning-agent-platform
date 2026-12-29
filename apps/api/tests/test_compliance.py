@@ -244,3 +244,55 @@ def test_analysis_request_drops_the_code_when_the_district_is_suppressed() -> No
 
     assert provider.request is not None
     assert provider.request.district_code is None
+
+
+def _natural_area_answer(decision: str, *, scope: str | None = "new_construction", code: str | None = None,
+                         refs: tuple[str, ...] = ("Sec. 105-02", "Sec. 105-021"), fail: bool = False):  # fmt: skip
+    from app.ai.interfaces import AnalysisProviderResult
+    from app.models import IntakeResult, SourceCitation
+    from app.orchestrator.pipeline_context import PipelineContext
+    from app.tools.compliance_tool import ComplianceTool
+
+    class Model:
+        name = "groq"
+
+        def generate_analysis(self, request):  # noqa: ANN001
+            if fail:
+                raise RuntimeError("provider down")
+            return AnalysisProviderResult(decision=decision, summary="Listed as-of-right.")
+
+    citations = [
+        SourceCitation(chunk_id=ref, jurisdiction_id="new-york-city-ny", url="https://x.test", source_id=ref, title=ref, excerpt="Text of the section.", section_ref=ref)
+        for ref in ("Sec. 22-10", *refs)
+    ]  # fmt: skip
+    context = PipelineContext(
+        project_description="Build a house", combined_description="Build a house", district="residential-low-density",
+        zoning_code=code or "R1-1 in the Special Natural Area District-1", jurisdiction_id="new-york-city-ny",
+    )  # fmt: skip
+    context.intake = IntakeResult(construction_scope=scope)
+    return ComplianceTool().analyze(context, Model(), citations)
+
+
+def test_new_building_where_the_district_reviews_each_one_is_conditional() -> None:
+    """New York's Natural Area (#479): the model answered "allowed" about 1 time in 6."""
+    result = _natural_area_answer("likely_allowed")
+    assert result.decision == result.compliance.feasibility == "conditional"
+    assert "105-02)" in result.summary and "105-021" in result.summary and "10,000 square feet" in result.summary
+    assert {"Sec. 105-02", "Sec. 105-021"} <= set(result.compliance.citation_chunk_ids)
+    assert result.summary == result.compliance.summary
+
+
+def test_new_building_review_leaves_every_other_answer_alone() -> None:
+    for decision in ("restricted", "unknown", "conditional"):
+        result = _natural_area_answer(decision)
+        assert result.decision == decision and result.summary == "Listed as-of-right."
+    # An existing building, another district, or the sections not retrieved.
+    assert _natural_area_answer("likely_allowed", scope="interior_work").decision == "likely_allowed"
+    assert _natural_area_answer("likely_allowed", scope=None).decision == "likely_allowed"
+    assert _natural_area_answer("likely_allowed", code="R1-1").decision == "likely_allowed"
+    assert _natural_area_answer("likely_allowed", refs=("Sec. 105-02",)).decision == "likely_allowed"
+
+
+def test_new_building_review_also_covers_the_deterministic_fallback(monkeypatch) -> None:  # noqa: ANN001
+    monkeypatch.setattr("app.tools.compliance_tool.deterministic_feasibility", lambda *_: ("likely_allowed", "Fits."))
+    assert _natural_area_answer("", fail=True).decision == "conditional"
