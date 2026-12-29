@@ -1038,5 +1038,210 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "new-york-city-ny-richmond-r3x-house",
+    "address": "228 Butler Avenue, Staten Island, NY 10307",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3X and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-richmond-r32-apartments",
+    "address": "12 Sandy Lane, Staten Island, NY 10307",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-2 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-richmond-r31-restaurant",
+    "address": "82 Salamander Court, Staten Island, NY 10309",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-1, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-richmond-m11-warehouse",
+    "address": "280 Page Avenue, Staten Island, NY 10307",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-ocean-parkway-r6-apartments",
+    "address": "3017 Brighton 8th Street, Brooklyn, NY 11235",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-ocean-parkway-c13-restaurant",
+    "address": "1915 East 8 Street, Brooklyn, NY 11223",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-ocean-parkway-r4-auto-repair",
+    "address": "2623 Hubbard Street, Brooklyn, NY 11235",
+    "project_description": "Open a repair shop for personal vehicles such as cars, with three service bays; 5 employees, open 8am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3-2 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-bay-ridge-r6b-office",
+    "address": "355 Ovington Avenue, Brooklyn, NY 11209",
+    "project_description": "Open a business and professional office for an accounting firm; 8 employees, open 9am to 5pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-bay-ridge-c23-hair-salon",
+    "address": "9405 5 Avenue, Brooklyn, NY 11209",
+    "project_description": "Open a hair salon with six chairs; 5 employees, open 10am to 7pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-hillsides-r2-house",
+    "address": "43 Claire Court, Staten Island, NY 10301",
+    "project_description": "Tear down the existing house and build a new single-family detached house for the owner to live in; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R1-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-hillsides-r3a-child-care",
+    "address": "40 Cedar Terrace, Staten Island, NY 10304",
+    "project_description": "Open a child care center for 60 children; 10 employees, open 7am to 6pm weekdays, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R3A, uses permitted as-of-right)",
+        "Sec. 119-312"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-hillsides-c22-grocery",
+    "address": "488 Jersey Street, Staten Island, NY 10301",
+    "project_description": "Open a supermarket selling groceries in 8,000 square feet; 20 employees, open 7am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

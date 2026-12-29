@@ -673,7 +673,8 @@ def _ensure_special_district_rules(
         return top
     rules = store.list_source_chunks_filtered(jurisdiction_id=request.jurisdiction_id, use_tag="use_standards")
     own = [(3.0, chunk) for chunk in rules if _code_matches(code, chunk.districts)]
-    return [*top, *_lines_naming_the_use(request, own)]
+    # A handful always fits, and "community facility use" shares no word with "child care center".
+    return [*top, *(own if len(own) <= 5 else _lines_naming_the_use(request, own))]
 
 
 def _lines_naming_the_use(

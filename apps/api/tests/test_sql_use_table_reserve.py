@@ -1017,6 +1017,7 @@ def test_special_district_parcel_reads_base_lists_and_its_own_rules() -> None:
     corpus = [
         _chunk("list", "Automotive service stations", "Sec. 32. Uses allowed - C-1", ["general", "principal_uses"], ["commercial-employment", "C-1"]),
         _chunk("rule", "No special permits for automotive service stations.", "Sec. 81-13", ["general", "use_standards"], [inside]),
+        _chunk("other", "Community facility uses need an authorization.", "Sec. 81-14", ["general", "use_standards"], [inside]),
     ]
 
     class Store:
@@ -1032,5 +1033,5 @@ def test_special_district_parcel_reads_base_lists_and_its_own_rules() -> None:
         result = HybridLocalRetrievalProvider(source_store=Store())._sql_keyword_retrieve(request, chunks, start=0.0)
         return [c.section_ref for c in result.citations]
 
-    assert refs(inside) == ["Sec. 32. Uses allowed - C-1", "Sec. 81-13"]
+    assert refs(inside) == ["Sec. 32. Uses allowed - C-1", "Sec. 81-13", "Sec. 81-14"]
     assert refs("C-1") == ["Sec. 32. Uses allowed - C-1"]
