@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import pytest
+
 from app.orchestrator.pipeline_context import PipelineContext
-from app.tools.intake_tool import IntakeTool
+from app.tools.intake_tool import IntakeTool, _construction_scope
 
 
 def test_intake_tool_preserves_existing_intent_fields() -> None:
@@ -58,3 +60,31 @@ def test_intake_tool_does_not_mutate_persisted_location() -> None:
     assert result.district_method == "persisted_unknown"
     assert result.district_confidence == 0.0
     assert context.district == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("description", "scope"),
+    [
+        ("Build an apartment building with 24 units; new construction, no employees.", "new_construction"),
+        ("Tear down the existing house and build a new house.", "new_construction"),
+        ("Build a garage for two cars.", "new_construction"),
+        ("Open a restaurant in a new building.", "new_construction"),
+        ("Interior renovation of the shop plus a rear addition.", "new_construction"),
+        ("Enlarge the existing house by 400 square feet.", "new_construction"),
+        ("Add a second story to the house; minor renovation.", "new_construction"),
+        ("New construction, no renovation.", "new_construction"),
+        ("Open a shop.\n\nClarifications:\n- Please provide construction scope.: New construction", "new_construction"),
+        ("Open a shop.\n\nClarifications:\n- Is any new construction planned?: Yes, at the back", "new_construction"),
+        # "building" was read as "build", so a use in an existing building looked like a new one.
+        ("Open a restaurant with 60 seats in an existing building.", None),
+        ("Open a child care center, interior renovation of an existing building.", "interior_work"),
+        ("Interior renovation only: build a new counter and two walls.", "interior_work"),
+        ("Interior renovation, no additions or new construction.", "interior_work"),
+        ("Open a cafe. In addition, sell books. The build-out is minor.", None),
+        ("Open a shop.\n\nClarifications:\n- Is any new construction planned?: No", None),
+        ("Open a shop.\n\nClarifications:\n- How many sq. ft. is the new building?: 900", None),
+        ("Convert the garage into a bakery; minor renovation.", "garage_conversion"),
+    ],
+)
+def test_construction_scope_tells_a_new_building_from_an_existing_one(description: str, scope: str | None) -> None:
+    assert _construction_scope(description.lower()) == scope

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from app.models import IntakeResult
 from app.orchestrator.pipeline_context import PipelineContext
 from app.tools.address_tool import AddressTool
@@ -145,14 +147,30 @@ def _project_scope(text: str) -> str:
     return "general_review"
 
 
+# "- <question>: <answer>", as clarification answers are merged into the description.
+_ANSWERED = re.compile(r"^- (?:.*[?.]|[^:\n]*): (?!yes\b)", re.MULTILINE)
+_NEGATED = re.compile(r"\b(?:no|not|without|never)\b(?:(?!\b(?:but|and)\b)[^.;,\n])*")
+_NEW_BUILDING = re.compile(
+    r"\bnew construction\b|\bnew (?:[\w-]+ ){0,3}building\b|\bground[- ]up\b|(?<!in )\badditions?\b(?! to (?:the )?(?:menu|staff))"
+    r"|\badd(?:ing)? (?:an?|another) (?:[\w-]+ ){0,2}(?:story|storey|floor|wing)\b"
+    r"|\benlarg(?:e|es|ing|ement)\b|\b(?:expand|expanding|extend|extending) (?:the|an|our|my) (?:[\w-]+ ){0,2}(?:building|house|home|structure)\b"
+)
+_BUILD = re.compile(r"\b(?:build|construct|constructing|erect|erecting)\b(?![- ]?outs?\b)|\bbuilding (?:an?|one|two|three|four|\d+)\b")
+
+
 def _construction_scope(text: str) -> str | None:
+    """``new_construction`` means a new building or an enlargement: a decision can rest on it (#479).
+
+    ``text`` is lower case. "building" alone is no sign of one: most uses open in an existing building.
+    """
+    text = _NEGATED.sub("", _ANSWERED.sub("", text))
+    interior = "interior" in text or "renovation" in text
+    # "Build" beside interior work is as likely a counter or a wall, so it needs a clearer word there.
+    if _NEW_BUILDING.search(text) or (not interior and _BUILD.search(text)):
+        return "new_construction"
     if "garage" in text and ("convert" in text or "conversion" in text):
         return "garage_conversion"
-    if "interior" in text or "renovation" in text or "renovations" in text:
-        return "interior_work"
-    if "addition" in text or "build" in text:
-        return "new_construction"
-    return None
+    return "interior_work" if interior else None
 
 
 def _business_activity(text: str, inferred_use: str) -> str | None:

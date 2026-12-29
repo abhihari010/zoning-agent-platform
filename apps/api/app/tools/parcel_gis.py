@@ -85,6 +85,12 @@ def map_note(jurisdiction_id: str | None) -> str | None:
     return (load_gis_sources().get(jurisdiction_id or "") or {}).get("map_note")
 
 
+def new_building_review(jurisdiction_id: str | None, zoning_code: str | None) -> dict[str, Any] | None:
+    """The rule that a new building in this district needs a review its use alone would not, if any."""
+    rules = (load_gis_sources().get(jurisdiction_id or "") or {}).get("new_building_reviews") or []
+    return next((rule for rule in rules if rule["zoning_code_contains"] in (zoning_code or "")), None)
+
+
 def outside_fallback(jurisdiction_id: str | None, outside_name: str | None) -> str | None:
     """The covered jurisdiction that zones a parcel this one's layer marks as outside, if any.
 
