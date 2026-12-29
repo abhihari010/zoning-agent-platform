@@ -2459,6 +2459,54 @@
         "general",
         "use_standards"
       ]
+    },
+    {
+      "title_contains": "Sec. 105-02. General Provisions (applies only in the Special Natural Area District)",
+      "districts": [
+        "C1-1 in the Special Natural Area District-1",
+        "C1-2 in the Special Natural Area District-1",
+        "C1-3 in the Special Natural Area District-1",
+        "R1-1 in the Special Natural Area District-1",
+        "R1-2 in the Special Natural Area District-1",
+        "R2 in the Special Natural Area District-1",
+        "R3-1 in the Special Natural Area District-1",
+        "R3-2 in the Special Natural Area District-1",
+        "R3X in the Special Natural Area District-1",
+        "R1-1 in the Special Natural Area District-2",
+        "R1-2 in the Special Natural Area District-2",
+        "R2 in the Special Natural Area District-2",
+        "R4 in the Special Natural Area District-2",
+        "R6A in the Special Natural Area District-2",
+        "R1-2 in the Special Natural Area District-3"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 105-021. Actions not requiring special review (applies only in the Special Natural Area District)",
+      "districts": [
+        "C1-1 in the Special Natural Area District-1",
+        "C1-2 in the Special Natural Area District-1",
+        "C1-3 in the Special Natural Area District-1",
+        "R1-1 in the Special Natural Area District-1",
+        "R1-2 in the Special Natural Area District-1",
+        "R2 in the Special Natural Area District-1",
+        "R3-1 in the Special Natural Area District-1",
+        "R3-2 in the Special Natural Area District-1",
+        "R3X in the Special Natural Area District-1",
+        "R1-1 in the Special Natural Area District-2",
+        "R1-2 in the Special Natural Area District-2",
+        "R2 in the Special Natural Area District-2",
+        "R4 in the Special Natural Area District-2",
+        "R6A in the Special Natural Area District-2",
+        "R1-2 in the Special Natural Area District-3"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
     }
   ]
 }
