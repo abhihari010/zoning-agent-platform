@@ -19,7 +19,7 @@
       "url": "https://www.nyc.gov/site/planning/index.page"
     }
   },
-  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. The Special Midtown District's use rules (Article VIII, Chapter 1) were added 2026-12-29. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
+  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. The Special Midtown District's use rules (Article VIII, Chapter 1) and those of four mostly residential special districts (Article X, Chapter 7 and Article XI, Chapters 3, 4 and 9) were added 2026-12-29. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
   "scrape_provenance": {
     "fetcher": "html",
     "source_home_url": "https://zoningresolution.planning.nyc.gov/"
@@ -5059,6 +5059,256 @@
       "jurisdiction_id": "new-york-city-ny",
       "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-84",
       "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-107-40",
+      "title": "Sec. 107-40. SPECIAL USE, BULK AND PARKING REGULATIONS (applies only in the Special South Richmond Development District)",
+      "excerpt": "This Section applies only in the Special South Richmond Development District. The underlying use, bulk and parking regulations shall apply. However, for zoning lots that are not qualifying residential sites, such provisions are modified by the provisions of this Section, inclusiv",
+      "full_text": "This Section applies only in the Special South Richmond Development District.\nThe underlying use, bulk and parking regulations shall apply. However, for zoning lots that are not qualifying residential sites, such provisions are modified by the provisions of this Section, inclusive.",
+      "section_ref": "Sec. 107-40",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-x/chapter-7/107-40",
+      "effective_date": "1975-09-11",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-107-22",
+      "title": "Sec. 107-22. Designated Open Space (applies only in the Special South Richmond Development District)",
+      "excerpt": "This Section applies only in the Special South Richmond Development District. Any development or site alteration on a zoning lot which contains designated open space as shown on the District Plan (Map 3 in Appendix A), shall require certification by the City Planning Commission t",
+      "full_text": "This Section applies only in the Special South Richmond Development District.\nAny development or site alteration on a zoning lot which contains designated open space as shown on the District Plan (Map 3 in Appendix A), shall require certification by the City Planning Commission that:\n(a) such designated open space shall be preserved in its natural state by the owner of the zoning lot; and\n(b) where required by the Commission, the applicant has complied with the provisions of Section 107-222 (Public pedestrian ways); and\n(c) where required by the Commission, as indicated on the District Plan, that the applicant has complied with Section 107-23 (Waterfront Esplanade).\nWithin any designated open space, removal of trees, alteration of topography, development or enlargement of active recreational facilities, or the establishment of utility easements may be undertaken only in accordance with the provisions of this Section and Section 107-30 (NATURAL FEATURE REGULATIONS).\nPlanting, landscaping or provision of footpaths or sitting areas are permitted in any part of designated open space, provided that such improvements do not involve removal of trees or alteration of existing topography, and do not obstruct pedestrian movement within the public pedestrian ways.",
+      "section_ref": "Sec. 107-22",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-x/chapter-7/107-22",
+      "effective_date": "2023-11-02",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-107-69",
+      "title": "Sec. 107-69. Residential Uses in Area M (applies only in Area M, Special South Richmond Development District)",
+      "excerpt": "This Section applies only in Area M, Special South Richmond Development District. (a) The City Planning Commission may authorize developments, or enlargements of residential uses in excess of 500 square feet, or in any case where there would be a disturbance of the soil, for the ",
+      "full_text": "This Section applies only in Area M, Special South Richmond Development District.\n(a) The City Planning Commission may authorize developments, or enlargements of residential uses in excess of 500 square feet, or in any case where there would be a disturbance of the soil, for the following:\n(1) zoning lots with residential or community facility uses existing on August 17, 1995; or\n(2) zoning lots that have been vacant or land with minor improvements for at least two years immediately prior to the date of application for the authorization.\n(b) No building shall be constructed for occupancy by both residential and manufacturing uses. All residential uses shall comply with the R3X District regulations and all commercial uses shall comply with the M1-1 District regulations. All developments or enlargements shall comply with the applicable Special District regulations:\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 107-69",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-x/chapter-7/107-69",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-113-01",
+      "title": "Sec. 113-01. General Provisions (applies only in the Special Ocean Parkway District)",
+      "excerpt": "This Section applies only in the Special Ocean Parkway District. In harmony with the general purposes of the Special Ocean Parkway District and in accordance with the provisions of this Chapter, certain specified regulations of the districts on which the Special Ocean Parkway Dis",
+      "full_text": "This Section applies only in the Special Ocean Parkway District.\nIn harmony with the general purposes of the Special Ocean Parkway District and in accordance with the provisions of this Chapter, certain specified regulations of the districts on which the Special Ocean Parkway District is superimposed are made inapplicable and special regulations are substituted therefor. Except as modified by the express provisions of the Special District, the regulations of the underlying districts remain in force. In flood zones, or for transit-adjacent sites, as defined in Section 66-11 (Definitions), in the event of a conflict between the provisions of this Chapter and the provisions of Article VI, Chapter 4 (Special Regulations Applying in Flood Zones), or Article VI, Chapter 6 (Special Regulations Applying Around Mass Transit Stations), the provisions of Article VI shall control.\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 113-01",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-3/113-01",
+      "effective_date": "2024-12-05",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-113-51",
+      "title": "Sec. 113-51. Special Use Regulations (applies only in the Subdistrict, Special Ocean Parkway District)",
+      "excerpt": "This Section applies only in the Subdistrict, Special Ocean Parkway District. Within the Subdistrict, the underlying use regulations applicable to an R4-1 District shall apply, except that for qualifying residential sites the regulations applicable to an R5 District shall apply.",
+      "full_text": "This Section applies only in the Subdistrict, Special Ocean Parkway District.\nWithin the Subdistrict, the underlying use regulations applicable to an R4-1 District shall apply, except that for qualifying residential sites the regulations applicable to an R5 District shall apply.",
+      "section_ref": "Sec. 113-51",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-3/113-51",
+      "effective_date": "2024-12-05",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-113-21",
+      "title": "Sec. 113-21. Special Parking Regulations (applies only in the Special Ocean Parkway District)",
+      "excerpt": "This Section applies only in the Special Ocean Parkway District. For all developments having frontage on Ocean Parkway, all required or permitted accessory off-street parking spaces shall be completely enclosed.",
+      "full_text": "This Section applies only in the Special Ocean Parkway District.\nFor all developments having frontage on Ocean Parkway, all required or permitted accessory off-street parking spaces shall be completely enclosed.",
+      "section_ref": "Sec. 113-21",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-3/113-21",
+      "effective_date": "2011-02-02",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-114-01",
+      "title": "Sec. 114-01. General Provisions (applies only in the Special Bay Ridge District)",
+      "excerpt": "This Section applies only in the Special Bay Ridge District. Except as modified by the provisions of this Chapter, the regulations of the underlying districts remain in effect. (The other paragraphs of this Section are not reproduced here.)",
+      "full_text": "This Section applies only in the Special Bay Ridge District.\nExcept as modified by the provisions of this Chapter, the regulations of the underlying districts remain in effect.\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 114-01",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-4/114-01",
+      "effective_date": "2021-10-07",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-114-02",
+      "title": "Sec. 114-02. Applicability of Certain Provisions (applies only in the Special Bay Ridge District)",
+      "excerpt": "This Section applies only in the Special Bay Ridge District. Within the Special Bay Ridge District, the definition of qualifying residential site shall be modified to exclude zoning lots existing on December 5, 2024, with a lot area that exceeds five acres. In addition, no backya",
+      "full_text": "This Section applies only in the Special Bay Ridge District.\nWithin the Special Bay Ridge District, the definition of qualifying residential site shall be modified to exclude zoning lots existing on December 5, 2024, with a lot area that exceeds five acres.\nIn addition, no backyard ancillary dwelling units shall be permitted within the portion of the Special Bay Ridge District west of Ridge Boulevard or south of Marine Avenue.",
+      "section_ref": "Sec. 114-02",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-4/114-02",
+      "effective_date": "2024-12-05",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-119-02",
+      "title": "Sec. 119-02. General Provisions (applies only in the Special Hillsides Preservation District)",
+      "excerpt": "This Section applies only in the Special Hillsides Preservation District. In harmony with the general purpose and intent of this Resolution and the general purposes of the Special Hillsides Preservation District, the regulations of the districts upon which this Special District i",
+      "full_text": "This Section applies only in the Special Hillsides Preservation District.\nIn harmony with the general purpose and intent of this Resolution and the general purposes of the Special Hillsides Preservation District, the regulations of the districts upon which this Special District is superimposed are supplemented or modified in accordance with the provisions of this Chapter. Except as modified by the express provisions of this Chapter, the regulations of the underlying districts remain in effect.\nNo development, enlargement or site alteration is permitted within any area of no disturbance on a zoning lot or other tract of land. Areas of no disturbance shall remain in their natural state, except:\nThe following uses, including enlargements to such uses, shall not be permitted within the Special Hillsides Preservation District unless an authorization is granted by the Commission pursuant to Section 119-30: community facility uses, group parking facilities of 30 cars or more, whether or not they are necessary to satisfy parking requirements.\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 119-02",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-9/119-02",
+      "effective_date": "2021-05-12",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-119-312",
+      "title": "Sec. 119-312. Authorization of certain uses within the Special Hillsides Preservation District (applies only in the Special Hillsides Preservation District)",
+      "excerpt": "This Section applies only in the Special Hillsides Preservation District. Any group parking facility with 30 cars or more and, in Residence Districts, any community facility use or enlargement thereof, shall be allowed only by authorization of the City Planning Commission. In ord",
+      "full_text": "This Section applies only in the Special Hillsides Preservation District.\nAny group parking facility with 30 cars or more and, in Residence Districts, any community facility use or enlargement thereof, shall be allowed only by authorization of the City Planning Commission. In order to grant such authorizations, the Commission, upon review of a site plan, shall find that:\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 119-312",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-9/119-312",
+      "effective_date": "2011-02-02",
       "retrieved_at": "2026-12-29",
       "districts": [
         "unknown"

@@ -10568,7 +10568,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C1-3",
-    "source": "City tax lot record (PLUTO, BBL 5038500025) at lat:40.5750443 lon:-74.0848019; the City's nyzd, nyco and nysp layers return C1-3 there as a commercial overlay on R3-2 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 5038500025) at lat:40.5750443 lon:-74.0848019; the City's nyzd, nyco and nysp layers return C1-3 there, C1-3 being a commercial overlay on R3-2 and no special district"
   },
   {
     "address_pattern": "40 grove avenue, staten island",
@@ -10579,7 +10579,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C1-3",
-    "source": "City tax lot record (PLUTO, BBL 5010780041) at lat:40.6380581 lon:-74.1349363; the City's nyzd, nyco and nysp layers return C1-3 there as a commercial overlay on R3A and no special district"
+    "source": "City tax lot record (PLUTO, BBL 5010780041) at lat:40.6380581 lon:-74.1349363; the City's nyzd, nyco and nysp layers return C1-3 there, C1-3 being a commercial overlay on R3A and no special district"
   },
   {
     "address_pattern": "177-08 105 avenue, queens",
@@ -10590,7 +10590,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C1-4",
-    "source": "City tax lot record (PLUTO, BBL 4103330163) at lat:40.7035645 lon:-73.7808672; the City's nyzd, nyco and nysp layers return C1-4 there as a commercial overlay on R4-1 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 4103330163) at lat:40.7035645 lon:-73.7808672; the City's nyzd, nyco and nysp layers return C1-4 there, C1-4 being a commercial overlay on R4-1 and no special district"
   },
   {
     "address_pattern": "133 beach 116th street, queens",
@@ -10601,7 +10601,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C2-4",
-    "source": "City tax lot record (PLUTO, BBL 4162267502) at lat:40.578421 lon:-73.836889; the City's nyzd, nyco and nysp layers return C2-4 there as a commercial overlay on R7A and no special district"
+    "source": "City tax lot record (PLUTO, BBL 4162267502) at lat:40.578421 lon:-73.836889; the City's nyzd, nyco and nysp layers return C2-4 there, C2-4 being a commercial overlay on R7A and no special district"
   },
   {
     "address_pattern": "208 beach 42 street, queens",
@@ -10612,7 +10612,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C2-4",
-    "source": "City tax lot record (PLUTO, BBL 4158500031) at lat:40.5935799 lon:-73.7733786; the City's nyzd, nyco and nysp layers return C2-4 there as a commercial overlay on R6A and no special district"
+    "source": "City tax lot record (PLUTO, BBL 4158500031) at lat:40.5935799 lon:-73.7733786; the City's nyzd, nyco and nysp layers return C2-4 there, C2-4 being a commercial overlay on R6A and no special district"
   },
   {
     "address_pattern": "360 new dorp lane, staten island",
@@ -10623,7 +10623,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C2-2",
-    "source": "City tax lot record (PLUTO, BBL 5042210060) at lat:40.5707266 lon:-74.1107666; the City's nyzd, nyco and nysp layers return C2-2 there as a commercial overlay on R3-2 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 5042210060) at lat:40.5707266 lon:-74.1107666; the City's nyzd, nyco and nysp layers return C2-2 there, C2-2 being a commercial overlay on R3-2 and no special district"
   },
   {
     "address_pattern": "221 canal street, staten island",
@@ -10634,7 +10634,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C2-3",
-    "source": "City tax lot record (PLUTO, BBL 5005270065) at lat:40.6248217 lon:-74.0802757; the City's nyzd, nyco and nysp layers return C2-3 there as a commercial overlay on R6B and no special district"
+    "source": "City tax lot record (PLUTO, BBL 5005270065) at lat:40.6248217 lon:-74.0802757; the City's nyzd, nyco and nysp layers return C2-3 there, C2-3 being a commercial overlay on R6B and no special district"
   },
   {
     "address_pattern": "1910 hylan boulevard, staten island",
@@ -10645,7 +10645,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C1-2",
-    "source": "City tax lot record (PLUTO, BBL 5036580009) at lat:40.5827841 lon:-74.0960225; the City's nyzd, nyco and nysp layers return C1-2 there as a commercial overlay on R3-1 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 5036580009) at lat:40.5827841 lon:-74.0960225; the City's nyzd, nyco and nysp layers return C1-2 there, C1-2 being a commercial overlay on R3-1 and no special district"
   },
   {
     "address_pattern": "750 columbus avenue, new york",
@@ -10931,7 +10931,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C5-3 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1013947501) at lat:40.7632176 lon:-73.9691789; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there as a commercial overlay on C5-3 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1013947501) at lat:40.7632176 lon:-73.9691789; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there"
   },
   {
     "address_pattern": "633 3 avenue, new york",
@@ -10942,7 +10942,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C5-3 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1013147502) at lat:40.7495666 lon:-73.9746242; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there as a commercial overlay on C5-3 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1013147502) at lat:40.7495666 lon:-73.9746242; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there"
   },
   {
     "address_pattern": "116 east 60 street, new york",
@@ -10953,7 +10953,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C5-2.5 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1013940066) at lat:40.7630281 lon:-73.9687277; the City's nyzd, nyco and nysp layers return C5-2.5 in the Special Midtown District there as a commercial overlay on C5-2.5 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1013940066) at lat:40.7630281 lon:-73.9687277; the City's nyzd, nyco and nysp layers return C5-2.5 in the Special Midtown District there"
   },
   {
     "address_pattern": "154 east 53 street, new york",
@@ -10964,7 +10964,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-4.5 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1013070043) at lat:40.7578025 lon:-73.9702282; the City's nyzd, nyco and nysp layers return C6-4.5 in the Special Midtown District there as a commercial overlay on C6-4.5 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1013070043) at lat:40.7578025 lon:-73.9702282; the City's nyzd, nyco and nysp layers return C6-4.5 in the Special Midtown District there"
   },
   {
     "address_pattern": "231 east 55 street, new york",
@@ -10975,7 +10975,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-6 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1013297501) at lat:40.7585619 lon:-73.9669683; the City's nyzd, nyco and nysp layers return C6-6 in the Special Midtown District there as a commercial overlay on C6-6 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1013297501) at lat:40.7585619 lon:-73.9669683; the City's nyzd, nyco and nysp layers return C6-6 in the Special Midtown District there"
   },
   {
     "address_pattern": "1619 broadway, new york",
@@ -10986,7 +10986,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-7T in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1010217502) at lat:40.7611347 lon:-73.9846441; the City's nyzd, nyco and nysp layers return C6-7T in the Special Midtown District there as a commercial overlay on C6-7T and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1010217502) at lat:40.7611347 lon:-73.9846441; the City's nyzd, nyco and nysp layers return C6-7T in the Special Midtown District there"
   },
   {
     "address_pattern": "33 west 56 street, new york",
@@ -10997,7 +10997,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C5-P in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1012727501) at lat:40.763244 lon:-73.9761423; the City's nyzd, nyco and nysp layers return C5-P in the Special Midtown District there as a commercial overlay on C5-P and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1012727501) at lat:40.763244 lon:-73.9761423; the City's nyzd, nyco and nysp layers return C5-P in the Special Midtown District there"
   },
   {
     "address_pattern": "254 west 54 street, new york",
@@ -11008,7 +11008,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-5 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1010250058) at lat:40.7643185 lon:-73.9838022; the City's nyzd, nyco and nysp layers return C6-5 in the Special Midtown District there as a commercial overlay on C6-5 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1010250058) at lat:40.7643185 lon:-73.9838022; the City's nyzd, nyco and nysp layers return C6-5 in the Special Midtown District there"
   },
   {
     "address_pattern": "142 west 49 street, new york",
@@ -11019,7 +11019,7 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-5.5 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1010010055) at lat:40.7598994 lon:-73.9829983; the City's nyzd, nyco and nysp layers return C6-5.5 in the Special Midtown District there as a commercial overlay on C6-5.5 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1010010055) at lat:40.7598994 lon:-73.9829983; the City's nyzd, nyco and nysp layers return C6-5.5 in the Special Midtown District there"
   },
   {
     "address_pattern": "330 west 42 street, new york",
@@ -11030,6 +11030,138 @@
     "confidence": 0.9,
     "method": "gis_verified",
     "zoning_code": "C6-7 in the Special Midtown District",
-    "source": "City tax lot record (PLUTO, BBL 1010320048) at lat:40.7575041 lon:-73.9915825; the City's nyzd, nyco and nysp layers return C6-7 in the Special Midtown District there as a commercial overlay on C6-7 and no special district"
+    "source": "City tax lot record (PLUTO, BBL 1010320048) at lat:40.7575041 lon:-73.9915825; the City's nyzd, nyco and nysp layers return C6-7 in the Special Midtown District there"
+  },
+  {
+    "address_pattern": "228 butler avenue, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5080490063",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3X in the Special South Richmond Development District",
+    "source": "City tax lot record (PLUTO, BBL 5080490063) at lat:40.5089802 lon:-74.2486272; the City's nyzd, nyco and nysp layers return R3X in the Special South Richmond Development District there"
+  },
+  {
+    "address_pattern": "12 sandy lane, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5078630286",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3-2 in the Special South Richmond Development District",
+    "source": "City tax lot record (PLUTO, BBL 5078630286) at lat:40.5035521 lon:-74.2377188; the City's nyzd, nyco and nysp layers return R3-2 in the Special South Richmond Development District there"
+  },
+  {
+    "address_pattern": "82 salamander court, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5072670401",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3-1 in the Special South Richmond Development District",
+    "source": "City tax lot record (PLUTO, BBL 5072670401) at lat:40.5391099 lon:-74.2234001; the City's nyzd, nyco and nysp layers return R3-1 in the Special South Richmond Development District there"
+  },
+  {
+    "address_pattern": "280 page avenue, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5080080159",
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M1-1 in the Special South Richmond Development District",
+    "source": "City tax lot record (PLUTO, BBL 5080080159) at lat:40.5169917 lon:-74.2346375; the City's nyzd, nyco and nysp layers return M1-1 in the Special South Richmond Development District there"
+  },
+  {
+    "address_pattern": "3017 brighton 8th street, brooklyn",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "3086787502",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R6 in the Special Ocean Parkway District",
+    "source": "City tax lot record (PLUTO, BBL 3086787502) at lat:40.5794962 lon:-73.9603862; the City's nyzd, nyco and nysp layers return R6 in the Special Ocean Parkway District there"
+  },
+  {
+    "address_pattern": "1915 east 8 street, brooklyn",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "3070900084",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C1-3 in the Special Ocean Parkway District",
+    "source": "City tax lot record (PLUTO, BBL 3070900084) at lat:40.6023696 lon:-73.9635525; the City's nyzd, nyco and nysp layers return C1-3 in the Special Ocean Parkway District there, C1-3 being a commercial overlay on R5"
+  },
+  {
+    "address_pattern": "2623 hubbard street, brooklyn",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "3072430174",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R4 in the Special Ocean Parkway District",
+    "source": "City tax lot record (PLUTO, BBL 3072430174) at lat:40.5864248 lon:-73.9625711; the City's nyzd, nyco and nysp layers return R4 in the Special Ocean Parkway District there"
+  },
+  {
+    "address_pattern": "355 ovington avenue, brooklyn",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "3058727501",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R6B in the Special Bay Ridge District",
+    "source": "City tax lot record (PLUTO, BBL 3058727501) at lat:40.6344594 lon:-74.0246979; the City's nyzd, nyco and nysp layers return R6B in the Special Bay Ridge District there"
+  },
+  {
+    "address_pattern": "9405 5 avenue, brooklyn",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "3061180110",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C2-3 in the Special Bay Ridge District",
+    "source": "City tax lot record (PLUTO, BBL 3061180110) at lat:40.6162052 lon:-74.0303894; the City's nyzd, nyco and nysp layers return C2-3 in the Special Bay Ridge District there, C2-3 being a commercial overlay on R6A"
+  },
+  {
+    "address_pattern": "43 claire court, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5006190148",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R2 in the Special Hillsides Preservation District",
+    "source": "City tax lot record (PLUTO, BBL 5006190148) at lat:40.6188203 lon:-74.0894501; the City's nyzd, nyco and nysp layers return R2 in the Special Hillsides Preservation District there"
+  },
+  {
+    "address_pattern": "40 cedar terrace, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5006270132",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R3A in the Special Hillsides Preservation District",
+    "source": "City tax lot record (PLUTO, BBL 5006270132) at lat:40.6137344 lon:-74.0892524; the City's nyzd, nyco and nysp layers return R3A in the Special Hillsides Preservation District there"
+  },
+  {
+    "address_pattern": "488 jersey street, staten island",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "5001050125",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C2-2 in the Special Hillsides Preservation District",
+    "source": "City tax lot record (PLUTO, BBL 5001050125) at lat:40.6366393 lon:-74.0860944; the City's nyzd, nyco and nysp layers return C2-2 in the Special Hillsides Preservation District there, C2-2 being a commercial overlay on R5"
   }
 ]

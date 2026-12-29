@@ -2173,6 +2173,292 @@
         "general",
         "use_standards"
       ]
+    },
+    {
+      "title_contains": "Sec. 107-40. SPECIAL USE, BULK AND PARKING REGULATIONS (applies only in the Special South Richmond Development District)",
+      "districts": [
+        "C1-1 in the Special South Richmond Development District",
+        "C1-2 in the Special South Richmond Development District",
+        "C1-3 in the Special South Richmond Development District",
+        "C2-1 in the Special South Richmond Development District",
+        "C2-2 in the Special South Richmond Development District",
+        "C3A in the Special South Richmond Development District",
+        "C4-1 in the Special South Richmond Development District",
+        "C8-1 in the Special South Richmond Development District",
+        "C8-2 in the Special South Richmond Development District",
+        "M1-1 in the Special South Richmond Development District",
+        "M2-1 in the Special South Richmond Development District",
+        "M3-1 in the Special South Richmond Development District",
+        "R1-1 in the Special South Richmond Development District",
+        "R1-2 in the Special South Richmond Development District",
+        "R2 in the Special South Richmond Development District",
+        "R3-1 in the Special South Richmond Development District",
+        "R3-2 in the Special South Richmond Development District",
+        "R3A in the Special South Richmond Development District",
+        "R3X in the Special South Richmond Development District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 107-22. Designated Open Space (applies only in the Special South Richmond Development District)",
+      "districts": [
+        "C1-1 in the Special South Richmond Development District",
+        "C1-2 in the Special South Richmond Development District",
+        "C1-3 in the Special South Richmond Development District",
+        "C2-1 in the Special South Richmond Development District",
+        "C2-2 in the Special South Richmond Development District",
+        "C3A in the Special South Richmond Development District",
+        "C4-1 in the Special South Richmond Development District",
+        "C8-1 in the Special South Richmond Development District",
+        "C8-2 in the Special South Richmond Development District",
+        "M1-1 in the Special South Richmond Development District",
+        "M2-1 in the Special South Richmond Development District",
+        "M3-1 in the Special South Richmond Development District",
+        "R1-1 in the Special South Richmond Development District",
+        "R1-2 in the Special South Richmond Development District",
+        "R2 in the Special South Richmond Development District",
+        "R3-1 in the Special South Richmond Development District",
+        "R3-2 in the Special South Richmond Development District",
+        "R3A in the Special South Richmond Development District",
+        "R3X in the Special South Richmond Development District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 107-69. Residential Uses in Area M (applies only in Area M, Special South Richmond Development District)",
+      "districts": [
+        "C1-1 in the Special South Richmond Development District",
+        "C1-2 in the Special South Richmond Development District",
+        "C1-3 in the Special South Richmond Development District",
+        "C2-1 in the Special South Richmond Development District",
+        "C2-2 in the Special South Richmond Development District",
+        "C3A in the Special South Richmond Development District",
+        "C4-1 in the Special South Richmond Development District",
+        "C8-1 in the Special South Richmond Development District",
+        "C8-2 in the Special South Richmond Development District",
+        "M1-1 in the Special South Richmond Development District",
+        "M2-1 in the Special South Richmond Development District",
+        "M3-1 in the Special South Richmond Development District",
+        "R1-1 in the Special South Richmond Development District",
+        "R1-2 in the Special South Richmond Development District",
+        "R2 in the Special South Richmond Development District",
+        "R3-1 in the Special South Richmond Development District",
+        "R3-2 in the Special South Richmond Development District",
+        "R3A in the Special South Richmond Development District",
+        "R3X in the Special South Richmond Development District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 113-01. General Provisions (applies only in the Special Ocean Parkway District)",
+      "districts": [
+        "C1-2 in the Special Ocean Parkway District",
+        "C1-3 in the Special Ocean Parkway District",
+        "C1-4 in the Special Ocean Parkway District",
+        "C2-2 in the Special Ocean Parkway District",
+        "C2-3 in the Special Ocean Parkway District",
+        "C2-4 in the Special Ocean Parkway District",
+        "C4-2 in the Special Ocean Parkway District",
+        "C8-1 in the Special Ocean Parkway District",
+        "C8-2 in the Special Ocean Parkway District",
+        "M1-1 in the Special Ocean Parkway District",
+        "R2X in the Special Ocean Parkway District",
+        "R3-1 in the Special Ocean Parkway District",
+        "R4 in the Special Ocean Parkway District",
+        "R5 in the Special Ocean Parkway District",
+        "R5B in the Special Ocean Parkway District",
+        "R6 in the Special Ocean Parkway District",
+        "R6A in the Special Ocean Parkway District",
+        "R7A in the Special Ocean Parkway District",
+        "R7B in the Special Ocean Parkway District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 113-51. Special Use Regulations (applies only in the Subdistrict, Special Ocean Parkway District)",
+      "districts": [
+        "C1-2 in the Special Ocean Parkway District",
+        "C1-3 in the Special Ocean Parkway District",
+        "C1-4 in the Special Ocean Parkway District",
+        "C2-2 in the Special Ocean Parkway District",
+        "C2-3 in the Special Ocean Parkway District",
+        "C2-4 in the Special Ocean Parkway District",
+        "C4-2 in the Special Ocean Parkway District",
+        "C8-1 in the Special Ocean Parkway District",
+        "C8-2 in the Special Ocean Parkway District",
+        "M1-1 in the Special Ocean Parkway District",
+        "R2X in the Special Ocean Parkway District",
+        "R3-1 in the Special Ocean Parkway District",
+        "R4 in the Special Ocean Parkway District",
+        "R5 in the Special Ocean Parkway District",
+        "R5B in the Special Ocean Parkway District",
+        "R6 in the Special Ocean Parkway District",
+        "R6A in the Special Ocean Parkway District",
+        "R7A in the Special Ocean Parkway District",
+        "R7B in the Special Ocean Parkway District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 113-21. Special Parking Regulations (applies only in the Special Ocean Parkway District)",
+      "districts": [
+        "C1-2 in the Special Ocean Parkway District",
+        "C1-3 in the Special Ocean Parkway District",
+        "C1-4 in the Special Ocean Parkway District",
+        "C2-2 in the Special Ocean Parkway District",
+        "C2-3 in the Special Ocean Parkway District",
+        "C2-4 in the Special Ocean Parkway District",
+        "C4-2 in the Special Ocean Parkway District",
+        "C8-1 in the Special Ocean Parkway District",
+        "C8-2 in the Special Ocean Parkway District",
+        "M1-1 in the Special Ocean Parkway District",
+        "R2X in the Special Ocean Parkway District",
+        "R3-1 in the Special Ocean Parkway District",
+        "R4 in the Special Ocean Parkway District",
+        "R5 in the Special Ocean Parkway District",
+        "R5B in the Special Ocean Parkway District",
+        "R6 in the Special Ocean Parkway District",
+        "R6A in the Special Ocean Parkway District",
+        "R7A in the Special Ocean Parkway District",
+        "R7B in the Special Ocean Parkway District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-01. General Provisions (applies only in the Special Bay Ridge District)",
+      "districts": [
+        "C1-3 in the Special Bay Ridge District",
+        "C1-4 in the Special Bay Ridge District",
+        "C2-3 in the Special Bay Ridge District",
+        "C2-4 in the Special Bay Ridge District",
+        "C4-2A in the Special Bay Ridge District",
+        "C4-4D in the Special Bay Ridge District",
+        "C8-2 in the Special Bay Ridge District",
+        "M1-1 in the Special Bay Ridge District",
+        "R2 in the Special Bay Ridge District",
+        "R3-1 in the Special Bay Ridge District",
+        "R3-2 in the Special Bay Ridge District",
+        "R3X in the Special Bay Ridge District",
+        "R4-1 in the Special Bay Ridge District",
+        "R4A in the Special Bay Ridge District",
+        "R4B in the Special Bay Ridge District",
+        "R5B in the Special Bay Ridge District",
+        "R5D in the Special Bay Ridge District",
+        "R6A in the Special Bay Ridge District",
+        "R6B in the Special Bay Ridge District",
+        "R7-1 in the Special Bay Ridge District",
+        "R7A in the Special Bay Ridge District",
+        "R7B in the Special Bay Ridge District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 114-02. Applicability of Certain Provisions (applies only in the Special Bay Ridge District)",
+      "districts": [
+        "C1-3 in the Special Bay Ridge District",
+        "C1-4 in the Special Bay Ridge District",
+        "C2-3 in the Special Bay Ridge District",
+        "C2-4 in the Special Bay Ridge District",
+        "C4-2A in the Special Bay Ridge District",
+        "C4-4D in the Special Bay Ridge District",
+        "C8-2 in the Special Bay Ridge District",
+        "M1-1 in the Special Bay Ridge District",
+        "R2 in the Special Bay Ridge District",
+        "R3-1 in the Special Bay Ridge District",
+        "R3-2 in the Special Bay Ridge District",
+        "R3X in the Special Bay Ridge District",
+        "R4-1 in the Special Bay Ridge District",
+        "R4A in the Special Bay Ridge District",
+        "R4B in the Special Bay Ridge District",
+        "R5B in the Special Bay Ridge District",
+        "R5D in the Special Bay Ridge District",
+        "R6A in the Special Bay Ridge District",
+        "R6B in the Special Bay Ridge District",
+        "R7-1 in the Special Bay Ridge District",
+        "R7A in the Special Bay Ridge District",
+        "R7B in the Special Bay Ridge District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 119-02. General Provisions (applies only in the Special Hillsides Preservation District)",
+      "districts": [
+        "C1-1 in the Special Hillsides Preservation District",
+        "C1-2 in the Special Hillsides Preservation District",
+        "C1-3 in the Special Hillsides Preservation District",
+        "C2-1 in the Special Hillsides Preservation District",
+        "C2-2 in the Special Hillsides Preservation District",
+        "C2-4 in the Special Hillsides Preservation District",
+        "C4-1 in the Special Hillsides Preservation District",
+        "C4-2 in the Special Hillsides Preservation District",
+        "R1-1 in the Special Hillsides Preservation District",
+        "R1-2 in the Special Hillsides Preservation District",
+        "R2 in the Special Hillsides Preservation District",
+        "R3-1 in the Special Hillsides Preservation District",
+        "R3-2 in the Special Hillsides Preservation District",
+        "R3A in the Special Hillsides Preservation District",
+        "R3X in the Special Hillsides Preservation District",
+        "R4 in the Special Hillsides Preservation District",
+        "R5 in the Special Hillsides Preservation District",
+        "R6 in the Special Hillsides Preservation District",
+        "R7-3 in the Special Hillsides Preservation District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 119-312. Authorization of certain uses within the Special Hillsides Preservation District (applies only in the Special Hillsides Preservation District)",
+      "districts": [
+        "C1-1 in the Special Hillsides Preservation District",
+        "C1-2 in the Special Hillsides Preservation District",
+        "C1-3 in the Special Hillsides Preservation District",
+        "C2-1 in the Special Hillsides Preservation District",
+        "C2-2 in the Special Hillsides Preservation District",
+        "C2-4 in the Special Hillsides Preservation District",
+        "C4-1 in the Special Hillsides Preservation District",
+        "C4-2 in the Special Hillsides Preservation District",
+        "R1-1 in the Special Hillsides Preservation District",
+        "R1-2 in the Special Hillsides Preservation District",
+        "R2 in the Special Hillsides Preservation District",
+        "R3-1 in the Special Hillsides Preservation District",
+        "R3-2 in the Special Hillsides Preservation District",
+        "R3A in the Special Hillsides Preservation District",
+        "R3X in the Special Hillsides Preservation District",
+        "R4 in the Special Hillsides Preservation District",
+        "R5 in the Special Hillsides Preservation District",
+        "R6 in the Special Hillsides Preservation District",
+        "R7-3 in the Special Hillsides Preservation District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
     }
   ]
 }
