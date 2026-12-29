@@ -19,7 +19,7 @@
       "url": "https://www.nyc.gov/site/planning/index.page"
     }
   },
-  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
+  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. The Special Midtown District's use rules (Article VIII, Chapter 1) were added 2026-12-29. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
   "scrape_provenance": {
     "fetcher": "html",
     "source_home_url": "https://zoningresolution.planning.nyc.gov/"
@@ -4760,6 +4760,306 @@
       "url": "https://zoningresolution.planning.nyc.gov/article-i/chapter-2/12-10",
       "effective_date": "2024-12-05",
       "retrieved_at": "2026-12-28",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-021",
+      "title": "Sec. 81-021. Applicability of underlying district regulations (applies only in the Special Midtown District)",
+      "excerpt": "This Section applies only in the Special Midtown District. The use lists of the underlying Commercial District (Sec. 32-10) therefore apply. C5-P and C5-2.5 follow C5-2; C6-4.5 follows C6-4; C6-5.5 follows C6-5; C6-6.5 follows C6-6; and C6-7T follows C6-7, unless this Chapter cha",
+      "full_text": "This Section applies only in the Special Midtown District.\nThe use lists of the underlying Commercial District (Sec. 32-10) therefore apply. C5-P and C5-2.5 follow C5-2; C6-4.5 follows C6-4; C6-5.5 follows C6-5; C6-6.5 follows C6-6; and C6-7T follows C6-7, unless this Chapter changes them.\nExcept as modified by the express provisions of this Chapter, the regulations of the underlying districts remain in effect.\nThe regulations of the districts set forth below are applicable in the following Midtown districts unless modified by this Chapter:\nFor transit-adjacent sites or qualifying transit improvement sites, as defined in Section 66-11 (Definitions), in the event of a conflict between the provisions of this Chapter and the provisions of Article VI, Chapter 6 (Special Regulations Applying Around Mass Transit Stations), the provisions of Article VI, Chapter 6 shall control.",
+      "section_ref": "Sec. 81-021",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-021",
+      "effective_date": "2021-10-07",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-11",
+      "title": "Sec. 81-11. Modifications of Use Regulations in Subdistricts (applies only in the Special Midtown District)",
+      "excerpt": "This Section applies only in the Special Midtown District. The use regulations of the underlying districts are modified in: (a) the East Midtown Subdistrict in accordance with the provisions of Section 81-62 (Special Use Provisions), inclusive; (b) the Theater Subdistrict in acco",
+      "full_text": "This Section applies only in the Special Midtown District.\nThe use regulations of the underlying districts are modified in:\n(a) the East Midtown Subdistrict in accordance with the provisions of Section 81-62 (Special Use Provisions), inclusive;\n(b) the Theater Subdistrict in accordance with the provisions of Sections 81-72 (Use Regulations Modified) and 81-73 (Special Sign and Frontage Regulations); and\n(c) the Fifth Avenue Subdistrict in accordance with the provisions of Section 81-82 (Special Regulations on Permitted and Required Uses).",
+      "section_ref": "Sec. 81-11",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-11",
+      "effective_date": "2017-08-09",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-13",
+      "title": "Sec. 81-13. Special Permit Use Modifications (applies only in the Special Midtown District)",
+      "excerpt": "This Section applies only in the Special Midtown District. No special permits shall be issued by the Board of Standards and Appeals for automotive service stations pursuant to Section 73-163, for any zoning lots with frontage on any of the streets designated in Sections 81-42 (Re",
+      "full_text": "This Section applies only in the Special Midtown District.\nNo special permits shall be issued by the Board of Standards and Appeals for automotive service stations pursuant to Section 73-163, for any zoning lots with frontage on any of the streets designated in Sections 81-42 (Retail Continuity Along Designated Streets) or 81-43 (Street Wall Continuity Along Designated Streets).\nNo other special permit use within the Special Midtown District shall be granted by the Board of Standards and Appeals pursuant to Section 73-10 (SPECIAL PERMIT USES) or by the City Planning Commission pursuant to Section 74-10 through 74-20, inclusive, without a finding that such special permit use will be consistent with the purposes and provisions of this Chapter.",
+      "section_ref": "Sec. 81-13",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-13",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-42",
+      "title": "Sec. 81-42. Retail Continuity Along Designated Streets (applies only in the Special Midtown District)",
+      "excerpt": "This Section applies only in the Special Midtown District. The underlying ground floor level streetscape provisions of Section 32-30 (STREETSCAPE REGULATIONS), inclusive, shall apply, except that ground floor level street frontages along streets, or portions thereof, designated o",
+      "full_text": "This Section applies only in the Special Midtown District.\nThe underlying ground floor level streetscape provisions of Section 32-30 (STREETSCAPE REGULATIONS), inclusive, shall apply, except that ground floor level street frontages along streets, or portions thereof, designated on Map 3 (Retail and Street Wall Continuity) in Appendix A of this Chapter shall be considered Tier C street frontages.\nAdditional regulations apply along designated retail streets located within the boundaries of the Penn Center Subdistrict, the East Midtown Subdistrict, the Theater Subdistrict or the Fifth Avenue Subdistrict and uses along such designated streets shall be subject to the respective subdistrict retail requirements in Sections 81-531, 81-674, 81-72 and 81-82.",
+      "section_ref": "Sec. 81-42",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-42",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-44",
+      "title": "Sec. 81-44. Curb Cut Restrictions (applies only in the Special Midtown District)",
+      "excerpt": "This Section applies only in the Special Midtown District. Along all avenues in Midtown and along 57th, 53rd, 42nd and 34th Streets, no driveway curb cuts for parking facilities or loading berths shall be permitted except for the following: the Commissioner of Buildings may appro",
+      "full_text": "This Section applies only in the Special Midtown District.\nAlong all avenues in Midtown and along 57th, 53rd, 42nd and 34th Streets, no driveway curb cuts for parking facilities or loading berths shall be permitted except for the following:\nthe Commissioner of Buildings may approve a curb cut where there are no alternative means of access to off-street loading berths from other streets bounding the zoning lot; or\nthe City Planning Commission may authorize curb cuts where such curb cuts are needed for required loading berths. Such loading berths must be adjacent to a fully enclosed maneuvering area on the zoning lot at least equal in area to the area of the required loading berth and arranged so as to permit head-in and head-out truck movements to and from the zoning lot. The City Planning Commission will refer such applications to the Department of Transportation for their comment.\nIn addition, for zoning lots with frontage along such avenues and streets in Midtown where curb cuts are prohibited, the Commissioner of Buildings may waive required off-street loading berths pursuant to the provisions set forth in Section 13-33 (Modification of Loading Berth Requirements).\nWhere a curb cut is permitted as indicated in this Section, the maximum width of such curb cut shall be 15 feet for one-way traffic and 25 feet for two-way traffic. These curb cut requirements shall be in addition to any other applicable City rules or regulations concerning driveway curb cuts.\nThe above exceptions do not apply to Fifth Avenue, or between 43rd and 50th Streets, to Seventh Avenue or Broadway and no curb cuts shall be permitted in these cases. Between 43rd and 50th Streets, access to accessory off-street loading berths or off-street parking facilities shall not be permitted on Seventh Avenue or Broadway or, except where the length of a narrow street block frontage between the street lines of Seventh Avenue and Broadway exceeds 75 feet but is less than 125 feet, within 50 feet of the Seventh Avenue or Broadway street line. Interior lots between 43rd and 50th Streets with a street frontage only on Seventh Avenue or Broadway shall not contain loading berths.",
+      "section_ref": "Sec. 81-44",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-44",
+      "effective_date": "2024-12-05",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-621",
+      "title": "Sec. 81-621. Location of uses in mixed buildings (applies only in the East Midtown Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the East Midtown Subdistrict, Special Midtown District. For mixed buildings developed on qualifying sites, the provisions of Section 32-422 (Location of floors occupied by commercial uses) shall be modified such that only the limitations set forth in ",
+      "full_text": "This Section applies only in the East Midtown Subdistrict, Special Midtown District.\nFor mixed buildings developed on qualifying sites, the provisions of Section 32-422 (Location of floors occupied by commercial uses) shall be modified such that only the limitations set forth in paragraph (c) of such Section need apply.",
+      "section_ref": "Sec. 81-621",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-621",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-72",
+      "title": "Sec. 81-72. Use Regulations Modified (applies only in the Theater Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Theater Subdistrict, Special Midtown District. The use regulations of this Section, inclusive, shall apply within that portion of the Theater Subdistrict bounded by West 40th Street, a line through the midblock between 40th Street and 41st Street,",
+      "full_text": "This Section applies only in the Theater Subdistrict, Special Midtown District.\nThe use regulations of this Section, inclusive, shall apply within that portion of the Theater Subdistrict bounded by West 40th Street, a line through the midblock between 40th Street and 41st Street, a line 100 feet east of Eighth Avenue, West 51st Street and a line 200 feet west of Avenue of the Americas, to buildings developed after May 13, 1982, to portions of buildings enlarged on the ground floor level after May 13, 1982, and to extensions.",
+      "section_ref": "Sec. 81-72",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-72",
+      "effective_date": "2025-08-14",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-721",
+      "title": "Sec. 81-721. Special ground floor street frontage restrictions (applies only in the Theater Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Theater Subdistrict, Special Midtown District. Each establishment along a designated street frontage shall be located within 10 feet of the lot line on which it is required to front for the full length of the frontage of that establishment, except",
+      "full_text": "This Section applies only in the Theater Subdistrict, Special Midtown District.\nEach establishment along a designated street frontage shall be located within 10 feet of the lot line on which it is required to front for the full length of the frontage of that establishment, except that, where a street wall recess at curb level permitted under Section 81-43 (Street Wall Continuity Along Designated Streets) extends a greater distance from the lot line, the length of frontage of any establishment adjoining that recess may be located at an equal, but not greater, distance from the lot line.",
+      "section_ref": "Sec. 81-721",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-721",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-723",
+      "title": "Sec. 81-723. Entertainment-related uses (applies only in the Theater Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Theater Subdistrict, Special Midtown District. In the Theater Subdistrict, references to entertainment-related uses shall include the following uses, as applicable: From Use Group III Museums From Use Group VI Eating or drinking establishments Fro",
+      "full_text": "This Section applies only in the Theater Subdistrict, Special Midtown District.\nIn the Theater Subdistrict, references to entertainment-related uses shall include the following uses, as applicable:\nFrom Use Group III\nMuseums\nFrom Use Group VI\nEating or drinking establishments\nFrom Use Group VIII\nArt galleries\nArt, music, dancing or theatrical studios\nAuditoriums\nHistorical exhibits\nProduction or entertainment studios\nTheaters.",
+      "section_ref": "Sec. 81-723",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-723",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-722",
+      "title": "Sec. 81-722. Requirements for entertainment-related uses (applies only in the Theater Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Theater Subdistrict, Special Midtown District. Paragraphs (b) to (i), on placing the space on another lot, records and authorizations, are not reproduced here. With the exception of a development or enlargement in which more than 50 percent of the",
+      "full_text": "This Section applies only in the Theater Subdistrict, Special Midtown District.\nParagraphs (b) to (i), on placing the space on another lot, records and authorizations, are not reproduced here.\nWith the exception of a development or enlargement in which more than 50 percent of the new floor area is allocated to transient hotel use, or all of the floor area of the development or enlargement is allocated to public parking garage use, a development or enlargement on a zoning lot with more than 50 percent of its zoning lot area located within the Theater Subdistrict Core shall meet the following requirements:\n(a) If the new floor area of the development or enlargement generated by that portion of the zoning lot located within the Theater Subdistrict Core exceeds 60,000 square feet, then an amount of floor space on the zoning lot equal to five percent of the amount by which such new floor area exceeds 50,000 square feet shall be allocated to uses listed in Section 81-723 (Entertainment-related uses). Except as provided in paragraphs (b), (f) and (g) of this Section, the amount of floor space specified shall be located on the same zoning lot as the development or enlargement for which that floor space is provided to meet the requirements of this Section.",
+      "section_ref": "Sec. 81-722",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-722",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-82",
+      "title": "Sec. 81-82. Special Regulations on Permitted and Required Uses (applies only in the Fifth Avenue Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Fifth Avenue Subdistrict, Special Midtown District. In order to preserve, protect and enhance the character of the Fifth Avenue Subdistrict as the showcase of New York and national retail shopping, and to allow for uses that are consistent with th",
+      "full_text": "This Section applies only in the Fifth Avenue Subdistrict, Special Midtown District.\nIn order to preserve, protect and enhance the character of the Fifth Avenue Subdistrict as the showcase of New York and national retail shopping, and to allow for uses that are consistent with the character of the Fifth Avenue Subdistrict as a major shopping and tourist destination, the following special limitations are imposed on the location and kinds of uses and signs permitted within the Fifth Avenue Subdistrict.\nMinimum retail space requirement Any zoning lot, or portion thereof, located within the Fifth Avenue Subdistrict shall contain:\nuses listed under Use Group VI; and\nuses listed under Art Galleries and Studios in Use Group VIII;\nwith a floor area ratio of not less than 1.0. In order to count toward the requirement, retail or service establishments shall be located on levels up to but not exceeding a height of six stories or 85 feet, whichever is less, or not more than five feet below curb level.\nLobby restriction The provisions of Section 81-42 (Retail Continuity Along Designated Streets) shall apply, except that where a building has ground floor level frontage on Fifth Avenue, and frontage on another street, no lobby shall be permitted on the Fifth Avenue frontage.\nSign regulations The following special sign regulations apply to existing as well as new establishments or uses:\nThe aggregate area of all signs in ground floor store windows are restricted to not more than one-third of the window area. Below a level of 10 feet above curb level, signs shall not be permitted on the exterior of any building.\nThe display of banners or pennants from the exteriors of buildings is prohibited.\nFor the purposes of this Section, any signs, including banners and pennants, which do not comply with the above regulations may be continued for one year after April 28, 1983, provided that after the expiration of that period, such non-conforming sign shall terminate. A sign which the Chairperson of the City Planning Commission certified as an integral part of the building shall not be required to terminate.",
+      "section_ref": "Sec. 81-82",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-82",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-81-84",
+      "title": "Sec. 81-84. Mandatory Regulations and Prohibitions (applies only in the Fifth Avenue Subdistrict, Special Midtown District)",
+      "excerpt": "This Section applies only in the Fifth Avenue Subdistrict, Special Midtown District. The following requirements listed in this Section shall apply to all developments, enlargements, extensions or changes of use within the Subdistrict: Plaza location No public plaza, or any part t",
+      "full_text": "This Section applies only in the Fifth Avenue Subdistrict, Special Midtown District.\nThe following requirements listed in this Section shall apply to all developments, enlargements, extensions or changes of use within the Subdistrict:\nPlaza location No public plaza, or any part thereof, shall be permitted on or within 50 feet of the Fifth Avenue street line.\nOff-street parking regulations No off-street parking facilities are permitted within the Fifth Avenue Subdistrict.\nOff-street loading regulations In no event shall access to accessory off-street loading berths be permitted on or within 50 feet of the Fifth Avenue street line. Beyond 50 feet from the Fifth Avenue street line, where three or more accessory loading berths are required, such berths shall be located below street grade. Access to such berths, however, shall be permitted at street grade. Interior lots with a frontage only on Fifth Avenue or only on a wide street shall not contain loading berths.",
+      "section_ref": "Sec. 81-84",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-viii/chapter-1/81-84",
+      "effective_date": "2024-06-06",
+      "retrieved_at": "2026-12-29",
       "districts": [
         "unknown"
       ],

@@ -10921,5 +10921,115 @@
     "method": "gis_verified",
     "zoning_code": "M3-1",
     "source": "City tax lot record (PLUTO, BBL 5027050350) at lat:40.5889927 lon:-74.197208; the City's nyzd, nyco and nysp layers return M3-1 there and no special district"
+  },
+  {
+    "address_pattern": "515 park avenue, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1013947501",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C5-3 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1013947501) at lat:40.7632176 lon:-73.9691789; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there as a commercial overlay on C5-3 and no special district"
+  },
+  {
+    "address_pattern": "633 3 avenue, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1013147502",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C5-3 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1013147502) at lat:40.7495666 lon:-73.9746242; the City's nyzd, nyco and nysp layers return C5-3 in the Special Midtown District there as a commercial overlay on C5-3 and no special district"
+  },
+  {
+    "address_pattern": "116 east 60 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1013940066",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C5-2.5 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1013940066) at lat:40.7630281 lon:-73.9687277; the City's nyzd, nyco and nysp layers return C5-2.5 in the Special Midtown District there as a commercial overlay on C5-2.5 and no special district"
+  },
+  {
+    "address_pattern": "154 east 53 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1013070043",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-4.5 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1013070043) at lat:40.7578025 lon:-73.9702282; the City's nyzd, nyco and nysp layers return C6-4.5 in the Special Midtown District there as a commercial overlay on C6-4.5 and no special district"
+  },
+  {
+    "address_pattern": "231 east 55 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1013297501",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-6 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1013297501) at lat:40.7585619 lon:-73.9669683; the City's nyzd, nyco and nysp layers return C6-6 in the Special Midtown District there as a commercial overlay on C6-6 and no special district"
+  },
+  {
+    "address_pattern": "1619 broadway, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1010217502",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-7T in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1010217502) at lat:40.7611347 lon:-73.9846441; the City's nyzd, nyco and nysp layers return C6-7T in the Special Midtown District there as a commercial overlay on C6-7T and no special district"
+  },
+  {
+    "address_pattern": "33 west 56 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1012727501",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C5-P in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1012727501) at lat:40.763244 lon:-73.9761423; the City's nyzd, nyco and nysp layers return C5-P in the Special Midtown District there as a commercial overlay on C5-P and no special district"
+  },
+  {
+    "address_pattern": "254 west 54 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1010250058",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-5 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1010250058) at lat:40.7643185 lon:-73.9838022; the City's nyzd, nyco and nysp layers return C6-5 in the Special Midtown District there as a commercial overlay on C6-5 and no special district"
+  },
+  {
+    "address_pattern": "142 west 49 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1010010055",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-5.5 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1010010055) at lat:40.7598994 lon:-73.9829983; the City's nyzd, nyco and nysp layers return C6-5.5 in the Special Midtown District there as a commercial overlay on C6-5.5 and no special district"
+  },
+  {
+    "address_pattern": "330 west 42 street, new york",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "1010320048",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-7 in the Special Midtown District",
+    "source": "City tax lot record (PLUTO, BBL 1010320048) at lat:40.7575041 lon:-73.9915825; the City's nyzd, nyco and nysp layers return C6-7 in the Special Midtown District there as a commercial overlay on C6-7 and no special district"
   }
 ]

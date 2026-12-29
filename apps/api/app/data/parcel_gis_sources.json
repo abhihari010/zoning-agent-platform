@@ -2556,9 +2556,20 @@
         "C2-2": "commercial-employment",
         "C2-3": "commercial-employment",
         "C2-4": "commercial-employment",
-        "C2-5": "commercial-employment"
+        "C2-5": "commercial-employment",
+        "C5-2.5 in the Special Midtown District": "commercial-employment",
+        "C5-3 in the Special Midtown District": "commercial-employment",
+        "C5-P in the Special Midtown District": "commercial-employment",
+        "C6-4 in the Special Midtown District": "commercial-employment",
+        "C6-4.5 in the Special Midtown District": "commercial-employment",
+        "C6-5 in the Special Midtown District": "commercial-employment",
+        "C6-5.5 in the Special Midtown District": "commercial-employment",
+        "C6-6 in the Special Midtown District": "commercial-employment",
+        "C6-6.5 in the Special Midtown District": "commercial-employment",
+        "C6-7 in the Special Midtown District": "commercial-employment",
+        "C6-7T in the Special Midtown District": "commercial-employment"
       },
-      "map_note": "This answer covers the zoning district on the City's map, or the C1 or C2 commercial overlay drawn over it. Special purpose districts and districts that pair a manufacturing with a residence district have rules of their own, and parcels there get no answer yet. It does not check split lots, historic districts, flood zones, or floor area and height limits. Confirm with the New York City Department of City Planning or Department of Buildings.",
+      "map_note": "This answer covers the zoning district on the City's map, or the C1 or C2 commercial overlay drawn over it. In the Special Midtown District it also shows that district's own use rules, but it does not work out which subdistrict (such as Theater or Fifth Avenue) a parcel is in. Other special purpose districts and districts that pair a manufacturing with a residence district have rules of their own, and parcels there get no answer yet. It does not check split lots, historic districts, flood zones, or floor area and height limits. Confirm with the New York City Department of City Planning or Department of Buildings.",
       "curated": true
     }
   }
