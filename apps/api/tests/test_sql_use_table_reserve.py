@@ -990,3 +990,21 @@ def test_a_bare_use_name_is_not_lost_to_long_lines_of_conditions():
     picked = [chunk.chunk_id for _, chunk in _lines_naming_the_use(request, own)]
     assert picked[:2] == ["theater", "parking"]
     assert "bare" in picked
+
+
+def test_other_districts_lists_are_dropped_once_the_parcels_own_names_the_use():
+    """New York's C3A bans clothing stores, but seven other lists allowing them outweighed it (#466)."""
+    from app.ai.hybrid_local_retriever import _note_lines_naming_the_use
+
+    own, r8, other = _prose_lists()
+    lists = [own, r8, other]
+    taken_in = other.model_copy(update={"districts": [*other.districts, "C-3"]})
+
+    def kept(description: str, lists: list[SourceChunk]) -> list[str]:
+        request = replace(_request(), project_description=description, district_code="C-3")
+        return [c.chunk_id for _, c in _note_lines_naming_the_use([(1.0, c) for c in lists], lists, request)]
+
+    hotel = "Build an 80-room hotel for overnight guests."
+    assert kept(hotel, lists) == [own.chunk_id]
+    assert kept(hotel, [own, taken_in]) == [own.chunk_id, taken_in.chunk_id]
+    assert kept("Open a falconry school.", lists) == [c.chunk_id for c in lists]  # not named: keep them all
