@@ -870,6 +870,12 @@ def _note_lines_naming_the_use(
                     mark = {"named_only_here": {"words": sorted(words - _NOT_A_USE), "line": line}}
                     break
         marked.append((score, chunk.model_copy(update={"metadata": {**chunk.metadata, **mark}}) if mark else chunk))
+    if any(chunk.metadata.get("lines_naming_use") for _, chunk in marked):
+        # The parcel's own list decides, so other districts' lists only mislead: seven "permitted
+        # as-of-right" lists beside C3A's ban made clothing stores allowed there 4 times in 6 (#466).
+        # A list the parcel's own takes in carries the parcel's code, so it stays.
+        others = {c.chunk_id for c in lists if c.chunk_id not in own_ids and _title_names_district(c)}
+        marked = [item for item in marked if item[1].chunk_id not in others]
     return marked
 
 
