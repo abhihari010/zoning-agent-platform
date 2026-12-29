@@ -817,6 +817,9 @@ def _note_lines_naming_the_use(
                 # One phrase, not two words: "Multiple Dwelling Units" is no single-family house (#463).
                 elif words == {"single", "dwelling", "unit"} and {"single", "family"} <= wanted:
                     found[line] = found.get(line, set()) | {"single dwelling"}
+                # Each word alone is too general, but together they name apartments (#471).
+                elif words == {"multi", "family"} and words <= wanted:
+                    found[line] = found.get(line, set()) | {"multi-family"}
         return found
 
     own_ids = {c.chunk_id for c in own}

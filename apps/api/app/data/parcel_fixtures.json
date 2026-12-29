@@ -10316,5 +10316,49 @@
     "method": "gis_verified",
     "zoning_code": "CSPD-CASS-STREET",
     "source": "Zoning_Base/MapServer/0 intersect at lat:32.80881546 lon:-117.25553404 (city address point) returning ZONE_NAME='CSPD-CASS-STREET'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "680 kettner blvd",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "MPD-MARINA",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71206508 lon:-117.16947882 (city address point) returning ZONE_NAME='MPD-MARINA'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "727 w g st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "MPD-MARINA",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71183694 lon:-117.16985031 (city address point) returning ZONE_NAME='MPD-MARINA'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "763 w g st",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "mixed-use-core",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "MPD-MARINA",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.71183694 lon:-117.16985031 (city address point) returning ZONE_NAME='MPD-MARINA'; address matched by the US Census geocoder inside the city"
+  },
+  {
+    "address_pattern": "5569 caminito mundano",
+    "jurisdiction_id": "san-diego-ca",
+    "parcel_id": null,
+    "zoning_district": "agricultural",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "CVPD-OS",
+    "source": "Zoning_Base/MapServer/0 intersect at lat:32.94724873 lon:-117.19806923 (city address point) returning ZONE_NAME='CVPD-OS'; address matched by the US Census geocoder inside the city"
   }
 ]

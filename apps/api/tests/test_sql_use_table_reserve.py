@@ -816,6 +816,15 @@ def test_a_use_with_a_long_description_and_a_single_dwelling_are_found() -> None
         "Build a new single-family detached house.", lists)
 
 
+def test_a_bare_multi_family_line_names_apartments() -> None:
+    """San Diego's Marina district (#471): the note said no line of its lists named apartments."""
+    own, r8, other = _prose_lists()
+    marina = own.model_copy(update={"title": "Uses permitted. - (C-3) DISTRICT", "chunk_text": "Multi-family"})
+    assert _closing_note("Build an apartment building with 24 multifamily dwelling units.", [marina, r8, other]) == (
+        '[Found by word match in C-3\'s own lists: "Uses permitted. - (C-3) DISTRICT" contains "Multi-family".]'
+    )
+
+
 def test_no_closing_note_when_word_match_cannot_tell() -> None:
     own, r8, other = _prose_lists()
     bare = own.chunk_text.replace("\nHotel;", "")
