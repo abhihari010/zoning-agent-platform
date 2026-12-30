@@ -184,10 +184,11 @@ def _without_source_names(result: AnalyzeResult) -> dict:
     names: set[str] = set()
     for c in result.citations:
         ref = re.sub(rf"^{prefix}", "", (c.section_ref or "").strip(), flags=re.IGNORECASE)
-        # "Sign", "2100" and "4.2" are also ordinary words and sizes, so those need more beside them.
+        # "Shopping Center", "2100" and "4.2" are also ordinary words and sizes, so those need more
+        # beside them: "a shopping center is allowed" must stay as it is.
         names |= {re.escape(f"{c.title} ({c.section_ref})"), re.escape(c.source_id)}
-        if len(c.title.split()) > 1:
-            names.add(re.escape(c.title))
+        title = re.escape(c.title)
+        names.add(title if re.search(r"[\d§]", c.title) or len(c.title.split()) > 4 else rf'(?<="){title}(?=")')
         if re.search(r"\d", ref):
             names.add(prefix + ("" if re.fullmatch(r"\d+(\.\d+)?", ref) else "?") + re.escape(ref))
     if not names:
