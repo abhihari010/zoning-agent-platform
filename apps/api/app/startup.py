@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -8,6 +9,8 @@ from app.ai.source_registry_retriever import ensure_source_index_ready
 from app.rag.vector_store import get_vector_index_status, sync_vector_index
 from app.settings import get_settings
 from app.storage import store
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -74,6 +77,7 @@ def prepare_source_index_for_startup() -> StartupReadiness:
         )
         return _LAST_STARTUP_READINESS
     except Exception as exc:
+        logger.exception("Startup source readiness failed")
         _safe_audit("source.startup_reindex.failed", "source-registry", {"error": str(exc)})
         source_count, chunk_count = _safe_source_counts()
         vector_status = get_vector_index_status(settings, expected_chunk_count=chunk_count)
@@ -85,7 +89,7 @@ def prepare_source_index_for_startup() -> StartupReadiness:
             vector_provider=vector_status.provider,
             vector_index_ready=vector_status.ready,
             vector_count=vector_status.count,
-            warnings=[f"Startup source readiness failed: {exc}"],
+            warnings=[f"Startup source readiness failed ({type(exc).__name__})."],
         )
         return _LAST_STARTUP_READINESS
 
@@ -138,6 +142,7 @@ def readiness_health() -> dict[str, object]:
             "warnings": warnings,
         }
     except Exception as exc:
+        logger.exception("Source readiness check failed")
         source_count, chunk_count = _safe_source_counts()
         vector_status = get_vector_index_status(expected_chunk_count=chunk_count)
         return {
@@ -148,7 +153,7 @@ def readiness_health() -> dict[str, object]:
             "vector_provider": vector_status.provider,
             "vector_index_ready": vector_status.ready,
             "vector_count": vector_status.count,
-            "warnings": [f"Source readiness check failed: {exc}"],
+            "warnings": [f"Source readiness check failed ({type(exc).__name__})."],
         }
 
 

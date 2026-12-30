@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import Counter
 import hashlib
 import json
+import logging
 import math
 import re
 import time
@@ -21,6 +22,8 @@ from app.ai.use_table import column_names, fold as _fold
 from app.models import RetrievalDiagnostics, SourceChunk, SourceCitation
 from app.settings import get_settings
 from app.storage import SQLiteStore, store
+
+logger = logging.getLogger(__name__)
 
 
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
@@ -161,11 +164,12 @@ class HybridLocalRetrievalProvider:
                 result = self._retrieve_with_qdrant(request, start)
             except Exception as exc:
                 # Qdrant failed; fall through to SQL-backed keyword retrieval.
+                logger.exception("Vector retrieval failed; using keyword search")
                 result = self._fallback_to_sql(
                     request,
                     start,
                     vector_hit_count=None,
-                    reason=f"Qdrant error: {exc}",
+                    reason=f"Vector retrieval failed ({type(exc).__name__})",
                 )
 
         if result is None:
@@ -217,7 +221,9 @@ class HybridLocalRetrievalProvider:
         # ------------------------------------------------------------------ #
         # Cache store
         # ------------------------------------------------------------------ #
-        if cache_key and settings.cache_enabled and result.citations:
+        # A fallback is weaker, and would outlive the outage in the cache.
+        degraded = result.diagnostics is not None and result.diagnostics.fallback_used
+        if cache_key and settings.cache_enabled and result.citations and not degraded:
             try:
                 from app.cache import get_cache
 
@@ -242,6 +248,8 @@ class HybridLocalRetrievalProvider:
         request: RetrievalProviderRequest,
         chunks: list[SourceChunk],
         start: float,
+        *,
+        embed: bool = True,
     ) -> RetrievalProviderResult:
         # "C5-3 in the Special Midtown District" reads C5-3's use lists, then Midtown's own rules.
         code = request.district_code
@@ -251,7 +259,7 @@ class HybridLocalRetrievalProvider:
         chunk_vectors = [[] for _ in chunks]
         query_vector: list[float] = []
 
-        if self.embedding_provider:
+        if self.embedding_provider and embed:
             embeddings = self.embedding_provider.embed(
                 EmbeddingProviderRequest(texts=[query, *[chunk.chunk_text for chunk in chunks]])
             ).embeddings
@@ -340,7 +348,8 @@ class HybridLocalRetrievalProvider:
         # Batch all supplementary embeddings in one API call to avoid extra round-trips.
         emb_resp = self.embedding_provider.embed(
             EmbeddingProviderRequest(
-                texts=[request.query, self._PERMIT_PATH_QUERY, self._DISTRICT_DEFINITIONS_QUERY]
+                texts=[request.query, self._PERMIT_PATH_QUERY, self._DISTRICT_DEFINITIONS_QUERY],
+                quick=True,
             )
         ).embeddings
         if not emb_resp:
@@ -503,7 +512,8 @@ class HybridLocalRetrievalProvider:
             district=request.district,
             use=request.inferred_use,
         )
-        sql_result = self._sql_keyword_retrieve(request, chunks, start)
+        # Keywords alone: embedding needs a call for every few dozen sections of the city, and may be what failed.
+        sql_result = self._sql_keyword_retrieve(request, chunks, start, embed=False)
         return RetrievalProviderResult(
             citations=sql_result.citations,
             chunks=sql_result.chunks,

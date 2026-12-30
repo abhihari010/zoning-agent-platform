@@ -505,40 +505,27 @@ class SQLAlchemyStore:
         return feedback_record
 
     def upsert_user(self, user: UserRecord) -> UserRecord:
-        existing = self.get_user(user.user_id)
-        created_at = existing.created_at if existing else user.created_at
-        disabled_at = existing.disabled_at if existing and existing.disabled_at is not None else user.disabled_at
-        # Billing fields are set by the Stripe webhook, not by the per-request
-        # auth upsert (_persist_user) -- preserve them the same way disabled_at
-        # is preserved, so a Pro user never gets silently reset to free.
-        subscription_tier = existing.subscription_tier if existing else user.subscription_tier
-        stripe_customer_id = existing.stripe_customer_id if existing else user.stripe_customer_id
+        # Runs on every signed-in request, so it writes only what a request knows. Writing the plan
+        # back, even unchanged, could undo one the Stripe webhook stored since this request began.
+        seen = {"email": user.email, "role": user.role, "last_seen_at": user.last_seen_at}
+        if user.disabled_at is not None:
+            seen["disabled_at"] = user.disabled_at
         try:
             with self.engine.begin() as connection:
-                values = {
-                    "email": user.email,
-                    "role": user.role,
-                    "created_at": created_at,
-                    "last_seen_at": user.last_seen_at,
-                    "disabled_at": disabled_at,
-                    "subscription_tier": subscription_tier,
-                    "stripe_customer_id": stripe_customer_id,
-                }
-                result = connection.execute(
-                    update(users).where(users.c.user_id == user.user_id).values(**values)
-                )
+                result = connection.execute(update(users).where(users.c.user_id == user.user_id).values(**seen))
                 if result.rowcount == 0:
-                    connection.execute(insert(users).values(user_id=user.user_id, **values))
+                    connection.execute(
+                        insert(users).values(
+                            user_id=user.user_id,
+                            created_at=user.created_at,
+                            subscription_tier=user.subscription_tier,
+                            stripe_customer_id=user.stripe_customer_id,
+                            **{"disabled_at": None, **seen},
+                        )
+                    )
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(f"Could not save user {user.user_id}: {exc}") from exc
-        return user.model_copy(
-            update={
-                "created_at": created_at,
-                "disabled_at": disabled_at,
-                "subscription_tier": subscription_tier,
-                "stripe_customer_id": stripe_customer_id,
-            }
-        )
+        return self.get_user(user.user_id) or user
 
     def get_user(self, user_id: str) -> UserRecord | None:
         try:

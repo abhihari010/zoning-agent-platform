@@ -210,6 +210,16 @@ def normalize_address(address: str) -> AddressNormalizationResult:
     )
 
 
+# "open 7am to 6pm", "9-5 weekdays", "24/7", "9:00 to 17:00" say the hours without the word.
+# "10 to 20 seats", a "1-hour fire wall" and a "1:12 slope" say something else.
+_HOURS = re.compile(
+    r"\bhours?\b(?![\s-]*(?:fire|rated))|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\b|\b24/7\b|\b(?!1:)\d{1,2}:\d\d\b"
+    r"|\b\d{1,2}\s*(?:-|–|to|until)\s*\d{1,2}\b"
+    r"(?=\s*(?:$|[,.;)\n]|daily|every|each|on\b|and\b|with\b|week|mon|tue|wed|thu|fri|sat|sun))"
+)
+_STAFF = re.compile(r"\b(?:employees?|staff|workers?)\b(?! parking)|\bteam of \d")
+
+
 def extract_intent(project_description: str) -> IntentExtraction:
     lower = project_description.lower()
     missing_fields: list[str] = []
@@ -233,9 +243,9 @@ def extract_intent(project_description: str) -> IntentExtraction:
         user_intent = "confirm whether the proposed construction is allowed"
         project_category = "construction"
 
-    if "hours" not in lower:
+    if not _HOURS.search(lower):
         missing_fields.append("operating hours")
-    if "employees" not in lower:
+    if not _STAFF.search(lower):
         missing_fields.append("number of employees")
     if "renovation" not in lower and "construction" not in lower:
         missing_fields.append("construction scope")

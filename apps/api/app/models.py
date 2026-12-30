@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from datetime import datetime, timezone
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field, model_validator
@@ -405,6 +405,8 @@ class AnalyzeResult(BaseModel):
     follow_up_questions: list[str]
     warnings: list[str]
     gated: bool = False
+    # This run answered a clarification for free, so the next one is charged.
+    free_follow_up: bool = False
     # Every answer given so far. The next round is asked with these, whatever page it comes from.
     clarification_answers: dict[str, str] = Field(default_factory=dict)
     # Internal: tells the route not to charge for this run. Never sent or stored.
@@ -421,7 +423,9 @@ class AuditEvent(BaseModel):
 
 class AnalyzeRequest(BaseModel):
     project_id: UUID
-    clarification_answers: dict[str, str] = Field(default_factory=dict)
+    clarification_answers: dict[
+        Annotated[str, Field(max_length=500)], Annotated[str, Field(max_length=2000)]
+    ] = Field(default_factory=dict, max_length=20)
 
 
 class FeedbackRequest(BaseModel):

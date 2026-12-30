@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import json
 import time
-from typing import Any
+from typing import Annotated, Any
 
 import httpx
+from pydantic import BaseModel, BeforeValidator, Field
 
 from app.ai.interfaces import (
     AnalysisProviderRequest,
@@ -12,6 +13,7 @@ from app.ai.interfaces import (
     EmbeddingProviderRequest,
     EmbeddingProviderResult,
 )
+from app.models import DecisionType
 from app.settings import require_openai_settings
 
 
@@ -67,6 +69,61 @@ def parse_confidence(value: Any) -> float:
     return number if 0 <= number <= 1 else 0.5
 
 
+def _as_list(value: Any) -> Any:
+    if value is None:
+        return []
+    return [value] if isinstance(value, str) else value
+
+
+_Texts = Annotated[list[str], BeforeValidator(_as_list)]
+
+
+class _ModelReply(BaseModel):
+    decision: DecisionType
+    summary: str = Field(min_length=1)
+    required_permits: _Texts = []
+    follow_up_questions: _Texts = []
+    warnings: _Texts = []
+    unlisted_use_determination: bool | None = None
+    confidence: Any = None
+
+
+_UNLISTED_USE_SUMMARY = (
+    "The ordinance text we found does not list this use. Only the planning office can decide "
+    "whether it is similar enough to a listed one, so we cannot say if it is allowed."
+)
+
+
+def parse_analysis_payload(payload: dict[str, Any]) -> AnalysisProviderResult:
+    """Read a model's reply, or raise so that the next provider is asked."""
+    reply = _ModelReply.model_validate(json.loads(payload["choices"][0]["message"]["content"]))
+    # A use the model flags as unlisted cannot be classified under a broader row: a similar-use
+    # determination is only the jurisdiction's to make. Its summary and permits go too, because
+    # they argue for the decision that was dropped.
+    if reply.unlisted_use_determination and reply.decision != "unknown":
+        reply = reply.model_copy(
+            update={
+                "decision": "unknown",
+                "summary": _UNLISTED_USE_SUMMARY,
+                "required_permits": [],
+                "warnings": [*reply.warnings, "The proposed use is not listed in the permitted-use text we found."],
+            }
+        )
+    return AnalysisProviderResult(
+        decision=reply.decision,
+        summary=reply.summary,
+        required_permits=reply.required_permits,
+        follow_up_questions=reply.follow_up_questions,
+        warnings=reply.warnings,
+        confidence=parse_confidence(reply.confidence),
+    )
+
+
+# While a person waits, a provider that asks for a longer pause than this counts as down.
+QUICK_ATTEMPTS = 2
+QUICK_RETRY_WAIT = 10.0
+
+
 def _post_with_retry(
     url: str,
     headers: dict[str, str],
@@ -75,6 +132,7 @@ def _post_with_retry(
     *,
     extra_retry_statuses: set[int] | None = None,
     max_attempts: int = _MAX_ATTEMPTS,
+    max_retry_wait: float = float("inf"),
 ) -> dict[str, Any]:
     # Analysis (user-facing) path keeps the default behaviour: 429 is NOT retried so
     # we fail fast to the deterministic fallback. Batch paths (e.g. embedding reindex)
@@ -94,13 +152,15 @@ def _post_with_retry(
                     request=response.request,
                     response=response,
                 )
+                if retry_after_seconds > max_retry_wait:
+                    break
                 continue
             response.raise_for_status()
             return response.json()
         except httpx.TimeoutException as exc:
             last_exc = exc
     raise RuntimeError(
-        f"OpenAI request failed after {max_attempts} attempts: {last_exc}"
+        f"OpenAI request failed after {attempt + 1} attempts: {last_exc}"
     ) from last_exc
 
 
@@ -254,29 +314,7 @@ class OpenAIAnalysisProvider:
             },
             timeout=settings.openai_timeout_seconds,
         )
-        content = payload["choices"][0]["message"]["content"]
-        result = json.loads(content)
-        decision = result["decision"]
-        warnings = list(result.get("warnings", []))
-        # Enforce the Subsection 5.1.1.C invariant structurally: an unlisted use cannot
-        # be classified by reclassifying it under a broader row (a similar-use determination
-        # only the jurisdiction may make). If the model flags the use as unlisted, the honest
-        # answer is unknown regardless of any row it may have reached for.
-        if bool(result.get("unlisted_use_determination", False)) and decision != "unknown":
-            decision = "unknown"
-            warnings.append(
-                "The proposed use is not a listed principal use in the permitted-use table; "
-                "classifying it requires a Subsection 5.1.1.C similar-use determination made "
-                "only by the jurisdiction, so no zoning conclusion can be drawn here."
-            )
-        return AnalysisProviderResult(
-            decision=decision,
-            summary=result["summary"],
-            required_permits=list(result.get("required_permits", [])),
-            follow_up_questions=list(result.get("follow_up_questions", [])),
-            warnings=warnings,
-            confidence=parse_confidence(result.get("confidence")),
-        )
+        return parse_analysis_payload(payload)
 
 
 class OpenAIEmbeddingProvider:

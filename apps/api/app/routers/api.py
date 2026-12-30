@@ -127,6 +127,20 @@ def reserve_daily_usage(event_type: str, limit: int, auth: AuthContext) -> None:
         raise HTTPException(status_code=429, detail=f"Daily {event_type} limit reached.")
 
 
+def release_daily_usage(event_type: str, auth: AuthContext) -> None:
+    """Give a unit back when the user got nothing for it."""
+    if auth.user_id:
+        store.release_usage(event_type, auth.user_id, datetime.now(timezone.utc).date())
+
+
+def _address_service_error(exc: Exception) -> HTTPException:
+    # Google takes its key in the URL, and httpx puts the URL in its errors, so neither the
+    # user nor the log gets the text. Raise this "from None" for the same reason.
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    logger.error("Address service failed: %s, status %s", type(exc).__name__, status)
+    return HTTPException(status_code=502, detail="Address lookup is unavailable right now. Please try again.")
+
+
 def seed_jurisdictions_if_empty() -> None:
     if store.list_jurisdictions():
         return
@@ -161,14 +175,17 @@ def create_session() -> SessionCreateResponse:
 def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
     auth = current_auth(request)
     settings = get_settings()
-    reserve_daily_usage("project", settings.daily_project_limit_free, auth)
     store.audit("project.intake.received", str(payload.session_id), user_id=auth.user_id)
+    reserve_daily_usage("project", settings.daily_project_limit_free, auth)
     try:
         address_result = normalize_address(payload.address)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except (ValueError, httpx.HTTPError) as exc:
-        raise HTTPException(status_code=502, detail=f"Address validation failed: {exc}") from exc
+    except Exception as exc:
+        release_daily_usage("project", auth)
+        if isinstance(exc, RuntimeError):
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        if isinstance(exc, (ValueError, httpx.HTTPError)):
+            raise _address_service_error(exc) from None
+        raise
 
     if not address_result.is_valid:
         invalid_project_id = uuid4()
@@ -224,13 +241,15 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
         longitude=address_result.longitude,
         legal_ack_at=_legal_ack_at,
     )
-    store.create_project(project)
+    try:
+        store.create_project(project)
+    except Exception:
+        release_daily_usage("project", auth)
+        raise
     store.audit("project.intake.validated", str(project.project_id), user_id=auth.user_id)
 
-    follow_up_questions = []
-    if address_result.district == "unknown":
-        follow_up_questions.append("Could you confirm city and postal code for address validation?")
-    follow_up_questions.extend(address_result.warnings)
+    # The address was found; when its district was not, the warnings already say why.
+    follow_up_questions = list(address_result.warnings)
 
     return IntakeResponse(
         project_id=project.project_id,
@@ -262,7 +281,7 @@ def address_suggest(
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, httpx.HTTPError) as exc:
-        raise HTTPException(status_code=502, detail=f"Address suggestions failed: {exc}") from exc
+        raise _address_service_error(exc) from None
 
     return {"suggestions": suggestions}
 
@@ -284,51 +303,70 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
     # clarification_answers alone: that field is client-supplied, so believing
     # it would let anyone bypass the cap forever by always sending it.
     #
-    # ponytail: if the pipeline asks for clarification repeatedly on one
-    # project, each continuation is a free run. Rate-limited by
-    # BURST_LLM_LIMIT_PER_MIN and hard to force on purpose -- cap free
-    # continuations per project only if it shows up in the numbers.
+    # One free follow-up per charged run. Answers are free text, so without a limit each
+    # one could describe a new project.
     prior = store.get_analysis(project_id)
     resuming_clarification = (
         bool(payload.clarification_answers)
         and prior is not None
         and prior.result.status == "needs_clarification"
+        and not prior.result.free_follow_up
     )
     answers = dict(payload.clarification_answers)
     if prior is not None and prior.result.status == "needs_clarification":
         answers = {**prior.result.clarification_answers, **answers}
-    if not resuming_clarification:
+
+    def claim_follow_up(claimed: bool) -> None:
+        used = prior.result.model_copy(update={"free_follow_up": claimed})
+        store.save_analysis(prior.model_copy(update={"result": used}))
+
+    if resuming_clarification:
+        # Before the run, or several sent at once would all be free.
+        claim_follow_up(True)
+    else:
         reserve_daily_usage("analysis", daily_analysis_limit(tier), auth)
 
-    store.audit("analysis.started", str(project_id), user_id=auth.user_id)
-    if payload.clarification_answers:
-        store.audit("analysis.clarifications.received", str(project_id), user_id=auth.user_id)
-    result = analyze_project(
-        project_description=project.project_description,
-        district=project.district,
-        district_confidence=project.district_confidence,
-        district_method=project.district_method,
-        zoning_code=project.zoning_code,
-        jurisdiction_id=project.jurisdiction_id,
-        jurisdiction_name=project.jurisdiction_name,
-        normalized_address=project.normalized_address,
-        project_id=str(project_id),
-        clarification_answers=answers,
-        trace_recorder=PipelineTraceRecorder(
+    try:
+        store.audit("analysis.started", str(project_id), user_id=auth.user_id)
+        if payload.clarification_answers:
+            store.audit("analysis.clarifications.received", str(project_id), user_id=auth.user_id)
+        result = analyze_project(
+            project_description=project.project_description,
+            district=project.district,
+            district_confidence=project.district_confidence,
+            district_method=project.district_method,
+            zoning_code=project.zoning_code,
+            jurisdiction_id=project.jurisdiction_id,
+            jurisdiction_name=project.jurisdiction_name,
+            normalized_address=project.normalized_address,
             project_id=str(project_id),
-            audit=lambda stage, event_project_id, details=None: store.audit(
-                stage,
-                event_project_id,
-                details,
-                user_id=auth.user_id,
+            clarification_answers=answers,
+            trace_recorder=PipelineTraceRecorder(
+                project_id=str(project_id),
+                audit=lambda stage, event_project_id, details=None: store.audit(
+                    stage,
+                    event_project_id,
+                    details,
+                    user_id=auth.user_id,
+                ),
             ),
-        ),
-    )
-    result = result.model_copy(update={"clarification_answers": answers})
-    store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
-    if result.analysis_unavailable and auth.user_id:
-        # Also when resuming a clarification: that charge was for a verdict that never came.
-        store.release_usage("analysis", auth.user_id, datetime.now(timezone.utc).date())
+        )
+        result = result.model_copy(update={"free_follow_up": resuming_clarification, "clarification_answers": answers})
+        if not (resuming_clarification and result.analysis_unavailable):
+            store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
+    except Exception:
+        if resuming_clarification:
+            claim_follow_up(False)
+        else:
+            release_daily_usage("analysis", auth)
+        raise
+    if result.analysis_unavailable:
+        if resuming_clarification:
+            # The first look stays, and so does its free follow-up. Its charge does too: it was
+            # shown, and giving it back would make a follow-up that always fails a free review.
+            claim_follow_up(False)
+        else:
+            release_daily_usage("analysis", auth)
     store.audit(f"analysis.completed.{result.status}", str(project_id), user_id=auth.user_id)
     return gate_result_for_tier(result, tier)
 
@@ -402,7 +440,7 @@ def delete_my_data(request: Request):
     # First, because a deleted account can no longer sign in to stop the charges.
     try:
         if user:
-            stop_billing(user)
+            stop_billing(user.stripe_customer_id)
     except (stripe.StripeError, BillingNotConfiguredError) as exc:
         logger.exception("Could not cancel billing before deleting an account")
         raise HTTPException(
@@ -410,6 +448,12 @@ def delete_my_data(request: Request):
             detail="We could not confirm that billing is stopped, so nothing was deleted. Please try again.",
         ) from exc
     deleted_projects = store.delete_user_data(auth.user_id)
+    # A payment may have landed in between. From here on the webhook cancels any that do.
+    try:
+        if user := store.get_user(auth.user_id):
+            stop_billing(user.stripe_customer_id)
+    except (stripe.StripeError, BillingNotConfiguredError):
+        logger.exception("Could not check for a payment made while an account was being deleted")
     return {"status": "deleted", "deleted_projects": deleted_projects}
 
 
@@ -740,7 +784,7 @@ async def stripe_webhook(request: Request):
     try:
         event = stripe.Webhook.construct_event(raw_body, signature, settings.stripe_webhook_secret)
     except (ValueError, stripe.SignatureVerificationError) as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid webhook payload: {exc}") from exc
+        raise HTTPException(status_code=400, detail="Invalid webhook payload.") from exc
 
     event_type = event["type"]
     # StripeObject stopped subclassing dict after stripe 11, so .get() on it
@@ -760,6 +804,10 @@ async def stripe_webhook(request: Request):
             user = store.get_user_by_stripe_customer_id(customer_id)
         if not user:
             return "ignored"
+        if user.disabled_at:
+            # Paid on a page left open while the account was being deleted.
+            stop_billing(customer_id)
+            return "ok"
         sync_subscription(user, customer_id)
         return "ok"
 
