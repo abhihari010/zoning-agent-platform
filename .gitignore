@@ -56,3 +56,8 @@ apps/api/*.htm
 apps/api/*.xml
 apps/api/*.js
 **/.impeccable/
+
+# Agent handoff notes are local working docs. The two still tracked are living
+# references linked from code and docs.
+docs/handoff-*.md
+docs/production-beta-hardening/handoff.md
