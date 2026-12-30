@@ -110,6 +110,7 @@ function ClarificationModal({
                 {question.question}
                 <textarea
                   className="field min-h-[90px]"
+                  maxLength={2000}
                   value={answers[question.question] ?? ""}
                   onChange={(event) => onAnswerChange(question.question, event.target.value)}
                 />
