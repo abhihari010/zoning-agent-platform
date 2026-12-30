@@ -164,13 +164,20 @@ def daily_analysis_limit(tier: str) -> int:
 
 
 def _without_source_names(result: AnalyzeResult) -> dict:
-    """The stage notes and warnings, with the titles and sections of the hidden citations taken out."""
-    names = {name for c in result.citations for name in (f"{c.title} ({c.section_ref})", c.title) if c.title}
-    # A bare "4" would also match counts, so only a ref that looks like one is replaced.
-    names |= {c.section_ref for c in result.citations if len(c.section_ref or "") >= 4 and re.search(r"\d", c.section_ref)}
+    """Every text a free user is shown, with the titles and sections of the hidden citations taken out."""
+    prefix = r"(?:(?:sections?|secs?\.?|§+)\s*)"
+    names: set[str] = set()
+    for c in result.citations:
+        ref = re.sub(rf"^{prefix}", "", (c.section_ref or "").strip(), flags=re.IGNORECASE)
+        # "Sign", "2100" and "4.2" are also ordinary words and sizes, so those need more beside them.
+        names |= {re.escape(f"{c.title} ({c.section_ref})"), re.escape(c.source_id)}
+        if len(c.title.split()) > 1:
+            names.add(re.escape(c.title))
+        if re.search(r"\d", ref):
+            names.add(prefix + ("" if re.fullmatch(r"\d+(\.\d+)?", ref) else "?") + re.escape(ref))
     if not names:
         return {}
-    pattern = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")(?!\w)")
+    pattern = re.compile(rf"(?<!\w)(?:{'|'.join(sorted(names, key=len, reverse=True))})(?!\w)", re.IGNORECASE)
 
     def hide(text: str) -> str:
         return pattern.sub("a cited section", text)
@@ -187,6 +194,8 @@ def _without_source_names(result: AnalyzeResult) -> dict:
         ]
 
     update = {
+        "feasibility": result.feasibility.model_copy(update={"summary": hide(result.feasibility.summary)}),
+        "follow_up_questions": [hide(q) for q in result.follow_up_questions],
         "pipeline_stages": stages(result.pipeline_stages),
         "agents": stages(result.agents),
         "warnings": [hide(w) for w in result.warnings],
@@ -196,6 +205,7 @@ def _without_source_names(result: AnalyzeResult) -> dict:
             update={
                 "warnings": [hide(w) for w in check.warnings],
                 "unsupported_claims": [hide(c) for c in check.unsupported_claims],
+                "invalid_citation_ids": [],
             }
         )
     return update
