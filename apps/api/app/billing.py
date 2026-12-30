@@ -6,10 +6,143 @@ gate in ``gate_result_for_tier`` below.
 """
 from __future__ import annotations
 
+import logging
+
+import stripe
+
 from app.auth import AuthContext
-from app.models import AnalyzeResult, Checklist
+from app.models import AnalyzeResult, Checklist, UserRecord
 from app.settings import get_settings
 from app.storage import store
+
+logger = logging.getLogger(__name__)
+
+PRO_STATUSES = {"active", "trialing"}
+# Never charged, and Stripe drops it by itself, so it must not block a second try.
+UNSTARTED_STATUSES = {"incomplete", "incomplete_expired", "canceled"}
+
+
+class AlreadySubscribedError(Exception):
+    """The user has a subscription, so a checkout would sell them a second one."""
+
+
+class BillingNotConfiguredError(Exception):
+    """Stripe has to be asked, but there is no key to ask with."""
+
+
+def _use_stripe() -> None:
+    key = get_settings().stripe_secret_key
+    if not key:
+        raise BillingNotConfiguredError
+    stripe.api_key = key
+
+
+def _subscriptions(customer_id: str | None) -> list[stripe.Subscription]:
+    """The customer's subscriptions that have started and not ended, straight from Stripe."""
+    if not customer_id:
+        return []
+    _use_stripe()
+    try:
+        found = list(stripe.Subscription.list(customer=customer_id, limit=100).auto_paging_iter())
+    except stripe.InvalidRequestError as exc:
+        if exc.code != "resource_missing":
+            raise
+        # Test-mode customers do not exist once live keys are installed.
+        logger.warning("Stripe does not know customer %s", customer_id)
+        return []
+    return [subscription for subscription in found if subscription.status not in UNSTARTED_STATUSES]
+
+
+def sync_subscription(user: UserRecord, customer_id: str | None = None) -> str:
+    """Set the user's tier from what Stripe holds now, and return it.
+
+    Events arrive late, twice and out of order, and a user can have more than one
+    subscription, so an event only says that something changed, never what is true now.
+    """
+    customers = [c for c in dict.fromkeys([user.stripe_customer_id, customer_id]) if c]
+    paying = next((c for c in customers if any(s.status in PRO_STATUSES for s in _subscriptions(c))), None)
+    tier = "pro" if paying else "free"
+    store.set_subscription_tier(user.user_id, tier, stripe_customer_id=paying or next(iter(customers), None))
+    if tier != user.subscription_tier:
+        store.audit(f"billing.tier.{'upgraded' if paying else 'downgraded'}", user.user_id, user_id=user.user_id)
+    return tier
+
+
+def start_checkout(auth: AuthContext) -> str:
+    """A Stripe checkout page for Pro, unless the user already has a subscription."""
+    if resolve_tier(auth) == "pro":
+        raise AlreadySubscribedError
+    settings = get_settings()
+    _use_stripe()
+    user = store.get_user(auth.user_id)
+    customer_id = user.stripe_customer_id if user else None
+    if user and (subscriptions := _subscriptions(customer_id)):
+        # Pro here means the webhook has not landed yet, or was lost.
+        if sync_subscription(user) != "pro":
+            for subscription in subscriptions:  # a failed renewal: pay that bill, not a second plan
+                invoice = stripe.Invoice.retrieve(subscription.latest_invoice) if subscription.latest_invoice else None
+                if invoice and invoice.status == "open" and invoice.hosted_invoice_url:
+                    return invoice.hosted_invoice_url
+        raise AlreadySubscribedError
+
+    # One Stripe customer per user, made before the first checkout, so that every later
+    # question about this user has one place to look.
+    if not customer_id or not _customer_exists(customer_id):
+        customer_id = stripe.Customer.create(
+            email=auth.email,
+            metadata={"user_id": auth.user_id},
+            idempotency_key=f"customer-{auth.user_id}-{customer_id or 'first'}",
+        ).id
+        store.set_subscription_tier(auth.user_id, "free", stripe_customer_id=customer_id)
+
+    # Two open pages could both be paid, so hand back the one that is already open.
+    # ponytail: two requests in the same instant can still open two; the button is disabled meanwhile.
+    for session in stripe.checkout.Session.list(customer=customer_id, status="open", limit=1).data:
+        return session.url
+    return stripe.checkout.Session.create(
+        mode="subscription",
+        line_items=[{"price": settings.stripe_price_id_pro, "quantity": 1}],
+        client_reference_id=auth.user_id,
+        subscription_data={"metadata": {"user_id": auth.user_id}},
+        success_url=settings.stripe_success_url,
+        cancel_url=settings.stripe_cancel_url,
+        customer=customer_id,
+    ).url
+
+
+def billing_portal(auth: AuthContext) -> str | None:
+    """Stripe's own page for cancelling, cards and invoices, or None if there is nothing to manage."""
+    user = store.get_user(auth.user_id)
+    if not user or not user.stripe_customer_id:
+        return None
+    _use_stripe()
+    return stripe.billing_portal.Session.create(
+        customer=user.stripe_customer_id,
+        return_url=get_settings().stripe_cancel_url,
+    ).url
+
+
+def _customer_exists(customer_id: str) -> bool:
+    try:
+        return not getattr(stripe.Customer.retrieve(customer_id), "deleted", False)
+    except stripe.InvalidRequestError as exc:
+        if exc.code == "resource_missing":
+            return False
+        raise
+
+
+def stop_billing(user: UserRecord) -> None:
+    """Cancel everything that could charge this user again. Raises if any of it might remain."""
+    customer_id = user.stripe_customer_id
+    if not customer_id:
+        return
+    _use_stripe()
+    if not _customer_exists(customer_id):
+        return
+    for session in stripe.checkout.Session.list(customer=customer_id, status="open", limit=100).auto_paging_iter():
+        stripe.checkout.Session.expire(session.id)
+    for subscription in _subscriptions(customer_id):
+        stripe.Subscription.cancel(subscription.id)
 
 
 def resolve_tier(auth: AuthContext) -> str:

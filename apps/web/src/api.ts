@@ -68,6 +68,7 @@ export interface CurrentUser {
   role: "anonymous" | "user" | "admin";
   authMode: "disabled" | "supabase";
   subscriptionTier: "free" | "pro";
+  hasBilling: boolean;
 }
 
 export interface ProjectSummary {
@@ -289,6 +290,7 @@ export async function fetchCurrentUser(): Promise<CurrentUser> {
     role: CurrentUser["role"];
     auth_mode: CurrentUser["authMode"];
     subscription_tier?: CurrentUser["subscriptionTier"];
+    has_billing?: boolean;
   };
   return {
     userId: payload.user_id,
@@ -296,6 +298,7 @@ export async function fetchCurrentUser(): Promise<CurrentUser> {
     role: payload.role,
     authMode: payload.auth_mode,
     subscriptionTier: payload.subscription_tier ?? "free",
+    hasBilling: payload.has_billing ?? false,
   };
 }
 
@@ -543,14 +546,23 @@ export async function analyzeProject(
   return parseAnalysisPayload(await response.json());
 }
 
-export async function createCheckoutSession(): Promise<string> {
-  const response = await fetch(`${API_BASE}/billing/checkout`, {
+export const createCheckoutSession = () =>
+  createBillingPage("checkout", "Failed to start checkout");
+
+export const createPortalSession = () =>
+  createBillingPage("portal", "Failed to open the billing page");
+
+async function createBillingPage(
+  page: "checkout" | "portal",
+  failure: string,
+): Promise<string> {
+  const response = await fetch(`${API_BASE}/billing/${page}`, {
     method: "POST",
     headers: requestHeaders(),
   });
   if (!response.ok) {
     throw new ApiError(
-      await parseError(response, "Failed to start checkout"),
+      await parseError(response, failure),
       response.status,
     );
   }

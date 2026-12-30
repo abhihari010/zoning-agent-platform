@@ -312,14 +312,16 @@ export function App() {
     return undefined;
   }
 
-  // ponytail: one status check, not a message-string parser. Both the
-  // per-project intake limit and the analysis limit return 429; either one
-  // surfaces the same upgrade prompt.
+  // Three limits answer 429: too many requests a minute, projects a day and analyses
+  // a day. Pro raises only the last, so only that one offers it, and never to a Pro user.
   function applyRunError(runError: unknown, fallback: string) {
     setPhase("error");
     if (runError instanceof ApiError && runError.status === 429) {
-      setError("Daily limit reached — upgrade for more.");
-      setDailyLimitReached(true);
+      setError(runError.message);
+      setDailyLimitReached(
+        runError.message.startsWith("Daily analysis limit") &&
+          currentUser?.subscriptionTier !== "pro",
+      );
       return;
     }
     setDailyLimitReached(false);
@@ -355,8 +357,13 @@ export function App() {
   }
 
   async function onDeleteMyData() {
+    const isPro = currentUser?.subscriptionTier === "pro";
     const confirmed = window.confirm(
-      "Delete all your saved reviews and account data? This cannot be undone.",
+      "Delete all your saved reviews and account data? This cannot be undone." +
+        (isPro
+          ? "\n\nYour Pro subscription will end right away, and this month's payment will not be refunded. " +
+            "To cancel Pro and keep your account, choose \"Manage or cancel Pro\" in the account menu instead."
+          : ""),
     );
     if (!confirmed) {
       return;

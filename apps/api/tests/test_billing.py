@@ -397,32 +397,183 @@ def test_checkout_without_stripe_config_returns_503(monkeypatch):
     assert response.status_code == 503
 
 
-def test_checkout_creates_session_when_configured(monkeypatch):
+class _FakeStripe:
+    """What Stripe holds, per customer. The app must act on this and not on an event's claims."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self.subscriptions: dict[str, dict[str, str]] = {}
+        self.open_sessions: list[str] = []
+        self.created: list[dict] = []
+        self.customers: set[str] = set()
+        self.error: Exception | None = None
+        for name, value in {
+            "STRIPE_SECRET_KEY": "sk_test_123",
+            "STRIPE_PRICE_ID_PRO": "price_123",
+            "STRIPE_WEBHOOK_SECRET": "whsec_test",
+        }.items():
+            monkeypatch.setenv(name, value)
+        for target, fake in {
+            "Subscription.list": self._list,
+            "Subscription.cancel": self._cancel,
+            "Customer.create": self._create_customer,
+            "Customer.retrieve": self._customer,
+            "Invoice.retrieve": lambda _id: _stripe_object(status="open", hosted_invoice_url="https://stripe.test/bill"),
+            "billing_portal.Session.create": lambda **k: _stripe_object(url=f"https://stripe.test/portal/{k['customer']}"),
+            "checkout.Session.list": lambda **_: self._page([_stripe_object(id=s, url=s) for s in self.open_sessions]),
+            "checkout.Session.create": self._create_session,
+            "checkout.Session.expire": lambda session_id: self.open_sessions.remove(session_id),
+        }.items():
+            monkeypatch.setattr(f"app.billing.stripe.{target}", fake)
+
+    def _page(self, items: list):
+        return stripe.ListObject.construct_from({"object": "list", "data": items, "has_more": False}, "sk_test_123")
+
+    def _list(self, *, customer: str, **_):
+        if self.error:
+            raise self.error
+        held = self.subscriptions.get(customer, {})
+        return self._page([_stripe_object(id=i, status=status, latest_invoice="in_1") for i, status in held.items()])
+
+    def _cancel(self, subscription_id: str) -> None:
+        for held in self.subscriptions.values():
+            held.pop(subscription_id, None)
+
+    def _create_customer(self, **kwargs):
+        self.customers.add("cus_new")
+        return _stripe_object(id="cus_new")
+
+    def _customer(self, customer_id: str):
+        if customer_id not in self.customers | set(self.subscriptions):
+            raise stripe.InvalidRequestError("No such customer", "id", code="resource_missing")
+        return _stripe_object(id=customer_id)
+
+    def _create_session(self, **kwargs):
+        self.created.append(kwargs)
+        self.open_sessions.append("https://stripe.test/checkout")
+        return _stripe_object(id="cs_1", url="https://stripe.test/checkout")
+
+
+def _stripe_object(**values):
+    return stripe.StripeObject.construct_from(values, "sk_test_123")
+
+
+@pytest.fixture
+def fake_stripe(monkeypatch: pytest.MonkeyPatch) -> _FakeStripe:
+    return _FakeStripe(monkeypatch)
+
+
+def _user(tier: str = "free", customer: str | None = None) -> None:
+    store.upsert_user(UserRecord(user_id="user-1", email="user@example.com", role="user"))
+    store.set_subscription_tier("user-1", tier, stripe_customer_id=customer)
+
+
+def _checkout():
+    return TestClient(app).post("/api/v1/billing/checkout", headers=_auth_headers("user-1"))
+
+
+def _send(monkeypatch: pytest.MonkeyPatch, event_type: str, **data):
+    event = _stripe_event(event_type, data)
+    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
+    # No Authorization header: Stripe has none.
+    return TestClient(app).post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
+
+
+def test_checkout_remembers_the_customer_and_reuses_an_open_page(monkeypatch, fake_stripe):
     _enable_auth(monkeypatch)
-    monkeypatch.setenv("STRIPE_SECRET_KEY", "sk_test_123")
-    monkeypatch.setenv("STRIPE_PRICE_ID_PRO", "price_123")
-    monkeypatch.setenv("STRIPE_SUCCESS_URL", "https://example.com/success")
-    monkeypatch.setenv("STRIPE_CANCEL_URL", "https://example.com/cancel")
+
+    first, second = _checkout(), _checkout()
+
+    assert first.json()["url"] == second.json()["url"] == "https://stripe.test/checkout"
+    assert len(fake_stripe.created) == 1  # two open pages could both be paid
+    session = fake_stripe.created[0]
+    assert (session["mode"], session["customer"], session["client_reference_id"]) == ("subscription", "cus_new", "user-1")
+    assert session["subscription_data"] == {"metadata": {"user_id": "user-1"}}
+    assert store.get_user("user-1").stripe_customer_id == "cus_new"
+
+
+def test_checkout_is_refused_to_a_pro_user(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("pro", "cus_abc")
+
+    assert _checkout().status_code == 409
+    assert not fake_stripe.created
+
+
+def test_checkout_right_after_paying_finds_the_subscription_before_the_webhook(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
+
+    assert _checkout().status_code == 409
+    assert not fake_stripe.created
+    assert store.get_user("user-1").subscription_tier == "pro"
+
+
+def test_checkout_after_a_failed_renewal_opens_the_unpaid_bill(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "past_due"}
+
+    assert _checkout().json()["url"] == "https://stripe.test/bill"
+    assert not fake_stripe.created
+
+
+def test_checkout_replaces_a_customer_stripe_does_not_know(monkeypatch, fake_stripe):
+    """A test-mode customer id is still stored when the live keys go in."""
+    _enable_auth(monkeypatch)
+    _user("free", "cus_testmode")
+
+    assert _checkout().status_code == 200
+    assert store.get_user("user-1").stripe_customer_id == "cus_new"
+
+
+def test_checkout_errors_do_not_show_stripes_text(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    fake_stripe.error = stripe.AuthenticationError("Invalid API Key provided: sk_live_xyz")
+
+    response = _checkout()
+    assert response.status_code == 502 and "sk_live" not in response.text
+
+
+def test_a_subscriber_can_open_the_page_to_cancel(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    client, headers = TestClient(app), _auth_headers("user-1")
+
+    _user()
+    assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is False
+    assert client.post("/api/v1/billing/portal", headers=headers).status_code == 404
+
+    _user("free", "cus_abc")  # a failed renewal is free here, and must still be able to cancel
+    assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is True
+    assert client.post("/api/v1/billing/portal", headers=headers).json() == {"url": "https://stripe.test/portal/cus_abc"}
+    assert client.post("/api/v1/billing/portal").status_code == 401
+
+
+def test_deleting_an_account_stops_every_charge_first(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("pro", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active", "sub_2": "past_due"}
+    fake_stripe.open_sessions = ["cs_open"]
+
+    assert TestClient(app).delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 200
+    assert fake_stripe.subscriptions["cus_abc"] == {} and fake_stripe.open_sessions == []
+    assert store.get_user("user-1").disabled_at is not None
+
+
+def test_an_account_is_kept_when_billing_cannot_be_stopped(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("pro", "cus_abc")
+    project = _seed_project()
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
+    fake_stripe.error = stripe.APIConnectionError("down")
     client = TestClient(app)
 
-    captured: dict = {}
-
-    class _FakeSession:
-        url = "https://checkout.stripe.com/session/test"
-
-    def fake_create(**kwargs):
-        captured.update(kwargs)
-        return _FakeSession()
-
-    monkeypatch.setattr("app.routers.api.stripe.checkout.Session.create", fake_create)
-
-    response = client.post("/api/v1/billing/checkout", headers=_auth_headers("user-1"))
-
-    assert response.status_code == 200
-    assert response.json()["url"] == "https://checkout.stripe.com/session/test"
-    assert captured["mode"] == "subscription"
-    assert captured["client_reference_id"] == "user-1"
-    assert captured["customer_email"] == "user@example.com"
+    assert client.delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 502
+    monkeypatch.delenv("STRIPE_SECRET_KEY")
+    assert client.delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 502
+    assert store.get_user("user-1").disabled_at is None
+    assert store.get_project(project.project_id) is not None
 
 
 # ---------------------------------------------------------------------------
@@ -454,99 +605,61 @@ def test_webhook_bad_signature_returns_400(monkeypatch):
     assert response.status_code == 400
 
 
-def test_webhook_is_public_even_when_auth_required(monkeypatch):
+def test_webhook_is_public_and_a_repeated_event_changes_nothing(monkeypatch, fake_stripe):
     _enable_auth(monkeypatch)
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
-    client = TestClient(app)
+    _user()
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
 
-    # Pre-create the user via an authed request (mirrors real signup flow).
-    client.get("/api/v1/me", headers=_auth_headers("user-1"))
-
-    event = _stripe_event(
-        "checkout.session.completed",
-        {"client_reference_id": "user-1", "customer": "cus_abc"},
-    )
-    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
-
-    # No Authorization header -- the webhook must still succeed.
-    response = client.post(
-        "/api/v1/billing/webhook",
-        headers={"stripe-signature": "sig"},
-        content=b"{}",
-    )
-
-    assert response.status_code == 200
-    assert store.get_user("user-1").subscription_tier == "pro"
+    for _ in range(2):
+        response = _send(monkeypatch, "checkout.session.completed", client_reference_id="user-1", customer="cus_abc")
+        assert response.status_code == 200
+        user = store.get_user("user-1")
+        assert (user.subscription_tier, user.stripe_customer_id) == ("pro", "cus_abc")
 
 
-def test_webhook_checkout_completed_flips_user_to_pro_and_is_idempotent(monkeypatch):
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
-    client = TestClient(app)
-    store.upsert_user(UserRecord(user_id="user-1", role="user"))
+@pytest.mark.parametrize(
+    ("event_type", "claimed", "held", "tier"),
+    [
+        ("updated", "active", {}, "free"),  # late: it was deleted since
+        ("deleted", "canceled", {"sub_2": "active"}, "pro"),  # one of two
+        ("deleted", "canceled", {}, "free"),
+        ("updated", "unpaid", {"sub_1": "unpaid"}, "free"),
+        ("updated", "past_due", {"sub_1": "active"}, "pro"),  # late: it was paid since
+        ("updated", "active", {"sub_1": "active"}, "pro"),  # cancels at the period's end, still paid for
+    ],
+)
+def test_webhook_sets_the_tier_stripe_holds_not_the_one_an_event_claims(
+    monkeypatch, fake_stripe, event_type, claimed, held, tier
+):
+    _user("pro", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = held
 
-    event = _stripe_event(
-        "checkout.session.completed",
-        {"client_reference_id": "user-1", "customer": "cus_abc"},
-    )
-    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
+    assert _send(monkeypatch, f"customer.subscription.{event_type}", customer="cus_abc", status=claimed).status_code == 200
+    assert store.get_user("user-1").subscription_tier == tier
 
-    first = client.post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
-    second = client.post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
 
-    assert first.status_code == 200
-    assert second.status_code == 200
+def test_webhook_unpaid_checkout_is_not_pro(monkeypatch, fake_stripe):
+    _user()
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "incomplete"}
+
+    _send(monkeypatch, "checkout.session.completed", client_reference_id="user-1", customer="cus_abc", payment_status="unpaid")
+    assert store.get_user("user-1").subscription_tier == "free"
+
+
+def test_webhook_a_second_customer_does_not_hide_the_paying_one(monkeypatch, fake_stripe):
+    _user("pro", "cus_old")
+    fake_stripe.subscriptions = {"cus_old": {"sub_1": "active"}, "cus_two": {}}
+
+    _send(monkeypatch, "customer.subscription.deleted", customer="cus_two", metadata={"user_id": "user-1"})
     user = store.get_user("user-1")
-    assert user.subscription_tier == "pro"
-    assert user.stripe_customer_id == "cus_abc"
+    assert (user.subscription_tier, user.stripe_customer_id) == ("pro", "cus_old")
 
 
-def test_webhook_subscription_deleted_downgrades_to_free(monkeypatch):
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
-    client = TestClient(app)
-    store.upsert_user(UserRecord(user_id="user-1", role="user"))
-    store.set_subscription_tier("user-1", "pro", stripe_customer_id="cus_abc")
+def test_webhook_asks_stripe_to_retry_when_it_cannot_read_the_subscription(monkeypatch, fake_stripe):
+    _user("pro", "cus_abc")
+    fake_stripe.error = stripe.APIConnectionError("down")
 
-    event = _stripe_event("customer.subscription.deleted", {"customer": "cus_abc"})
-    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
-
-    response = client.post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
-
-    assert response.status_code == 200
-    assert store.get_user("user-1").subscription_tier == "free"
-
-
-def test_webhook_subscription_updated_lapsed_status_downgrades(monkeypatch):
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
-    client = TestClient(app)
-    store.upsert_user(UserRecord(user_id="user-1", role="user"))
-    store.set_subscription_tier("user-1", "pro", stripe_customer_id="cus_abc")
-
-    # A lapsed subscription fires updated (past_due/unpaid) with no deleted event.
-    event = _stripe_event("customer.subscription.updated", {"customer": "cus_abc", "status": "unpaid"})
-    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
-
-    response = client.post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
-
-    assert response.status_code == 200
-    assert store.get_user("user-1").subscription_tier == "free"
-
-
-def test_webhook_subscription_updated_cancel_at_period_end_keeps_pro(monkeypatch):
-    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
-    client = TestClient(app)
-    store.upsert_user(UserRecord(user_id="user-1", role="user"))
-    store.set_subscription_tier("user-1", "pro", stripe_customer_id="cus_abc")
-
-    # Still active until the period ends -- Pro until the deleted event arrives.
-    event = _stripe_event(
-        "customer.subscription.updated",
-        {"customer": "cus_abc", "status": "active", "cancel_at_period_end": True},
-    )
-    monkeypatch.setattr("app.routers.api.stripe.Webhook.construct_event", lambda *a, **k: event)
-
-    response = client.post("/api/v1/billing/webhook", headers={"stripe-signature": "sig"}, content=b"{}")
-
-    assert response.status_code == 200
+    assert _send(monkeypatch, "customer.subscription.deleted", customer="cus_abc").status_code == 503
     assert store.get_user("user-1").subscription_tier == "pro"
 
 
@@ -624,6 +737,18 @@ def test_clarification_continuation_does_not_consume_a_second_slot(monkeypatch):
     assert response.status_code == 200
     # The first half of this determination was already charged.
     assert reserved == []
+
+
+def test_only_the_analysis_limit_says_the_words_that_offer_an_upgrade(monkeypatch):
+    """App.tsx shows the upgrade button for messages that start this way."""
+    from fastapi import HTTPException
+
+    from app.routers.api import reserve_daily_usage
+
+    for event_type, offers in (("analysis", True), ("project", False)):
+        with pytest.raises(HTTPException) as error:
+            reserve_daily_usage(event_type, 0, AuthContext(user_id="user-1"))
+        assert error.value.detail.startswith("Daily analysis limit") is offers
 
 
 def test_a_run_the_analysis_service_could_not_answer_is_not_charged(monkeypatch):
