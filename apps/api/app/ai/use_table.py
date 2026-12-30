@@ -54,10 +54,10 @@ def _merged_columns(rows: list[list[str]], i: int, name: str) -> tuple[list[int]
 
 
 _LISTED = re.compile(r"([A-Z]{1,4})(\d+(?:\.\d+)?)?([a-z]?(?:-[A-Z]+)*)")
-_NAMED = re.compile(r"([A-Z]{1,3}-?\d+) [A-Z]")
+_NAMED = re.compile(r"([A-Z]{1,3}-?\d+) [A-Z]{2}")
 # What stands in a district's cell: "", "P", "P/C", "PC***", "P 3". Never a section number or words.
 _MARK_CELL = re.compile(r"(?:[A-Z]{1,3}(?:/[A-Z]{1,3})*)?[\s*\d]{0,4}")
-_SECTION = re.compile(r"\d+(?:\.\w+)+")
+_SECTION = re.compile(r"\d+(?:\.\w+){2}")
 
 
 def _spelled_out(cell: str) -> list[tuple[re.Match, re.Match]]:
@@ -113,13 +113,14 @@ def _label_shift(cells: list[str], width: int, first: int) -> int | None:
 def _district_cells(cells: list[str]) -> list[int]:
     """The header cells that can be districts: capitals, but not "USE" or "PERFORMANCE STANDARDS".
 
-    The first cell is a label, unless it is a number: then this is a data row that
-    names a district, and counting its number keeps the rows below from being read by it.
+    The first cell is a label, unless it is a number or a code: then this is a data row that
+    names a district ("M-1 | Light Industrial | L-I"), and counting its first cell keeps the
+    rows below from being read by it.
     """
     return [
         k
         for k, c in enumerate(cells)
-        if (k or c.isdigit()) and c and c == c.upper() and "USE" not in c and "STANDARD" not in c
+        if (k or re.search(r"[\d-]", c)) and c and c == c.upper() and "USE" not in c and "STANDARD" not in c
     ]
 
 
@@ -141,7 +142,7 @@ def _row_shift(cells: list[str], width: int, districts: list[int], tail: bool) -
     if first == 0:
         # "2 | Dwelling, Live/Work | 4.02.03 | P | ...": number, name, standard, then the marks.
         marks = cells[extra:]
-        ok = extra == 3 and _WORD.search(cells[1]) and (not cells[2] or _SECTION.match(cells[2]))
+        ok = extra == 3 and _WORD.search(cells[1]) and (not cells[2] or re.match(r"\d+\.\d", cells[2]))
         return extra if ok and all(_MARK_CELL.fullmatch(cell) for cell in marks) else None
     if tail and extra == 1 and _WORD.search(cells[first - 1].lower()) and all(_MARK_CELL.fullmatch(cell) for cell in cells[first : last + 1]):
         # The last heading covers two cells, right of the marks: Norfolk's "Performance

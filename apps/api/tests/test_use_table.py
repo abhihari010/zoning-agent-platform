@@ -145,3 +145,24 @@ def test_a_use_with_one_cup_mark_and_a_footnote_is_a_row_not_a_new_header() -> N
         ["[SCC", "=", "blank]"],
         ["[SCC", "=", "CUP]"],
     ]
+
+
+def test_a_list_that_defines_districts_is_not_a_use_table() -> None:
+    """Fairfax, Danville and Chesterfield name each district in a row; no row there says what another one allows."""
+    lists = {
+        "I-2": "R-C | Residential-Conservation | 2102.1 | I-2 | Industrial Research | 2104.2\n"
+        "R-E | Residential Estate | 2102.3 | I-3 | Light Intensity Industrial | 2104.3",
+        "CBC": "3.P | Central Business District | CBC |\n3.Q | Manufacturing District | M-I |",
+        "RC": "Rural Community | RC | Rural Residential | 19.2-9 |\nTransition Residential | TR | Residential Neighborhood 8 | 19.2-13 |",
+    }
+    for code, table in lists.items():
+        assert resolve_use_column(table, code) == table
+
+
+def test_a_district_split_into_design_options_is_not_read() -> None:
+    """Loudoun's R-1 has several side yards, and the one read was another district's (#496)."""
+    table = (
+        "| Standard | R-1 Requirements | R-2 Requirements | R-3 Requirements |\n"
+        "6 | Side Yard (min) | 12 ft on 1 side | Suburban: 12 ft on 1 side | 9 ft | 9 ft | 9 ft | 12 ft on 1 side | 9 ft | 9 ft | 9 ft |"
+    )
+    assert resolve_use_column(table, "R1") == table
