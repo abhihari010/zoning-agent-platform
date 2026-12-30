@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import secrets
 from datetime import datetime, time, timezone
 from uuid import UUID, uuid4
@@ -8,8 +9,18 @@ from uuid import UUID, uuid4
 import httpx
 import stripe
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
 
-from app.billing import daily_analysis_limit, gate_result_for_tier, resolve_tier
+from app.billing import (
+    AlreadySubscribedError,
+    BillingNotConfiguredError,
+    daily_analysis_limit,
+    gate_result_for_tier,
+    resolve_tier,
+    start_checkout,
+    stop_billing,
+    sync_subscription,
+)
 from app.cache import invalidate_all_caches, invalidate_source_dependent_caches
 from app.ai.source_registry_retriever import ensure_source_index_ready
 from app.ai.registry import get_embedding_provider
@@ -52,6 +63,8 @@ from app.auth import AuthContext, get_request_auth, require_user
 from app.services import analyze_project, ensure_seed_sources, normalize_address, suggest_addresses
 from app.startup import readiness_health
 from app.storage import store
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1")
 
@@ -378,6 +391,17 @@ def delete_project(project_id: UUID, request: Request):
 @router.delete("/me/data")
 def delete_my_data(request: Request):
     auth = require_user(request)
+    user = store.get_user(auth.user_id)
+    # First, because a deleted account can no longer sign in to stop the charges.
+    try:
+        if user:
+            stop_billing(user)
+    except (stripe.StripeError, BillingNotConfiguredError) as exc:
+        logger.exception("Could not cancel billing before deleting an account")
+        raise HTTPException(
+            status_code=502,
+            detail="We could not confirm that billing is stopped, so nothing was deleted. Please try again.",
+        ) from exc
     deleted_projects = store.delete_user_data(auth.user_id)
     return {"status": "deleted", "deleted_projects": deleted_projects}
 
@@ -669,26 +693,16 @@ def create_checkout_session(request: Request):
     if not settings.stripe_secret_key or not settings.stripe_price_id_pro:
         raise HTTPException(status_code=503, detail="Billing is not configured.")
 
-    stripe.api_key = settings.stripe_secret_key
-    user = store.get_user(auth.user_id)
-    customer_kwargs = (
-        {"customer": user.stripe_customer_id}
-        if user and user.stripe_customer_id
-        else {"customer_email": auth.email}
-    )
     try:
-        session = stripe.checkout.Session.create(
-            mode="subscription",
-            line_items=[{"price": settings.stripe_price_id_pro, "quantity": 1}],
-            client_reference_id=auth.user_id,
-            success_url=settings.stripe_success_url,
-            cancel_url=settings.stripe_cancel_url,
-            **customer_kwargs,
-        )
+        return {"url": start_checkout(auth)}
+    except AlreadySubscribedError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail="You already have a Pro subscription. Refresh the page, and contact us if it still shows Free.",
+        ) from exc
     except stripe.StripeError as exc:
-        raise HTTPException(status_code=502, detail=f"Stripe checkout failed: {exc}") from exc
-
-    return {"url": session.url}
+        logger.exception("Stripe checkout failed")
+        raise HTTPException(status_code=502, detail="Checkout is unavailable right now. Please try again.") from exc
 
 
 @router.post("/billing/webhook")
@@ -712,50 +726,27 @@ async def stripe_webhook(request: Request):
     # plain dict on every version the pin allows.
     data_object = event["data"]["object"].to_dict()
 
-    def _resolve_user(client_reference_id: str | None, customer_id: str | None):
-        # subscription.* events carry no client_reference_id, only a customer id.
-        if client_reference_id:
-            user = store.get_user(client_reference_id)
-            if user:
-                return user
-        if customer_id:
-            return store.get_user_by_stripe_customer_id(customer_id)
-        return None
+    is_checkout = event_type == "checkout.session.completed"
+    if not is_checkout and not event_type.startswith("customer.subscription."):
+        return {"status": "ignored"}
 
-    if event_type in {"checkout.session.completed", "customer.subscription.updated"}:
+    def _apply() -> str:
         customer_id = data_object.get("customer")
-        user = _resolve_user(data_object.get("client_reference_id"), customer_id)
+        user_id = data_object.get("client_reference_id") or (data_object.get("metadata") or {}).get("user_id")
+        user = store.get_user(user_id) if user_id else None
+        if not user and customer_id:
+            user = store.get_user_by_stripe_customer_id(customer_id)
         if not user:
-            return {"status": "ignored"}
-        # subscription.updated also fires when a subscription lapses (past_due,
-        # unpaid) without a subsequent deleted event -- only an active/trialing
-        # subscription is Pro, or a lapsed payer keeps the deliverable for free.
-        # A cancel_at_period_end subscription stays "active" until it ends, so it
-        # correctly keeps Pro until the deleted event arrives.
-        lapsed = event_type == "customer.subscription.updated" and data_object.get("status") not in {
-            "active",
-            "trialing",
-        }
-        tier = "free" if lapsed else "pro"
-        # Idempotent: re-applying the same event just re-sets the same tier.
-        store.set_subscription_tier(user.user_id, tier, stripe_customer_id=customer_id)
-        store.audit(
-            f"billing.tier.{'downgraded' if lapsed else 'upgraded'}",
-            user.user_id,
-            {"event_type": event_type},
-            user_id=user.user_id,
-        )
-        return {"status": "ok"}
+            return "ignored"
+        sync_subscription(user, customer_id)
+        return "ok"
 
-    if event_type == "customer.subscription.deleted":
-        user = _resolve_user(None, data_object.get("customer"))
-        if not user:
-            return {"status": "ignored"}
-        store.set_subscription_tier(user.user_id, "free")
-        store.audit("billing.tier.downgraded", user.user_id, {"event_type": event_type}, user_id=user.user_id)
-        return {"status": "ok"}
-
-    return {"status": "ignored"}
+    # An error answers 503, and Stripe then sends the event again.
+    try:
+        return {"status": await run_in_threadpool(_apply)}
+    except (stripe.StripeError, BillingNotConfiguredError) as exc:
+        logger.exception("Could not read the subscription from Stripe")
+        raise HTTPException(status_code=503, detail="Could not read the subscription from Stripe.") from exc
 
 
 @router.get("/health")
