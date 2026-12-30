@@ -45,6 +45,28 @@ _RETRYABLE_STATUS_CODES = {500, 502, 503, 504}
 _MAX_ATTEMPTS = 3
 
 
+# Tied to what the excerpts show, because a model asked only "how sure are you?" says 0.9 to everything.
+CONFIDENCE_INSTRUCTIONS = (
+    "confidence is a number from 0 to 1: how well the excerpts prove your decision, judged "
+    "after you have decided. Never change the decision because of it.\n"
+    "  0.90-1.00 — a list or table row names this exact use and gives its status for the identified district.\n"
+    "  0.75-0.89 — a row or definition plainly covers the use without naming it, and its status for the district is clear.\n"
+    "  0.60-0.74 — you had to interpret: a broader category, a definition that partly fits, or a rule split across excerpts.\n"
+    "  0.30-0.59 — the district's own list or column is missing, cut off or hard to read, excerpts "
+    "conflict, or you relied on something being absent from a list you may not have in full.\n"
+    "  below 0.30 — the decision is 'unknown'."
+)
+
+
+def parse_confidence(value: Any) -> float:
+    """The model's confidence, or 0.5 (shown as "Needs review") when it gives none we can read."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return 0.5
+    return number if 0 <= number <= 1 else 0.5
+
+
 def _post_with_retry(
     url: str,
     headers: dict[str, str],
@@ -203,7 +225,8 @@ class OpenAIAnalysisProvider:
                             "Output JSON with these fields: decision, summary, "
                             "required_permits (array), follow_up_questions (array), "
                             "warnings (array), matched_use_term (string), "
-                            "unlisted_use_determination (boolean)."
+                            "unlisted_use_determination (boolean), confidence (number).\n\n"
+                            + CONFIDENCE_INSTRUCTIONS
                         ),
                     },
                     {
@@ -252,6 +275,7 @@ class OpenAIAnalysisProvider:
             required_permits=list(result.get("required_permits", [])),
             follow_up_questions=list(result.get("follow_up_questions", [])),
             warnings=warnings,
+            confidence=parse_confidence(result.get("confidence")),
         )
 
 
