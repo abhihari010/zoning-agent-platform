@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from datetime import datetime, timezone
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field, model_validator
@@ -421,7 +421,9 @@ class AuditEvent(BaseModel):
 
 class AnalyzeRequest(BaseModel):
     project_id: UUID
-    clarification_answers: dict[str, str] = Field(default_factory=dict)
+    clarification_answers: dict[
+        Annotated[str, Field(max_length=500)], Annotated[str, Field(max_length=2000)]
+    ] = Field(default_factory=dict, max_length=20)
 
 
 class FeedbackRequest(BaseModel):

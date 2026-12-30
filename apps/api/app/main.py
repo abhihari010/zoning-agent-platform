@@ -22,27 +22,44 @@ load_dotenv(REPO_ROOT / ".env.local", override=True)
 load_dotenv(API_DIR / ".env", override=True)
 load_dotenv(API_DIR / ".env.local", override=True)
 
-_sentry_dsn = os.getenv("SENTRY_DSN", "").strip()
-if _sentry_dsn:
+
+def _without_user_data(event: dict, _hint: object) -> dict:
+    """What Sentry may see of a request: not the address typed, nor the admin key's header."""
+    if request := event.get("request"):
+        event["request"] = {k: request[k] for k in ("method", "url") if k in request}
+    return event
+
+
+def _start_sentry(dsn: str) -> None:
     try:
         import sentry_sdk
         from sentry_sdk.integrations.fastapi import FastApiIntegration
         from sentry_sdk.integrations.httpx import HttpxIntegration
+        from sentry_sdk.integrations.modules import ModulesIntegration
         from sentry_sdk.integrations.starlette import StarletteIntegration
 
         sentry_sdk.init(
-            dsn=_sentry_dsn,
+            dsn=dsn,
             integrations=[StarletteIntegration(), FastApiIntegration()],
-            # Google takes its key in the URL, which this one records.
-            disabled_integrations=[HttpxIntegration()],
+            auto_enabling_integrations=False,  # one for each library installed; some record prompts
+            # Google takes its key in the URL, which the first records. The second reads the
+            # details of every installed package while the first failing request waits.
+            disabled_integrations=[HttpxIntegration(), ModulesIntegration()],
             traces_sample_rate=0.1,
             send_default_pii=False,
             # Addresses and project descriptions, and keys held in variables, stay here.
             max_request_body_size="never",
             include_local_variables=False,
+            before_send=_without_user_data,
+            before_send_transaction=_without_user_data,
         )
-    except ImportError:
-        logging.getLogger("zoning_agent.api").error("SENTRY_DSN is set but sentry-sdk is not installed; errors are not reported")
+    except Exception as exc:  # noqa: BLE001 - a mistyped DSN must not keep the API down
+        logging.getLogger("zoning_agent.api").error("Sentry did not start (%s); errors are not reported", type(exc).__name__)
+
+
+# The web app's DSN once arrived with a byte order mark, which Sentry refuses.
+if _sentry_dsn := os.getenv("SENTRY_DSN", "").strip("\ufeff\"' \r\n\t"):
+    _start_sentry(_sentry_dsn)
 
 from app.routers.api import router as api_router
 from app.auth import authenticate_request, get_request_auth, set_request_auth
@@ -92,11 +109,6 @@ async def enforce_api_auth(request: Request, call_next):
             content={"detail": "Server configuration is invalid."},
         )
 
-    if request.url.path in THROTTLED_PUBLIC_PATHS and request.method != "OPTIONS":
-        throttle_response = _throttle_response(request, scope=request.url.path, limit=120)
-        if throttle_response:
-            return throttle_response
-
     if (
         settings.auth_required
         and request.url.path.startswith("/api/v1/")
@@ -126,6 +138,12 @@ async def enforce_api_auth(request: Request, call_next):
                 status_code=401,
                 content={"detail": "Authentication required."},
             )
+
+    # After sign-in, so that the limit follows the account and not a header the caller can change.
+    if request.url.path in THROTTLED_PUBLIC_PATHS and request.method != "OPTIONS":
+        throttle_response = _throttle_response(request, scope=request.url.path, limit=120)
+        if throttle_response:
+            return throttle_response
 
     # Burst-limit the expensive LLM endpoints (per user, or per IP without sign-in). Daily per-user caps still apply downstream.
     # ponytail: in-memory per-instance window; fine at 1 Render instance. If we scale

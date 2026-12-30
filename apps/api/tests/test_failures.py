@@ -218,6 +218,99 @@ def test_only_one_follow_up_is_free(monkeypatch):
     assert counts == [0, 1, 1, 2]
 
 
+def test_a_follow_up_that_fails_costs_nothing_and_gives_nothing_back(monkeypatch):
+    """Giving its charge back would make a follow-up that always fails a free review."""
+    _enable_auth(monkeypatch)
+    project = _seed_project()
+    _store_prior_analysis(project.project_id, "needs_clarification")
+    moved: list = []
+    monkeypatch.setattr("app.routers.api.reserve_daily_usage", lambda *a: moved.append("charged"))
+    monkeypatch.setattr("app.routers.api.release_daily_usage", lambda *a: moved.append("released"))
+    down = _full_result().model_copy(update={"analysis_unavailable": True})
+    during: list = []
+
+    def run(**_):
+        during.append(store.get_analysis(project.project_id).result.free_follow_up)
+        return down
+
+    monkeypatch.setattr("app.routers.api.analyze_project", run)
+    client = TestClient(app)
+    for _ in range(2):
+        assert _analyze(client, project, {"hours": "9-5"}).status_code == 200
+    assert moved == [] and during == [True, True]  # taken while it runs, so two at once are not both free
+    kept = store.get_analysis(project.project_id).result
+    assert kept.status == "needs_clarification" and not kept.free_follow_up
+    assert _analyze(client, project, {"hours": "9" * 2001}).status_code == 422
+
+
+def test_a_project_that_could_not_be_saved_is_not_charged(monkeypatch):
+    _enable_auth(monkeypatch)
+    released: list = []
+    monkeypatch.setattr("app.routers.api.release_daily_usage", lambda *a: released.append(a[0]))
+    monkeypatch.setattr(store, "create_project", lambda *_: (_ for _ in ()).throw(RuntimeError("down")))
+    from app.services import AddressNormalizationResult
+
+    found = AddressNormalizationResult(
+        normalized_address="1 Main St", district="unknown", place_id=None, latitude=None, longitude=None, is_valid=True, warnings=[]
+    )
+    monkeypatch.setattr("app.routers.api.normalize_address", lambda _: found)
+    body = {"session_id": str(uuid4()), "project_description": "A small bakery", "address": "1 Main St, Salem, VA"}
+    response = TestClient(app, raise_server_exceptions=False).post(
+        "/api/v1/projects/intake", json=body, headers=_auth_headers("user-1")
+    )
+    assert response.status_code == 500 and released == ["project"]
+
+
+def test_sentry_gets_no_address_and_no_admin_key(monkeypatch):
+    sentry_sdk = pytest.importorskip("sentry_sdk")
+    from sentry_sdk.transport import Transport
+
+    from app.main import _start_sentry
+
+    sent: list[str] = []
+    address, admin_key = uuid4().hex, uuid4().hex  # not in this file, whose lines a report quotes
+
+    class Capture(Transport):
+        def capture_envelope(self, envelope):
+            sent.append(envelope.serialize().decode())
+
+    init = sentry_sdk.init
+    monkeypatch.setattr(sentry_sdk, "init", lambda **kw: init(**{**kw, "transport": Capture, "traces_sample_rate": 1.0}))
+    _start_sentry("https://public@localhost/1")
+
+    def crash(**_):
+        raise KeyError("boom")
+
+    monkeypatch.setattr("app.routers.api.suggest_addresses", crash)
+    try:
+        TestClient(app, raise_server_exceptions=False).get(
+            "/api/v1/address/suggest", params={"query": address}, headers={"X-Admin-Access-Key": admin_key}
+        )
+        sentry_sdk.flush()
+    finally:
+        init(default_integrations=False, auto_enabling_integrations=False)
+    text = "".join(sent)
+    assert "boom" in text and '"transaction"' in text
+    assert address not in text and admin_key not in text
+
+
+def test_a_mistyped_sentry_address_does_not_stop_the_api(caplog):
+    from app.main import _start_sentry
+
+    _start_sentry("not-a-dsn-secret")
+    assert "Sentry did not start" in caplog.text and "secret" not in caplog.text
+
+
+def test_a_database_error_does_not_quote_what_was_saved():
+    from sqlalchemy import text
+
+    from app.database import create_engine_for_url
+
+    with pytest.raises(Exception) as error, create_engine_for_url("sqlite://").connect() as connection:
+        connection.execute(text("INSERT INTO missing VALUES (:address)"), {"address": "77 Private Lane"})
+    assert "Private" not in str(error.value)
+
+
 def test_changing_the_forwarded_address_does_not_reset_a_users_limit(monkeypatch):
     _enable_auth(monkeypatch)
     monkeypatch.setenv("BURST_LLM_LIMIT_PER_MIN", "2")
@@ -237,4 +330,8 @@ def test_details_already_given_are_not_asked_for_again() -> None:
     scope = "Coffee shop in a storefront, interior renovation only, "
     for given in ("open 7am to 6pm daily, 5 employees", "from 9 to 5 with a staff of 3", "open 24/7, one employee", "9:00 to 17:00, two workers"):
         assert extract_intent(scope + given).missing_fields == [], given
+    for given in ("9-5 weekdays, team of 4", "open Monday to Friday 9 to 5, 2 workers"):
+        assert extract_intent(scope + given).missing_fields == [], given
+    other = "growing from 10 to 20 seats, a 1-hour fire wall, a 1:12 ramp and staff parking"
+    assert extract_intent(scope + other).missing_fields == ["operating hours", "number of employees"]
     assert extract_intent(scope + "on 1200 square feet at 45 Main St").missing_fields == ["operating hours", "number of employees"]

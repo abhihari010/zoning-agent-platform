@@ -175,8 +175,8 @@ def create_session() -> SessionCreateResponse:
 def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
     auth = current_auth(request)
     settings = get_settings()
-    reserve_daily_usage("project", settings.daily_project_limit_free, auth)
     store.audit("project.intake.received", str(payload.session_id), user_id=auth.user_id)
+    reserve_daily_usage("project", settings.daily_project_limit_free, auth)
     try:
         address_result = normalize_address(payload.address)
     except Exception as exc:
@@ -241,7 +241,11 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
         longitude=address_result.longitude,
         legal_ack_at=_legal_ack_at,
     )
-    store.create_project(project)
+    try:
+        store.create_project(project)
+    except Exception:
+        release_daily_usage("project", auth)
+        raise
     store.audit("project.intake.validated", str(project.project_id), user_id=auth.user_id)
 
     # The address was found; when its district was not, the warnings already say why.
@@ -308,13 +312,21 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         and prior.result.status == "needs_clarification"
         and not prior.result.free_follow_up
     )
-    if not resuming_clarification:
+
+    def claim_follow_up(claimed: bool) -> None:
+        used = prior.result.model_copy(update={"free_follow_up": claimed})
+        store.save_analysis(prior.model_copy(update={"result": used}))
+
+    if resuming_clarification:
+        # Before the run, or several sent at once would all be free.
+        claim_follow_up(True)
+    else:
         reserve_daily_usage("analysis", daily_analysis_limit(tier), auth)
 
-    store.audit("analysis.started", str(project_id), user_id=auth.user_id)
-    if payload.clarification_answers:
-        store.audit("analysis.clarifications.received", str(project_id), user_id=auth.user_id)
     try:
+        store.audit("analysis.started", str(project_id), user_id=auth.user_id)
+        if payload.clarification_answers:
+            store.audit("analysis.clarifications.received", str(project_id), user_id=auth.user_id)
         result = analyze_project(
             project_description=project.project_description,
             district=project.district,
@@ -337,14 +349,21 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             ),
         )
         result = result.model_copy(update={"free_follow_up": resuming_clarification})
-        store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
+        if not (resuming_clarification and result.analysis_unavailable):
+            store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     except Exception:
-        if not resuming_clarification:
+        if resuming_clarification:
+            claim_follow_up(False)
+        else:
             release_daily_usage("analysis", auth)
         raise
     if result.analysis_unavailable:
-        # Also when resuming a clarification: that charge was for a verdict that never came.
-        release_daily_usage("analysis", auth)
+        if resuming_clarification:
+            # The first look stays, and so does its free follow-up. Its charge does too: it was
+            # shown, and giving it back would make a follow-up that always fails a free review.
+            claim_follow_up(False)
+        else:
+            release_daily_usage("analysis", auth)
     store.audit(f"analysis.completed.{result.status}", str(project_id), user_id=auth.user_id)
     return gate_result_for_tier(result, tier)
 

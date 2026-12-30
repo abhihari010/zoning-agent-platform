@@ -229,7 +229,8 @@ def is_sqlite_url(url: str) -> bool:
 
 def create_engine_for_url(url: str) -> Engine:
     connect_args = {"check_same_thread": False} if is_sqlite_url(url) else {}
-    return create_engine(url, future=True, pool_pre_ping=True, connect_args=connect_args)
+    # Its errors otherwise quote the values, such as a user's address, into the log and Sentry.
+    return create_engine(url, future=True, pool_pre_ping=True, connect_args=connect_args, hide_parameters=True)
 
 
 def create_database_engine(settings: Settings | None = None) -> Engine:
