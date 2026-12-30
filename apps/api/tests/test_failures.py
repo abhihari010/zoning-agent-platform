@@ -243,6 +243,16 @@ def test_a_follow_up_that_fails_costs_nothing_and_gives_nothing_back(monkeypatch
     assert _analyze(client, project, {"hours": "9" * 2001}).status_code == 422
 
 
+def test_a_charged_re_run_that_fails_keeps_the_earlier_review(monkeypatch):
+    _enable_auth(monkeypatch)
+    project = _seed_project()
+    _store_prior_analysis(project.project_id, "success")
+    down = _full_result().model_copy(update={"analysis_unavailable": True, "status": "low_confidence"})
+    monkeypatch.setattr("app.routers.api.analyze_project", lambda **_: down)
+    assert _analyze(TestClient(app), project).status_code == 200
+    assert store.get_analysis(project.project_id).result.status == "success"
+
+
 def test_a_project_that_could_not_be_saved_is_not_charged(monkeypatch):
     _enable_auth(monkeypatch)
     released: list = []

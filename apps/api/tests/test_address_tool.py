@@ -34,12 +34,12 @@ def _google(monkeypatch, found: dict, place_id: str | None = "p1") -> list[dict]
     return sent
 
 
-def _found(number: str | None = "1250", location_type: str = "ROOFTOP") -> dict:
+def _found(number: str | None = "1250", location_type: str = "ROOFTOP", state: str = "VA") -> dict:
     parts = [{"long_name": "Blacksburg", "types": ["locality"]}]
     if number:
         parts.append({"long_name": number, "types": ["street_number"]})
     return {
-        "formatted_address": f"{number} S Main St, Blacksburg, VA",
+        "formatted_address": f"{number} S Main St, Blacksburg, {state}",
         "geometry": {"location": {"lat": 37.2, "lng": -80.4}, "location_type": location_type},
         "address_components": parts,
     }
@@ -63,6 +63,8 @@ def test_a_longer_house_number_is_not_the_fixture(monkeypatch) -> None:
         ("Unit 5, 1250 S Main St, Blacksburg", _found(number="1310"), "could not find that house number"),
         ("1250 5th St, Blacksburg", _found(number="5"), "could not find that house number"),
         ("37-06 30th St, Queens", _found(number="37-60"), "could not find that house number"),
+        ("37-06 30th St, Queens", _found(number="37", state="NY"), "could not find that house number"),
+        ("37 30th St, Queens", _found(number="37-06", state="NY"), "could not find that house number"),
         ("1250 Nowhere St, Blacksburg", {}, "could not find this address"),
     ],
 )
@@ -88,6 +90,8 @@ def test_other_ways_to_write_the_same_house_number_are_accepted(monkeypatch) -> 
         ("12B Oak St, Salem", "12"),
         ("7-Eleven, 1250 S Main St", "1250"),
         ("1254 S Main St", "1250-1260"),
+        ("12-16 S Main St", "12"),
+        ("1250-60 S Main St", "1250"),
         ("1250-1260 S Main St", "1254"),
     ):
         _google(monkeypatch, _found(number=number))

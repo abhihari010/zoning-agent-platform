@@ -30,7 +30,7 @@ export function ClarificationPanel({
   }
 
   return (
-    <>
+    <div>
       <div className="sheet flex flex-wrap items-center justify-between gap-4 p-5">
         <p className="min-w-0 flex-1 text-sm leading-6 text-ink-soft">
           <strong className="text-ink">This review is not finished.</strong> The
@@ -57,7 +57,7 @@ export function ClarificationPanel({
           onClose={() => setOpen(false)}
         />
       )}
-    </>
+    </div>
   );
 }
 
@@ -110,6 +110,7 @@ function ClarificationModal({
                 {question.question}
                 <textarea
                   className="field min-h-[90px]"
+                  maxLength={2000}
                   value={answers[question.question] ?? ""}
                   onChange={(event) => onAnswerChange(question.question, event.target.value)}
                 />

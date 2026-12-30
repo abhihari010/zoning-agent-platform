@@ -79,18 +79,22 @@ def _why_not_one_property(typed: str, found: dict[str, Any] | None) -> str:
     wanted = re.findall(r"\d+(?:-\d+)?(?!\d|[a-z]{2})", typed.lower())
     if not wanted or not number or geometry.get("location_type") == "APPROXIMATE":
         return "We need a street address with a house number, because zoning is set property by property."
-    if not any(_same_house_number(each, number) for each in wanted):
+    in_new_york = ", NY" in str(found.get("formatted_address"))
+    if not any(_same_house_number(each, number, in_new_york) for each in wanted):
         return f"We could not find that house number there. The closest match is {found.get('formatted_address')}."
     return ""
 
 
-def _same_house_number(typed: str, found: str) -> bool:
+def _same_house_number(typed: str, found: str, in_new_york: bool) -> bool:
     """37-06 and 3706 are one house in Queens, and 1250-1260 is one property holding 1254."""
     found = (re.match(r"\d+(?:-\d+)?", found) or [""])[0]
     if typed.replace("-", "").lstrip("0") == found.replace("-", "").lstrip("0"):
         return True
     for one, several in ((typed, found), (found, typed)):
         low, _, high = several.partition("-")
+        # "12-16 Main St" is the building Google files under 12, but Queens' 37-06 is not number 37.
+        if one == low and not in_new_york:
+            return True
         # Both ends have three digits or more, which a Queens number's second part does not.
         if high and one.isdigit() and min(len(low), len(high)) >= 3 and int(low) <= int(one) <= int(high):
             return True

@@ -352,7 +352,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             ),
         )
         result = result.model_copy(update={"free_follow_up": resuming_clarification, "clarification_answers": answers})
-        if not (resuming_clarification and result.analysis_unavailable):
+        if prior is None or not result.analysis_unavailable:  # a failed run must not replace a good one
             store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     except Exception:
         if resuming_clarification:
