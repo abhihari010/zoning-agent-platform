@@ -956,7 +956,7 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
             self.decision = decision
 
         def generate_analysis(self, request):  # noqa: ANN001
-            return AnalysisProviderResult(decision=self.decision, summary="No excerpt names the use.")
+            return AnalysisProviderResult(decision=self.decision, summary="No excerpt names the use.", confidence=0.1)
 
     own = SourceCitation(chunk_id="sr", jurisdiction_id="danville-va", url="https://x.test", source_id="danville", title="S-R uses", excerpt="B. - Permitted Uses. Dwellings.", section_ref="3.C.B")
     other = SourceCitation(
@@ -971,6 +971,7 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
     result = ComplianceTool().analyze(context, Model("unknown"), [own, other])
     assert result.decision == "restricted" and result.compliance.feasibility != "unknown"
     assert "3.L.B" in result.summary
+    assert result.confidence == 0.6  # the model's 0.1 was for "unknown"; no reader confirmed this one
     # Left alone: an answer that isn't unknown, no other district's list, or no trusted district code.
     assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
     assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"

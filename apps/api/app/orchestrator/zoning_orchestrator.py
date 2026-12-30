@@ -17,7 +17,7 @@ from app.settings import get_settings
 from app.tools import CitationTool, ComplianceTool, IntakeTool, ReportTool, parcel_gis
 
 
-PROMPT_VERSION = "2026_05_single_orchestrator"
+PROMPT_VERSION = "2026_12_model_confidence"
 
 # District-resolution methods that are system guesses (address keywords or
 # address-component heuristics). A guessed district must never be asserted to
@@ -237,9 +237,14 @@ class ZoningOrchestrator:
             context.evidence_chunks,
         )
         decision = compliance.decision
-        # The score counts sources and details, not certainty, so it says nothing for "unknown".
+        # The score counts sources and details, so it is only a ceiling on the model's own certainty.
+        if compliance.confidence is not None:
+            confidence = min(confidence, compliance.confidence)
         if decision == "unknown":
             confidence = min(confidence, 0.3)
+        confidence = round(confidence, 2)
+        if compliance.compliance:
+            compliance.compliance = compliance.compliance.model_copy(update={"confidence": confidence})
         summary = compliance.summary
         permits_override = compliance.permits_override
         follow_up = list(compliance.follow_up_questions)

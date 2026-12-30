@@ -284,6 +284,22 @@ def test_an_unknown_answer_is_not_shown_as_a_confident_success(monkeypatch) -> N
     assert not result.analysis_unavailable
 
 
+def test_the_confidence_shown_is_the_models_own_under_the_evidence_ceiling(monkeypatch) -> None:
+    class Model:
+        name = "groq"
+
+        def __init__(self, confidence: float | None) -> None:
+            self.confidence = confidence
+
+        def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+            return AnalysisProviderResult(decision="restricted", summary="Not listed.", confidence=self.confidence)
+
+    for given, shown, status in ((0.7, 0.7, "success"), (0.45, 0.45, "low_confidence"), (1.0, 0.87, "success")):
+        result = _analyze_full_brief(monkeypatch, Model(given))
+        assert result.feasibility.confidence == result.compliance.confidence == shown, given
+        assert result.status == status
+
+
 def test_a_guessed_district_saved_with_an_old_project_is_not_shown(monkeypatch) -> None:
     result = _analyze_full_brief(
         monkeypatch, _UnsureAnalysisProvider(),

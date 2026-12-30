@@ -14,6 +14,8 @@ from app.tools.intake_tool import NEW_BUILDING_QUESTION
 
 logger = logging.getLogger(__name__)
 
+RULE_CONFIDENCE = 0.6  # "Moderate" on the page
+
 
 def _mark_accessory(text: str, code: str | None) -> str:
     """``[CG = C]`` -> ``[CG = C, accessory use only]`` on the rows above the excerpt's first heading.
@@ -115,6 +117,8 @@ class ComplianceToolResult:
     required_question: str | None = None
     # Every analysis provider failed, so there is no verdict to charge for.
     unavailable: bool = False
+    # How sure the model is of the decision. None when no model gave one.
+    confidence: float | None = None
 
 
 class ComplianceTool:
@@ -193,6 +197,7 @@ class ComplianceTool:
         )
         compliance = _validate_compliance_citations(compliance, citations)
         decision = provider_output.decision
+        confidence = provider_output.confidence
         others = [c for c in citations if c.metadata.get("other_district_list")]
         if decision == "unknown" and district_code and others:
             # Retrieval adds another district's list only when the parcel's own lists don't
@@ -200,6 +205,9 @@ class ComplianceTool:
             # The model still answered "unknown" for Danville S-R auto repair about 1 run in 4
             # after the closing note (#324), so the rule is applied here, not only asked for.
             decision = "restricted"
+            # The model's number was for "unknown". Two word matches agree on this one, but no
+            # reader confirmed it, so it is never shown as strong.
+            confidence = RULE_CONFIDENCE if confidence is not None else None
             refs = ", ".join(dict.fromkeys(c.section_ref or c.title for c in others))
             compliance = _legacy_compliance_result(
                 decision=decision,
@@ -220,6 +228,7 @@ class ComplianceTool:
                 warnings=list(compliance.warnings),
                 used_model=analysis_provider.name != "deterministic",
                 compliance=compliance,
+                confidence=confidence,
             ),
             context,
             citations,

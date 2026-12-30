@@ -92,6 +92,7 @@ class LocalModelAnalysisProvider:
             follow_up_questions=[str(item) for item in payload.get("follow_up_questions", [])],
             warnings=list(compliance.warnings),
             compliance=compliance,
+            confidence=compliance.confidence,
         )
 
 

@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from app.ai.interfaces import AnalysisProviderRequest, AnalysisProviderResult
-from app.ai.openai_provider import _post_with_retry
+from app.ai.openai_provider import CONFIDENCE_INSTRUCTIONS, _post_with_retry, parse_confidence
 
 
 # Single source of truth for the zoning analysis prompt shared by every
@@ -138,7 +138,8 @@ ANALYSIS_SYSTEM_PROMPT = (
     "excerpts; never cite a section that is not in the excerpts.\n\n"
     "Output JSON with these fields: decision, summary, "
     "required_permits (array), follow_up_questions (array), "
-    "warnings (array), unlisted_use_determination (boolean)."
+    "warnings (array), unlisted_use_determination (boolean), confidence (number).\n\n"
+    + CONFIDENCE_INSTRUCTIONS
 )
 
 # Subsection 5.1.1.C invariant message attached when the model flags an unlisted use.
@@ -184,6 +185,7 @@ def parse_analysis_payload(payload: dict[str, Any]) -> AnalysisProviderResult:
         required_permits=list(result.get("required_permits", [])),
         follow_up_questions=list(result.get("follow_up_questions", [])),
         warnings=warnings,
+        confidence=parse_confidence(result.get("confidence")),
     )
 
 

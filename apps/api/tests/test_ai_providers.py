@@ -898,3 +898,18 @@ def test_analysis_prompt_omits_the_district_code_when_absent() -> None:
     )
 
     assert "district_code" not in json.loads(messages[1]["content"])
+
+
+def test_model_confidence_is_read_or_marked_for_review() -> None:
+    from app.ai.openai_provider import parse_confidence
+
+    assert [parse_confidence(value) for value in (0.92, "0.7", 0)] == [0.92, 0.7, 0.0]
+    # Missing, words, a percentage or NaN: never read as certainty.
+    assert {parse_confidence(value) for value in (None, "high", 85, -1, float("nan"), {})} == {0.5}
+
+
+def test_the_prompt_asks_for_confidence_on_the_shared_scale() -> None:
+    from app.ai.openai_compatible import ANALYSIS_SYSTEM_PROMPT
+    from app.ai.openai_provider import CONFIDENCE_INSTRUCTIONS
+
+    assert "confidence (number)" in ANALYSIS_SYSTEM_PROMPT and ANALYSIS_SYSTEM_PROMPT.endswith(CONFIDENCE_INSTRUCTIONS)

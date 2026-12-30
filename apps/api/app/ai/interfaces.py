@@ -32,6 +32,8 @@ class AnalysisProviderResult:
     follow_up_questions: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     compliance: ComplianceResult | None = None
+    # How sure the model is of `decision`. None when no model was asked (deterministic).
+    confidence: float | None = None
 
 
 @dataclass(frozen=True)
