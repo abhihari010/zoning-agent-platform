@@ -397,7 +397,8 @@ export function App() {
         return accumulator;
       }, {});
       setClarificationQuestions(analysis.followUpQuestions);
-      setClarificationAnswers(nextAnswers);
+      // Keep earlier rounds: each run is sent every answer, or the first questions come back.
+      setClarificationAnswers((current) => ({ ...current, ...nextAnswers }));
       setClarificationOpen(true);
       return;
     }

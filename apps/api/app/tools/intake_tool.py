@@ -148,10 +148,19 @@ def _project_scope(text: str) -> str:
 
 
 # "- <question>: <answer>", as clarification answers are merged into the description.
+_FORM_SCOPE = re.compile(r"^- construction scope: (.+)$", re.MULTILINE)
+_FORM_CHOICES = {  # the web form's options, in ProjectIntakePanel.tsx
+    "no construction": "no_construction",
+    "interior renovation": "interior_work",
+    "addition": "new_construction",
+    "new structure": "new_construction",
+}
+# Says "construction" so that its answer also settles the missing "construction scope".
+NEW_BUILDING_QUESTION = "Does this project involve new construction, meaning a new building or an addition to an existing one?"
 _ANSWERED = re.compile(r"^- (?:.*[?.]|[^:\n]*): (?!yes\b)", re.MULTILINE)
 _NEGATED = re.compile(r"\b(?:no|not|without|never)\b(?:(?!\b(?:but|and)\b)[^.;,\n])*")
 _NEW_BUILDING = re.compile(
-    r"\bnew construction\b|\bnew (?:[\w-]+ ){0,3}building\b|\bground[- ]up\b|(?<!in )\badditions?\b(?! to (?:the )?(?:menu|staff))"
+    r"\bnew construction\b|\bnew (?:[\w-]+ ){0,3}(?:building|structure)\b|\bground[- ]up\b|(?<!in )\badditions?\b(?! to (?:the )?(?:menu|staff))"
     r"|\badd(?:ing)? (?:an?|another) (?:[\w-]+ ){0,2}(?:story|storey|floor|wing)\b"
     r"|\benlarg(?:e|es|ing|ement)\b|\b(?:expand|expanding|extend|extending) (?:the|an|our|my) (?:[\w-]+ ){0,2}(?:building|house|home|structure)\b"
 )
@@ -161,8 +170,24 @@ _BUILD = re.compile(r"\b(?:build|construct|constructing|erect|erecting)\b(?![- ]
 def _construction_scope(text: str) -> str | None:
     """``new_construction`` means a new building or an enlargement: a decision can rest on it (#479).
 
+    ``None`` means the text does not say, "unsure" that the user was asked and does not know.
     ``text`` is lower case. "building" alone is no sign of one: most uses open in an existing building.
     """
+    if (at := text.rfind(f"- {NEW_BUILDING_QUESTION.lower()}: ")) >= 0:
+        answer = text[at:].split("?: ", 1)[1].split("\n- ")[0].strip()
+        if re.match(r"(?:yes|yeah|yep|y|both)\b", answer):
+            return "new_construction"
+        if re.match(r"(?:no|nope|none|neither|n)\b", answer):
+            return "no_construction"
+        return _scope_from_words(answer) or "unsure"
+    if chosen := _FORM_SCOPE.search(text):
+        words = chosen[1].strip().rstrip(".")
+        if scope := _FORM_CHOICES.get(words) or _scope_from_words(words):
+            return scope
+    return _scope_from_words(text)
+
+
+def _scope_from_words(text: str) -> str | None:
     text = _NEGATED.sub("", _ANSWERED.sub("", text))
     interior = "interior" in text or "renovation" in text
     # "Build" beside interior work is as likely a counter or a wall, so it needs a clearer word there.

@@ -293,6 +293,14 @@ class ZoningOrchestrator:
             stage_reports[0].headline = "The project brief needs a few more details before the zoning call is reliable."
             stage_reports[0].details.extend([f"Missing: {field}" for field in intake.missing_details])
 
+        if question := compliance.required_question:
+            # Ask it alone unless other details are missing; it covers the construction scope.
+            status = "needs_clarification"
+            others = [q for q in intake.clarification_questions if "construction scope" not in q]
+            follow_up = [question, *others]
+            stage_reports[0].status = "needs_clarification"
+            stage_reports[0].headline = "One answer about new construction can change this zoning call."
+
         validation_source_store = (
             retrieval_source_store
             if retrieval_provider.name in {"source_registry", "hybrid_local"}

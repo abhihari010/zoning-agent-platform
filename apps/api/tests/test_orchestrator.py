@@ -267,3 +267,44 @@ def test_orchestrator_caller_supplied_district_still_reaches_analysis(monkeypatc
         project_id="test-caller-district",
     )
     assert analyzer.requests[0].district == "mixed-use-core"
+
+
+def test_natural_area_review_waits_for_the_answer_about_new_construction(monkeypatch) -> None:
+    """New York's Natural Area reviews new buildings (#479), so an unclear project is asked once."""
+    from app.tools.intake_tool import NEW_BUILDING_QUESTION
+
+    class Retriever(_CitingRetriever):
+        def retrieve(self, request: RetrievalProviderRequest) -> RetrievalProviderResult:
+            return RetrievalProviderResult(citations=[
+                SourceCitation(source_id=ref, title=ref, excerpt="Text of the section.", section_ref=ref, chunk_id=ref,
+                               jurisdiction_id="new-york-city-ny", url="https://x.test")
+                for ref in ("Sec. 22-10", "Sec. 105-02", "Sec. 105-021")
+            ])  # fmt: skip
+
+    class Allows(_CapturingAnalysisProvider):
+        def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+            return AnalysisProviderResult(decision="likely_allowed", summary="Listed.", follow_up_questions=["How many seats?"])
+
+    monkeypatch.setattr(_svc, "get_retrieval_provider", lambda: Retriever())
+    monkeypatch.setattr(_svc, "get_analysis_provider", lambda: Allows())
+
+    def run(description: str, **answers: str):
+        return ZoningOrchestrator().analyze_project(
+            project_description=description, district="commercial-employment", district_confidence=0.9, district_method="gis_verified",
+            zoning_code="C1-1 in the Special Natural Area District-1", jurisdiction_id="new-york-city-ny",
+            normalized_address="17 Aultman Ave, Staten Island, NY 10306",
+            clarification_answers={NEW_BUILDING_QUESTION: answers["reply"]} if answers else None,
+        )  # fmt: skip
+
+    told = "Open a sit-down restaurant with 60 seats; 12 employees, hours 11am to 10pm daily, no renovation."
+    first = run(told)
+    assert first.status == "needs_clarification" and first.follow_up_questions == [NEW_BUILDING_QUESTION]
+    for reply, decision in (("Yes", "conditional"), ("No", "likely_allowed"), ("not sure", "likely_allowed")):
+        second = run(told, reply=reply)
+        assert (second.status, second.feasibility.decision) == ("success", decision), reply
+    # With other details missing they are asked together, and this answer covers the construction scope.
+    bare = run("Open a sit-down restaurant with sixty seats for dinner guests.")
+    assert bare.follow_up_questions[0] == NEW_BUILDING_QUESTION
+    assert "Please provide operating hours." in bare.follow_up_questions
+    assert not any("construction scope" in q for q in bare.follow_up_questions)
+    assert "construction scope" not in " ".join(run("Open a sit-down restaurant with sixty seats for dinner guests.", reply="No").follow_up_questions)
