@@ -7,11 +7,12 @@ gate in ``gate_result_for_tier`` below.
 from __future__ import annotations
 
 import logging
+import re
 
 import stripe
 
 from app.auth import AuthContext
-from app.models import AnalyzeResult, Checklist, UserRecord
+from app.models import AnalyzeResult, Checklist, PipelineStageReport, UserRecord
 from app.settings import get_settings
 from app.storage import store
 
@@ -177,6 +178,55 @@ def daily_analysis_limit(tier: str) -> int:
     return settings.daily_analysis_limit_pro if tier == "pro" else settings.daily_analysis_limit_free
 
 
+def _without_source_names(result: AnalyzeResult) -> dict:
+    """Every text a free user is shown, with the titles and sections of the hidden citations taken out."""
+    prefix = r"(?:(?:sections?|secs?\.?|§+)\s*)"
+    names: set[str] = set()
+    for c in result.citations:
+        ref = re.sub(rf"^{prefix}", "", (c.section_ref or "").strip(), flags=re.IGNORECASE)
+        # "Shopping Center", "2100" and "4.2" are also ordinary words and sizes, so those need more
+        # beside them: "a shopping center is allowed" must stay as it is.
+        names |= {re.escape(f"{c.title} ({c.section_ref})"), re.escape(c.source_id)}
+        title = re.escape(c.title)
+        names.add(title if re.search(r"[\d§]", c.title) or len(c.title.split()) > 4 else rf'(?<="){title}(?=")')
+        if re.search(r"\d", ref):
+            names.add(prefix + ("" if re.fullmatch(r"\d+(\.\d+)?", ref) else "?") + re.escape(ref))
+    if not names:
+        return {}
+    pattern = re.compile(rf"(?<!\w)(?:{'|'.join(sorted(names, key=len, reverse=True))})(?!\w)", re.IGNORECASE)
+
+    def hide(text: str) -> str:
+        return pattern.sub("a cited section", text)
+
+    def stages(reports: list[PipelineStageReport]) -> list[PipelineStageReport]:
+        return [
+            report.model_copy(
+                update={
+                    "headline": hide(report.headline),
+                    "details": [d for d in map(hide, report.details) if d != "a cited section"],
+                }
+            )
+            for report in reports
+        ]
+
+    update = {
+        "feasibility": result.feasibility.model_copy(update={"summary": hide(result.feasibility.summary)}),
+        "follow_up_questions": [hide(q) for q in result.follow_up_questions],
+        "pipeline_stages": stages(result.pipeline_stages),
+        "agents": stages(result.agents),
+        "warnings": [hide(w) for w in result.warnings],
+    }
+    if check := result.citation_validation:
+        update["citation_validation"] = check.model_copy(
+            update={
+                "warnings": [hide(w) for w in check.warnings],
+                "unsupported_claims": [hide(c) for c in check.unsupported_claims],
+                "invalid_citation_ids": [],
+            }
+        )
+    return update
+
+
 def gate_result_for_tier(result: AnalyzeResult, tier: str) -> AnalyzeResult:
     if tier == "pro":
         return result
@@ -190,5 +240,6 @@ def gate_result_for_tier(result: AnalyzeResult, tier: str) -> AnalyzeResult:
             "checklist": Checklist(steps=[], permits=[], documents=[], departments=[]),
             "citations": [],
             "gated": True,
+            **_without_source_names(result),
         }
     )

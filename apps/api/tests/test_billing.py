@@ -21,6 +21,7 @@ from app.models import (
     ChecklistStep,
     ComplianceResult,
     Feasibility,
+    PipelineStageReport,
     ProjectRecord,
     SourceCitation,
     TrustIndicators,
@@ -197,6 +198,46 @@ def test_gate_result_for_tier_pro_is_unchanged():
     assert gated.compliance is not None
     assert gated.citations
     assert gated.checklist.steps
+
+
+def test_gated_result_does_not_name_the_hidden_citations():
+    result = _full_result()
+    cited = result.citations[0]
+    named = f"{cited.title} ({cited.section_ref})"
+    result = result.model_copy(
+        update={
+            "warnings": [f'"Hotel" also appears in "{cited.title}".', "4 details are missing."],
+            "agents": [
+                PipelineStageReport(
+                    key="retrieval", label="Sources", status="completed", headline="Found 1 source", details=[named, "Citations: 1"]
+                )
+            ],
+        }
+    )
+    gated = gate_result_for_tier(result, "free")
+    assert cited.title not in gated.model_dump_json()
+    assert gated.warnings == ['"Hotel" also appears in "a cited section".', "4 details are missing."]
+    assert gated.agents[0].details == ["Citations: 1"]
+    assert cited.title in result.model_dump_json()
+
+
+def test_the_summary_and_questions_do_not_name_a_hidden_section_however_it_is_written():
+    result = _full_result()
+    cited = result.citations[0]
+    refs = [("Sec. 41-3.E", "Hotel Uses"), ("2100", "Shopping Center"), ("1.F", "E. - Attached Residential District")]
+    citations = [cited.model_copy(update={"section_ref": ref, "title": title}) for ref, title in refs]
+    result = result.model_copy(
+        update={
+            "citations": citations,
+            "feasibility": result.feasibility.model_copy(update={"summary": "Another list does (Section 41-3.E), so not here."}),
+            "follow_up_questions": ["Does the shop meet E. - Attached Residential District?"],
+            "warnings": ["See § 2100 and 1.F.", "The 2100 square foot limit applies to a shopping center.", 'See "Shopping Center".'],
+        }
+    )
+    gated = gate_result_for_tier(result, "free")
+    assert gated.feasibility.summary == "Another list does (a cited section), so not here."
+    assert gated.follow_up_questions == ["Does the shop meet a cited section?"]
+    assert gated.warnings == ["See a cited section and a cited section.", "The 2100 square foot limit applies to a shopping center.", 'See "a cited section".']
 
 
 def test_gate_result_for_tier_free_strips_deliverable_but_keeps_hook():
