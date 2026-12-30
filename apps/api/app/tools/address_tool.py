@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import httpx
@@ -37,52 +38,48 @@ class AddressTool:
                 warnings=["Address was not verified because Google Maps is not configured."],
             )
 
-        place_candidate = _google_find_place(
-            cleaned,
-            settings.google_maps_api_key,
-            settings.google_maps_timeout_seconds,
-        )
-        geocode_result = _google_geocode(
-            cleaned,
-            settings.google_maps_api_key,
-            settings.google_maps_timeout_seconds,
-        )
+        # Places finds what was meant; Geocoding then describes that same place, so the
+        # coordinates, the address and the city can never come from two different ones.
+        key, timeout = settings.google_maps_api_key, settings.google_maps_timeout_seconds
+        place_id = (_google_find_place(cleaned, key, timeout) or {}).get("place_id")
+        found = _google_geocode({"place_id": place_id} if place_id else {"address": cleaned}, key, timeout)
+        problem = _why_not_one_property(cleaned, found)
+        if problem or not found:
+            return AddressResult(normalized_address=cleaned, confidence=0.0, warnings=[problem])
 
-        if not place_candidate and not geocode_result:
-            return AddressResult(
-                normalized_address=cleaned,
-                confidence=0.0,
-                warnings=["Address could not be validated with Google Maps APIs."],
-            )
-
-        formatted_address = (
-            (place_candidate or {}).get("formatted_address")
-            or (geocode_result or {}).get("formatted_address")
-            or cleaned
-        )
-        geometry = (place_candidate or {}).get("geometry") or (geocode_result or {}).get("geometry") or {}
-        location = geometry.get("location", {})
-        lat = location.get("lat")
-        lng = location.get("lng")
-
+        location = found["geometry"]["location"]
         return AddressResult(
-            normalized_address=str(formatted_address),
-            lat=float(lat) if isinstance(lat, (float, int)) else None,
-            lng=float(lng) if isinstance(lng, (float, int)) else None,
+            normalized_address=str(found.get("formatted_address") or cleaned),
+            lat=float(location["lat"]),
+            lng=float(location["lng"]),
             confidence=0.9,
             warnings=[],
-            place_id=(place_candidate or {}).get("place_id") or (geocode_result or {}).get("place_id"),
-            address_components=(
-                (place_candidate or {}).get("address_components")
-                or (geocode_result or {}).get("address_components")
-                or []
-            ),
+            place_id=place_id or found.get("place_id"),
+            address_components=found.get("address_components") or [],
         )
+
+
+def _why_not_one_property(typed: str, found: dict[str, Any] | None) -> str:
+    """Why this result cannot stand for the property typed, or "" when it can.
+
+    Zoning is looked up at a point, and Google answers "Richmond, VA" with the city's
+    center and a house number it doesn't know with the street or a neighbor.
+    """
+    geometry = (found or {}).get("geometry") or {}
+    if not found or not geometry.get("location"):
+        return "We could not find this address."
+    number = next((p.get("long_name", "") for p in found.get("address_components") or [] if "street_number" in p.get("types", [])), "")
+    if not number or geometry.get("location_type") == "APPROXIMATE":
+        return "We need a street address with a house number, because zoning is set property by property."
+    wanted, got = re.match(r"\d+", typed), re.match(r"\d+", number)
+    if wanted and got and int(wanted.group()) != int(got.group()):
+        return f"We could not find number {wanted.group()} there. The closest match is {found.get('formatted_address')}."
+    return ""
 
 
 def _fixture_address(cleaned: str) -> AddressResult | None:
     normalized = cleaned.lower().replace(",", " ")
-    if "250 s main st" in normalized and "blacksburg" in normalized:
+    if normalized.startswith("250 s main st") and "blacksburg" in normalized:
         return AddressResult(
             normalized_address="250 S Main St, Blacksburg, VA 24060, USA",
             lat=37.2296,
@@ -124,8 +121,8 @@ def _google_find_place(address: str, api_key: str, timeout_seconds: float) -> di
     return candidates[0] if candidates else None
 
 
-def _google_geocode(address: str, api_key: str, timeout_seconds: float) -> dict[str, Any] | None:
-    params = {"address": address, "key": api_key}
+def _google_geocode(query: dict[str, str], api_key: str, timeout_seconds: float) -> dict[str, Any] | None:
+    params = {**query, "key": api_key}
     response = httpx.get(
         "https://maps.googleapis.com/maps/api/geocode/json",
         params=params,

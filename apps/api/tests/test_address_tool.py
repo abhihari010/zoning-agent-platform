@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from app.tools.address_tool import AddressTool
 
 
@@ -21,3 +23,52 @@ def test_normalize_unknown_address_returns_warnings(monkeypatch) -> None:
     assert result.normalized_address == "999 Mystery Road"
     assert result.confidence == 0.3
     assert result.warnings
+
+
+def _google(monkeypatch, found: dict, place_id: str | None = "p1") -> list[dict]:
+    """Mock both Google calls; returns the geocoding queries that were sent."""
+    sent: list[dict] = []
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "test")
+    monkeypatch.setattr("app.tools.address_tool._google_find_place", lambda *_: {"place_id": place_id} if place_id else None)
+    monkeypatch.setattr("app.tools.address_tool._google_geocode", lambda query, *_: sent.append(query) or found)
+    return sent
+
+
+def _found(number: str | None = "1250", location_type: str = "ROOFTOP") -> dict:
+    parts = [{"long_name": "Blacksburg", "types": ["locality"]}]
+    if number:
+        parts.append({"long_name": number, "types": ["street_number"]})
+    return {
+        "formatted_address": f"{number} S Main St, Blacksburg, VA",
+        "geometry": {"location": {"lat": 37.2, "lng": -80.4}, "location_type": location_type},
+        "address_components": parts,
+    }
+
+
+def test_a_longer_house_number_is_not_the_fixture(monkeypatch) -> None:
+    sent = _google(monkeypatch, _found())
+    result = AddressTool().normalize("1250 S Main St, Blacksburg, VA")
+    assert result.normalized_address.startswith("1250 ") and result.confidence == 0.9
+    # The city must describe the same place as the coordinates.
+    assert sent == [{"place_id": "p1"}]
+
+
+@pytest.mark.parametrize(
+    ("typed", "found", "says"),
+    [
+        ("Richmond, VA", _found(number=None, location_type="APPROXIMATE"), "house number"),
+        ("1250 S Main St, Blacksburg", _found(number=None, location_type="GEOMETRIC_CENTER"), "house number"),
+        ("99999 S Main St, Blacksburg", _found(), "could not find number 99999"),
+        ("1250 Nowhere St, Blacksburg", {}, "could not find this address"),
+    ],
+)
+def test_a_result_that_is_not_the_property_typed_is_refused(monkeypatch, typed, found, says) -> None:
+    _google(monkeypatch, found, place_id=None)
+    result = AddressTool().normalize(typed)
+    assert result.confidence == 0 and says in result.warnings[0]
+
+
+def test_hyphens_and_letters_in_a_house_number_are_not_a_mismatch(monkeypatch) -> None:
+    for typed, number in (("37-10 30th St, Queens", "37-10"), ("12B Oak St, Salem", "12")):
+        _google(monkeypatch, _found(number=number))
+        assert AddressTool().normalize(typed).confidence == 0.9

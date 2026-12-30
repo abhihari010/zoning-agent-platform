@@ -52,51 +52,6 @@ class AddressNormalizationResult:
     zoning_code: str | None = None
 
 
-def _google_find_place(address: str, api_key: str, timeout_seconds: float) -> dict[str, Any] | None:
-    params = {
-        "input": address,
-        "inputtype": "textquery",
-        "fields": "place_id,formatted_address,geometry,name",
-        "key": api_key,
-    }
-    response = httpx.get(
-        "https://maps.googleapis.com/maps/api/place/findplacefromtext/json",
-        params=params,
-        timeout=timeout_seconds,
-    )
-    response.raise_for_status()
-    payload = response.json()
-
-    status = payload.get("status")
-    if status not in {"OK", "ZERO_RESULTS"}:
-        raise ValueError(f"Google Places API returned status: {status}")
-    if status == "ZERO_RESULTS":
-        return None
-
-    candidates = payload.get("candidates", [])
-    return candidates[0] if candidates else None
-
-
-def _google_geocode(address: str, api_key: str, timeout_seconds: float) -> dict[str, Any] | None:
-    params = {"address": address, "key": api_key}
-    response = httpx.get(
-        "https://maps.googleapis.com/maps/api/geocode/json",
-        params=params,
-        timeout=timeout_seconds,
-    )
-    response.raise_for_status()
-    payload = response.json()
-
-    status = payload.get("status")
-    if status not in {"OK", "ZERO_RESULTS"}:
-        raise ValueError(f"Google Geocoding API returned status: {status}")
-    if status == "ZERO_RESULTS":
-        return None
-
-    results = payload.get("results", [])
-    return results[0] if results else None
-
-
 def suggest_addresses(query: str, session_token: str | None = None) -> list[str]:
     trimmed = " ".join(query.split()).strip()
     if len(trimmed) < 3:
