@@ -200,11 +200,13 @@ async function request(
   timeoutMs = REQUEST_TIMEOUT_MS,
 ): Promise<Response> {
   try {
-    return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    return await fetch(url, { ...init, signal: AbortSignal.timeout?.(timeoutMs) });
   } catch (cause) {
     throw new Error(
       cause instanceof DOMException && cause.name === "TimeoutError"
-        ? "This is taking too long, so we stopped waiting. Please try again."
+        ? timeoutMs === ANALYSIS_TIMEOUT_MS
+          ? "This is taking longer than usual. The review may still finish, so check Saved reviews before you run it again."
+          : "This is taking too long, so we stopped waiting. Please try again."
         : "We could not reach the server. Check your connection and try again.",
     );
   }

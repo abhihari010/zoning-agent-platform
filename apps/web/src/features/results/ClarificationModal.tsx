@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { FollowUpQuestion } from "@zoning-agent/shared-schema";
 
 // Shown for as long as a review waits for answers, so closing the window never loses the run.
@@ -76,12 +76,23 @@ function ClarificationModal({
   onSubmit: () => void;
   onClose: () => void;
 }) {
+  // The browser keeps focus inside, closes on Escape, and gives focus back afterwards.
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialog}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       aria-labelledby="clarification-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+      className="m-auto w-full max-w-2xl bg-transparent p-4 backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
     >
       <div className="sheet rise max-h-[90dvh] w-full max-w-2xl overflow-auto shadow-raised">
         <div className="border-b border-rule bg-well/70 px-6 py-2.5 md:px-8">
@@ -127,6 +138,6 @@ function ClarificationModal({
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

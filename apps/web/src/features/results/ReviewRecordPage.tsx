@@ -97,8 +97,7 @@ export function ReviewRecordPage({
   } = useFeedback(recordIntake);
 
   useEffect(() => {
-    // The browser keeps the result of a free run, which stays locked after an upgrade.
-    if (seededResult && !(seededResult.gated && isPro)) {
+    if (seededResult) {
       return;
     }
     let cancelled = false;
@@ -130,13 +129,38 @@ export function ReviewRecordPage({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId, isPro]);
+  }, [projectId]);
+
+  // An upgrade unlocks the review that is already open.
+  const locked = Boolean(result?.gated && isPro);
+  useEffect(() => {
+    if (!locked) {
+      return;
+    }
+    let cancelled = false;
+    fetchProjectResult(projectId)
+      .then((unlocked) => {
+        if (!cancelled) {
+          setResult(unlocked);
+        }
+      })
+      .catch(() => {}); // the locked review stays on screen
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, locked]);
 
   async function onAnswer(answers: Record<string, string>) {
     try {
       setContinuing(true);
       setContinueError("");
-      setResult(await analyzeProject(projectId, answers));
+      // A run we stopped waiting for may have finished, and another would be charged.
+      const latest = await fetchProjectResult(projectId);
+      setResult(
+        latest.status === "needs_clarification"
+          ? await analyzeProject(projectId, answers)
+          : latest,
+      );
       onRefresh();
     } catch (answerError) {
       setContinueError(

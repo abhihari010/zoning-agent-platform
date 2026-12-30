@@ -480,6 +480,7 @@ export function App() {
     } catch (submitError) {
       if (run === runRef.current) {
         applyRunError(submitError, "Something went wrong during analysis.");
+        void refreshProjects();
       }
     }
   }
@@ -513,6 +514,7 @@ export function App() {
     } catch (clarificationError) {
       if (run === runRef.current) {
         applyRunError(clarificationError, "Clarification request failed.");
+        void refreshProjects();
       }
     } finally {
       setClarificationSubmitting(false);
