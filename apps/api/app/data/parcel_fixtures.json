@@ -11240,5 +11240,115 @@
     "method": "gis_verified",
     "zoning_code": "C1-1 in the Special Natural Area District-1",
     "source": "City tax lot record (PLUTO, BBL 5022610001) at lat:40.5734661 lon:-74.1361557; the City's nyzd, nyco and nysp layers return C1-1 in the Special Natural Area District-1 there, C1-1 being a commercial overlay on R1-2"
+  },
+  {
+    "address_pattern": "112-10 guy r brewer blvd, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4121830032",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R6A in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4121830032) at lat:40.6903764 lon:-73.7869974; the City's nyzd, nyco and nysp layers return R6A in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "143-26 101 avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4100240012",
+    "zoning_district": "residential-low-density",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "R7X in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4100240012) at lat:40.6949293 lon:-73.8068277; the City's nyzd, nyco and nysp layers return R7X in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "115-34 172 street, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4124020113",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C2-4 in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4124020113) at lat:40.6891219 lon:-73.7767716; the City's nyzd, nyco and nysp layers return C2-4 in the Special Downtown Jamaica District there, C2-4 being a commercial overlay on R6A"
+  },
+  {
+    "address_pattern": "169-21 hillside avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4098440069",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C4-4D in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4098440069) at lat:40.7112984 lon:-73.7922257; the City's nyzd, nyco and nysp layers return C4-4D in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "163-26 jamaica avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4101510113",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-3 in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4101510113) at lat:40.7047835 lon:-73.7959393; the City's nyzd, nyco and nysp layers return C6-3 in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "159-02 jamaica avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4101000001",
+    "zoning_district": "commercial-employment",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "C6-4 in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4101000001) at lat:40.703074 lon:-73.7993673; the City's nyzd, nyco and nysp layers return C6-4 in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "99-20 189 street, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4103530110",
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M1-2A in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4103530110) at lat:40.7085979 lon:-73.7693446; the City's nyzd, nyco and nysp layers return M1-2A in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "176-48 liberty avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4102320032",
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M1-2A in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4102320032) at lat:40.7051888 lon:-73.7825845; the City's nyzd, nyco and nysp layers return M1-2A in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "187-62 hollis avenue, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4103530210",
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M2-3A in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4103530210) at lat:40.7096531 lon:-73.7699433; the City's nyzd, nyco and nysp layers return M2-3A in the Special Downtown Jamaica District there"
+  },
+  {
+    "address_pattern": "92-17 180 street, queens",
+    "jurisdiction_id": "new-york-city-ny",
+    "parcel_id": "4103230121",
+    "zoning_district": "industrial-zone",
+    "overlays": [],
+    "confidence": 0.9,
+    "method": "gis_verified",
+    "zoning_code": "M2-3A in the Special Downtown Jamaica District",
+    "source": "City tax lot record (PLUTO, BBL 4103230121) at lat:40.7079247 lon:-73.7802217; the City's nyzd, nyco and nysp layers return M2-3A in the Special Downtown Jamaica District there"
   }
 ]
