@@ -255,6 +255,11 @@ def normalize_address(address: str) -> AddressNormalizationResult:
     )
 
 
+# "open 7am to 6pm", "9-5", "24/7", "9:00 to 17:00" say the hours without the word.
+_HOURS = re.compile(r"\bhours?\b|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\b|\b24/7\b|\b\d{1,2}:\d\d\b|\b(?:open|from)\s+\d{1,2}\s*(?:-|–|to)\s*\d{1,2}\b")
+_STAFF = re.compile(r"\b(?:employees?|staff|workers?)\b")
+
+
 def extract_intent(project_description: str) -> IntentExtraction:
     lower = project_description.lower()
     missing_fields: list[str] = []
@@ -278,9 +283,9 @@ def extract_intent(project_description: str) -> IntentExtraction:
         user_intent = "confirm whether the proposed construction is allowed"
         project_category = "construction"
 
-    if "hours" not in lower:
+    if not _HOURS.search(lower):
         missing_fields.append("operating hours")
-    if "employees" not in lower:
+    if not _STAFF.search(lower):
         missing_fields.append("number of employees")
     if "renovation" not in lower and "construction" not in lower:
         missing_fields.append("construction scope")

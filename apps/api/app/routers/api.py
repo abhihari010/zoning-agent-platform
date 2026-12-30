@@ -244,10 +244,8 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
     store.create_project(project)
     store.audit("project.intake.validated", str(project.project_id), user_id=auth.user_id)
 
-    follow_up_questions = []
-    if address_result.district == "unknown":
-        follow_up_questions.append("Could you confirm city and postal code for address validation?")
-    follow_up_questions.extend(address_result.warnings)
+    # The address was found; when its district was not, the warnings already say why.
+    follow_up_questions = list(address_result.warnings)
 
     return IntakeResponse(
         project_id=project.project_id,

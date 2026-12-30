@@ -229,3 +229,12 @@ def test_changing_the_forwarded_address_does_not_reset_a_users_limit(monkeypatch
         for i in range(3)
     ]
     assert codes == [422, 422, 429]
+
+
+def test_details_already_given_are_not_asked_for_again() -> None:
+    from app.services import extract_intent
+
+    scope = "Coffee shop in a storefront, interior renovation only, "
+    for given in ("open 7am to 6pm daily, 5 employees", "from 9 to 5 with a staff of 3", "open 24/7, one employee", "9:00 to 17:00, two workers"):
+        assert extract_intent(scope + given).missing_fields == [], given
+    assert extract_intent(scope + "on 1200 square feet at 45 Main St").missing_fields == ["operating hours", "number of employees"]
