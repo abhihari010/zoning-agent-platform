@@ -7,11 +7,12 @@ gate in ``gate_result_for_tier`` below.
 from __future__ import annotations
 
 import logging
+import re
 
 import stripe
 
 from app.auth import AuthContext
-from app.models import AnalyzeResult, Checklist, UserRecord
+from app.models import AnalyzeResult, Checklist, PipelineStageReport, UserRecord
 from app.settings import get_settings
 from app.storage import store
 
@@ -162,6 +163,44 @@ def daily_analysis_limit(tier: str) -> int:
     return settings.daily_analysis_limit_pro if tier == "pro" else settings.daily_analysis_limit_free
 
 
+def _without_source_names(result: AnalyzeResult) -> dict:
+    """The stage notes and warnings, with the titles and sections of the hidden citations taken out."""
+    names = {name for c in result.citations for name in (f"{c.title} ({c.section_ref})", c.title) if c.title}
+    # A bare "4" would also match counts, so only a ref that looks like one is replaced.
+    names |= {c.section_ref for c in result.citations if len(c.section_ref or "") >= 4 and re.search(r"\d", c.section_ref)}
+    if not names:
+        return {}
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")(?!\w)")
+
+    def hide(text: str) -> str:
+        return pattern.sub("a cited section", text)
+
+    def stages(reports: list[PipelineStageReport]) -> list[PipelineStageReport]:
+        return [
+            report.model_copy(
+                update={
+                    "headline": hide(report.headline),
+                    "details": [d for d in map(hide, report.details) if d != "a cited section"],
+                }
+            )
+            for report in reports
+        ]
+
+    update = {
+        "pipeline_stages": stages(result.pipeline_stages),
+        "agents": stages(result.agents),
+        "warnings": [hide(w) for w in result.warnings],
+    }
+    if check := result.citation_validation:
+        update["citation_validation"] = check.model_copy(
+            update={
+                "warnings": [hide(w) for w in check.warnings],
+                "unsupported_claims": [hide(c) for c in check.unsupported_claims],
+            }
+        )
+    return update
+
+
 def gate_result_for_tier(result: AnalyzeResult, tier: str) -> AnalyzeResult:
     if tier == "pro":
         return result
@@ -175,5 +214,6 @@ def gate_result_for_tier(result: AnalyzeResult, tier: str) -> AnalyzeResult:
             "checklist": Checklist(steps=[], permits=[], documents=[], departments=[]),
             "citations": [],
             "gated": True,
+            **_without_source_names(result),
         }
     )

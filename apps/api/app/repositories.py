@@ -133,6 +133,8 @@ class StoreRepository(Protocol):
 
     def get_source_count(self) -> int: ...
 
+    def delete_sources(self, source_ids: list[str]) -> None: ...
+
     def replace_source_chunks(self, chunks: list[SourceChunk]) -> list[SourceChunk]: ...
 
     def upsert_source_chunks(self, chunks: list[SourceChunk]) -> list[SourceChunk]: ...
@@ -1048,6 +1050,17 @@ class SQLAlchemyStore:
                 )
             },
         )
+
+    def delete_sources(self, source_ids: list[str]) -> None:
+        """Delete these sources and their chunks, together or not at all."""
+        try:
+            with _REINDEX_LOCK, self.engine.begin() as connection:
+                for start in range(0, len(source_ids), _CHUNK_INSERT_BATCH):
+                    ids = source_ids[start : start + _CHUNK_INSERT_BATCH]
+                    connection.execute(delete(source_chunks).where(source_chunks.c.source_id.in_(ids)))
+                    connection.execute(delete(sources).where(sources.c.source_id.in_(ids)))
+        except SQLAlchemyError as exc:
+            raise DatabaseStorageError(f"Could not delete sources: {exc}") from exc
 
     def replace_source_chunks(self, chunks: list[SourceChunk]) -> list[SourceChunk]:
         """Upsert ``chunks`` and drop everything else. Whole-corpus call.

@@ -21,6 +21,7 @@ from app.models import (
     ChecklistStep,
     ComplianceResult,
     Feasibility,
+    PipelineStageReport,
     ProjectRecord,
     SourceCitation,
     TrustIndicators,
@@ -197,6 +198,27 @@ def test_gate_result_for_tier_pro_is_unchanged():
     assert gated.compliance is not None
     assert gated.citations
     assert gated.checklist.steps
+
+
+def test_gated_result_does_not_name_the_hidden_citations():
+    result = _full_result()
+    cited = result.citations[0]
+    named = f"{cited.title} ({cited.section_ref})"
+    result = result.model_copy(
+        update={
+            "warnings": [f'"Hotel" also appears in "{cited.title}".', "4 details are missing."],
+            "agents": [
+                PipelineStageReport(
+                    key="retrieval", label="Sources", status="completed", headline="Found 1 source", details=[named, "Citations: 1"]
+                )
+            ],
+        }
+    )
+    gated = gate_result_for_tier(result, "free")
+    assert cited.title not in gated.model_dump_json()
+    assert gated.warnings == ['"Hotel" also appears in "a cited section".', "4 details are missing."]
+    assert gated.agents[0].details == ["Citations: 1"]
+    assert cited.title in result.model_dump_json()
 
 
 def test_gate_result_for_tier_free_strips_deliverable_but_keeps_hook():

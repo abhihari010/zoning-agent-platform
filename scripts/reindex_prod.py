@@ -88,6 +88,23 @@ def changed_sources(entries: list, stored: dict[str, dict]) -> list:
     ]
 
 
+def removed_source_ids(entries: list, stored: dict[str, dict]) -> list[str]:
+    """Stored sources that came from a pack imported now, and are no longer in it.
+
+    Left in place, a repealed or renamed section stays searchable. A place whose
+    whole pack is missing keeps its sources: that is more likely a bad checkout.
+    """
+    kept = {entry.source_id for entry in entries}
+    packs = {entry.metadata["source_pack"] for entry in entries}
+    return sorted(
+        source_id
+        for source_id, record in stored.items()
+        if source_id not in kept
+        and record.get("metadata", {}).get("source_pack_manifest")
+        and record["metadata"].get("source_pack") in packs
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Bulk-load source chunks into production Qdrant.")
     parser.add_argument("--slice", type=int, default=96, help="Chunks per embed/upsert checkpoint.")
@@ -141,6 +158,7 @@ def main() -> int:
             raise SystemExit(3)
         stored = {source.source_id: source.model_dump(mode="json") for source in store.list_sources()}
         changed = changed_sources(entries, stored)
+        removed = removed_source_ids(entries, stored)
         del stored
         _log(f"{len(entries)} source-pack sources, {len(changed)} new or changed; upserting those...")
         import_started = time.monotonic()
@@ -150,6 +168,9 @@ def main() -> int:
                 elapsed = time.monotonic() - import_started
                 _log(f"  upserted {index}/{len(changed)} sources  {elapsed:0.0f}s elapsed")
         _log(f"imported {len(changed)} new/changed source-pack sources into the DB.")
+        # Their Qdrant points go in the prune at the end of the run.
+        store.delete_sources(removed)
+        _log(f"deleted {len(removed)} sources no longer in their pack: {', '.join(removed) or 'none'}")
 
     _log("loading sources + building chunks...")
     build_started = time.monotonic()
