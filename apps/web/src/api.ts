@@ -188,13 +188,45 @@ function toFollowUpQuestions(questions: string[]): FollowUpQuestion[] {
   }));
 }
 
+// Long enough for the API to wake from sleep, which takes about 50 seconds.
+const REQUEST_TIMEOUT_MS = 75_000;
+const ANALYSIS_TIMEOUT_MS = 180_000;
+const ADMIN_TIMEOUT_MS = 600_000;
+
+// Every call goes through here, so none can hang forever or end in the browser's own wording.
+async function request(
+  url: string,
+  init: RequestInit = {},
+  timeoutMs = REQUEST_TIMEOUT_MS,
+): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+  } catch (cause) {
+    throw new Error(
+      cause instanceof DOMException && cause.name === "TimeoutError"
+        ? "This is taking too long, so we stopped waiting. Please try again."
+        : "We could not reach the server. Check your connection and try again.",
+    );
+  }
+}
+
 async function parseError(
   response: Response,
   fallback: string,
 ): Promise<string> {
+  if (response.status === 401 && authToken) {
+    return "Your session has expired. Please sign out and sign in again.";
+  }
   try {
-    const payload = (await response.json()) as { detail?: string };
-    return payload.detail || fallback;
+    const { detail } = (await response.json()) as {
+      detail?: string | { loc?: (string | number)[]; msg?: string }[];
+    };
+    if (Array.isArray(detail)) {
+      const [first] = detail;
+      const field = String(first?.loc?.at(-1) ?? "input").replace(/_/g, " ");
+      return `Please check the ${field}: ${first?.msg ?? "it is not valid"}.`;
+    }
+    return detail || fallback;
   } catch {
     return fallback;
   }
@@ -236,7 +268,7 @@ export async function suggestAddresses(
     params.set("session_token", sessionToken);
   }
 
-  const response = await fetch(
+  const response = await request(
     `${API_BASE}/address/suggest?${params.toString()}`,
     { headers: requestHeaders() },
   );
@@ -249,7 +281,7 @@ export async function suggestAddresses(
 }
 
 export async function createSession(): Promise<string> {
-  const response = await fetch(`${API_BASE}/sessions`, {
+  const response = await request(`${API_BASE}/sessions`, {
     method: "POST",
     headers: requestHeaders(),
   });
@@ -278,7 +310,7 @@ export interface JurisdictionRequestSummary {
 }
 
 export async function fetchCurrentUser(): Promise<CurrentUser> {
-  const response = await fetch(`${API_BASE}/me`, {
+  const response = await request(`${API_BASE}/me`, {
     headers: requestHeaders(),
   });
   if (!response.ok) {
@@ -303,7 +335,7 @@ export async function fetchCurrentUser(): Promise<CurrentUser> {
 }
 
 export async function listProjects(): Promise<ProjectSummary[]> {
-  const response = await fetch(`${API_BASE}/projects`, {
+  const response = await request(`${API_BASE}/projects`, {
     headers: requestHeaders(),
   });
   if (!response.ok) {
@@ -340,7 +372,7 @@ export async function listProjects(): Promise<ProjectSummary[]> {
 }
 
 export async function deleteProject(projectId: string): Promise<void> {
-  const response = await fetch(`${API_BASE}/projects/${projectId}`, {
+  const response = await request(`${API_BASE}/projects/${projectId}`, {
     method: "DELETE",
     headers: requestHeaders(),
   });
@@ -350,7 +382,7 @@ export async function deleteProject(projectId: string): Promise<void> {
 }
 
 export async function deleteMyData(): Promise<{ deletedProjects: number }> {
-  const response = await fetch(`${API_BASE}/me/data`, {
+  const response = await request(`${API_BASE}/me/data`, {
     method: "DELETE",
     headers: requestHeaders(),
   });
@@ -366,7 +398,7 @@ export async function deleteMyData(): Promise<{ deletedProjects: number }> {
 export async function fetchJurisdictionRequestSummaries(): Promise<
   JurisdictionRequestSummary[]
 > {
-  const response = await fetch(`${API_BASE}/admin/jurisdiction-requests`, {
+  const response = await request(`${API_BASE}/admin/jurisdiction-requests`, {
     headers: requestHeaders({}, { includeAdminAccess: true }),
   });
   if (!response.ok) {
@@ -399,7 +431,7 @@ export async function fetchJurisdictionRequestSummaries(): Promise<
 export async function fetchJurisdictionCoverage(): Promise<
   JurisdictionCoverage[]
 > {
-  const response = await fetch(`${API_BASE}/jurisdictions/coverage`, {
+  const response = await request(`${API_BASE}/jurisdictions/coverage`, {
     headers: requestHeaders(),
   });
   if (!response.ok) {
@@ -440,7 +472,7 @@ export async function requestJurisdictionSupport(input: {
   requestedUseType?: string | null;
   comment?: string | null;
 }): Promise<JurisdictionRequestResult> {
-  const response = await fetch(`${API_BASE}/jurisdiction-requests`, {
+  const response = await request(`${API_BASE}/jurisdiction-requests`, {
     method: "POST",
     headers: requestHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({
@@ -476,7 +508,7 @@ export async function intakeProject(input: {
   address: string;
   legal_ack_at?: string;
 }): Promise<IntakeResponse> {
-  const response = await fetch(`${API_BASE}/projects/intake`, {
+  const response = await request(`${API_BASE}/projects/intake`, {
     method: "POST",
     headers: requestHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(input),
@@ -527,14 +559,14 @@ export async function analyzeProject(
   projectId: string,
   clarificationAnswers?: Record<string, string>,
 ): Promise<AnalyzeResponse> {
-  const response = await fetch(`${API_BASE}/projects/${projectId}/analyze`, {
+  const response = await request(`${API_BASE}/projects/${projectId}/analyze`, {
     method: "POST",
     headers: requestHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({
       project_id: projectId,
       clarification_answers: clarificationAnswers ?? {},
     }),
-  });
+  }, ANALYSIS_TIMEOUT_MS);
 
   if (!response.ok) {
     throw new ApiError(
@@ -556,7 +588,7 @@ async function createBillingPage(
   page: "checkout" | "portal",
   failure: string,
 ): Promise<string> {
-  const response = await fetch(`${API_BASE}/billing/${page}`, {
+  const response = await request(`${API_BASE}/billing/${page}`, {
     method: "POST",
     headers: requestHeaders(),
   });
@@ -573,7 +605,7 @@ async function createBillingPage(
 export async function fetchProjectResult(
   projectId: string,
 ): Promise<AnalyzeResponse> {
-  const response = await fetch(`${API_BASE}/projects/${projectId}/result`, {
+  const response = await request(`${API_BASE}/projects/${projectId}/result`, {
     headers: requestHeaders(),
   });
   if (!response.ok) {
@@ -684,7 +716,7 @@ export function parseAnalysisPayload(payload: any): AnalyzeResponse {
 }
 
 export async function fetchTrace(projectId: string): Promise<AuditEvent[]> {
-  const response = await fetch(`${API_BASE}/projects/${projectId}/trace`, {
+  const response = await request(`${API_BASE}/projects/${projectId}/trace`, {
     headers: requestHeaders({}, { includeAdminAccess: true }),
   });
   if (!response.ok) {
@@ -713,7 +745,7 @@ export async function submitFeedback(input: {
   helpful: boolean;
   comment?: string;
 }): Promise<void> {
-  const response = await fetch(
+  const response = await request(
     `${API_BASE}/projects/${input.projectId}/feedback`,
     {
       method: "POST",
@@ -788,7 +820,7 @@ export async function listSources(
     search.set("offset", String(params.offset));
   }
   const query = search.toString();
-  const response = await fetch(
+  const response = await request(
     `${API_BASE}/ingestion/sources${query ? `?${query}` : ""}`,
     { headers: requestHeaders() },
   );
@@ -824,7 +856,7 @@ export async function listSources(
 // The catalog list omits full_text to keep the response small; fetch the full
 // source (incl. full_text) on demand when opening it in the editor.
 export async function getSource(sourceId: string): Promise<SourceRegistryEntry> {
-  const response = await fetch(
+  const response = await request(
     `${API_BASE}/ingestion/sources/${encodeURIComponent(sourceId)}`,
     { headers: requestHeaders() },
   );
@@ -835,7 +867,7 @@ export async function getSource(sourceId: string): Promise<SourceRegistryEntry> 
 }
 
 export async function fetchSourceIndexStatus(): Promise<SourceIndexStatus> {
-  const response = await fetch(`${API_BASE}/ingestion/status`, {
+  const response = await request(`${API_BASE}/ingestion/status`, {
     headers: requestHeaders(),
   });
   if (!response.ok) {
@@ -900,7 +932,7 @@ export async function fetchSourceIndexStatus(): Promise<SourceIndexStatus> {
 export async function saveSource(
   source: SourceRegistryEntry,
 ): Promise<SourceRegistryEntry[]> {
-  const response = await fetch(`${API_BASE}/ingestion/sources`, {
+  const response = await request(`${API_BASE}/ingestion/sources`, {
     method: "POST",
     headers: requestHeaders(
       { "Content-Type": "application/json" },
@@ -949,10 +981,10 @@ export async function reindexSources(): Promise<{
   vectorIndexReady: boolean;
   vectorWarnings: string[];
 }> {
-  const response = await fetch(`${API_BASE}/ingestion/reindex`, {
+  const response = await request(`${API_BASE}/ingestion/reindex`, {
     method: "POST",
     headers: requestHeaders({}, { includeAdminAccess: true }),
-  });
+  }, ADMIN_TIMEOUT_MS);
   if (!response.ok) {
     throw new Error(await parseAdminActionError(response, "Reindex sources"));
   }
@@ -980,14 +1012,14 @@ export async function reindexSources(): Promise<{
 export async function importLocalDocuments(
   directory?: string,
 ): Promise<LocalDocumentImportResult> {
-  const response = await fetch(`${API_BASE}/ingestion/import-local-docs`, {
+  const response = await request(`${API_BASE}/ingestion/import-local-docs`, {
     method: "POST",
     headers: requestHeaders(
       { "Content-Type": "application/json" },
       { includeAdminAccess: true },
     ),
     body: JSON.stringify({ directory: directory?.trim() || null }),
-  });
+  }, ADMIN_TIMEOUT_MS);
   if (!response.ok) {
     throw new Error(
       await parseAdminActionError(response, "Import local documents"),
@@ -1011,14 +1043,14 @@ export async function importLocalDocuments(
 export async function importSourcePacks(
   directory?: string,
 ): Promise<LocalDocumentImportResult> {
-  const response = await fetch(`${API_BASE}/ingestion/import-source-packs`, {
+  const response = await request(`${API_BASE}/ingestion/import-source-packs`, {
     method: "POST",
     headers: requestHeaders(
       { "Content-Type": "application/json" },
       { includeAdminAccess: true },
     ),
     body: JSON.stringify({ directory: directory?.trim() || null }),
-  });
+  }, ADMIN_TIMEOUT_MS);
   if (!response.ok) {
     throw new Error(
       await parseAdminActionError(response, "Import source packs"),

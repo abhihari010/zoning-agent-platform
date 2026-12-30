@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { AnalyzeResponse } from "@zoning-agent/shared-schema";
 import {
+  analyzeProject,
   authMode,
   deleteProject,
   fetchProjectResult,
@@ -17,6 +18,7 @@ import {
 import { coverageLabel } from "../../utils/resultLabels";
 import { useFeedback } from "../../hooks/useFeedback";
 import { useTrace } from "../../hooks/useTrace";
+import { ClarificationPanel } from "./ClarificationModal";
 import { ResultSection } from "./ResultSection";
 
 // Read-only record of a saved review. Reached at /reviews/:projectId — either
@@ -28,6 +30,9 @@ export function ReviewRecordPage({
   projectsLoading,
   coverage,
   isAdmin,
+  isPro,
+  projectsFailed,
+  onRefresh,
   onDeleted,
 }: {
   projectId: string;
@@ -35,6 +40,9 @@ export function ReviewRecordPage({
   projectsLoading: boolean;
   coverage: JurisdictionCoverage[];
   isAdmin: boolean;
+  isPro: boolean;
+  projectsFailed: boolean;
+  onRefresh: () => void;
   onDeleted: () => void;
 }) {
   const navigate = useNavigate();
@@ -45,6 +53,8 @@ export function ReviewRecordPage({
   const [loading, setLoading] = useState(!seededResult);
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [continuing, setContinuing] = useState(false);
+  const [continueError, setContinueError] = useState("");
   const [resultView, setResultView] = useState<ResultView>("checklist");
 
   const summary =
@@ -87,7 +97,8 @@ export function ReviewRecordPage({
   } = useFeedback(recordIntake);
 
   useEffect(() => {
-    if (seededResult) {
+    // The browser keeps the result of a free run, which stays locked after an upgrade.
+    if (seededResult && !(seededResult.gated && isPro)) {
       return;
     }
     let cancelled = false;
@@ -119,7 +130,24 @@ export function ReviewRecordPage({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId]);
+  }, [projectId, isPro]);
+
+  async function onAnswer(answers: Record<string, string>) {
+    try {
+      setContinuing(true);
+      setContinueError("");
+      setResult(await analyzeProject(projectId, answers));
+      onRefresh();
+    } catch (answerError) {
+      setContinueError(
+        answerError instanceof Error
+          ? answerError.message
+          : "Failed to continue this review.",
+      );
+    } finally {
+      setContinuing(false);
+    }
+  }
 
   function downloadChecklist() {
     if (!result) {
@@ -180,8 +208,19 @@ export function ReviewRecordPage({
         <section className="enter enter-1 mx-auto max-w-[760px]">
           <div className="sheet p-6">
             <p className="text-sm leading-6 text-ink-soft">
-              This review was not found. It may have been deleted.
+              {projectsFailed
+                ? "We could not load your saved reviews, so this one cannot be shown yet."
+                : "This review was not found. It may have been deleted."}
             </p>
+            {projectsFailed && (
+              <button
+                type="button"
+                onClick={onRefresh}
+                className="btn-primary mr-2 mt-4 px-3 py-1.5 text-sm"
+              >
+                Try again
+              </button>
+            )}
             <button
               type="button"
               onClick={() => navigate("/reviews")}
@@ -272,6 +311,22 @@ export function ReviewRecordPage({
           </div>
         </div>
       </header>
+
+      {result.status === "needs_clarification" && result.followUpQuestions.length > 0 && (
+        <ClarificationPanel
+          key={result.traceId}
+          questions={result.followUpQuestions}
+          submitting={continuing}
+          onSubmit={(answers) => {
+            void onAnswer(answers);
+          }}
+        />
+      )}
+      {continueError && (
+        <p role="alert" className="px-1 text-sm leading-6 text-verdict-stop">
+          {continueError}
+        </p>
+      )}
 
       <ResultSection
         result={result}
