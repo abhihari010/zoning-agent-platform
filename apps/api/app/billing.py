@@ -37,7 +37,7 @@ def _use_stripe() -> None:
     stripe.api_key = key
 
 
-def _subscriptions(customer_id: str | None) -> list[stripe.Subscription]:
+def _subscriptions(customer_id: str | None, ignoring: set[str] = UNSTARTED_STATUSES) -> list[stripe.Subscription]:
     """The customer's subscriptions that have started and not ended, straight from Stripe."""
     if not customer_id:
         return []
@@ -50,7 +50,7 @@ def _subscriptions(customer_id: str | None) -> list[stripe.Subscription]:
         # Test-mode customers do not exist once live keys are installed.
         logger.warning("Stripe does not know customer %s", customer_id)
         return []
-    return [subscription for subscription in found if subscription.status not in UNSTARTED_STATUSES]
+    return [subscription for subscription in found if subscription.status not in ignoring]
 
 
 def sync_subscription(user: UserRecord, customer_id: str | None = None) -> str:
@@ -60,9 +60,16 @@ def sync_subscription(user: UserRecord, customer_id: str | None = None) -> str:
     subscription, so an event only says that something changed, never what is true now.
     """
     customers = [c for c in dict.fromkeys([user.stripe_customer_id, customer_id]) if c]
-    paying = next((c for c in customers if any(s.status in PRO_STATUSES for s in _subscriptions(c))), None)
-    tier = "pro" if paying else "free"
-    store.set_subscription_tier(user.user_id, tier, stripe_customer_id=paying or next(iter(customers), None))
+    stored = None
+    # Events overlap, and a slow one could store what it read before a faster one's change.
+    # So whoever writes looks again afterwards: the last to write has then read the latest.
+    for _ in range(5):
+        paying = next((c for c in customers if any(s.status in PRO_STATUSES for s in _subscriptions(c))), None)
+        tier = "pro" if paying else "free"
+        if tier == stored:
+            break
+        store.set_subscription_tier(user.user_id, tier, stripe_customer_id=paying or next(iter(customers), None))
+        stored = tier
     if tier != user.subscription_tier:
         store.audit(f"billing.tier.{'upgraded' if paying else 'downgraded'}", user.user_id, user_id=user.user_id)
     return tier
@@ -70,12 +77,13 @@ def sync_subscription(user: UserRecord, customer_id: str | None = None) -> str:
 
 def start_checkout(auth: AuthContext) -> str:
     """A Stripe checkout page for Pro, unless the user already has a subscription."""
-    if resolve_tier(auth) == "pro":
+    user = store.get_user(auth.user_id)
+    customer_id = user.stripe_customer_id if user else None
+    # A stored Pro with a customer is checked with Stripe below: it may have ended unseen.
+    if resolve_tier(auth) == "pro" and (auth.is_admin or not customer_id):
         raise AlreadySubscribedError
     settings = get_settings()
     _use_stripe()
-    user = store.get_user(auth.user_id)
-    customer_id = user.stripe_customer_id if user else None
     if user and (subscriptions := _subscriptions(customer_id)):
         # Pro here means the webhook has not landed yet, or was lost.
         if sync_subscription(user) != "pro":
@@ -83,7 +91,10 @@ def start_checkout(auth: AuthContext) -> str:
                 invoice = stripe.Invoice.retrieve(subscription.latest_invoice) if subscription.latest_invoice else None
                 if invoice and invoice.status == "open" and invoice.hosted_invoice_url:
                     return invoice.hosted_invoice_url
+            return _portal_url(customer_id)  # unpaid or paused with no open bill: it can be fixed there
         raise AlreadySubscribedError
+    if user and user.subscription_tier == "pro":
+        sync_subscription(user)
 
     # One Stripe customer per user, made before the first checkout, so that every later
     # question about this user has one place to look.
@@ -116,10 +127,14 @@ def billing_portal(auth: AuthContext) -> str | None:
     if not user or not user.stripe_customer_id:
         return None
     _use_stripe()
-    return stripe.billing_portal.Session.create(
-        customer=user.stripe_customer_id,
-        return_url=get_settings().stripe_cancel_url,
-    ).url
+    if not _customer_exists(user.stripe_customer_id):
+        sync_subscription(user)  # a test-mode customer, say: nothing is being paid
+        return None
+    return _portal_url(user.stripe_customer_id)
+
+
+def _portal_url(customer_id: str) -> str:
+    return stripe.billing_portal.Session.create(customer=customer_id, return_url=get_settings().stripe_cancel_url).url
 
 
 def _customer_exists(customer_id: str) -> bool:
@@ -131,9 +146,8 @@ def _customer_exists(customer_id: str) -> bool:
         raise
 
 
-def stop_billing(user: UserRecord) -> None:
-    """Cancel everything that could charge this user again. Raises if any of it might remain."""
-    customer_id = user.stripe_customer_id
+def stop_billing(customer_id: str | None) -> None:
+    """Cancel everything that could charge this customer again. Raises if any of it might remain."""
     if not customer_id:
         return
     _use_stripe()
@@ -141,7 +155,8 @@ def stop_billing(user: UserRecord) -> None:
         return
     for session in stripe.checkout.Session.list(customer=customer_id, status="open", limit=100).auto_paging_iter():
         stripe.checkout.Session.expire(session.id)
-    for subscription in _subscriptions(customer_id):
+    # "incomplete" too: its first payment can still go through.
+    for subscription in _subscriptions(customer_id, ignoring={"incomplete_expired", "canceled"}):
         stripe.Subscription.cancel(subscription.id)
 
 
