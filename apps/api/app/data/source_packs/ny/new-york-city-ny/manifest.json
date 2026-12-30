@@ -19,7 +19,7 @@
       "url": "https://www.nyc.gov/site/planning/index.page"
     }
   },
-  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. The Special Midtown District's use rules (Article VIII, Chapter 1) and those of four mostly residential special districts (Article X, Chapter 7 and Article XI, Chapters 3, 4 and 9) and the Special Natural Area Districts (Article X, Chapter 5) were added 2026-12-29. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
+  "verification_notes": "Built 2026-12-28 (#466) from the City's online Zoning Resolution: the use chapters for Residence, Commercial and Manufacturing Districts (Articles II, III and IV, Chapter 2) and selected Section 12-10 definitions. The Special Midtown District's use rules (Article VIII, Chapter 1) and those of four mostly residential special districts (Article X, Chapter 7 and Article XI, Chapters 3, 4 and 9) and the Special Natural Area Districts (Article X, Chapter 5) were added 2026-12-29, and those of the Special Downtown Jamaica District (Article XI, Chapter 5) on 2026-12-30. Coverage status is 'source_indexed'; promote to public_supported only after two passing live runs. Each district's column of the use tables is rewritten as plain lists: as-of-right, limited cases, special permit and not permitted, with the conditions behind the table's S, P, ♦ and ○ marks written beside each use. Transient hotels are marked as permitted in the tables but Sections 32-153 and 42-152 require a special permit, so they are on that list. Sections 22-15, 22-17 and 22-18 give Residence Districts their uses in words, and no section lists Use Groups VI, IX or X there; the lists say so. NAICS names beside some uses explain the codes the Resolution cites. Not included: special purpose districts (Articles VIII to XIV), paired M1/R districts, M1-5B and M1-5M Districts, signs, streetscape, bulk, parking and the detail of the performance standards.",
   "scrape_provenance": {
     "fetcher": "html",
     "source_home_url": "https://zoningresolution.planning.nyc.gov/"
@@ -5359,6 +5359,81 @@
       "jurisdiction_id": "new-york-city-ny",
       "url": "https://zoningresolution.planning.nyc.gov/article-x/chapter-5/105-021",
       "effective_date": "2005-02-02",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-115-10",
+      "title": "Sec. 115-10. SPECIAL USE REGULATIONS (applies only in the Special Downtown Jamaica District)",
+      "excerpt": "This Section applies only in the Special Downtown Jamaica District. In the Special Downtown Jamaica District, the use regulations of the underlying district shall apply except as modified in this Section, inclusive.",
+      "full_text": "This Section applies only in the Special Downtown Jamaica District.\nIn the Special Downtown Jamaica District, the use regulations of the underlying district shall apply except as modified in this Section, inclusive.",
+      "section_ref": "Sec. 115-10",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-5/115-10",
+      "effective_date": "2025-10-29",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-115-11",
+      "title": "Sec. 115-11. Modification to Permitted Uses (applies only in the business and industrial parts, Special Downtown Jamaica District)",
+      "excerpt": "This Section applies only in the business and industrial parts, Special Downtown Jamaica District. The underlying use regulations shall be modified as follows: in M2 Districts, no associated size limitations shall apply to grocery and convenience retailers and specialty food reta",
+      "full_text": "This Section applies only in the business and industrial parts, Special Downtown Jamaica District.\nThe underlying use regulations shall be modified as follows:\nin M2 Districts, no associated size limitations shall apply to grocery and convenience retailers and specialty food retailers, as listed under Use Group VI;\nin C4, C6, M1 Districts paired with a Residence District and all Manufacturing Districts, public parking garages, as listed in Use Group IX, with a capacity of 150 spaces or less, shall be permitted as-of-right; and\nin M1 and M2 Districts, uses listed under Use Groups IV(B), IX and X, along with uses in Use Group VI that are listed in paragraph (c) of Section 42-163 (Use Group VI – uses subject to additional conditions) shall be located within a completely enclosed building.\nNote: in an M2 District here a supermarket, grocery, convenience store or specialty food store of any size is permitted as-of-right: the floor area limit beside it in the underlying list (10,000 square feet, or 30,000 in M2 Districts with an A suffix) does not apply. In C4, C6 and all Manufacturing Districts here a public parking garage for 150 spaces or fewer is permitted as-of-right, whatever limits the underlying list gives; a larger garage, or an open parking lot, follows the underlying list. In M1 and M2 Districts here storage (such as warehouses, self-storage, vehicle storage, lumber or contractor yards and junk or salvage yards), manufacturing, utility and telecommunications facilities, car washes, gas stations, vehicle repair, dry cleaning and laundry plants, equipment repair, technical and trade schools and veterinary services keep the permission the underlying list gives them but must be inside a completely enclosed building. Any ordinary building, new or existing, meets that, so such a use inside a building is still permitted as-of-right, not conditional; only work or storage in the open is not permitted. Nothing in this Section changes the uses of Residence Districts, C1 and C2 overlays or M3 Districts, other than garages in M3.\n(The other paragraphs of this Section are not reproduced here.)",
+      "section_ref": "Sec. 115-11",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-5/115-11",
+      "effective_date": "2025-10-29",
+      "retrieved_at": "2026-12-29",
+      "districts": [
+        "unknown"
+      ],
+      "uses": [
+        "general"
+      ],
+      "source_type": "zoning_ordinance",
+      "metadata": {
+        "verification_status": "scraped",
+        "scraper": "ws1",
+        "breadcrumb": [
+          "New York City Zoning Resolution"
+        ]
+      }
+    },
+    {
+      "source_id": "new-york-city-ny-sec-115-12",
+      "title": "Sec. 115-12. Location of Uses (applies only in the business and industrial parts, Special Downtown Jamaica District)",
+      "excerpt": "This Section applies only in the business and industrial parts, Special Downtown Jamaica District. In C4 and C6 Districts, the provisions of paragraph (d) of Section 32-422 (Location of floors occupied by commercial uses) shall be modified such that eating or drinking establishme",
+      "full_text": "This Section applies only in the business and industrial parts, Special Downtown Jamaica District.\nIn C4 and C6 Districts, the provisions of paragraph (d) of Section 32-422 (Location of floors occupied by commercial uses) shall be modified such that eating or drinking establishments listed under Use Group VI shall be permitted on a story above dwelling units.",
+      "section_ref": "Sec. 115-12",
+      "jurisdiction_id": "new-york-city-ny",
+      "url": "https://zoningresolution.planning.nyc.gov/article-xi/chapter-5/115-12",
+      "effective_date": "2025-10-29",
       "retrieved_at": "2026-12-29",
       "districts": [
         "unknown"

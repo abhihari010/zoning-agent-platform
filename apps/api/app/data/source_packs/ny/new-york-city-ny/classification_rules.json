@@ -2507,6 +2507,68 @@
         "general",
         "use_standards"
       ]
+    },
+    {
+      "title_contains": "Sec. 115-10. SPECIAL USE REGULATIONS (applies only in the Special Downtown Jamaica District)",
+      "districts": [
+        "C2-4 in the Special Downtown Jamaica District",
+        "C4-4D in the Special Downtown Jamaica District",
+        "C4-5X in the Special Downtown Jamaica District",
+        "C6-2 in the Special Downtown Jamaica District",
+        "C6-2A in the Special Downtown Jamaica District",
+        "C6-3 in the Special Downtown Jamaica District",
+        "C6-3A in the Special Downtown Jamaica District",
+        "C6-4 in the Special Downtown Jamaica District",
+        "M1-2A in the Special Downtown Jamaica District",
+        "M2-3A in the Special Downtown Jamaica District",
+        "M3-2A in the Special Downtown Jamaica District",
+        "R3X in the Special Downtown Jamaica District",
+        "R5 in the Special Downtown Jamaica District",
+        "R6A in the Special Downtown Jamaica District",
+        "R6D in the Special Downtown Jamaica District",
+        "R7A in the Special Downtown Jamaica District",
+        "R7X in the Special Downtown Jamaica District",
+        "R8A in the Special Downtown Jamaica District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 115-11. Modification to Permitted Uses (applies only in the business and industrial parts, Special Downtown Jamaica District)",
+      "districts": [
+        "C4-4D in the Special Downtown Jamaica District",
+        "C4-5X in the Special Downtown Jamaica District",
+        "C6-2 in the Special Downtown Jamaica District",
+        "C6-2A in the Special Downtown Jamaica District",
+        "C6-3 in the Special Downtown Jamaica District",
+        "C6-3A in the Special Downtown Jamaica District",
+        "C6-4 in the Special Downtown Jamaica District",
+        "M1-2A in the Special Downtown Jamaica District",
+        "M2-3A in the Special Downtown Jamaica District",
+        "M3-2A in the Special Downtown Jamaica District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
+    },
+    {
+      "title_contains": "Sec. 115-12. Location of Uses (applies only in the business and industrial parts, Special Downtown Jamaica District)",
+      "districts": [
+        "C4-4D in the Special Downtown Jamaica District",
+        "C4-5X in the Special Downtown Jamaica District",
+        "C6-2 in the Special Downtown Jamaica District",
+        "C6-2A in the Special Downtown Jamaica District",
+        "C6-3 in the Special Downtown Jamaica District",
+        "C6-3A in the Special Downtown Jamaica District",
+        "C6-4 in the Special Downtown Jamaica District"
+      ],
+      "uses": [
+        "general",
+        "use_standards"
+      ]
     }
   ]
 }

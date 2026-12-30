@@ -1366,5 +1366,177 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-r6a-apartments",
+    "address": "112-10 Guy R Brewer Blvd, Queens, NY 11433",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-r7x-restaurant",
+    "address": "143-26 101 Avenue, Queens, NY 11435",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 22-10 (R10 and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-c24-restaurant",
+    "address": "115-34 172 Street, Queens, NY 11434",
+    "project_description": "Open a sit-down restaurant, an eating and drinking establishment with 60 seats; 12 employees, open 11am to 10pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C2-1 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-c44d-clothing-store",
+    "address": "169-21 Hillside Avenue, Queens, NY 11432",
+    "project_description": "Open a retail store selling clothing and accessories; 5 employees, open 10am to 8pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C4-2 and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-c63-parking-garage",
+    "address": "163-26 Jamaica Avenue, Queens, NY 11432",
+    "project_description": "Build a public parking garage with 120 spaces; 4 employees, open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses permitted only in limited cases)",
+        "Sec. 115-11"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-c64-hotel",
+    "address": "159-02 Jamaica Avenue, Queens, NY 11433",
+    "project_description": "Build an 80-room hotel for overnight visitors; 20 employees, front desk open 24 hours a day, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "conditional"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-10 (C6-1 and others, uses allowed only by special permit)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-m12a-warehouse",
+    "address": "99-20 189 Street, Queens, NY 11423",
+    "project_description": "Build a warehouse for a distribution facility that stores and ships goods; 20 employees, open 6am to 8pm weekdays, new construction.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-2A and others, uses permitted as-of-right)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-m12a-apartments",
+    "address": "176-48 Liberty Avenue, Queens, NY 11433",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M1-2A and others, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-m23a-supermarket",
+    "address": "187-62 Hollis Avenue, Queens, NY 11423",
+    "project_description": "Open a supermarket selling groceries in 45,000 square feet; 20 employees, open 7am to 11pm daily, interior renovation of an existing building.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "likely_allowed"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M2-3A, uses permitted as-of-right)",
+        "Sec. 115-11"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "new-york-city-ny-jamaica-m23a-apartments",
+    "address": "92-17 180 Street, Queens, NY 11433",
+    "project_description": "Build an apartment building with 24 multifamily dwelling units; new construction, no employees, no business hours.",
+    "jurisdiction_id": "new-york-city-ny",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 42-10 (M2-3A, uses not permitted)"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
