@@ -294,6 +294,9 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         and prior is not None
         and prior.result.status == "needs_clarification"
     )
+    answers = dict(payload.clarification_answers)
+    if prior is not None and prior.result.status == "needs_clarification":
+        answers = {**prior.result.clarification_answers, **answers}
     if not resuming_clarification:
         reserve_daily_usage("analysis", daily_analysis_limit(tier), auth)
 
@@ -310,7 +313,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         jurisdiction_name=project.jurisdiction_name,
         normalized_address=project.normalized_address,
         project_id=str(project_id),
-        clarification_answers=payload.clarification_answers,
+        clarification_answers=answers,
         trace_recorder=PipelineTraceRecorder(
             project_id=str(project_id),
             audit=lambda stage, event_project_id, details=None: store.audit(
@@ -321,6 +324,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             ),
         ),
     )
+    result = result.model_copy(update={"clarification_answers": answers})
     store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     if result.analysis_unavailable and auth.user_id:
         # Also when resuming a clarification: that charge was for a verdict that never came.

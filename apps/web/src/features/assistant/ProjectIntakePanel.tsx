@@ -128,6 +128,7 @@ export function ProjectIntakePanel({
           <input
             id="address"
             className="field"
+            maxLength={500}
             value={address}
             onChange={(event) => onAddressChange(event.target.value)}
             onKeyDown={onAddressKeyDown}
@@ -196,6 +197,7 @@ export function ProjectIntakePanel({
             id="project-description"
             ref={descriptionRef}
             className="field min-h-[120px] resize-none overflow-hidden transition-[height,border-color,box-shadow] duration-med ease-inout"
+            maxLength={3500}
             value={projectDescription}
             onChange={(event) => {
               onProjectDescriptionChange(event.target.value);
@@ -231,12 +233,19 @@ export function ProjectIntakePanel({
                 </motion.span>
               </AnimatePresence>
             </button>
-            <button type="button" onClick={onReset} className="btn-quiet py-3">
-              Reset
-            </button>
+            {!busy && (
+              <button type="button" onClick={onReset} className="btn-quiet py-3">
+                Reset
+              </button>
+            )}
           </div>
         </div>
       </fieldset>
+      {busy && (
+        <button type="button" onClick={onReset} className="btn-quiet mt-3 w-full py-3">
+          Stop waiting and reset
+        </button>
+      )}
 
       <AnimatePresence>
         {error && (
