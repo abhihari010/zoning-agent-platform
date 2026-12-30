@@ -405,6 +405,8 @@ class AnalyzeResult(BaseModel):
     follow_up_questions: list[str]
     warnings: list[str]
     gated: bool = False
+    # Internal: tells the route not to charge for this run. Never sent or stored.
+    analysis_unavailable: bool = Field(default=False, exclude=True)
 
 
 class AuditEvent(BaseModel):

@@ -96,6 +96,9 @@ class ZoningOrchestrator:
         recorder.record("intake", "started")
         intake = self.intake_tool.extract(context)
         context.intake = intake
+        if intake.district_method in GUESSED_DISTRICT_METHODS and intake.district_confidence < 0.7:
+            # Projects saved before the guesses were removed still carry one.
+            context.district, context.district_method, context.district_confidence = "unknown", "unknown", 0.0
         district = context.district
         jurisdiction_id = context.jurisdiction_id
         jurisdiction_name = context.jurisdiction_name
@@ -226,21 +229,17 @@ class ZoningOrchestrator:
         if not source_readiness.index_ready:
             confidence = max(0.1, min(confidence, 0.55))
 
-        analysis_district = (
-            "unknown"
-            if intake.district_method in GUESSED_DISTRICT_METHODS
-            and intake.district_confidence < 0.7
-            else district
-        )
         recorder.record("compliance", "started")
         compliance = self.compliance_tool.analyze(
             context,
             analysis_provider,
             citations,
             context.evidence_chunks,
-            district_override=analysis_district,
         )
         decision = compliance.decision
+        # The score counts sources and details, not certainty, so it says nothing for "unknown".
+        if decision == "unknown":
+            confidence = min(confidence, 0.3)
         summary = compliance.summary
         permits_override = compliance.permits_override
         follow_up = list(compliance.follow_up_questions)
@@ -286,7 +285,8 @@ class ZoningOrchestrator:
                 "No relevant ordinances were found in the current zoning source registry. Please contact the planning office."
             )
 
-        if intake.missing_details:
+        # Answers would not help while the analysis is down, and asking would make the re-run free.
+        if intake.missing_details and not compliance.unavailable:
             status = "needs_clarification"
             follow_up.extend(intake.clarification_questions)
             stage_reports[0].status = "needs_clarification"
@@ -399,6 +399,7 @@ class ZoningOrchestrator:
             disclaimers=service_helpers.DISCLAIMER_TEXT,
             follow_up_questions=deduped_follow_up,
             warnings=warnings,
+            analysis_unavailable=compliance.unavailable,
         )
 
     def _unsupported_jurisdiction_result(

@@ -974,7 +974,8 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
     # Left alone: an answer that isn't unknown, no other district's list, or no trusted district code.
     assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
     assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"
-    assert ComplianceTool().analyze(context, Model("unknown"), [own, other], district_override="unknown").decision == "unknown"
+    context.district = "unknown"
+    assert ComplianceTool().analyze(context, Model("unknown"), [own, other]).decision == "unknown"
 
 
 def test_a_bare_use_name_is_not_lost_to_long_lines_of_conditions():

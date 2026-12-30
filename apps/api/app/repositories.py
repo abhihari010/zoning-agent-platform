@@ -101,6 +101,8 @@ class StoreRepository(Protocol):
 
     def reserve_usage(self, event_type: str, user_id: str, usage_date: date, limit: int) -> bool: ...
 
+    def release_usage(self, event_type: str, user_id: str, usage_date: date) -> None: ...
+
     def count_usage_since(self, event_type: str, since: datetime, user_id: str | None = None) -> int: ...
 
     def upsert_jurisdiction(self, jurisdiction: JurisdictionRecord) -> JurisdictionRecord: ...
@@ -697,6 +699,23 @@ class SQLAlchemyStore:
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(f"Could not reserve usage event {event_type}: {exc}") from exc
         return True
+
+    def release_usage(self, event_type: str, user_id: str, usage_date: date) -> None:
+        """Give back one reserved unit, for a run that delivered nothing."""
+        try:
+            with self.engine.begin() as connection:
+                connection.execute(
+                    update(usage_counters)
+                    .where(
+                        usage_counters.c.user_id == user_id,
+                        usage_counters.c.event_type == event_type,
+                        usage_counters.c.usage_date == usage_date,
+                        usage_counters.c.usage_count > 0,
+                    )
+                    .values(usage_count=usage_counters.c.usage_count - 1)
+                )
+        except SQLAlchemyError as exc:
+            raise DatabaseStorageError(f"Could not release usage event {event_type}: {exc}") from exc
 
     def count_usage_since(self, event_type: str, since: datetime, user_id: str | None = None) -> int:
         try:

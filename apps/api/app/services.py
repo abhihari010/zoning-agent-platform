@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import os
 import re
 from dataclasses import dataclass
@@ -11,7 +10,6 @@ import httpx
 from app.ai import get_analysis_provider, get_retrieval_provider
 from app.ai.interfaces import RetrievalProviderRequest
 from app.ai.source_registry_retriever import ensure_seed_sources
-from app.district_mapping import map_district_from_components
 from app.jurisdictions import detect_jurisdiction
 from app.models import (
     AnalyzeResult,
@@ -52,54 +50,6 @@ class AddressNormalizationResult:
     district_method: str = "unknown"
     parcel_id: str | None = None
     zoning_code: str | None = None
-
-
-def _slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def _load_keyword_district_rules() -> dict[str, str]:
-    raw_rules = os.getenv("GOOGLE_DISTRICT_KEYWORD_MAP", "")
-    if not raw_rules:
-        return {
-            "downtown": "mixed-use-core",
-            "market": "mixed-use-core",
-            "industrial": "industrial-zone",
-            "business park": "commercial-employment",
-            "suburb": "residential-low-density",
-            "residential": "residential-low-density",
-        }
-
-    try:
-        payload = json.loads(raw_rules)
-        if isinstance(payload, dict):
-            return {str(k).lower(): str(v) for k, v in payload.items()}
-    except json.JSONDecodeError:
-        pass
-    return {}
-
-
-def _extract_district_from_components(address_components: list[dict[str, Any]]) -> str:
-    mapped = map_district_from_components(address_components)
-    if mapped != "unknown":
-        return mapped
-
-    preferred_types = {"sublocality_level_1", "neighborhood"}
-    for component in address_components:
-        types = set(component.get("types", []))
-        if preferred_types.intersection(types):
-            long_name = component.get("long_name")
-            if long_name:
-                return f"district-{_slugify(long_name)}"
-    return "unknown"
-
-
-def _district_from_keywords(normalized_address: str, rules: dict[str, str]) -> str:
-    haystack = normalized_address.lower()
-    for keyword, mapped in rules.items():
-        if keyword in haystack:
-            return mapped
-    return "unknown"
 
 
 def _google_find_place(address: str, api_key: str, timeout_seconds: float) -> dict[str, Any] | None:
@@ -275,14 +225,10 @@ def normalize_address(address: str) -> AddressNormalizationResult:
             zoning_code=parcel.zoning_code,
             parcel_id=parcel.parcel_id,
         )
-    district = parcel.zoning_district or _extract_district_from_components(address_result.address_components)
-    district_confidence = parcel.confidence if parcel.zoning_district else 0.3 if district != "unknown" else 0.0
-    district_method = parcel.method if parcel.zoning_district else "component_rule" if district != "unknown" else "unknown"
-    if district == "unknown":
-        district = _district_from_keywords(address_result.normalized_address, _load_keyword_district_rules())
-        if district != "unknown":
-            district_confidence = 0.3
-            district_method = "keyword_fallback"
+    # Only the zoning map or a verified parcel names a district. Street and neighborhood names do not.
+    district = parcel.zoning_district or "unknown"
+    district_confidence = parcel.confidence if parcel.zoning_district else 0.0
+    district_method = parcel.method if parcel.zoning_district else "unknown"
 
     warnings: list[str] = [*jurisdiction.warnings, *address_result.warnings, *parcel.warnings]
     if district == "unknown":

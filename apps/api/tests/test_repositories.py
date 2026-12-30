@@ -143,6 +143,9 @@ def test_repository_round_trips_current_storage_operations(tmp_path, case_name: 
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is True
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is True
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is False
+    repository.release_usage("project", "user-1", usage_date)
+    assert repository.reserve_usage("project", "user-1", usage_date, 2) is True
+    assert repository.reserve_usage("project", "user-1", usage_date, 2) is False
 
     jurisdiction = JurisdictionRecord(
         jurisdiction_id="richmond-va",

@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import re
 from dataclasses import dataclass, field, replace
 
-from app.ai.deterministic_provider import deterministic_feasibility
 from app.ai.interfaces import AnalysisProvider, AnalysisProviderRequest
 from app.ai.use_table import resolve_use_column
 from app.models import ComplianceFinding, ComplianceResult, DecisionType, SourceChunk, SourceCitation
 from app.orchestrator.pipeline_context import PipelineContext
 from app.tools import parcel_gis
 from app.tools.intake_tool import NEW_BUILDING_QUESTION
+
+logger = logging.getLogger(__name__)
 
 
 def _mark_accessory(text: str, code: str | None) -> str:
@@ -111,6 +113,8 @@ class ComplianceToolResult:
     compliance: ComplianceResult | None = None
     # A question whose answer can change the decision, so the review waits for it.
     required_question: str | None = None
+    # Every analysis provider failed, so there is no verdict to charge for.
+    unavailable: bool = False
 
 
 class ComplianceTool:
@@ -120,10 +124,8 @@ class ComplianceTool:
         analysis_provider: AnalysisProvider,
         citations: list[SourceCitation],
         evidence_chunks: list[SourceChunk] | None = None,
-        *,
-        district_override: str | None = None,
     ) -> ComplianceToolResult:
-        district = district_override if district_override is not None else context.district
+        district = context.district
         if not citations:
             compliance = ComplianceResult(
                 feasibility="unknown",
@@ -144,10 +146,7 @@ class ComplianceTool:
             )
 
         missing_details = context.intake.missing_details if context.intake else []
-        # `district` is already the analysis-gated district: the orchestrator passes
-        # "unknown" via district_override when it does not trust the guess. Suppressing
-        # the code with it keeps the prompt from being handed a certainty the pipeline
-        # decided it does not have.
+        # An unmapped code is not sent: the model would take it for an identified district.
         district_code = context.zoning_code if district != "unknown" else None
         evidence_chunks = evidence_chunks or _chunks_from_citations(citations)
         try:
@@ -162,28 +161,27 @@ class ComplianceTool:
                     district_code=district_code,
                 )
             )
-        except Exception as exc:
-            fallback_decision, fallback_summary = deterministic_feasibility(
-                context.combined_description,
-                district,
+        except Exception:
+            # A district's name alone cannot say whether a use is allowed, so no model means
+            # no answer. The error stays in the log: it can name the account it came from.
+            logger.exception("%s analysis failed", analysis_provider.name)
+            summary = (
+                "Our analysis service is unavailable right now, so we could not decide this. "
+                "Please run the review again in a few minutes."
             )
             compliance = _legacy_compliance_result(
-                decision=fallback_decision,
-                summary=fallback_summary,
+                decision="unknown",
+                summary=summary,
                 required_permits=[],
-                warnings=[f"{analysis_provider.name} analysis fallback engaged: {exc}"],
+                warnings=["The analysis service was unavailable, so no zoning decision was made."],
                 citations=citations,
             )
-            return _require_new_building_review(
-                ComplianceToolResult(
-                    decision=fallback_decision,
-                    summary=fallback_summary,
-                    warnings=list(compliance.warnings),
-                    compliance=compliance,
-                ),
-                context,
-                citations,
-                district_code,
+            return ComplianceToolResult(
+                decision="unknown",
+                summary=summary,
+                warnings=list(compliance.warnings),
+                compliance=compliance,
+                unavailable=True,
             )
 
         compliance = provider_output.compliance or _legacy_compliance_result(

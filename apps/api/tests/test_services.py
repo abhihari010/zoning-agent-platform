@@ -84,9 +84,10 @@ def test_normalize_address_success(monkeypatch: pytest.MonkeyPatch) -> None:
     assert result.place_id == "place-123"
     assert result.latitude == 40.1
     assert result.longitude == -74.5
-    assert result.district == "mixed-use-core"
-    assert result.district_confidence == 0.3
-    assert result.district_method == "component_rule"
+    # "Downtown" is a neighborhood name, not a zoning district.
+    assert result.district == "unknown"
+    assert result.district_confidence == 0.0
+    assert result.district_method == "unknown"
     assert result.support_status == "supported"
     assert result.jurisdiction_id == "blacksburg-va"
     assert result.jurisdiction_name == "Blacksburg, VA"
@@ -262,14 +263,6 @@ def test_normalize_address_valid_unrecognized_jurisdiction_is_not_invalid(
     assert result.jurisdiction_name == "Lincoln, NE"
     assert result.coverage_status == "unsupported"
     assert "Lincoln, NE" in result.warnings[0]
-
-
-def test_keyword_district_rules_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("GOOGLE_DISTRICT_KEYWORD_MAP", json.dumps({"warehouse": "industrial-zone"}))
-
-    rules = services._load_keyword_district_rules()
-
-    assert rules["warehouse"] == "industrial-zone"
 
 
 def test_intake_tool_returns_structured_deterministic_result() -> None:

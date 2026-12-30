@@ -72,12 +72,17 @@ def lookup(jurisdiction_id: str, lat: float | None, lng: float | None) -> Parcel
     # Cached on the exact coordinates: a repeat request for the same address gets the
     # same floats back from the geocoder, so this collapses to one upstream call.
     # Rounding was tried and rejected -- it can walk a point across a parcel boundary.
-    return _lookup_cached(
-        jurisdiction_id,
-        float(lat),
-        float(lng),
-        settings.parcel_gis_timeout_seconds,
-    )
+    # A failure is caught out here so that the cache never holds one.
+    try:
+        return _lookup_cached(
+            jurisdiction_id,
+            float(lat),
+            float(lng),
+            settings.parcel_gis_timeout_seconds,
+        )
+    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
+        logger.warning("Parcel GIS lookup failed for %s", jurisdiction_id, exc_info=True)
+        return None
 
 
 def map_note(jurisdiction_id: str | None) -> str | None:
@@ -120,31 +125,27 @@ def _lookup_cached(
     if provider not in ("arcgis", "arcgis_layer_per_district", "stored_map"):
         return None
 
-    try:
-        if provider == "arcgis_layer_per_district":
-            return _lookup_layer_per_district(config, lat, lng, timeout_seconds)
-        # Hanover County's layer also draws the Town of Ashland, which has its own ordinance,
-        # so ask the town boundary first. If that fails, no answer beats the county's.
-        if (config.get("outside_boundary") or {}).get("check_first"):
-            town = _town_at(config, lat, lng, timeout_seconds)
-            if town:
-                return town
-        if provider == "stored_map":
-            attributes = _query_stored_map(config, lat, lng)
-        else:
-            attributes = _query_arcgis(config, lat, lng, timeout_seconds)
-        # New York City draws two more maps over its districts (#466). If either fails,
-        # no answer beats the base district's.
-        special, overlay = (
-            _layer_values(config.get(layer), lat, lng, timeout_seconds) if attributes else []
-            for layer in ("special_district", "commercial_overlay")
-        )
-    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
-        logger.warning("Parcel GIS lookup failed for %s", jurisdiction_id, exc_info=True)
-        return None
+    if provider == "arcgis_layer_per_district":
+        return _lookup_layer_per_district(config, lat, lng, timeout_seconds)
+    # Hanover County's layer also draws the Town of Ashland, which has its own ordinance,
+    # so ask the town boundary first. If that fails, no answer beats the county's.
+    if (config.get("outside_boundary") or {}).get("check_first"):
+        town = _town_at(config, lat, lng, timeout_seconds)
+        if town:
+            return town
+    if provider == "stored_map":
+        attributes = _query_stored_map(config, lat, lng)
+    else:
+        attributes = _query_arcgis(config, lat, lng, timeout_seconds)
+    # New York City draws two more maps over its districts (#466). If either fails,
+    # no answer beats the base district's.
+    special, overlay = (
+        _layer_values(config.get(layer), lat, lng, timeout_seconds) if attributes else []
+        for layer in ("special_district", "commercial_overlay")
+    )
 
     if attributes is None:
-        return _lookup_outside_boundary(config, lat, lng, timeout_seconds)
+        return _town_at(config, lat, lng, timeout_seconds)
 
     expected = str(config.get("jurisdiction_value", "")).strip().upper()
     jurisdiction_field = str(config.get("jurisdiction_field", "")).strip()
@@ -208,27 +209,14 @@ def _layer_values(layer: dict[str, Any] | None, lat: float, lng: float, timeout_
     return list(dict.fromkeys(value for value in values if value))
 
 
-def _lookup_outside_boundary(
-    config: dict[str, Any],
-    lat: float,
-    lng: float,
-    timeout_seconds: float,
-) -> ParcelGisResult | None:
-    """Name the town a point is in when the zoning layer is blank there.
+def _town_at(config: dict[str, Any], lat: float, lng: float, timeout_seconds: float) -> ParcelGisResult | None:
+    """Name the town a point is in.
 
     Rockingham County's zoning layer stops at each town's edge, and a geocoder files a
     Bridgewater address under the county. Without this the county's ordinance would
     answer for a parcel the town zones.
     """
 
-    try:
-        return _town_at(config, lat, lng, timeout_seconds)
-    except Exception:  # noqa: BLE001 - an upstream outage must not fail the request
-        logger.warning("Town boundary lookup failed", exc_info=True)
-        return None
-
-
-def _town_at(config: dict[str, Any], lat: float, lng: float, timeout_seconds: float) -> ParcelGisResult | None:
     boundary = config.get("outside_boundary")
     if not isinstance(boundary, dict):
         return None

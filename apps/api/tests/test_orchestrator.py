@@ -245,6 +245,54 @@ def test_orchestrator_keyword_guessed_district_not_asserted_to_analysis(monkeypa
     assert analyzer.requests[0].district == "unknown"
 
 
+class _FailingAnalysisProvider:
+    name = "groq"
+
+    def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+        raise RuntimeError("429 for organization org_secret")
+
+
+class _UnsureAnalysisProvider:
+    name = "groq"
+
+    def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+        return AnalysisProviderResult(decision="unknown", summary="The excerpts do not say.")
+
+
+def _analyze_full_brief(monkeypatch, analyzer, **location):  # noqa: ANN001, ANN202
+    monkeypatch.setattr(_svc, "get_analysis_provider", lambda: analyzer)
+    monkeypatch.setattr(_svc, "get_retrieval_provider", lambda: _CitingRetriever())
+    return ZoningOrchestrator().analyze_project(
+        project_description="Open a chemical plant with 40 employees, hours 9 to 5, no construction or renovation.",
+        jurisdiction_id="blacksburg-va",
+        normalized_address="1 Test St, Blacksburg, VA 24060",
+        **(location or {"district": "residential-low-density", "district_confidence": 0.9, "district_method": "gis_lookup"}),
+    )
+
+
+def test_a_total_provider_outage_is_never_an_answer(monkeypatch) -> None:
+    result = _analyze_full_brief(monkeypatch, _FailingAnalysisProvider())
+    assert (result.status, result.feasibility.decision) == ("low_confidence", "unknown")
+    assert result.feasibility.confidence <= 0.3 and result.analysis_unavailable
+    sent = result.model_dump_json()
+    assert "org_secret" not in sent and "analysis_unavailable" not in sent
+
+
+def test_an_unknown_answer_is_not_shown_as_a_confident_success(monkeypatch) -> None:
+    result = _analyze_full_brief(monkeypatch, _UnsureAnalysisProvider())
+    assert result.status == "low_confidence" and result.feasibility.confidence <= 0.3
+    assert not result.analysis_unavailable
+
+
+def test_a_guessed_district_saved_with_an_old_project_is_not_shown(monkeypatch) -> None:
+    result = _analyze_full_brief(
+        monkeypatch, _UnsureAnalysisProvider(),
+        district="mixed-use-core", district_confidence=0.3, district_method="keyword_fallback",
+    )  # fmt: skip
+    assert result.trust_indicators.zoning_district == "unknown" and result.status == "low_confidence"
+    assert "mixed-use-core" not in result.model_dump_json()
+
+
 def test_orchestrator_authoritative_district_asserted_to_analysis(monkeypatch) -> None:
     analyzer = _run_with_capturing_analysis(
         monkeypatch,
