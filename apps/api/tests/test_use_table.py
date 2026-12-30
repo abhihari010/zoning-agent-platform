@@ -47,6 +47,53 @@ def test_leaves_what_it_cannot_read_alone() -> None:
         assert resolve_use_column(text, code) == text
 
 
+def test_repeated_columns_are_read_only_when_they_agree() -> None:
+    """Chesapeake prints its codes under Rural, Suburban and Urban."""
+    table = (
+        "SIC | Use | Rural | Suburban | Urban | Condition* |\n"
+        "| | C1 | A1 | C1 | A1 | C1 | A1 | |\n"
+        "01 | Crops | P | P | | P | | P | 26 |"
+    )
+    assert resolve_use_column(table, "A-1").endswith("[A-1 = P]")
+    assert resolve_use_column(table, "C-1") == table
+
+
+def test_a_header_that_spells_out_its_codes() -> None:
+    """Nashville lists ranges and families; Newport News puts the name beside the code."""
+    nashville = (
+        "| AG and AR2a | RS80 through RS3.75-A | RM2 through RM20-A-NS | MUL, MUL-NS, MUL-A, and MUL-A-NS | OR20 through OR40-A-NS |\n"
+        "Two-family | PC | | P | SE | A |"
+    )
+    for code, mark in {"AR2A": "PC", "RS7.5": "blank", "RS10-A": "blank", "RM9-NS": "P", "MUL-A": "SE", "OR40": "A"}.items():
+        assert resolve_use_column(nashville, code).endswith(f"[{code} = {mark}]"), code
+    for code in ("RM40", "RS10-NS", "R10", "CS"):  # out of the range, a suffix it lacks, no column
+        assert resolve_use_column(nashville, code) == nashville, code
+
+    newport_news = (
+        "| R1 SINGLE-FAMILY | R2 SINGLE-FAMILY | O1 OFFICE | C1 RETAIL COMMERCIAL | REFERENCES |\n"
+        "2. TWO-FAMILY | | P | | C | | |"
+    )
+    assert resolve_use_column(newport_news, "R2").endswith("[R2 = P]")
+    assert resolve_use_column(newport_news, "C1").endswith("[C1 = C]")
+
+
+def test_headers_narrower_than_their_rows() -> None:
+    """Loudoun's header holds only districts; Norfolk's last heading covers two cells."""
+    loudoun = "TR-10 | AR-1 | AR-2 | CC -NC |\nResidential |\n5 | Dwelling, Tenant | 4.02.09 | P | | M | S |"
+    assert resolve_use_column(loudoun, "AR2").endswith("[AR2 = M]")
+    assert resolve_use_column(loudoun, "TR10").endswith("[TR10 = P]")
+    norfolk = "USE CATEGORY | USE TYPE | SF-2 | SF-4 | R-C | PERFORMANCE STANDARDS |\n| Cemetery | | | P/C | | 4.2.3.C(2)(c) |"
+    assert resolve_use_column(norfolk, "R-C").endswith("[R-C = P/C]")
+    # A mark past the last district means the extra cell is not at the end.
+    moved = norfolk.replace("| P/C | | 4.2.3.C(2)(c) |", "| P/C | C | 4.2.3.C(2)(c) |")
+    assert resolve_use_column(moved, "R-C") == moved
+
+
+def test_a_numbered_row_naming_a_district_is_not_a_header() -> None:
+    table = "5 | R-1 | 20% | N/A |\n6 | TC | 10% | 5% |\n7 | CC-SC | 15% | N/A |"
+    assert resolve_use_column(table, "TC") == table
+
+
 def test_a_merged_header_is_read_only_when_its_columns_agree() -> None:
     """Spotsylvania (#304): "MU-4, MU-5" heads a ground-story and an upper-stories column."""
     table = (
@@ -98,3 +145,24 @@ def test_a_use_with_one_cup_mark_and_a_footnote_is_a_row_not_a_new_header() -> N
         ["[SCC", "=", "blank]"],
         ["[SCC", "=", "CUP]"],
     ]
+
+
+def test_a_list_that_defines_districts_is_not_a_use_table() -> None:
+    """Fairfax, Danville and Chesterfield name each district in a row; no row there says what another one allows."""
+    lists = {
+        "I-2": "R-C | Residential-Conservation | 2102.1 | I-2 | Industrial Research | 2104.2\n"
+        "R-E | Residential Estate | 2102.3 | I-3 | Light Intensity Industrial | 2104.3",
+        "CBC": "3.P | Central Business District | CBC |\n3.Q | Manufacturing District | M-I |",
+        "RC": "Rural Community | RC | Rural Residential | 19.2-9 |\nTransition Residential | TR | Residential Neighborhood 8 | 19.2-13 |",
+    }
+    for code, table in lists.items():
+        assert resolve_use_column(table, code) == table
+
+
+def test_a_district_split_into_design_options_is_not_read() -> None:
+    """Loudoun's R-1 has several side yards, and the one read was another district's (#496)."""
+    table = (
+        "| Standard | R-1 Requirements | R-2 Requirements | R-3 Requirements |\n"
+        "6 | Side Yard (min) | 12 ft on 1 side | Suburban: 12 ft on 1 side | 9 ft | 9 ft | 9 ft | 12 ft on 1 side | 9 ft | 9 ft | 9 ft |"
+    )
+    assert resolve_use_column(table, "R1") == table
