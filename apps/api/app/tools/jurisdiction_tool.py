@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.jurisdictions import detect_jurisdiction, load_jurisdictions
+from app.jurisdictions import detect_jurisdiction, load_jurisdictions, place_part
 from app.models import JurisdictionResult
 
 
@@ -66,8 +66,9 @@ class JurisdictionTool:
                     warnings=_resolve_warnings(match.name or "this jurisdiction", match.coverage_status),
                 )
 
-        normalized_address = (address or "").lower()
-        for jurisdiction in load_jurisdictions():
+        # Only without components: when the geocoder names a place we don't know, the text can't know better.
+        normalized_address = place_part(address or "").lower()
+        for jurisdiction in [] if address_components else load_jurisdictions():
             locality_match = any(name.lower() in normalized_address for name in jurisdiction.locality_names)
             county_match = any(name.lower() in normalized_address for name in jurisdiction.county_names)
             state_match = any(name.lower() in normalized_address for name in jurisdiction.state_names)

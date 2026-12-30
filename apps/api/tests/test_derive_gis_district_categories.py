@@ -46,3 +46,15 @@ def test_plain_zoning_districts_table_outranks_a_lookalike_heading():
     assert found["C-G-1"][0] == "commercial-employment"
     assert "SW-1" not in found
     assert not derive.ESTABLISHED.search("8.1 - AG GENERAL AGRICULTURAL ZONING DISTRICT")
+
+
+def test_a_district_is_not_named_by_the_next_row_of_its_table():
+    text = (
+        "RU-24 Residential Urban-24 MUC-40 Mixed Use Corridor M-2 Heavy Industrial District CBD Central Business "
+        "District HE-1 Higher education district I-1 Light industrial district PD-IP Planned Development-Industrial Park"
+    )
+    codes = ["RU-24", "MUC-40", "M-2", "CBD", "HE-1", "I-1", "Planned Unit Development"]
+    found = derive.established_table([{"title": "Zoning districts established", "full_text": text}], codes)
+    assert found["RU-24"][0] == "residential-low-density"
+    assert found["M-2"][0] == "industrial-zone"
+    assert "HE-1" not in found and "Planned Unit Development" not in found

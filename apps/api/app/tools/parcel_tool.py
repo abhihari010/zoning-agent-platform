@@ -97,6 +97,6 @@ def _fixture_match(address: str, jurisdiction_id: str) -> dict[str, Any] | None:
         if str(fixture.get("jurisdiction_id", "")) != jurisdiction_id:
             continue
         pattern = str(fixture.get("address_pattern", "")).lower()
-        if pattern and pattern in normalized:
+        if pattern and normalized.startswith(pattern):
             return fixture
     return None

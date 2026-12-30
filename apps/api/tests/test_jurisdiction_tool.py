@@ -218,3 +218,17 @@ def test_public_support_candidate_guard_blocks_source_indexed_jurisdictions(tmp_
     assert result.eligible is False
     assert any("qa_ready" in error for error in result.errors)
     assert any("source-backed citations" in error for error in result.errors)
+
+
+def test_a_street_named_after_another_city_does_not_choose_the_jurisdiction() -> None:
+    from app.tools.jurisdiction_tool import JurisdictionTool
+
+    found = JurisdictionTool().resolve("12 Richmond Rd, Williamsburg, Virginia", None, None, None)
+    assert found.jurisdiction_id == "williamsburg-va"
+    # The geocoder named a place we don't cover: the text must not overrule it.
+    parts = [
+        {"long_name": "Farmville", "types": ["locality"]},
+        {"long_name": "Virginia", "short_name": "VA", "types": ["administrative_area_level_1"]},
+    ]
+    found = JurisdictionTool().resolve("12 Main St, Richmond, Virginia", 37.3, -78.4, None, parts)
+    assert found.jurisdiction_id != "richmond-va"
