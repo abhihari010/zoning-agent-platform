@@ -210,37 +210,34 @@ class _CapturingProvider:
         return AnalysisProviderResult(decision="likely_allowed", summary="ok")
 
 
-def _analyze_with(provider: _CapturingProvider, *, district_override: str | None) -> None:
+def _analyze_with(provider: _CapturingProvider, *, district: str = "mixed-use-core") -> None:
     ComplianceTool().analyze(
         PipelineContext(
             project_description="Open a bakery.",
             combined_description="Open a bakery.",
-            district="mixed-use-core",
+            district=district,
             zoning_code="MXC-1",
         ),
         provider,
         [_citation()],
         [_chunk()],
-        district_override=district_override,
     )
 
 
 def test_analysis_request_carries_the_parcel_district_code() -> None:
     provider = _CapturingProvider()
 
-    _analyze_with(provider, district_override=None)
+    _analyze_with(provider)
 
     assert provider.request is not None
     assert provider.request.district_code == "MXC-1"
 
 
 def test_analysis_request_drops_the_code_when_the_district_is_suppressed() -> None:
-    # The orchestrator passes district_override="unknown" when it does not trust the
-    # district guess. Sending the code anyway would hand the model a certainty the
-    # pipeline explicitly decided it does not have.
+    # An unmapped GIS code comes with no district, and the model would take it for one.
     provider = _CapturingProvider()
 
-    _analyze_with(provider, district_override="unknown")
+    _analyze_with(provider, district="unknown")
 
     assert provider.request is not None
     assert provider.request.district_code is None
@@ -293,9 +290,11 @@ def test_new_building_review_leaves_every_other_answer_alone() -> None:
     assert _natural_area_answer("likely_allowed", refs=("Sec. 105-02",)).decision == "likely_allowed"
 
 
-def test_new_building_review_also_covers_the_deterministic_fallback(monkeypatch) -> None:  # noqa: ANN001
-    monkeypatch.setattr("app.tools.compliance_tool.deterministic_feasibility", lambda *_: ("likely_allowed", "Fits."))
-    assert _natural_area_answer("", fail=True).decision == "conditional"
+def test_no_answer_and_no_error_text_when_every_provider_fails() -> None:
+    result = _natural_area_answer("", fail=True)
+    assert result.decision == result.compliance.feasibility == "unknown" and result.unavailable
+    assert result.compliance.permit_path == "unknown" and not result.permits_override
+    assert "provider down" not in str(result)
 
 
 def test_new_building_review_is_listed_with_the_permits_whoever_decided() -> None:

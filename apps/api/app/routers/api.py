@@ -306,6 +306,9 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         ),
     )
     store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
+    if result.analysis_unavailable and auth.user_id:
+        # Also when resuming a clarification: that charge was for a verdict that never came.
+        store.release_usage("analysis", auth.user_id, datetime.now(timezone.utc).date())
     store.audit(f"analysis.completed.{result.status}", str(project_id), user_id=auth.user_id)
     return gate_result_for_tier(result, tier)
 

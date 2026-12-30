@@ -19,7 +19,7 @@ def test_lookup_fixture_address() -> None:
     assert result.confidence >= 0.9
 
 
-def test_lookup_unknown_address_returns_keyword_fallback() -> None:
+def test_lookup_does_not_guess_a_district_from_street_names() -> None:
     result = ParcelTool().lookup(
         "10 Downtown Market Street, Blacksburg, VA",
         None,
@@ -27,9 +27,9 @@ def test_lookup_unknown_address_returns_keyword_fallback() -> None:
         "blacksburg-va",
     )
 
-    assert result.zoning_district == "mixed-use-core"
-    assert result.method == "keyword_fallback"
-    assert result.confidence == 0.3
+    assert result.zoning_district is None
+    assert result.method == "unknown"
+    assert result.confidence == 0.0
     assert result.warnings
 
 
@@ -112,6 +112,5 @@ def test_christiansburg_wrong_jurisdiction_no_match() -> None:
         "blacksburg-va",  # wrong jurisdiction
     )
 
-    # Should fall through to keyword/unknown — not a fixture hit
-    assert result.method in ("keyword_fallback", "unknown")
-    assert result.confidence < 0.9
+    assert result.method == "unknown"
+    assert result.confidence == 0.0

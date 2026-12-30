@@ -72,17 +72,6 @@ class ParcelTool:
                 ],
             )
 
-        district = _keyword_district(address)
-        if district:
-            return ParcelResult(
-                parcel_id=None,
-                zoning_district=district,
-                overlays=[],
-                confidence=0.3,
-                method="keyword_fallback",
-                warnings=["Zoning district was inferred from address keywords and should be verified."],
-            )
-
         return ParcelResult(
             parcel_id=None,
             zoning_district=None,
@@ -110,21 +99,4 @@ def _fixture_match(address: str, jurisdiction_id: str) -> dict[str, Any] | None:
         pattern = str(fixture.get("address_pattern", "")).lower()
         if pattern and pattern in normalized:
             return fixture
-    return None
-
-
-def _keyword_district(address: str) -> str | None:
-    haystack = address.lower()
-    keyword_rules = {
-        "downtown": "mixed-use-core",
-        "main st": "mixed-use-core",
-        "market": "mixed-use-core",
-        "industrial": "industrial-zone",
-        "business park": "commercial-employment",
-        "suburb": "residential-low-density",
-        "residential": "residential-low-density",
-    }
-    for keyword, district in keyword_rules.items():
-        if keyword in haystack:
-            return district
     return None

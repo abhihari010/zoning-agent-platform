@@ -183,7 +183,7 @@ def test_parcel_tool_prefers_a_fixture_over_the_network(monkeypatch):
     assert result.zoning_district == "residential-low-density"
 
 
-def test_parcel_tool_falls_back_to_keywords_when_gis_is_silent(monkeypatch):
+def test_parcel_tool_has_no_district_when_gis_is_silent(monkeypatch):
     _stub_get(monkeypatch, {"features": []})
 
     result = ParcelTool().lookup(
@@ -193,8 +193,36 @@ def test_parcel_tool_falls_back_to_keywords_when_gis_is_silent(monkeypatch):
         "blacksburg-va",
     )
 
-    assert result.method == "keyword_fallback"
-    assert result.confidence == 0.3
+    assert result.zoning_district is None
+    assert result.method == "unknown"
+
+
+@pytest.mark.parametrize("fails", ["zoning layer", "town boundary"])
+def test_an_outage_is_not_remembered(monkeypatch, fails):
+    """One timeout used to answer for that address until the server restarted."""
+    down = True
+
+    def fake_get(url, params=None, timeout=None, headers=None):
+        is_town = "boundary.test" in url
+        if down and is_town == (fails == "town boundary"):
+            raise httpx.ReadTimeout("slow")
+        attributes = {"NAME": "Bridgewater"} if is_town else {"ZONING": "R-1"}
+        hit = is_town or fails == "zoning layer"
+        payload = _arcgis_payload(**attributes) if hit else {"features": []}
+        return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
+
+    config = {
+        "url": "https://zoning.test/0", "zoning_field": "ZONING", "district_categories": {"R-1": "residential-low-density"},
+        "outside_boundary": {"url": "https://boundary.test/0", "name_field": "NAME"},
+    }  # fmt: skip
+    monkeypatch.setattr(parcel_gis, "load_gis_sources", lambda: {"test-va": config})
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+
+    assert parcel_gis.lookup("test-va", 38.0, -78.0) is None
+    down = False
+    found = parcel_gis.lookup("test-va", 38.0, -78.0)
+    assert found.zoning_code == ("R-1" if fails == "zoning layer" else "Bridgewater")
+    monkeypatch.undo()
 
 
 def test_parcel_tool_does_not_guess_a_district_for_an_unmapped_code(monkeypatch):

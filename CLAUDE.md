@@ -54,7 +54,7 @@ The product is a staged zoning-feasibility pipeline. The backend is intentionall
 - `routers/api.py` — all `/api/v1/*` endpoints. `main.py` wires CORS, auth dependencies, and includes the router. `/health` and `/ready` are unauthenticated.
 - `repositories.py` / `storage.py` / `database.py` — SQLAlchemy 2.x. Production uses Postgres via `DATABASE_URL`; local fallback is SQLite at `ZONING_DB_PATH` (default `apps/api/app/data/app.sqlite3`). The settings layer normalizes `postgres://` → `postgresql+psycopg://` automatically.
 - `auth.py` — Supabase JWT auth (`AUTH_PROVIDER=supabase`), verifying ES256 via JWKS with an HS256 fallback. `AUTH_PROVIDER` is otherwise `disabled` for local development. `ADMIN_ACCESS_KEY` separately gates source-admin write endpoints, and `ADMIN_USER_EMAILS` grants the `admin` role on login.
-- `jurisdictions.py` / `district_mapping.py` / `data/district_rules.json` / `data/source_registry.json` — jurisdiction support is data-driven; do not hard-code city checks. The address flow distinguishes "valid address, unsupported jurisdiction" from "invalid address".
+- `jurisdictions.py` / `data/source_registry.json` — jurisdiction support is data-driven; do not hard-code city checks. The address flow distinguishes "valid address, unsupported jurisdiction" from "invalid address".
 - `alembic/` — schema migrations. Always add a new revision rather than editing existing ones; run `alembic upgrade head` before deploying.
 
 ### Provider modes (settings.py)
@@ -67,7 +67,7 @@ The product is a staged zoning-feasibility pipeline. The backend is intentionall
 
 Production runs `groq` + `cerebras,openrouter` fallbacks, `hybrid_local`, `gemini` embeddings, and `qdrant`.
 
-Key invariant: if retrieval returns no citations, the orchestrator must return `unknown` / low-confidence — it must not synthesize a zoning conclusion. Analysis-provider failures fall back to deterministic analysis and add a warning rather than failing the request. Tests rely on both.
+Key invariant: if retrieval returns no citations, the orchestrator must return `unknown` / low-confidence — it must not synthesize a zoning conclusion. When every analysis provider fails, the answer is also `unknown` with a warning, the request still succeeds, and the run is not charged. A district comes only from the zoning map or a verified fixture, never from words in the address. Tests rely on both.
 
 `.env` is loaded from the repo root (`.env`, `.env.local`) and from `apps/api/.env(.local)`. Prefer a single repo-root `.env` based on `.env.example`.
 

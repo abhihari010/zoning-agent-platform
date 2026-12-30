@@ -626,6 +626,29 @@ def test_clarification_continuation_does_not_consume_a_second_slot(monkeypatch):
     assert reserved == []
 
 
+def test_a_run_the_analysis_service_could_not_answer_is_not_charged(monkeypatch):
+    _enable_auth(monkeypatch)
+    monkeypatch.setenv("DAILY_ANALYSIS_LIMIT_FREE", "1")
+    client = TestClient(app)
+    project = _seed_project()
+    down = True
+    monkeypatch.setattr(
+        "app.routers.api.analyze_project",
+        lambda **_: _full_result().model_copy(update={"analysis_unavailable": down}),
+    )
+
+    def run() -> int:
+        return client.post(
+            f"/api/v1/projects/{project.project_id}/analyze",
+            headers=_auth_headers("user-1"),
+            json={"project_id": str(project.project_id)},
+        ).status_code
+
+    assert [run(), run()] == [200, 200]
+    down = False
+    assert [run(), run()] == [200, 429]
+
+
 def test_forged_clarification_answers_still_consume_a_slot(monkeypatch):
     """clarification_answers is client-supplied -- trusting it alone would let
     anyone bypass the daily cap forever by always sending it."""
