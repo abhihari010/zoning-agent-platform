@@ -43,7 +43,7 @@ jobs:
       - name: Web
         run: >
           curl -fsS --retry 3 --retry-delay 10 --retry-all-errors --max-time 30
-          -o /dev/null https://zoning-agent-platform.vercel.app
+          -o /dev/null https://zoningreview.vercel.app
       # Auth is a separate host, so /health and the Vercel page both stayed green
       # through a full Supabase outage (2026-08-08) and nothing alerted. This ping
       # also counts as project activity, which is what stops the free-tier

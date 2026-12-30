@@ -5,7 +5,13 @@ from collections.abc import Mapping
 from typing import Any
 
 from app.ai.interfaces import AnalysisProviderRequest, AnalysisProviderResult
-from app.ai.openai_provider import CONFIDENCE_INSTRUCTIONS, _post_with_retry, parse_confidence
+from app.ai.openai_provider import (
+    CONFIDENCE_INSTRUCTIONS,
+    QUICK_ATTEMPTS,
+    QUICK_RETRY_WAIT,
+    _post_with_retry,
+    parse_analysis_payload,
+)
 
 
 # Single source of truth for the zoning analysis prompt shared by every
@@ -142,14 +148,6 @@ ANALYSIS_SYSTEM_PROMPT = (
     + CONFIDENCE_INSTRUCTIONS
 )
 
-# Subsection 5.1.1.C invariant message attached when the model flags an unlisted use.
-_UNLISTED_USE_WARNING = (
-    "The proposed use is not a listed principal use in the permitted-use table; "
-    "classifying it requires a Subsection 5.1.1.C similar-use determination made "
-    "only by the jurisdiction, so no zoning conclusion can be drawn here."
-)
-
-
 def build_analysis_messages(request: AnalysisProviderRequest) -> list[dict[str, str]]:
     payload: dict[str, Any] = {
         "project_description": request.project_description,
@@ -165,28 +163,6 @@ def build_analysis_messages(request: AnalysisProviderRequest) -> list[dict[str, 
         {"role": "system", "content": ANALYSIS_SYSTEM_PROMPT},
         {"role": "user", "content": json.dumps(payload)},
     ]
-
-
-def parse_analysis_payload(payload: dict[str, Any]) -> AnalysisProviderResult:
-    content = payload["choices"][0]["message"]["content"]
-    result = json.loads(content)
-    decision = result["decision"]
-    warnings = list(result.get("warnings", []))
-    # Enforce the Subsection 5.1.1.C invariant structurally: an unlisted use cannot be
-    # classified by reclassifying it under a broader row (a similar-use determination only
-    # the jurisdiction may make). If the model flags the use as unlisted, the honest answer
-    # is unknown regardless of any rule it may have otherwise applied.
-    if bool(result.get("unlisted_use_determination", False)) and decision != "unknown":
-        decision = "unknown"
-        warnings.append(_UNLISTED_USE_WARNING)
-    return AnalysisProviderResult(
-        decision=decision,
-        summary=result["summary"],
-        required_permits=list(result.get("required_permits", [])),
-        follow_up_questions=list(result.get("follow_up_questions", [])),
-        warnings=warnings,
-        confidence=parse_confidence(result.get("confidence")),
-    )
 
 
 class OpenAICompatibleAnalysisProvider:
@@ -228,7 +204,8 @@ class OpenAICompatibleAnalysisProvider:
                 **self.extra_headers,
             },
             extra_retry_statuses=set(self.extra_retry_statuses),
-            max_attempts=self.max_attempts,
+            max_attempts=QUICK_ATTEMPTS if request.quick else self.max_attempts,
+            max_retry_wait=QUICK_RETRY_WAIT if request.quick else 60.0,
             body={
                 "model": self.model,
                 "messages": build_analysis_messages(request),

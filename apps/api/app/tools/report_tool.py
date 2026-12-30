@@ -79,8 +79,10 @@ class ReportTool:
         *,
         citations: list[SourceCitation],
         permits_override: list[str],
+        decision: str = "unknown",
     ) -> Checklist:
-        if not citations:
+        undecided = not citations or decision == "unknown"
+        if undecided:
             checklist_steps = [
                 ChecklistStep(
                     order=1,
@@ -101,6 +103,15 @@ class ReportTool:
                     department="Permit Office",
                 ),
             ]
+        elif decision == "restricted":
+            checklist_steps = [
+                ChecklistStep(
+                    order=1,
+                    action="Ask the planning office to confirm this reading and whether any relief, such as a rezoning, is possible",
+                    required_docs=["property address", "project description"],
+                    department="Planning Department",
+                ),
+            ]
         else:
             checklist_steps = [
                 ChecklistStep(
@@ -111,30 +122,26 @@ class ReportTool:
                 ),
                 ChecklistStep(
                     order=2,
-                    action="Submit change-of-use permit application",
-                    required_docs=["business description", "floor plan", "parking plan"],
+                    action="Ask the permit office which permits this project needs, such as a building or change-of-use permit, and apply",
+                    required_docs=["project description", "floor plan", "parking plan if required"],
                     department="Permit Office",
                 ),
                 ChecklistStep(
                     order=3,
-                    action="Complete fire and health compliance inspections",
-                    required_docs=["equipment specification", "ventilation design"],
-                    department="Fire Marshal and Health Department",
+                    action="Complete the inspections the permit office requires",
+                    required_docs=["approved plans"],
+                    department="Permit Office",
                 ),
             ]
 
         return Checklist(
             steps=checklist_steps,
             permits=permits_override
-            or (
-                ["Zoning Verification Request", "Planning Counter Review"]
-                if not citations
-                else ["Change-of-Use Permit", "Business License", "Health Permit"]
-            ),
+            or (["Zoning Verification Request"] + (["Planning Counter Review"] if undecided else [])),
             documents=(
                 ["Property Address", "Project Narrative", "Parcel Number", "Site Sketch"]
-                if not citations
-                else ["Site Plan", "Floor Plan", "Parking Plan", "Fire Safety Plan"]
+                if undecided or decision == "restricted"
+                else ["Site Plan", "Floor Plan", "Parking Plan"]
             ),
-            departments=["Planning", "Permitting", "Fire", "Health"] if citations else ["Planning", "Permitting"],
+            departments=["Planning", "Permitting"],
         )

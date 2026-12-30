@@ -32,6 +32,7 @@ const sentryDsn = (import.meta.env.VITE_SENTRY_DSN as string | undefined)
 // anything off vercel.app as production too so a custom domain still reports.
 const host = window.location.hostname;
 const isProductionHost =
+  host === "zoningreview.vercel.app" ||
   host === "zoning-agent-platform.vercel.app" ||
   !/(^localhost$|^127\.|\.vercel\.app$)/i.test(host);
 

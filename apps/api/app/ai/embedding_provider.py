@@ -54,7 +54,7 @@ class GeminiEmbeddingProvider:
     name = "gemini"
 
     def embed(self, request: EmbeddingProviderRequest) -> EmbeddingProviderResult:
-        from app.ai.openai_provider import _post_with_retry
+        from app.ai.openai_provider import QUICK_ATTEMPTS, QUICK_RETRY_WAIT, _post_with_retry
         from app.settings import get_settings
 
         if not request.texts:
@@ -91,7 +91,8 @@ class GeminiEmbeddingProvider:
                 timeout=settings.gemini_timeout_seconds,
                 # Retry 429s instead of failing the whole reindex on a transient limit.
                 extra_retry_statuses={429},
-                max_attempts=5,
+                max_attempts=QUICK_ATTEMPTS if request.quick else 5,
+                max_retry_wait=QUICK_RETRY_WAIT if request.quick else float("inf"),
             )
             # batchEmbedContents returns embeddings in request order. Gemini returns
             # un-normalized vectors when dimensions are truncated below 3072, so

@@ -446,7 +446,7 @@ def test_openai_compatible_provider_posts_and_coerces_unlisted_use(
     assert captured["json"]["model"] == "llama-3.3-70b"
     assert captured["headers"]["Authorization"] == "Bearer test-key"
     assert result.decision == "unknown"
-    assert any("similar-use determination" in w for w in result.warnings)
+    assert any("not listed" in w for w in result.warnings)
 
 
 def test_openai_compatible_provider_dimensional_question_not_coerced_to_unknown(
