@@ -154,13 +154,7 @@ export function ReviewRecordPage({
     try {
       setContinuing(true);
       setContinueError("");
-      // A run we stopped waiting for may have finished, and another would be charged.
-      const latest = await fetchProjectResult(projectId);
-      setResult(
-        latest.status === "needs_clarification"
-          ? await analyzeProject(projectId, answers)
-          : latest,
-      );
+      setResult(await analyzeProject(projectId, answers));
       onRefresh();
     } catch (answerError) {
       setContinueError(

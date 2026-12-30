@@ -30,7 +30,7 @@ export function ClarificationPanel({
   }
 
   return (
-    <>
+    <div>
       <div className="sheet flex flex-wrap items-center justify-between gap-4 p-5">
         <p className="min-w-0 flex-1 text-sm leading-6 text-ink-soft">
           <strong className="text-ink">This review is not finished.</strong> The
@@ -57,7 +57,7 @@ export function ClarificationPanel({
           onClose={() => setOpen(false)}
         />
       )}
-    </>
+    </div>
   );
 }
 

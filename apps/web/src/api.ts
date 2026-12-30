@@ -561,6 +561,13 @@ export async function analyzeProject(
   projectId: string,
   clarificationAnswers?: Record<string, string>,
 ): Promise<AnalyzeResponse> {
+  if (clarificationAnswers) {
+    // A run we stopped waiting for may have finished, and another would be charged.
+    const latest = await fetchProjectResult(projectId);
+    if (latest.status !== "needs_clarification") {
+      return latest;
+    }
+  }
   const response = await request(`${API_BASE}/projects/${projectId}/analyze`, {
     method: "POST",
     headers: requestHeaders({ "Content-Type": "application/json" }),

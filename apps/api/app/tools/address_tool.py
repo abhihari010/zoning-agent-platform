@@ -91,6 +91,8 @@ def _same_house_number(typed: str, found: str) -> bool:
         return True
     for one, several in ((typed, found), (found, typed)):
         low, _, high = several.partition("-")
+        if one == low:  # "12-16 Main St" is the building Google files under 12
+            return True
         # Both ends have three digits or more, which a Queens number's second part does not.
         if high and one.isdigit() and min(len(low), len(high)) >= 3 and int(low) <= int(one) <= int(high):
             return True

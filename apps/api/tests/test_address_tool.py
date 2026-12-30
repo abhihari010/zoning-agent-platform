@@ -88,6 +88,8 @@ def test_other_ways_to_write_the_same_house_number_are_accepted(monkeypatch) -> 
         ("12B Oak St, Salem", "12"),
         ("7-Eleven, 1250 S Main St", "1250"),
         ("1254 S Main St", "1250-1260"),
+        ("12-16 S Main St", "12"),
+        ("1250-60 S Main St", "1250"),
         ("1250-1260 S Main St", "1254"),
     ):
         _google(monkeypatch, _found(number=number))
