@@ -405,6 +405,8 @@ class AnalyzeResult(BaseModel):
     follow_up_questions: list[str]
     warnings: list[str]
     gated: bool = False
+    # Every answer given so far. The next round is asked with these, whatever page it comes from.
+    clarification_answers: dict[str, str] = Field(default_factory=dict)
     # Internal: tells the route not to charge for this run. Never sent or stored.
     analysis_unavailable: bool = Field(default=False, exclude=True)
 

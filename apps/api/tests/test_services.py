@@ -37,6 +37,7 @@ def test_normalize_address_success(monkeypatch: pytest.MonkeyPatch) -> None:
                 "formatted_address": "300 Turner St NW, Blacksburg, VA 24060, USA",
                 "place_id": "place-123",
                 "address_components": [
+                    {"long_name": "300", "types": ["street_number"]},
                     {"long_name": "Downtown", "types": ["sublocality_level_1"]},
                     {"long_name": "Blacksburg", "types": ["locality"]},
                 ],
@@ -52,6 +53,7 @@ def test_normalize_address_success(monkeypatch: pytest.MonkeyPatch) -> None:
                 "formatted_address": "300 Turner St NW, Blacksburg, VA 24060, USA",
                 "place_id": "place-123",
                 "address_components": [
+                    {"long_name": "300", "types": ["street_number"]},
                     {"long_name": "Downtown", "types": ["sublocality_level_1"]},
                     {"long_name": "Blacksburg", "types": ["locality"]},
                 ],
@@ -144,10 +146,13 @@ def test_normalize_address_zero_results(monkeypatch: pytest.MonkeyPatch) -> None
     assert result.is_valid is False
     assert result.district == "unknown"
     assert result.support_status == "invalid"
-    assert "could not be validated" in result.warnings[0].lower()
+    assert "could not find this address" in result.warnings[0].lower()
 
 
 def _mock_google_address(monkeypatch: pytest.MonkeyPatch, payload: dict) -> None:
+    # Google's own results name the house number.
+    number = {"long_name": payload["formatted_address"].split()[0], "types": ["street_number"]}
+    payload = {**payload, "address_components": [*payload["address_components"], number]}
     class FakeResponse:
         def __init__(self, response_payload: dict) -> None:
             self._payload = response_payload

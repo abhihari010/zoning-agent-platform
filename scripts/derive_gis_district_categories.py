@@ -203,12 +203,16 @@ def established_table(sources: list[dict], codes: list[str]) -> dict[str, tuple[
             continue
         text = source.get("full_text") or ""
         headers = [(m.start(), m.group(0)) for m in GROUP_HEADER.finditer(text)]
+        next_code = re.compile(
+            r"(?<![A-Za-z0-9-])(?:" + "|".join(re.escape(c) for c in codes if len(c) > 1) + r"|[A-Z]{1,4}-\d+)(?![A-Za-z0-9-])"
+        )
         for code in codes:
             if code in found:
                 continue
             # Layer values get decorated: "HLB(HIST.LTD.BUS.)" is the table's "HLB".
             token = re.split(r"[(\s/]", code.strip())[0]
-            if not token:
+            # "Planned Unit Development" is a name, not a code: its first word is no evidence.
+            if not token or re.fullmatch(r"[A-Z][a-z]+", token):
                 continue
             # A subdistrict the table doesn't list is its parent's: Knoxville maps C-G-1
             # and DK-B where the table names "C-G General Commercial", "DK Downtown".
@@ -223,13 +227,17 @@ def established_table(sources: list[dict], codes: list[str]) -> dict[str, tuple[
             # A name never runs onto the next line: in an outline-style table that is
             # the NEXT group's heading ("AG, AR2a.\nB.\nResidential Districts:").
             name = text[match.end(): match.end() + 60].split("\n", 1)[0]
+            # Nor into the next row, when the table lost its line breaks: "M-2 Heavy Industrial
+            # District CBD Central Business District" says nothing about M-2 after "CBD".
+            following = next_code.search(name)
+            name = name[: following.start()] if following else name
             heading = ""
             for start, value in headers:
                 if start < match.start():
                     heading = value
             hit = family(name) or family(heading)
             if hit:
-                found[code] = (hit, f"{token} {name.strip()[:40]}".strip())
+                found[code] = (hit, " ".join(f"{token} {name}".replace("|", " ").split())[:60])
     return found
 
 

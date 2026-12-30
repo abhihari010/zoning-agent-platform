@@ -294,6 +294,9 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         and prior is not None
         and prior.result.status == "needs_clarification"
     )
+    answers = dict(payload.clarification_answers)
+    if prior is not None and prior.result.status == "needs_clarification":
+        answers = {**prior.result.clarification_answers, **answers}
     if not resuming_clarification:
         reserve_daily_usage("analysis", daily_analysis_limit(tier), auth)
 
@@ -310,7 +313,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         jurisdiction_name=project.jurisdiction_name,
         normalized_address=project.normalized_address,
         project_id=str(project_id),
-        clarification_answers=payload.clarification_answers,
+        clarification_answers=answers,
         trace_recorder=PipelineTraceRecorder(
             project_id=str(project_id),
             audit=lambda stage, event_project_id, details=None: store.audit(
@@ -321,6 +324,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             ),
         ),
     )
+    result = result.model_copy(update={"clarification_answers": answers})
     store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     if result.analysis_unavailable and auth.user_id:
         # Also when resuming a clarification: that charge was for a verdict that never came.
@@ -398,7 +402,7 @@ def delete_my_data(request: Request):
     # First, because a deleted account can no longer sign in to stop the charges.
     try:
         if user:
-            stop_billing(user)
+            stop_billing(user.stripe_customer_id)
     except (stripe.StripeError, BillingNotConfiguredError) as exc:
         logger.exception("Could not cancel billing before deleting an account")
         raise HTTPException(
@@ -406,6 +410,12 @@ def delete_my_data(request: Request):
             detail="We could not confirm that billing is stopped, so nothing was deleted. Please try again.",
         ) from exc
     deleted_projects = store.delete_user_data(auth.user_id)
+    # A payment may have landed in between. From here on the webhook cancels any that do.
+    try:
+        if user := store.get_user(auth.user_id):
+            stop_billing(user.stripe_customer_id)
+    except (stripe.StripeError, BillingNotConfiguredError):
+        logger.exception("Could not check for a payment made while an account was being deleted")
     return {"status": "deleted", "deleted_projects": deleted_projects}
 
 
@@ -756,6 +766,10 @@ async def stripe_webhook(request: Request):
             user = store.get_user_by_stripe_customer_id(customer_id)
         if not user:
             return "ignored"
+        if user.disabled_at:
+            # Paid on a page left open while the account was being deleted.
+            stop_billing(customer_id)
+            return "ok"
         sync_subscription(user, customer_id)
         return "ok"
 

@@ -106,7 +106,7 @@ Two additional workflows run independently of the main CI pipeline:
 
 ## Key References
 - `CLAUDE.md` — repo shape, commands, architecture, provider modes, working conventions.
-- `AGENT.md` — commit exclusions, branch/PR conventions.
+- `AGENTS.md` — commit exclusions, branch/PR conventions.
 - `docs/single-orchestrator-architecture.md` — orchestrator/tool design.
 - `docs/production-readiness/runbook.md` — deploy checklist, env matrix, rollback, incidents.
 - `docs/production-readiness/prod-reindex-workflow.md` — prod reindex automation runbook.

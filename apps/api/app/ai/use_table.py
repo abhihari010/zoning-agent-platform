@@ -53,6 +53,48 @@ def _merged_columns(rows: list[list[str]], i: int, name: str) -> tuple[list[int]
     return list(range(merged[0], merged[0] + width - len(rows[i]) + 1)), width
 
 
+_LISTED = re.compile(r"([A-Z]{1,4})(\d+(?:\.\d+)?)?([a-z]?(?:-[A-Z]+)*)")
+_NAMED = re.compile(r"([A-Z]{1,3}-?\d+) [A-Z]{2}")
+# What stands in a district's cell: "", "P", "P/C", "PC***", "P 3". Never a section number or words.
+_MARK_CELL = re.compile(r"(?:[A-Z]{1,3}(?:/[A-Z]{1,3})*)?[\s*\d]{0,4}")
+_SECTION = re.compile(r"\d+(?:\.\w+){2}")
+
+
+def _spelled_out(cell: str) -> list[tuple[re.Match, re.Match]]:
+    """The code ranges a header cell spells out: "R80 through R6-A", "RN1 and RN2" (Nashville)."""
+    ranges = []
+    for part in re.split(r",\s*(?:and\s+)?|\s+and\s+", cell.strip(" *")):
+        ends = [_LISTED.fullmatch(end) for end in part.split(" through ")]
+        if len(ends) > 2 or not all(ends):
+            return []
+        ranges.append((ends[0], ends[-1]))
+    return ranges
+
+
+def _covers(cell: str, code: str) -> bool:
+    wanted = _LISTED.fullmatch(code)
+    for low, high in _spelled_out(cell):
+        if fold(code) in (fold(low.group()), fold(high.group())):
+            return True
+        if low is not high and wanted and wanted[2] and low[2] and high[2] and wanted[1] == low[1] == high[1]:
+            # The range's last name carries every suffix it covers: "RM2 through RM20-A-NS".
+            suffixes = set(high[3].split("-"))
+            if min(float(low[2]), float(high[2])) <= float(wanted[2]) <= max(float(low[2]), float(high[2])):
+                return set(wanted[3].split("-")) <= suffixes | {""}
+    return False
+
+
+def _worded_columns(cells: list[str], code: str) -> tuple[list[int], list[int]]:
+    """(the code's columns, every district's column) in a header that words its codes."""
+    named = [k for k, cell in enumerate(cells) if _NAMED.match(cell)]
+    if len(named) >= 3:  # Newport News: "R1 SINGLE-FAMILY"
+        return [k for k in named if fold(_NAMED.match(cells[k])[1]) == fold(code)], named
+    listed = [k for k, cell in enumerate(cells) if _spelled_out(cell)]
+    if sum(" through " in cells[k] for k in listed) >= 2:
+        return [k for k in listed if _covers(cells[k], code)], listed
+    return [], []
+
+
 def _label_shift(cells: list[str], width: int, first: int) -> int | None:
     """How far right of the header's columns this row's columns sit, or None if unknowable.
 
@@ -68,6 +110,48 @@ def _label_shift(cells: list[str], width: int, first: int) -> int | None:
     return shift
 
 
+def _district_cells(cells: list[str]) -> list[int]:
+    """The header cells that can be districts: capitals, but not "USE" or "PERFORMANCE STANDARDS".
+
+    The first cell is a label, unless it is a number or a code: then this is a data row that
+    names a district ("M-1 | Light Industrial | L-I"), and counting its first cell keeps the
+    rows below from being read by it.
+    """
+    return [
+        k
+        for k, c in enumerate(cells)
+        if (k or re.search(r"[\d-]", c)) and c and c == c.upper() and "USE" not in c and "STANDARD" not in c
+    ]
+
+
+def _worded_after(cells: list[str], districts: list[int]) -> bool:
+    """A heading such as "References" stands right of the districts."""
+    return any(_WORD.search(cell.lower()) for cell in cells[districts[-1] + 1 :])
+
+
+def _bare_header(rows: list[list[str]], i: int) -> bool:
+    """Loudoun County's header holds only districts; its rows put three cells before them."""
+    return bool(rows[i][0]) and any(
+        len(row) == len(rows[i]) + 3 and row[0].isdigit() and _WORD.search(row[1]) for row in rows[i + 1 : i + 8]
+    )
+
+
+def _row_shift(cells: list[str], width: int, districts: list[int], tail: bool) -> int | None:
+    first, last = districts[0], districts[-1]
+    extra = len(cells) - width
+    if first == 0:
+        # "2 | Dwelling, Live/Work | 4.02.03 | P | ...": number, name, standard, then the marks.
+        marks = cells[extra:]
+        ok = extra == 3 and _WORD.search(cells[1]) and (not cells[2] or re.match(r"\d+\.\d", cells[2]))
+        return extra if ok and all(_MARK_CELL.fullmatch(cell) for cell in marks) else None
+    if tail and extra == 1 and _WORD.search(cells[first - 1].lower()) and all(_MARK_CELL.fullmatch(cell) for cell in cells[first : last + 1]):
+        # The last heading covers two cells, right of the marks: Norfolk's "Performance
+        # standards", Newport News's "References". A mark out there means something else moved.
+        if not any(cell and _MARK_CELL.fullmatch(cell) and not cell.isdigit() for cell in cells[last + 1 :]):
+            return 0
+    return _label_shift(cells, width, first)
+
+
 def resolve_use_column(excerpt: str, code: str | None) -> str:
     """Append ``[C-N = P]`` to each row under a header naming the parcel's district.
 
@@ -77,9 +161,8 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
     the header's (a merged cell would shift the columns), unless the extra cells are
     all to the left of its label (Mt. Juliet's "| | 1. | Duplex dwelling |" under a
     one-cell "Uses" heading, #385), when the columns under a
-    merged header naming the district disagree, or when no district has a mark
-    (a heading, or marks lost in extraction), and the whole table when the district
-    heads two columns or the code is one character that is also a mark ("C").
+    merged or repeated header naming the district disagree, or when no district has a mark
+    (a heading, or marks lost in extraction), and the whole table when the code is one character that is also a mark ("C").
     A one-letter code is safe when its header is the only such cell (Chesterfield's "A", #396).
     """
     if not code or not fold(code):
@@ -92,21 +175,31 @@ def resolve_use_column(excerpt: str, code: str | None) -> str:
         if len(holders) != 1 or sum(len(fold(cell)) > 1 for cell in holders[0][1:]) < 3:
             return excerpt
     for name in column_names(code):
-        columns, districts, width, found = [], [], 0, False
+        columns, districts, width, found, tail = [], [], 0, False, False
         out = []
         for i, (line, cells) in enumerate(zip(lines, rows)):
             folded = [fold(cell) for cell in cells]
-            if len(cells) > 3 and name in folded[1:]:
-                # A header, possibly of a later band; a repeated column can't be resolved.
-                columns = [folded.index(name, 1)] if folded.count(name) == 1 else []
-                districts = [k for k, c in enumerate(cells) if c and c == c.upper() and "USE" not in c] or [*columns, 1][:1]
+            bare = len(cells) > 3 and _bare_header(rows, i)
+            if len(cells) > 3 and name in folded[0 if bare else 1 :]:
+                # A header, possibly of a later band. Chesapeake repeats its codes under Rural,
+                # Suburban and Urban: a row is read only when every one of them agrees.
+                columns = [k for k, cell in enumerate(folded) if cell == name and (k or bare)]
+                districts = _district_cells(cells) or [*columns, 1][:1]
                 width, found = len(cells), True
+                if bare:
+                    districts = [k for k, c in enumerate(cells) if c]
+                tail = _worded_after(cells, districts)
+            elif name == fold(code) and (worded := _worded_columns(cells, code))[1]:
+                columns, districts = worded
+                width, found = len(cells), found or bool(columns)
+                tail = _worded_after(cells, districts)
             elif (merged := _merged_columns(rows, i, name))[0]:
                 columns, width = merged
-                districts, found = [k for k, c in enumerate(cells) if c and c == c.upper() and "USE" not in c], True
-            elif _is_header(folded):
+                districts, found = _district_cells(cells), True
+            # A section number marks a row: Norfolk's "Cemetery | P/C | 4.2.3.C(2)(c)".
+            elif _is_header(folded) and not any(map(_SECTION.match, cells[1:])):
                 columns = []
-            elif columns and (shift := _label_shift(cells, width, districts[0])) is not None and any(cells[k + shift] for k in districts):
+            elif columns and (shift := _row_shift(cells, width, districts, tail)) is not None and any(cells[k + shift] for k in districts):
                 values = {re.sub(r"\s+", " ", cells[k + shift]) or "blank" for k in columns}
                 if len(values) == 1:
                     if len(columns) == 1:

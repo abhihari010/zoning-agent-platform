@@ -37,6 +37,11 @@ export function buildProjectContext(projectDescription: string, facts: IntakeFac
 }
 
 export function intakeErrorMessage(intakeResult: IntakeResponse): string {
+  // The API puts its general request first and the actual reason after it.
+  const reason = intakeResult.followUpQuestions[1]?.question;
+  if (reason && (intakeResult.supportStatus === "invalid" || intakeResult.jurisdictionName?.startsWith("Outside "))) {
+    return reason;
+  }
   if (intakeResult.supportStatus === "unsupported") {
     const jurisdiction = intakeResult.jurisdictionName ?? "this jurisdiction";
     return `${jurisdiction} was recognized, but source coverage is not ready for zoning review yet. Try a supported jurisdiction or contact the planning office directly.`;

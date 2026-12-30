@@ -23,7 +23,7 @@ export function useFeedback(intake: IntakeResponse | null) {
       setFeedbackMessage(
         helpful
           ? "Thanks. That tells us the workflow is landing in the right place."
-          : "Thanks. Weâ€™ll treat that as a signal to tighten the workflow.",
+          : "Thanks. We’ll treat that as a signal to tighten the workflow.",
       );
     } catch (feedbackError) {
       setFeedbackState("idle");

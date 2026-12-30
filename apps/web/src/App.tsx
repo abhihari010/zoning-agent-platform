@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   useLocation,
@@ -57,7 +57,7 @@ import { ProjectIntakePanel } from "./features/assistant/ProjectIntakePanel";
 import { CaseSnapshot } from "./features/projects/CaseSnapshot";
 import { ReviewSignalsPanel } from "./features/projects/ReviewSignalsPanel";
 import { SavedReviewsPage } from "./features/projects/SavedReviewsPage";
-import { ClarificationModal } from "./features/results/ClarificationModal";
+import { ClarificationPanel } from "./features/results/ClarificationModal";
 import { ResultSection } from "./features/results/ResultSection";
 import { ReviewRecordPage } from "./features/results/ReviewRecordPage";
 import { useAddressAutocomplete } from "./hooks/useAddressAutocomplete";
@@ -72,6 +72,7 @@ export function App() {
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(false);
   const [projectsMessage, setProjectsMessage] = useState("");
+  const [projectsFailed, setProjectsFailed] = useState(false);
   const [deletingProjectId, setDeletingProjectId] = useState<string | null>(
     null,
   );
@@ -127,6 +128,17 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [dailyLimitReached, setDailyLimitReached] = useState(false);
   const checkout = useCheckout();
+  // Counts up on every reset, so a run that finishes after it is ignored.
+  const runRef = useRef(0);
+  const workspaceRef = useRef(workspace);
+  workspaceRef.current = workspace;
+  // Leaving for the home page unmounts this, and a run that ends later must not pull the user back.
+  useEffect(
+    () => () => {
+      runRef.current += 1;
+    },
+    [],
+  );
   const [intake, setIntake] = useState<IntakeResponse | null>(null);
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const { trace, setTrace, traceLoading } = useTrace({
@@ -144,10 +156,6 @@ export function App() {
     resetFeedback,
   } = useFeedback(intake);
   const [resultView, setResultView] = useState<ResultView>("checklist");
-  const [clarificationOpen, setClarificationOpen] = useState(false);
-  const [clarificationQuestions, setClarificationQuestions] = useState<
-    FollowUpQuestion[]
-  >([]);
   const [clarificationAnswers, setClarificationAnswers] = useState<
     Record<string, string>
   >({});
@@ -336,10 +344,12 @@ export function App() {
       setProjectsLoading(true);
       const nextProjects = await listProjects();
       setProjects(nextProjects);
+      setProjectsFailed(false);
       // Clear any stale transient error (e.g. clock-skew JWT failures) once a
       // refresh succeeds.
       setProjectsMessage(message ?? "");
     } catch (projectError) {
+      setProjectsFailed(true);
       setProjectsMessage(
         projectError instanceof Error
           ? projectError.message
@@ -357,7 +367,8 @@ export function App() {
   }
 
   async function onDeleteMyData() {
-    const isPro = currentUser?.subscriptionTier === "pro";
+    // Admins are Pro without paying, so they have no plan to end.
+    const isPro = currentUser?.subscriptionTier === "pro" && currentUser.hasBilling;
     const confirmed = window.confirm(
       "Delete all your saved reviews and account data? This cannot be undone." +
         (isPro
@@ -387,7 +398,12 @@ export function App() {
   ) {
     setPhase("analyzing");
     setActiveStageIndex(0);
+    const run = runRef.current;
     const analysis = await analyzeProject(projectId, answers);
+    if (run !== runRef.current) {
+      void refreshProjects();
+      return;
+    }
 
     if (
       analysis.status === "needs_clarification" &&
@@ -396,17 +412,6 @@ export function App() {
       setResult(analysis);
       setPhase("done");
       void refreshProjects();
-      const nextAnswers = analysis.followUpQuestions.reduce<
-        Record<string, string>
-      >((accumulator, question) => {
-        accumulator[question.question] =
-          clarificationAnswers[question.question] ?? "";
-        return accumulator;
-      }, {});
-      setClarificationQuestions(analysis.followUpQuestions);
-      // Keep earlier rounds: each run is sent every answer, or the first questions come back.
-      setClarificationAnswers((current) => ({ ...current, ...nextAnswers }));
-      setClarificationOpen(true);
       return;
     }
 
@@ -414,8 +419,14 @@ export function App() {
     // the runner so /review is a fresh form next time. Saved reviews only
     // exist for Supabase accounts; other auth modes keep the in-place result.
     if (authMode === "supabase") {
-      await refreshProjects();
-      navigate(`/reviews/${projectId}`, { state: { result: analysis } });
+      const stayed = workspaceRef.current === "assistant";
+      await refreshProjects(stayed ? undefined : "Your review is finished.");
+      if (run !== runRef.current) {
+        return;
+      }
+      if (stayed && workspaceRef.current === "assistant") {
+        navigate(`/reviews/${projectId}`, { state: { result: analysis } });
+      }
       resetWorkspace();
       return;
     }
@@ -433,10 +444,9 @@ export function App() {
     resetFeedback();
     setJurisdictionRequestMessage("");
     setResultView("checklist");
-    setClarificationOpen(false);
-    setClarificationQuestions([]);
     setClarificationAnswers({});
 
+    const run = ++runRef.current;
     try {
       setPhase("intake");
       const sessionId = await createSession();
@@ -450,6 +460,9 @@ export function App() {
         address: address.trim(),
         legal_ack_at: localStorage.getItem("legal_ack_at") ?? undefined,
       });
+      if (run !== runRef.current) {
+        return;
+      }
       setIntake(intakeResult);
 
       if (intakeResult.status !== "created") {
@@ -466,7 +479,10 @@ export function App() {
 
       await runAnalysis(intakeResult.projectId);
     } catch (submitError) {
-      applyRunError(submitError, "Something went wrong during analysis.");
+      if (run === runRef.current) {
+        applyRunError(submitError, "Something went wrong during analysis.");
+        void refreshProjects();
+      }
     }
   }
 
@@ -484,28 +500,23 @@ export function App() {
     await runSubmitFlow();
   }
 
-  async function onSubmitClarifications() {
+  async function onSubmitClarifications(newAnswers: Record<string, string>) {
     if (!intake) {
       return;
     }
-
-    const unanswered = clarificationQuestions.some(
-      (question) => !clarificationAnswers[question.question]?.trim(),
-    );
-    if (unanswered) {
-      setError(
-        "Please answer each clarification so we can continue the review.",
-      );
-      return;
-    }
-
+    // Keep earlier rounds: each run is sent every answer, or the first questions come back.
+    const answers = { ...clarificationAnswers, ...newAnswers };
+    setClarificationAnswers(answers);
+    const run = runRef.current;
     try {
       setError(null);
       setClarificationSubmitting(true);
-      setClarificationOpen(false);
-      await runAnalysis(intake.projectId, clarificationAnswers);
+      await runAnalysis(intake.projectId, answers);
     } catch (clarificationError) {
-      applyRunError(clarificationError, "Clarification request failed.");
+      if (run === runRef.current) {
+        applyRunError(clarificationError, "Clarification request failed.");
+        void refreshProjects();
+      }
     } finally {
       setClarificationSubmitting(false);
     }
@@ -586,6 +597,7 @@ export function App() {
   }
 
   function resetWorkspace() {
+    runRef.current += 1;
     setAcceptedDisclaimer(false);
     setProjectDescription("");
     setIntakeFacts(emptyIntakeFacts());
@@ -599,9 +611,8 @@ export function App() {
     resetFeedback();
     setJurisdictionRequestMessage("");
     setResultView("checklist");
-    setClarificationOpen(false);
-    setClarificationQuestions([]);
     setClarificationAnswers({});
+    setClarificationSubmitting(false);
   }
 
   const showHumanFallback =
@@ -689,6 +700,18 @@ export function App() {
                 )}
               </AnimatePresence>
 
+              {result?.status === "needs_clarification" && result.followUpQuestions.length > 0 && (
+                <ClarificationPanel
+                  key={result.traceId}
+                  questions={result.followUpQuestions}
+                  initiallyOpen
+                  submitting={clarificationSubmitting}
+                  onSubmit={(answers) => {
+                    void onSubmitClarifications(answers);
+                  }}
+                />
+              )}
+
               {result && (
                 <ResultSection
                   result={result}
@@ -770,7 +793,12 @@ export function App() {
               projects={projects}
               projectsLoading={projectsLoading}
               coverage={coverage}
+              projectsFailed={projectsFailed}
+              onRefresh={() => {
+                void refreshProjects();
+              }}
               isAdmin={canUseAdminTools}
+              isPro={currentUser?.subscriptionTier === "pro"}
               onDeleted={() => {
                 setProjects((current) =>
                   current.filter(
@@ -881,24 +909,6 @@ export function App() {
                 }
               : undefined
           }
-        />
-      )}
-
-      {clarificationOpen && (
-        <ClarificationModal
-          questions={clarificationQuestions}
-          answers={clarificationAnswers}
-          submitting={clarificationSubmitting}
-          onAnswerChange={(question, value) =>
-            setClarificationAnswers((current) => ({
-              ...current,
-              [question]: value,
-            }))
-          }
-          onSubmit={() => {
-            void onSubmitClarifications();
-          }}
-          onClose={() => setClarificationOpen(false)}
         />
       )}
     </main>

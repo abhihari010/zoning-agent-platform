@@ -147,6 +147,12 @@ def _slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
+def place_part(address: str) -> str:
+    """The address without its street: "Richmond Rd, Williamsburg" is not in Richmond."""
+    street, comma, place = address.partition(",")
+    return place if comma else street
+
+
 def detect_jurisdiction(
     formatted_address: str,
     address_components: list[dict[str, Any]],
@@ -158,7 +164,7 @@ def detect_jurisdiction(
     # Comparing only the long name left five TN cities listing just "TN" unreachable.
     states = {state, _component_name(address_components, "administrative_area_level_1", short=True).lower()} - {""}
     country = _component_name(address_components, "country", short=True).upper()
-    formatted = formatted_address.lower()
+    formatted = place_part(formatted_address).lower()
 
     jurisdictions = sorted(load_jurisdictions(), key=lambda item: item.match_strategy == "county")
     for jurisdiction in jurisdictions:
