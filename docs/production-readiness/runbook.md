@@ -46,7 +46,7 @@ Render production:
 - `STARTUP_REINDEX_ENABLED=false` (boot-time reindex blocks Render's port scan — keep OFF; retag via the offline `scripts/update_source_classification.py`)
 - `CORS_ALLOW_ORIGIN_REGEX=https://zoning-agent-platform[^.]*\.vercel\.app` (covers Vercel previews + production)
 - `ADMIN_ACCESS_KEY` and `ADMIN_USER_EMAILS` for source-admin access
-- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_PRO`, `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` for subscription billing
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_PRO`, `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` for subscription billing. In the Stripe dashboard (test and live mode each), save the Customer portal settings with cancellation on, at the end of the billing period; without that, "Manage or cancel Pro" fails
 - `SENTRY_DSN` for backend error reporting
 
 > Render is **blueprint-synced** via `render.yaml`. Dashboard edits get reset on the next deploy — change provider/env values in `render.yaml`, not the dashboard. Provider/DB secrets (`GROQ_API_KEY`, `GEMINI_API_KEY`, `QDRANT_API_KEY`, `DATABASE_URL` password) live only in the dashboard/secret store, never in the repo.

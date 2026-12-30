@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
-import { authMode, type CurrentUser } from "../api";
+import { authMode, createPortalSession, type CurrentUser } from "../api";
 import { useCheckout } from "../hooks/useCheckout";
 import type { Workspace } from "../types/app";
 
@@ -76,6 +76,7 @@ function AccountMenu({
   const [open, setOpen] = useState(false);
   const email = currentUser?.email ?? authSession?.user.email ?? "Signed in";
   const role = currentUser?.role ?? "user";
+  const billing = useCheckout(createPortalSession);
 
   return (
     <div className="relative">
@@ -130,6 +131,28 @@ function AccountMenu({
                 >
                   Home
                 </Link>
+                {currentUser?.hasBilling && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={billing.pending}
+                    onClick={() => {
+                      void billing.start();
+                    }}
+                    className="block w-full rounded-sm px-3 py-2 text-left text-sm text-ink-soft transition-colors duration-fast hover:bg-well hover:text-ink"
+                  >
+                    {billing.pending
+                      ? "Redirecting…"
+                      : currentUser.subscriptionTier === "pro"
+                        ? "Manage or cancel Pro"
+                        : "Billing"}
+                  </button>
+                )}
+                {billing.error && (
+                  <p role="alert" className="px-3 py-1 text-xs leading-5 text-verdict-stop">
+                    {billing.error}
+                  </p>
+                )}
                 <button
                   type="button"
                   role="menuitem"

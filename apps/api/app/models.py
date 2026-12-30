@@ -482,6 +482,8 @@ class CurrentUserResponse(BaseModel):
     role: Literal["anonymous", "user", "admin"] = "anonymous"
     auth_mode: Literal["disabled", "supabase"] = "disabled"
     subscription_tier: Literal["free", "pro"] = "free"
+    # True once there is a Stripe customer: also after a failed renewal, when the tier is free.
+    has_billing: bool = False
 
 
 class ProjectSummary(BaseModel):

@@ -110,6 +110,18 @@ def start_checkout(auth: AuthContext) -> str:
     ).url
 
 
+def billing_portal(auth: AuthContext) -> str | None:
+    """Stripe's own page for cancelling, cards and invoices, or None if there is nothing to manage."""
+    user = store.get_user(auth.user_id)
+    if not user or not user.stripe_customer_id:
+        return None
+    _use_stripe()
+    return stripe.billing_portal.Session.create(
+        customer=user.stripe_customer_id,
+        return_url=get_settings().stripe_cancel_url,
+    ).url
+
+
 def _customer_exists(customer_id: str) -> bool:
     try:
         return not getattr(stripe.Customer.retrieve(customer_id), "deleted", False)

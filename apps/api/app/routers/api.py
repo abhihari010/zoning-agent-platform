@@ -14,6 +14,7 @@ from fastapi.concurrency import run_in_threadpool
 from app.billing import (
     AlreadySubscribedError,
     BillingNotConfiguredError,
+    billing_portal,
     daily_analysis_limit,
     gate_result_for_tier,
     resolve_tier,
@@ -137,12 +138,14 @@ def seed_jurisdictions_if_empty() -> None:
 def get_me(request: Request) -> CurrentUserResponse:
     settings = get_settings()
     auth = get_request_auth(request)
+    user = store.get_user(auth.user_id) if auth.user_id else None
     return CurrentUserResponse(
         user_id=auth.user_id,
         email=auth.email,
         role=auth.role,
         auth_mode=auth.auth_mode if auth.auth_mode != "disabled" else settings.auth_provider,
         subscription_tier=resolve_tier(auth),
+        has_billing=bool(user and user.stripe_customer_id),
     )
 
 
@@ -681,8 +684,6 @@ def usage_summary(request: Request) -> UsageSummaryResponse:
 
 # ---------------------------------------------------------------------------
 # Billing (Stripe) -- fully inert until STRIPE_* settings are configured.
-# ponytail: no self-serve /billing/portal endpoint -- cancel via the Stripe
-# dashboard until someone asks for self-serve cancellation.
 # ---------------------------------------------------------------------------
 
 
@@ -703,6 +704,23 @@ def create_checkout_session(request: Request):
     except stripe.StripeError as exc:
         logger.exception("Stripe checkout failed")
         raise HTTPException(status_code=502, detail="Checkout is unavailable right now. Please try again.") from exc
+
+
+@router.post("/billing/portal")
+def create_portal_session(request: Request):
+    auth = require_user(request)
+    try:
+        url = billing_portal(auth)
+    except BillingNotConfiguredError as exc:
+        raise HTTPException(status_code=503, detail="Billing is not configured.") from exc
+    except stripe.StripeError as exc:
+        logger.exception("Stripe billing page failed")
+        raise HTTPException(
+            status_code=502, detail="The billing page is unavailable right now. Please try again."
+        ) from exc
+    if not url:
+        raise HTTPException(status_code=404, detail="There is no subscription on this account.")
+    return {"url": url}
 
 
 @router.post("/billing/webhook")

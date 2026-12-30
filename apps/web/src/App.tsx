@@ -357,8 +357,13 @@ export function App() {
   }
 
   async function onDeleteMyData() {
+    const isPro = currentUser?.subscriptionTier === "pro";
     const confirmed = window.confirm(
-      "Delete all your saved reviews and account data? This also cancels any Pro subscription right away. This cannot be undone.",
+      "Delete all your saved reviews and account data? This cannot be undone." +
+        (isPro
+          ? "\n\nYour Pro subscription will end right away, and this month's payment will not be refunded. " +
+            "To cancel Pro and keep your account, choose \"Manage or cancel Pro\" in the account menu instead."
+          : ""),
     );
     if (!confirmed) {
       return;

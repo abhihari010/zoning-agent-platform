@@ -418,6 +418,7 @@ class _FakeStripe:
             "Customer.create": self._create_customer,
             "Customer.retrieve": self._customer,
             "Invoice.retrieve": lambda _id: _stripe_object(status="open", hosted_invoice_url="https://stripe.test/bill"),
+            "billing_portal.Session.create": lambda **k: _stripe_object(url=f"https://stripe.test/portal/{k['customer']}"),
             "checkout.Session.list": lambda **_: self._page([_stripe_object(id=s, url=s) for s in self.open_sessions]),
             "checkout.Session.create": self._create_session,
             "checkout.Session.expire": lambda session_id: self.open_sessions.remove(session_id),
@@ -533,6 +534,20 @@ def test_checkout_errors_do_not_show_stripes_text(monkeypatch, fake_stripe):
 
     response = _checkout()
     assert response.status_code == 502 and "sk_live" not in response.text
+
+
+def test_a_subscriber_can_open_the_page_to_cancel(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    client, headers = TestClient(app), _auth_headers("user-1")
+
+    _user()
+    assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is False
+    assert client.post("/api/v1/billing/portal", headers=headers).status_code == 404
+
+    _user("free", "cus_abc")  # a failed renewal is free here, and must still be able to cancel
+    assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is True
+    assert client.post("/api/v1/billing/portal", headers=headers).json() == {"url": "https://stripe.test/portal/cus_abc"}
+    assert client.post("/api/v1/billing/portal").status_code == 401
 
 
 def test_deleting_an_account_stops_every_charge_first(monkeypatch, fake_stripe):
