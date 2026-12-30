@@ -697,6 +697,42 @@ def test_a_payment_after_the_account_was_deleted_is_cancelled(monkeypatch, fake_
     assert store.get_user("user-1").subscription_tier == "free"
 
 
+def test_a_request_in_progress_does_not_undo_a_new_plan(monkeypatch, fake_stripe):
+    """The app loads on the way back from Stripe, just as the webhook lands."""
+    from sqlalchemy import event
+
+    from app.models import UserRecord
+
+    _user()
+    paid = []
+
+    def pay_first(conn, cursor, statement, *_):
+        if statement.startswith("UPDATE users") and not paid:  # after any read, before the write
+            paid.append(True)
+            conn.exec_driver_sql("UPDATE users SET subscription_tier = 'pro', stripe_customer_id = 'cus_abc'")
+
+    event.listen(store.engine, "before_cursor_execute", pay_first)
+    try:
+        saved = store.upsert_user(UserRecord(user_id="user-1", email="new@example.com", role="user"))
+    finally:
+        event.remove(store.engine, "before_cursor_execute", pay_first)
+    assert paid and (saved.subscription_tier, saved.stripe_customer_id, saved.email) == ("pro", "cus_abc", "new@example.com")
+
+
+def test_a_payment_during_deletion_is_cancelled(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    delete_data = store.delete_user_data
+
+    def pay_then_delete(user_id):
+        fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
+        return delete_data(user_id)
+
+    monkeypatch.setattr(store, "delete_user_data", pay_then_delete)
+    assert TestClient(app).delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 200
+    assert fake_stripe.subscriptions["cus_abc"] == {}
+
+
 def test_webhook_unpaid_checkout_is_not_pro(monkeypatch, fake_stripe):
     _user()
     fake_stripe.subscriptions["cus_abc"] = {"sub_1": "incomplete"}
