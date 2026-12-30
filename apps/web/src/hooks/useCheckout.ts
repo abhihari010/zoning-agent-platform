@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ApiError, createCheckoutSession } from "../api";
 
 // Single source of truth for "redirect to a Stripe page" (checkout, or the
@@ -9,6 +9,15 @@ import { ApiError, createCheckoutSession } from "../api";
 export function useCheckout(createSession = createCheckoutSession) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Back from Stripe can restore this page as it was left, still "Redirecting…".
+  useEffect(() => {
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setPending(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   async function start() {
     setPending(true);

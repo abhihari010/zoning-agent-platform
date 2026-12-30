@@ -398,7 +398,7 @@ def delete_my_data(request: Request):
     # First, because a deleted account can no longer sign in to stop the charges.
     try:
         if user:
-            stop_billing(user)
+            stop_billing(user.stripe_customer_id)
     except (stripe.StripeError, BillingNotConfiguredError) as exc:
         logger.exception("Could not cancel billing before deleting an account")
         raise HTTPException(
@@ -756,6 +756,10 @@ async def stripe_webhook(request: Request):
             user = store.get_user_by_stripe_customer_id(customer_id)
         if not user:
             return "ignored"
+        if user.disabled_at:
+            # Paid on a page left open while the account was being deleted.
+            stop_billing(customer_id)
+            return "ok"
         sync_subscription(user, customer_id)
         return "ok"
 

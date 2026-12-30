@@ -357,7 +357,8 @@ export function App() {
   }
 
   async function onDeleteMyData() {
-    const isPro = currentUser?.subscriptionTier === "pro";
+    // Admins are Pro without paying, so they have no plan to end.
+    const isPro = currentUser?.subscriptionTier === "pro" && currentUser.hasBilling;
     const confirmed = window.confirm(
       "Delete all your saved reviews and account data? This cannot be undone." +
         (isPro

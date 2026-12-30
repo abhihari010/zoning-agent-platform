@@ -402,7 +402,8 @@ class _FakeStripe:
 
     def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
         self.subscriptions: dict[str, dict[str, str]] = {}
-        self.open_sessions: list[str] = []
+        self.open_sessions: dict[str, str] = {}  # session: customer
+        self.invoice = "open"
         self.created: list[dict] = []
         self.customers: set[str] = set()
         self.error: Exception | None = None
@@ -417,16 +418,20 @@ class _FakeStripe:
             "Subscription.cancel": self._cancel,
             "Customer.create": self._create_customer,
             "Customer.retrieve": self._customer,
-            "Invoice.retrieve": lambda _id: _stripe_object(status="open", hosted_invoice_url="https://stripe.test/bill"),
+            "Invoice.retrieve": lambda _id: _stripe_object(status=self.invoice, hosted_invoice_url="https://stripe.test/bill"),
             "billing_portal.Session.create": lambda **k: _stripe_object(url=f"https://stripe.test/portal/{k['customer']}"),
-            "checkout.Session.list": lambda **_: self._page([_stripe_object(id=s, url=s) for s in self.open_sessions]),
+            "checkout.Session.list": self._sessions,
             "checkout.Session.create": self._create_session,
-            "checkout.Session.expire": lambda session_id: self.open_sessions.remove(session_id),
+            "checkout.Session.expire": lambda session_id: self.open_sessions.pop(session_id),
         }.items():
             monkeypatch.setattr(f"app.billing.stripe.{target}", fake)
 
     def _page(self, items: list):
         return stripe.ListObject.construct_from({"object": "list", "data": items, "has_more": False}, "sk_test_123")
+
+    def _sessions(self, *, customer: str, status: str, **_):
+        assert status == "open"
+        return self._page([_stripe_object(id=s, url=s) for s, owner in self.open_sessions.items() if owner == customer])
 
     def _list(self, *, customer: str, **_):
         if self.error:
@@ -449,7 +454,7 @@ class _FakeStripe:
 
     def _create_session(self, **kwargs):
         self.created.append(kwargs)
-        self.open_sessions.append("https://stripe.test/checkout")
+        self.open_sessions["https://stripe.test/checkout"] = kwargs["customer"]
         return _stripe_object(id="cs_1", url="https://stripe.test/checkout")
 
 
@@ -480,6 +485,7 @@ def _send(monkeypatch: pytest.MonkeyPatch, event_type: str, **data):
 
 def test_checkout_remembers_the_customer_and_reuses_an_open_page(monkeypatch, fake_stripe):
     _enable_auth(monkeypatch)
+    fake_stripe.open_sessions = {"https://stripe.test/someone-else": "cus_other"}
 
     first, second = _checkout(), _checkout()
 
@@ -494,6 +500,7 @@ def test_checkout_remembers_the_customer_and_reuses_an_open_page(monkeypatch, fa
 def test_checkout_is_refused_to_a_pro_user(monkeypatch, fake_stripe):
     _enable_auth(monkeypatch)
     _user("pro", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
 
     assert _checkout().status_code == 409
     assert not fake_stripe.created
@@ -516,6 +523,28 @@ def test_checkout_after_a_failed_renewal_opens_the_unpaid_bill(monkeypatch, fake
 
     assert _checkout().json()["url"] == "https://stripe.test/bill"
     assert not fake_stripe.created
+
+
+def test_checkout_without_an_open_bill_opens_the_billing_page(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "unpaid"}
+    fake_stripe.invoice = "draft"
+
+    assert _checkout().json()["url"] == "https://stripe.test/portal/cus_abc"
+
+
+def test_a_stored_pro_that_stripe_does_not_hold_is_corrected(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("pro", "cus_testmode")
+    portal = TestClient(app).post("/api/v1/billing/portal", headers=_auth_headers("user-1"))
+    assert portal.status_code == 404
+    assert store.get_user("user-1").subscription_tier == "free"
+
+    _user("pro", "cus_abc")
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "canceled"}
+    assert _checkout().json()["url"] == "https://stripe.test/checkout"
+    assert store.get_user("user-1").subscription_tier == "free"
 
 
 def test_checkout_replaces_a_customer_stripe_does_not_know(monkeypatch, fake_stripe):
@@ -544,6 +573,7 @@ def test_a_subscriber_can_open_the_page_to_cancel(monkeypatch, fake_stripe):
     assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is False
     assert client.post("/api/v1/billing/portal", headers=headers).status_code == 404
 
+    fake_stripe.customers.add("cus_abc")
     _user("free", "cus_abc")  # a failed renewal is free here, and must still be able to cancel
     assert client.get("/api/v1/me", headers=headers).json()["has_billing"] is True
     assert client.post("/api/v1/billing/portal", headers=headers).json() == {"url": "https://stripe.test/portal/cus_abc"}
@@ -553,11 +583,11 @@ def test_a_subscriber_can_open_the_page_to_cancel(monkeypatch, fake_stripe):
 def test_deleting_an_account_stops_every_charge_first(monkeypatch, fake_stripe):
     _enable_auth(monkeypatch)
     _user("pro", "cus_abc")
-    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active", "sub_2": "past_due"}
-    fake_stripe.open_sessions = ["cs_open"]
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active", "sub_2": "past_due", "sub_3": "incomplete"}
+    fake_stripe.open_sessions = {"cs_open": "cus_abc", "cs_other": "cus_other"}
 
     assert TestClient(app).delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 200
-    assert fake_stripe.subscriptions["cus_abc"] == {} and fake_stripe.open_sessions == []
+    assert fake_stripe.subscriptions["cus_abc"] == {} and fake_stripe.open_sessions == {"cs_other": "cus_other"}
     assert store.get_user("user-1").disabled_at is not None
 
 
@@ -636,6 +666,35 @@ def test_webhook_sets_the_tier_stripe_holds_not_the_one_an_event_claims(
 
     assert _send(monkeypatch, f"customer.subscription.{event_type}", customer="cus_abc", status=claimed).status_code == 200
     assert store.get_user("user-1").subscription_tier == tier
+
+
+@pytest.mark.parametrize(("before", "after", "tier"), [("incomplete", "active", "pro"), ("active", "canceled", "free")])
+def test_a_slow_event_does_not_store_what_a_faster_one_replaced(monkeypatch, fake_stripe, before, after, tier):
+    _user()
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": before}
+    write, overtaken = store.set_subscription_tier, []
+
+    def set_tier(*args, **kwargs):
+        if not overtaken:  # between this event's read and its write, a second event is handled in full
+            overtaken.append(True)
+            fake_stripe.subscriptions["cus_abc"] = {"sub_1": after}
+            _send(monkeypatch, "customer.subscription.updated", customer="cus_abc", metadata={"user_id": "user-1"})
+        return write(*args, **kwargs)
+
+    monkeypatch.setattr(store, "set_subscription_tier", set_tier)
+    _send(monkeypatch, "customer.subscription.created", customer="cus_abc", metadata={"user_id": "user-1"})
+    assert store.get_user("user-1").subscription_tier == tier
+
+
+def test_a_payment_after_the_account_was_deleted_is_cancelled(monkeypatch, fake_stripe):
+    _enable_auth(monkeypatch)
+    _user("free", "cus_abc")
+    assert TestClient(app).delete("/api/v1/me/data", headers=_auth_headers("user-1")).status_code == 200
+    fake_stripe.subscriptions["cus_abc"] = {"sub_1": "active"}
+
+    _send(monkeypatch, "checkout.session.completed", client_reference_id="user-1", customer="cus_abc")
+    assert fake_stripe.subscriptions["cus_abc"] == {}
+    assert store.get_user("user-1").subscription_tier == "free"
 
 
 def test_webhook_unpaid_checkout_is_not_pro(monkeypatch, fake_stripe):
