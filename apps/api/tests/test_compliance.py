@@ -247,7 +247,8 @@ def test_analysis_request_drops_the_code_when_the_district_is_suppressed() -> No
 
 
 def _natural_area_answer(decision: str, *, scope: str | None = "new_construction", code: str | None = None,
-                         refs: tuple[str, ...] = ("Sec. 105-02", "Sec. 105-021"), fail: bool = False):  # fmt: skip
+                         refs: tuple[str, ...] = ("Sec. 105-02", "Sec. 105-021"), fail: bool = False,
+                         permits: tuple[str, ...] = ()):  # fmt: skip
     from app.ai.interfaces import AnalysisProviderResult
     from app.models import IntakeResult, SourceCitation
     from app.orchestrator.pipeline_context import PipelineContext
@@ -259,7 +260,7 @@ def _natural_area_answer(decision: str, *, scope: str | None = "new_construction
         def generate_analysis(self, request):  # noqa: ANN001
             if fail:
                 raise RuntimeError("provider down")
-            return AnalysisProviderResult(decision=decision, summary="Listed as-of-right.")
+            return AnalysisProviderResult(decision=decision, summary="Listed as-of-right.", required_permits=list(permits))
 
     citations = [
         SourceCitation(chunk_id=ref, jurisdiction_id="new-york-city-ny", url="https://x.test", source_id=ref, title=ref, excerpt="Text of the section.", section_ref=ref)
@@ -288,7 +289,6 @@ def test_new_building_review_leaves_every_other_answer_alone() -> None:
         assert result.decision == decision and result.summary == "Listed as-of-right."
     # An existing building, another district, or the sections not retrieved.
     assert _natural_area_answer("likely_allowed", scope="interior_work").decision == "likely_allowed"
-    assert _natural_area_answer("likely_allowed", scope=None).decision == "likely_allowed"
     assert _natural_area_answer("likely_allowed", code="R1-1").decision == "likely_allowed"
     assert _natural_area_answer("likely_allowed", refs=("Sec. 105-02",)).decision == "likely_allowed"
 
@@ -296,3 +296,26 @@ def test_new_building_review_leaves_every_other_answer_alone() -> None:
 def test_new_building_review_also_covers_the_deterministic_fallback(monkeypatch) -> None:  # noqa: ANN001
     monkeypatch.setattr("app.tools.compliance_tool.deterministic_feasibility", lambda *_: ("likely_allowed", "Fits."))
     assert _natural_area_answer("", fail=True).decision == "conditional"
+
+
+def test_new_building_review_is_listed_with_the_permits_whoever_decided() -> None:
+    own_words = ("City Planning Commission approval", "Building permit")
+    for decision in ("likely_allowed", "conditional"):
+        result = _natural_area_answer(decision, permits=own_words)
+        assert result.permits_override == ["City Planning Commission review unless exempt (Sec. 105-02 and 105-021)", "Building permit"]
+        assert result.compliance.permit_path == "city_planning_commission_review"
+    assert _natural_area_answer("restricted", permits=own_words).permits_override == list(own_words)
+
+
+def test_new_building_review_asks_when_the_project_does_not_say() -> None:
+    from app.tools.intake_tool import NEW_BUILDING_QUESTION
+
+    asked, unsure = (_natural_area_answer("likely_allowed", scope=scope) for scope in (None, "unsure"))
+    assert asked.required_question == NEW_BUILDING_QUESTION and unsure.required_question is None  # asked once only
+    for result in (asked, unsure):
+        assert result.decision == "likely_allowed" and "would also need City Planning Commission review" in result.summary
+        assert not result.permits_override
+    for quiet in ({"scope": "interior_work"}, {"scope": "no_construction"}, {"scope": None, "code": "R1-1"}):
+        result = _natural_area_answer("likely_allowed", **quiet)
+        assert result.required_question is None and result.summary == "Listed as-of-right."
+    assert _natural_area_answer("restricted", scope=None).required_question is None

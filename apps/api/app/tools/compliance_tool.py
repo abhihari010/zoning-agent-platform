@@ -10,6 +10,7 @@ from app.ai.use_table import resolve_use_column
 from app.models import ComplianceFinding, ComplianceResult, DecisionType, SourceChunk, SourceCitation
 from app.orchestrator.pipeline_context import PipelineContext
 from app.tools import parcel_gis
+from app.tools.intake_tool import NEW_BUILDING_QUESTION
 
 
 def _mark_accessory(text: str, code: str | None) -> str:
@@ -108,6 +109,8 @@ class ComplianceToolResult:
     warnings: list[str] = field(default_factory=list)
     used_model: bool = False
     compliance: ComplianceResult | None = None
+    # A question whose answer can change the decision, so the review waits for it.
+    required_question: str | None = None
 
 
 class ComplianceTool:
@@ -232,12 +235,16 @@ def _require_new_building_review(
     citations: list[SourceCitation],
     district_code: str | None,
 ) -> ComplianceToolResult:
-    """Turn "allowed" into "conditional" for a new building where the district reviews every one.
+    """Apply a district's review of every new building, which its use lists do not mention.
+
+    A new building the model calls "allowed" becomes "conditional", and the review joins its permits.
+    If the project does not say whether anything is built, ask; until then the summary carries the rule.
 
     New York's Natural Area districts (#479): told so by the excerpt, the model still answered
     "allowed" about 1 time in 6. Only with the sections behind the rule among the citations.
     """
-    if result.decision != "likely_allowed" or not context.intake or context.intake.construction_scope != "new_construction":
+    scope = context.intake.construction_scope if context.intake else "no_construction"
+    if result.decision not in ("likely_allowed", "conditional") or scope not in ("new_construction", "unsure", None):
         return result
     rule = parcel_gis.new_building_review(context.jurisdiction_id, district_code)
     if not rule:
@@ -246,6 +253,26 @@ def _require_new_building_review(
     if {c.section_ref for c in behind} != set(rule["section_refs"]):
         return result
     ids = [c.chunk_id for c in behind]
+    if scope != "new_construction":
+        if result.decision != "likely_allowed":
+            return result
+        summary = f"{result.summary} {rule['if_new']}"
+        cited = list(dict.fromkeys([*result.compliance.citation_chunk_ids, *ids]))
+        return replace(
+            result,
+            summary=summary,
+            compliance=result.compliance.model_copy(update={"summary": summary, "citation_chunk_ids": cited}),
+            required_question=NEW_BUILDING_QUESTION if scope is None else None,
+        )
+    # The model often lists the same review in its own words.
+    permits = [rule["permit"], *(p for p in result.compliance.required_permits if rule["reviewer"].lower() not in p.lower())]
+    result = replace(
+        result,
+        permits_override=permits,
+        compliance=result.compliance.model_copy(update={"required_permits": permits, "permit_path": rule["permit_path"]}),
+    )
+    if result.decision == "conditional":
+        return result
     summary = rule["summary"]
     finding = ComplianceFinding(category="general", status="conditional", summary=summary, citation_ids=ids, confidence=0.8)
     warnings = [*result.warnings, "Decided from the district's review of new buildings: the use alone would be allowed."]
@@ -254,7 +281,6 @@ def _require_new_building_review(
             "feasibility": "conditional",
             "summary": summary,
             "findings": [finding, *result.compliance.findings],
-            "permit_path": _permit_path_from_decision("conditional"),
             "warnings": warnings,
             "citation_chunk_ids": list(dict.fromkeys([*ids, *result.compliance.citation_chunk_ids])),
         }

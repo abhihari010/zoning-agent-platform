@@ -2671,6 +2671,10 @@
             "Sec. 105-02",
             "Sec. 105-021"
           ],
+          "reviewer": "City Planning Commission",
+          "permit": "City Planning Commission review unless exempt (Sec. 105-02 and 105-021)",
+          "permit_path": "city_planning_commission_review",
+          "if_new": "This covers the use only: a new building or an enlargement here would also need City Planning Commission review (Sec. 105-02) unless it meets every exemption test in Sec. 105-021.",
           "summary": "The use itself is permitted here, but a new building or an enlargement in a Special Natural Area District needs review and approval by the City Planning Commission before a building permit (Sec. 105-02). It is exempt only if it meets every test in Sec. 105-021: a lot of 10,000 square feet or less, an average slope under 10 percent, no significant natural features, no more than 2,500 square feet of lot coverage, and no Notice of Restriction or Restrictive Declaration recorded against the property. These tests were not checked for this lot."
         }
       ],
