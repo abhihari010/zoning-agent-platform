@@ -291,7 +291,7 @@ def test_sentry_gets_no_address_and_no_admin_key(monkeypatch):
         init(default_integrations=False, auto_enabling_integrations=False)
     text = "".join(sent)
     assert "boom" in text and '"transaction"' in text
-    assert address not in text and admin_key not in text
+    assert [secret for secret in (address, admin_key) if secret in text] == []
 
 
 def test_a_mistyped_sentry_address_does_not_stop_the_api(caplog):

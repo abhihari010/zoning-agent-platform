@@ -8,27 +8,37 @@ export function useAddressAutocomplete() {
   const [suggestionLoading, setSuggestionLoading] = useState(false);
   const [autocompleteSession] = useState(() => crypto.randomUUID());
   const addressSectionRef = useRef<HTMLDivElement | null>(null);
+  const pickedRef = useRef("");
 
   useEffect(() => {
     const trimmed = address.trim();
-    if (trimmed.length < 3) {
+    if (trimmed.length < 3 || trimmed === pickedRef.current) {
       setSuggestions([]);
       setActiveSuggestionIndex(-1);
       return;
     }
 
+    let stale = false;
     const handle = setTimeout(async () => {
       try {
         setSuggestionLoading(true);
         const options = await suggestAddresses(trimmed, autocompleteSession);
+        if (stale) {
+          return;
+        }
         setSuggestions(options);
         setActiveSuggestionIndex(options.length > 0 ? 0 : -1);
+      } catch {
+        // Suggestions are a help, not a step: the address can still be typed in full.
       } finally {
         setSuggestionLoading(false);
       }
     }, 200);
 
-    return () => clearTimeout(handle);
+    return () => {
+      stale = true;
+      clearTimeout(handle);
+    };
   }, [address, autocompleteSession]);
 
   useEffect(() => {
@@ -45,6 +55,7 @@ export function useAddressAutocomplete() {
   }, []);
 
   function selectSuggestion(option: string) {
+    pickedRef.current = option.trim();
     setAddress(option);
     setSuggestions([]);
     setActiveSuggestionIndex(-1);

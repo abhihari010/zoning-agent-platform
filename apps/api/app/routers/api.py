@@ -312,6 +312,9 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         and prior.result.status == "needs_clarification"
         and not prior.result.free_follow_up
     )
+    answers = dict(payload.clarification_answers)
+    if prior is not None and prior.result.status == "needs_clarification":
+        answers = {**prior.result.clarification_answers, **answers}
 
     def claim_follow_up(claimed: bool) -> None:
         used = prior.result.model_copy(update={"free_follow_up": claimed})
@@ -337,7 +340,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             jurisdiction_name=project.jurisdiction_name,
             normalized_address=project.normalized_address,
             project_id=str(project_id),
-            clarification_answers=payload.clarification_answers,
+            clarification_answers=answers,
             trace_recorder=PipelineTraceRecorder(
                 project_id=str(project_id),
                 audit=lambda stage, event_project_id, details=None: store.audit(
@@ -348,7 +351,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
                 ),
             ),
         )
-        result = result.model_copy(update={"free_follow_up": resuming_clarification})
+        result = result.model_copy(update={"free_follow_up": resuming_clarification, "clarification_answers": answers})
         if not (resuming_clarification and result.analysis_unavailable):
             store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     except Exception:

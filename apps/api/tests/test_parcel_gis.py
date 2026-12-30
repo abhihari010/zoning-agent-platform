@@ -244,7 +244,10 @@ def test_parcel_tool_does_not_guess_a_district_for_an_unmapped_code(monkeypatch)
 def test_configured_layers_have_the_fields_the_query_needs():
     for jurisdiction_id, config in parcel_gis.load_gis_sources().items():
         provider = config.get("provider", "arcgis")
-        assert provider in ("arcgis", "arcgis_layer_per_district", "stored_map"), jurisdiction_id
+        assert provider in ("arcgis", "arcgis_layer_per_district", "stored_map", "boundary_only"), jurisdiction_id
+        if provider == "boundary_only":
+            assert config["outside_boundary"]["url"].startswith("https://"), jurisdiction_id
+            continue
         if provider == "stored_map":
             mapped = {f["properties"][config["zoning_field"]] for f in parcel_gis._load_zoning_map(config["file"])}
             assert mapped == set(config["district_categories"]), jurisdiction_id
@@ -285,6 +288,8 @@ def test_configured_district_categories_use_the_known_vocabulary():
 
     assert sources, "expected at least one configured jurisdiction"
     for jurisdiction_id, config in sources.items():
+        if config.get("provider") == "boundary_only":
+            continue
         categories = config["district_categories"]
         assert categories, f"{jurisdiction_id} has no district categories"
         for code, district in categories.items():
@@ -563,3 +568,42 @@ def test_new_york_overlay_and_special_district_maps_decide_over_the_base_distric
     # A map that is down must not leave the base district's rules standing.
     maps["nysp"] = None
     assert lookup() is None
+
+
+@pytest.mark.parametrize(
+    "county", ["loudoun-county-va", "prince-william-county-va", "albemarle-county-va", "fairfax-county-va", "roanoke-county-va"]
+)
+def test_a_town_inside_the_county_is_not_answered_from_the_countys_rules(monkeypatch, county):
+    town = {"features": [{"attributes": {"NAME": "Leesburg town"}}]}
+    reply = {"tigerweb": town}
+
+    def fake_get(url, **_):
+        payload = reply.get("tigerweb", {"features": []}) if "tigerweb" in url else {"features": []}
+        return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    found = parcel_gis.lookup(county, 39.1157, -77.5636)
+    assert found is not None and found.outside_jurisdiction and found.zoning_code == "Leesburg town"
+
+    reply.clear()
+    parcel_gis.clear_cache()
+    assert parcel_gis.lookup(county, 39.0438, -77.4874) is None  # in no town: the county's, district unknown
+
+
+@pytest.mark.parametrize(
+    ("county", "field", "code"),
+    [
+        ("loudoun-county-va", "ZO_ZONE", "TOWNS"),
+        ("prince-william-county-va", "ZoningDistrict", "TWN"),
+        ("albemarle-county-va", "Zoning", "Town of Scottsville"),
+    ],
+)
+def test_a_town_the_countys_own_map_marks_is_outside_it(monkeypatch, county, field, code):
+    """These maps fill their towns with a code of their own, so the Census is never asked."""
+
+    def fake_get(url, **_):
+        return httpx.Response(200, json={"features": [{"attributes": {field: code}}]}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    found = parcel_gis.lookup(county, 39.1157, -77.5636)
+    assert found is not None and found.outside_jurisdiction

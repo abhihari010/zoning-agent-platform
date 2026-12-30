@@ -739,6 +739,24 @@ def test_clarification_continuation_does_not_consume_a_second_slot(monkeypatch):
     assert reserved == []
 
 
+def test_a_second_round_of_questions_keeps_the_first_rounds_answers(monkeypatch):
+    _enable_auth(monkeypatch)
+    client = TestClient(app)
+    project = _seed_project()
+    seen = []
+
+    def run(**kwargs):
+        seen.append(kwargs["clarification_answers"])
+        return _full_result().model_copy(update={"status": "needs_clarification"})
+
+    monkeypatch.setattr("app.routers.api.analyze_project", run)
+    for answers in ({}, {"Hours?": "9 to 5"}, {"New construction?": "no"}):
+        body = {"project_id": str(project.project_id), "clarification_answers": answers}
+        path = f"/api/v1/projects/{project.project_id}/analyze"
+        assert client.post(path, headers=_auth_headers("user-1"), json=body).status_code == 200
+    assert seen == [{}, {"Hours?": "9 to 5"}, {"Hours?": "9 to 5", "New construction?": "no"}]
+
+
 def test_only_the_analysis_limit_says_the_words_that_offer_an_upgrade(monkeypatch):
     """App.tsx shows the upgrade button for messages that start this way."""
     from fastapi import HTTPException

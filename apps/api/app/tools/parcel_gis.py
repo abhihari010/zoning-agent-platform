@@ -122,6 +122,8 @@ def _lookup_cached(
 ) -> ParcelGisResult | None:
     config = load_gis_sources().get(jurisdiction_id) or {}
     provider = str(config.get("provider", "arcgis"))
+    if provider == "boundary_only":  # no zoning map, but the towns inside still zone themselves
+        return _town_at(config, lat, lng, timeout_seconds)
     if provider not in ("arcgis", "arcgis_layer_per_district", "stored_map"):
         return None
 

@@ -22,6 +22,13 @@
       "url": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Zoning_Classifications/FeatureServer/0",
       "attribution": "Albemarle County, VA zoning service",
       "zoning_field": "Zoning",
+      "outside_jurisdiction_codes": [
+        "Town of Scottsville"
+      ],
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
       "district_categories": {
         "C1 Commercial": "commercial-employment",
         "Commercial Office": "commercial-employment",
@@ -33,7 +40,6 @@
         "Planned Development Mixed Commercial": "commercial-employment",
         "Planned Development Shopping Center": "commercial-employment",
         "Planned Residential Development": "residential-low-density",
-        "Planned Unit Development": "industrial-zone",
         "R1 Residential": "residential-low-density",
         "R10 Residential": "residential-low-density",
         "R15 Residential": "residential-low-density",
@@ -258,6 +264,10 @@
         "TOWN OF HERNDON",
         "TOWN OF VIENNA"
       ],
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
       "district_categories": {
         "C-1": "commercial-employment",
         "C-2": "commercial-employment",
@@ -305,7 +315,8 @@
         "R-MHP": "residential-low-density"
       },
       "outside_fallback": {
-        "TOWN OF HERNDON": "herndon-va"
+        "TOWN OF HERNDON": "herndon-va",
+        "Herndon town": "herndon-va"
       }
     },
     "fredericksburg-va": {
@@ -429,11 +440,27 @@
         "UMU-PD": "mixed-use-core"
       }
     },
+    "roanoke-county-va": {
+      "provider": "boundary_only",
+      "attribution": "U.S. Census Bureau map of towns and cities",
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
+      "curated": true
+    },
     "loudoun-county-va": {
       "provider": "arcgis",
       "url": "https://logis.loudoun.gov/gis/rest/services/COL/Zoning/MapServer/3",
       "attribution": "Loudoun County, VA zoning service",
       "zoning_field": "ZO_ZONE",
+      "outside_jurisdiction_codes": [
+        "TOWNS"
+      ],
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
       "district_categories": {
         "A10": "agricultural",
         "A3": "agricultural",
@@ -708,10 +735,10 @@
       "zoning_field": "ZONING",
       "parcel_id_field": "MPN",
       "district_categories": {
-        "C": "residential-low-density",
+        "HR": "residential-low-density",
         "GMU": "mixed-use-core",
         "GR": "residential-low-density",
-        "HLB": "mixed-use-core",
+        "HLB": "commercial-employment",
         "HLO": "commercial-employment",
         "IL": "industrial-zone",
         "IN": "industrial-zone",
@@ -732,6 +759,13 @@
       "url": "https://gisweb.pwcva.gov/arcgis/rest/services/Planning/Zoning/MapServer/5",
       "attribution": "Prince William County, VA zoning service",
       "zoning_field": "ZoningDistrict",
+      "outside_jurisdiction_codes": [
+        "TWN"
+      ],
+      "outside_boundary": {
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+        "name_field": "NAME"
+      },
       "district_categories": {
         "A-1": "agricultural",
         "A-1C": "agricultural",
@@ -871,6 +905,7 @@
       "attribution": "City of Staunton, VA zoning service",
       "zoning_field": "LABEL_FLD",
       "district_categories": {
+        "TRD-1": "residential-low-density",
         "B-1": "commercial-employment",
         "B-1c": "commercial-employment",
         "B-2": "commercial-employment",
@@ -878,7 +913,6 @@
         "B-3": "commercial-employment",
         "B-5": "commercial-employment",
         "B-5c": "commercial-employment",
-        "HE-1": "industrial-zone",
         "I-1": "industrial-zone",
         "I-1c": "industrial-zone",
         "I-2": "industrial-zone",
@@ -904,11 +938,10 @@
         "A": "agricultural",
         "B-1": "commercial-employment",
         "B-2": "commercial-employment",
-        "C": "agricultural",
         "CBD": "mixed-use-core",
-        "CP": "industrial-zone",
+        "CP": "commercial-employment",
         "M-1": "industrial-zone",
-        "M-2": "mixed-use-core",
+        "M-2": "industrial-zone",
         "MUD": "mixed-use-core",
         "O-I": "commercial-employment",
         "RC": "residential-low-density",
@@ -920,7 +953,7 @@
         "RU": "residential-low-density",
         "RU-12": "residential-low-density",
         "RU-18": "residential-low-density",
-        "RU-24": "mixed-use-core",
+        "RU-24": "residential-low-density",
         "TND": "mixed-use-core",
         "VC": "mixed-use-core"
       }
