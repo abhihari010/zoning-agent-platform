@@ -10,7 +10,7 @@ on:
       web_url:
         description: "Frontend origin"
         required: true
-        default: "https://zoning-agent-platform.vercel.app"
+        default: "https://zoningreview.vercel.app"
 
 jobs:
   production-smoke:

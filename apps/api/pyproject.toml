@@ -24,7 +24,7 @@ dev = [
   "pytest-mock>=3.14.0"
 ]
 monitoring = [
-  "sentry-sdk[fastapi]>=2.0.0"
+  "sentry-sdk[fastapi]>=2.20.0,<3"
 ]
 # Optional TLS-fingerprint impersonation transport for the ingestion scraper
 # (services/ingestion/scraper). Only needed to scrape hosts that block the

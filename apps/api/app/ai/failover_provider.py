@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Sequence
+from dataclasses import replace
 
 from app.ai.interfaces import AnalysisProvider, AnalysisProviderRequest, AnalysisProviderResult
 
@@ -52,6 +53,7 @@ class FailoverAnalysisProvider:
 
     def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
         last_exc: Exception = RuntimeError("No providers attempted")
+        request = replace(request, quick=True)
         for index, provider in enumerate(self.providers):
             provider_name = getattr(provider, "name", f"provider-{index}")
             try:

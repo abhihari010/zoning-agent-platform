@@ -27,19 +27,25 @@ if _sentry_dsn:
     try:
         import sentry_sdk
         from sentry_sdk.integrations.fastapi import FastApiIntegration
+        from sentry_sdk.integrations.httpx import HttpxIntegration
         from sentry_sdk.integrations.starlette import StarletteIntegration
 
         sentry_sdk.init(
             dsn=_sentry_dsn,
             integrations=[StarletteIntegration(), FastApiIntegration()],
+            # Google takes its key in the URL, which this one records.
+            disabled_integrations=[HttpxIntegration()],
             traces_sample_rate=0.1,
             send_default_pii=False,
+            # Addresses and project descriptions, and keys held in variables, stay here.
+            max_request_body_size="never",
+            include_local_variables=False,
         )
     except ImportError:
-        pass  # sentry-sdk not installed; skip silently
+        logging.getLogger("zoning_agent.api").error("SENTRY_DSN is set but sentry-sdk is not installed; errors are not reported")
 
 from app.routers.api import router as api_router
-from app.auth import authenticate_request, set_request_auth
+from app.auth import authenticate_request, get_request_auth, set_request_auth
 from app.settings import ConfigurationError, get_settings
 from app.startup import liveness_health, prepare_source_index_for_startup, readiness_health
 
@@ -91,17 +97,6 @@ async def enforce_api_auth(request: Request, call_next):
         if throttle_response:
             return throttle_response
 
-    # Burst-limit the expensive LLM endpoints (per IP). Daily per-user caps still apply downstream.
-    # ponytail: in-memory per-instance window; fine at 1 Render instance. If we scale
-    # horizontally, move the window to Postgres/Redis.
-    p = request.url.path
-    if request.method == "POST" and (
-        p == "/api/v1/projects/intake" or (p.startswith("/api/v1/projects/") and p.endswith("/analyze"))
-    ):
-        burst_response = _throttle_response(request, scope="llm-endpoint", limit=settings.burst_llm_limit_per_min)
-        if burst_response:
-            return burst_response
-
     if (
         settings.auth_required
         and request.url.path.startswith("/api/v1/")
@@ -132,6 +127,17 @@ async def enforce_api_auth(request: Request, call_next):
                 content={"detail": "Authentication required."},
             )
 
+    # Burst-limit the expensive LLM endpoints (per user, or per IP without sign-in). Daily per-user caps still apply downstream.
+    # ponytail: in-memory per-instance window; fine at 1 Render instance. If we scale
+    # horizontally, move the window to Postgres/Redis.
+    p = request.url.path
+    if request.method == "POST" and (
+        p == "/api/v1/projects/intake" or (p.startswith("/api/v1/projects/") and p.endswith("/analyze"))
+    ):
+        burst_response = _throttle_response(request, scope="llm-endpoint", limit=settings.burst_llm_limit_per_min)
+        if burst_response:
+            return burst_response
+
     return await call_next(request)
 
 
@@ -154,6 +160,11 @@ async def add_request_id_and_log(request: Request, call_next):
     try:
         response = await call_next(request)
         status_code = response.status_code
+        return response
+    except Exception:
+        # Answered here, inside the CORS layer; further out, the browser would only see "Failed to fetch".
+        logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+        response = JSONResponse(status_code=500, content={"detail": "Something went wrong on our side. Please try again."})
         return response
     finally:
         duration_ms = round((time.perf_counter() - started_at) * 1000, 2)
@@ -203,7 +214,11 @@ def _client_ip(request: Request) -> str:
 
 def _throttle_response(request: Request, *, scope: str, limit: int, window_seconds: int = 60):
     now = time.monotonic()
-    key = f"{scope}:{_client_ip(request)}"
+    if len(_throttle_windows) > 5000:  # anyone can send any X-Forwarded-For, and each one is kept
+        for stale in [k for k, w in _throttle_windows.items() if not w or now - w[-1] > window_seconds]:
+            del _throttle_windows[stale]
+    # The account when there is one: the address comes from a header the caller can change.
+    key = f"{scope}:{get_request_auth(request).user_id or _client_ip(request)}"
     window = _throttle_windows[key]
     while window and now - window[0] > window_seconds:
         window.popleft()

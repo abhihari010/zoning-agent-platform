@@ -11,7 +11,7 @@ COPY alembic ./alembic
 COPY alembic.ini ./
 COPY app ./app
 
-RUN pip install --upgrade pip && pip install .
+RUN pip install --upgrade pip && pip install ".[monitoring]"
 
 ENV PORT=7860
 EXPOSE 7860

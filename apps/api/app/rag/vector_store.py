@@ -353,12 +353,13 @@ def get_vector_index_status(
     try:
         count = store.count()
     except Exception as exc:
+        _log.warning("Vector index check failed: %s", exc)  # /health is public, so only the kind goes there
         return VectorIndexStatus(
             provider=resolved.vector_provider,
             collection=resolved.qdrant_collection,
             ready=False,
             count=0,
-            warnings=[str(exc)],
+            warnings=[f"Vector index check failed ({type(exc).__name__})."],
         )
 
     if count <= 0:

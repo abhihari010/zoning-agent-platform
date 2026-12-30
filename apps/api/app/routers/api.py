@@ -127,6 +127,20 @@ def reserve_daily_usage(event_type: str, limit: int, auth: AuthContext) -> None:
         raise HTTPException(status_code=429, detail=f"Daily {event_type} limit reached.")
 
 
+def release_daily_usage(event_type: str, auth: AuthContext) -> None:
+    """Give a unit back when the user got nothing for it."""
+    if auth.user_id:
+        store.release_usage(event_type, auth.user_id, datetime.now(timezone.utc).date())
+
+
+def _address_service_error(exc: Exception) -> HTTPException:
+    # Google takes its key in the URL, and httpx puts the URL in its errors, so neither the
+    # user nor the log gets the text. Raise this "from None" for the same reason.
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    logger.error("Address service failed: %s, status %s", type(exc).__name__, status)
+    return HTTPException(status_code=502, detail="Address lookup is unavailable right now. Please try again.")
+
+
 def seed_jurisdictions_if_empty() -> None:
     if store.list_jurisdictions():
         return
@@ -165,10 +179,13 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
     store.audit("project.intake.received", str(payload.session_id), user_id=auth.user_id)
     try:
         address_result = normalize_address(payload.address)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except (ValueError, httpx.HTTPError) as exc:
-        raise HTTPException(status_code=502, detail=f"Address validation failed: {exc}") from exc
+    except Exception as exc:
+        release_daily_usage("project", auth)
+        if isinstance(exc, RuntimeError):
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        if isinstance(exc, (ValueError, httpx.HTTPError)):
+            raise _address_service_error(exc) from None
+        raise
 
     if not address_result.is_valid:
         invalid_project_id = uuid4()
@@ -262,7 +279,7 @@ def address_suggest(
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, httpx.HTTPError) as exc:
-        raise HTTPException(status_code=502, detail=f"Address suggestions failed: {exc}") from exc
+        raise _address_service_error(exc) from None
 
     return {"suggestions": suggestions}
 
@@ -284,15 +301,14 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
     # clarification_answers alone: that field is client-supplied, so believing
     # it would let anyone bypass the cap forever by always sending it.
     #
-    # ponytail: if the pipeline asks for clarification repeatedly on one
-    # project, each continuation is a free run. Rate-limited by
-    # BURST_LLM_LIMIT_PER_MIN and hard to force on purpose -- cap free
-    # continuations per project only if it shows up in the numbers.
+    # One free follow-up per charged run. Answers are free text, so without a limit each
+    # one could describe a new project.
     prior = store.get_analysis(project_id)
     resuming_clarification = (
         bool(payload.clarification_answers)
         and prior is not None
         and prior.result.status == "needs_clarification"
+        and not prior.result.free_follow_up
     )
     if not resuming_clarification:
         reserve_daily_usage("analysis", daily_analysis_limit(tier), auth)
@@ -300,31 +316,37 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
     store.audit("analysis.started", str(project_id), user_id=auth.user_id)
     if payload.clarification_answers:
         store.audit("analysis.clarifications.received", str(project_id), user_id=auth.user_id)
-    result = analyze_project(
-        project_description=project.project_description,
-        district=project.district,
-        district_confidence=project.district_confidence,
-        district_method=project.district_method,
-        zoning_code=project.zoning_code,
-        jurisdiction_id=project.jurisdiction_id,
-        jurisdiction_name=project.jurisdiction_name,
-        normalized_address=project.normalized_address,
-        project_id=str(project_id),
-        clarification_answers=payload.clarification_answers,
-        trace_recorder=PipelineTraceRecorder(
+    try:
+        result = analyze_project(
+            project_description=project.project_description,
+            district=project.district,
+            district_confidence=project.district_confidence,
+            district_method=project.district_method,
+            zoning_code=project.zoning_code,
+            jurisdiction_id=project.jurisdiction_id,
+            jurisdiction_name=project.jurisdiction_name,
+            normalized_address=project.normalized_address,
             project_id=str(project_id),
-            audit=lambda stage, event_project_id, details=None: store.audit(
-                stage,
-                event_project_id,
-                details,
-                user_id=auth.user_id,
+            clarification_answers=payload.clarification_answers,
+            trace_recorder=PipelineTraceRecorder(
+                project_id=str(project_id),
+                audit=lambda stage, event_project_id, details=None: store.audit(
+                    stage,
+                    event_project_id,
+                    details,
+                    user_id=auth.user_id,
+                ),
             ),
-        ),
-    )
-    store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
-    if result.analysis_unavailable and auth.user_id:
+        )
+        result = result.model_copy(update={"free_follow_up": resuming_clarification})
+        store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
+    except Exception:
+        if not resuming_clarification:
+            release_daily_usage("analysis", auth)
+        raise
+    if result.analysis_unavailable:
         # Also when resuming a clarification: that charge was for a verdict that never came.
-        store.release_usage("analysis", auth.user_id, datetime.now(timezone.utc).date())
+        release_daily_usage("analysis", auth)
     store.audit(f"analysis.completed.{result.status}", str(project_id), user_id=auth.user_id)
     return gate_result_for_tier(result, tier)
 
@@ -736,7 +758,7 @@ async def stripe_webhook(request: Request):
     try:
         event = stripe.Webhook.construct_event(raw_body, signature, settings.stripe_webhook_secret)
     except (ValueError, stripe.SignatureVerificationError) as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid webhook payload: {exc}") from exc
+        raise HTTPException(status_code=400, detail="Invalid webhook payload.") from exc
 
     event_type = event["type"]
     # StripeObject stopped subclassing dict after stripe 11, so .get() on it

@@ -22,6 +22,8 @@ class AnalysisProviderRequest:
     # appears in no ordinance, so a model told to reason only from the excerpts cannot
     # match it to anything. The code is the name the excerpts actually use.
     district_code: str | None = None
+    # Another provider is ready to answer, so do not sit out this one's rate limit.
+    quick: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,8 @@ class RetrievalProviderResult:
 @dataclass(frozen=True)
 class EmbeddingProviderRequest:
     texts: list[str]
+    # A person is waiting and keyword search can answer instead. A reindex leaves this off.
+    quick: bool = False
 
 
 @dataclass(frozen=True)

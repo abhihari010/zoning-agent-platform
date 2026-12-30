@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 from app.ai.interfaces import RetrievalProviderRequest
 from app.ai.registry import get_embedding_provider
 from app.ai.source_registry_retriever import ensure_source_index_ready
@@ -15,6 +17,8 @@ from app.orchestrator.pipeline_context import PIPELINE_VERSION, PipelineContext
 from app.orchestrator.pipeline_events import PipelineTraceRecorder
 from app.settings import get_settings
 from app.tools import CitationTool, ComplianceTool, IntakeTool, ReportTool, parcel_gis
+
+logger = logging.getLogger(__name__)
 
 
 PROMPT_VERSION = "2026_12_model_confidence"
@@ -194,7 +198,8 @@ class ZoningOrchestrator:
             citations = retrieval_result.citations
         except Exception as exc:
             citations = []
-            retrieval_error = str(exc)
+            logger.exception("Retrieval failed")
+            retrieval_error = type(exc).__name__
             recorder.record("retrieval", "failed", {"error": retrieval_error})
         else:
             # Build trace details, injecting diagnostics when available
@@ -271,7 +276,7 @@ class ZoningOrchestrator:
         )
 
         if retrieval_error:
-            warnings.append(f"Source retrieval failed: {retrieval_error}")
+            warnings.append("The ordinance search was unavailable, so no zoning decision was made. Please run the review again in a few minutes.")
 
         if not source_readiness.index_ready:
             warnings.extend(source_readiness.warnings)
@@ -291,7 +296,8 @@ class ZoningOrchestrator:
             )
 
         # Answers would not help while the analysis is down, and asking would make the re-run free.
-        if intake.missing_details and not compliance.unavailable:
+        unavailable = compliance.unavailable or retrieval_error is not None
+        if intake.missing_details and not unavailable:
             status = "needs_clarification"
             follow_up.extend(intake.clarification_questions)
             stage_reports[0].status = "needs_clarification"
@@ -342,6 +348,7 @@ class ZoningOrchestrator:
         checklist = self.report_tool.build_checklist(
             citations=citations,
             permits_override=permits_override,
+            decision=decision,
         )
         deduped_follow_up = service_helpers._dedupe_follow_up_questions(follow_up)
 
@@ -404,7 +411,7 @@ class ZoningOrchestrator:
             disclaimers=service_helpers.DISCLAIMER_TEXT,
             follow_up_questions=deduped_follow_up,
             warnings=warnings,
-            analysis_unavailable=compliance.unavailable,
+            analysis_unavailable=unavailable,
         )
 
     def _unsupported_jurisdiction_result(
