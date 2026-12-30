@@ -86,7 +86,7 @@ Key invariant: if retrieval returns no citations, the orchestrator must return `
 
 ## Working in This Repo
 
-- Follow @AGENTS.md: tie branches/PRs to GitHub issue numbers, keep changes small, and check open issues / latest handoff in `docs/` (especially `docs/PROJECT-STATUS.md` and `docs/single-orchestrator-architecture.md`) before starting new work.
+- Follow @AGENTS.md and tie branches/PRs to GitHub issue numbers, keep changes small, and check open issues / latest handoff in `docs/` (especially `docs/PROJECT-STATUS.md` and `docs/single-orchestrator-architecture.md`) before starting new work.
 - When adding a new provider, register it in `app/ai/registry.py` and cover it with `tests/test_ai_providers.py`-style tests; existing tests assume the deterministic path is the default.
 - When adding a jurisdiction, extend `data/source_registry.json` and the jurisdiction/district mappings — do not add Blacksburg-style hard-coded checks.
 - `data/parcel_gis_sources.json` holds the per-jurisdiction GIS layer that resolves a real address's zoning district at request time (`tools/parcel_gis.py`). Its `district_categories` must be derived from that city's own ordinance articles or the layer's own published district name, never guessed; an unmapped code yields no district rather than a wrong one. `scripts/derive_gis_district_categories.py --write` regenerates them and records the evidence sentence behind each mapping in `data/parcel_gis_district_evidence.json` — run it after a rescrape. Entries marked `"curated": true` are maintained by hand and skipped.
