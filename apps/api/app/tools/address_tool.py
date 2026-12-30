@@ -44,6 +44,11 @@ class AddressTool:
         place_id = (_google_find_place(cleaned, key, timeout) or {}).get("place_id")
         found = _google_geocode({"place_id": place_id} if place_id else {"address": cleaned}, key, timeout)
         problem = _why_not_one_property(cleaned, found)
+        if problem and place_id:
+            # Places can match a plaza or a street where the address itself is known.
+            direct = _google_geocode({"address": cleaned}, key, timeout)
+            if not _why_not_one_property(cleaned, direct):
+                found, place_id, problem = direct, None, ""
         if problem or not found:
             return AddressResult(normalized_address=cleaned, confidence=0.0, warnings=[problem])
 
@@ -69,12 +74,27 @@ def _why_not_one_property(typed: str, found: dict[str, Any] | None) -> str:
     if not found or not geometry.get("location"):
         return "We could not find this address."
     number = next((p.get("long_name", "") for p in found.get("address_components") or [] if "street_number" in p.get("types", [])), "")
-    if not number or geometry.get("location_type") == "APPROXIMATE":
+    # Any number typed may be the house: "Unit 5, 1250 S Main St", "7-Eleven, 1250 S Main St".
+    # "5th" is a street.
+    wanted = re.findall(r"\d+(?:-\d+)?(?!\d|[a-z]{2})", typed.lower())
+    if not wanted or not number or geometry.get("location_type") == "APPROXIMATE":
         return "We need a street address with a house number, because zoning is set property by property."
-    wanted, got = re.match(r"\d+", typed), re.match(r"\d+", number)
-    if wanted and got and int(wanted.group()) != int(got.group()):
-        return f"We could not find number {wanted.group()} there. The closest match is {found.get('formatted_address')}."
+    if not any(_same_house_number(each, number) for each in wanted):
+        return f"We could not find that house number there. The closest match is {found.get('formatted_address')}."
     return ""
+
+
+def _same_house_number(typed: str, found: str) -> bool:
+    """37-06 and 3706 are one house in Queens, and 1250-1260 is one property holding 1254."""
+    found = (re.match(r"\d+(?:-\d+)?", found) or [""])[0]
+    if typed.replace("-", "").lstrip("0") == found.replace("-", "").lstrip("0"):
+        return True
+    for one, several in ((typed, found), (found, typed)):
+        low, _, high = several.partition("-")
+        # Both ends have three digits or more, which a Queens number's second part does not.
+        if high and one.isdigit() and min(len(low), len(high)) >= 3 and int(low) <= int(one) <= int(high):
+            return True
+    return False
 
 
 def _fixture_address(cleaned: str) -> AddressResult | None:

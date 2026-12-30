@@ -22,6 +22,9 @@
       "url": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Zoning_Classifications/FeatureServer/0",
       "attribution": "Albemarle County, VA zoning service",
       "zoning_field": "Zoning",
+      "outside_jurisdiction_codes": [
+        "Town of Scottsville"
+      ],
       "outside_boundary": {
         "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
         "name_field": "NAME"
@@ -451,6 +454,9 @@
       "url": "https://logis.loudoun.gov/gis/rest/services/COL/Zoning/MapServer/3",
       "attribution": "Loudoun County, VA zoning service",
       "zoning_field": "ZO_ZONE",
+      "outside_jurisdiction_codes": [
+        "TOWNS"
+      ],
       "outside_boundary": {
         "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
         "name_field": "NAME"
@@ -753,6 +759,9 @@
       "url": "https://gisweb.pwcva.gov/arcgis/rest/services/Planning/Zoning/MapServer/5",
       "attribution": "Prince William County, VA zoning service",
       "zoning_field": "ZoningDistrict",
+      "outside_jurisdiction_codes": [
+        "TWN"
+      ],
       "outside_boundary": {
         "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
         "name_field": "NAME"

@@ -588,3 +588,22 @@ def test_a_town_inside_the_county_is_not_answered_from_the_countys_rules(monkeyp
     reply.clear()
     parcel_gis.clear_cache()
     assert parcel_gis.lookup(county, 39.0438, -77.4874) is None  # in no town: the county's, district unknown
+
+
+@pytest.mark.parametrize(
+    ("county", "field", "code"),
+    [
+        ("loudoun-county-va", "ZO_ZONE", "TOWNS"),
+        ("prince-william-county-va", "ZoningDistrict", "TWN"),
+        ("albemarle-county-va", "Zoning", "Town of Scottsville"),
+    ],
+)
+def test_a_town_the_countys_own_map_marks_is_outside_it(monkeypatch, county, field, code):
+    """These maps fill their towns with a code of their own, so the Census is never asked."""
+
+    def fake_get(url, **_):
+        return httpx.Response(200, json={"features": [{"attributes": {field: code}}]}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
+    found = parcel_gis.lookup(county, 39.1157, -77.5636)
+    assert found is not None and found.outside_jurisdiction
