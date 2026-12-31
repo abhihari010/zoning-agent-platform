@@ -64,6 +64,7 @@ from app.auth import AuthContext, get_request_auth, require_user
 from app.services import analyze_project, ensure_seed_sources, normalize_address, suggest_addresses
 from app.startup import readiness_health
 from app.storage import store
+from app.tools.address_tool import street_warning
 
 logger = logging.getLogger(__name__)
 
@@ -351,7 +352,11 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
                 ),
             ),
         )
-        result = result.model_copy(update={"free_follow_up": resuming_clarification, "clarification_answers": answers})
+        # Said again here so that it stays with the saved result.
+        warnings = [*street_warning(project.input_address or "", project.normalized_address), *result.warnings]
+        result = result.model_copy(
+            update={"free_follow_up": resuming_clarification, "clarification_answers": answers, "warnings": warnings}
+        )
         if prior is None or not result.analysis_unavailable:  # a failed run must not replace a good one
             store.save_analysis(AnalysisRecord(project_id=project_id, result=result, user_id=project.user_id))
     except Exception:

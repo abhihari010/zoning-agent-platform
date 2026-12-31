@@ -478,7 +478,7 @@ def test_admin_analysis_preserves_project_owner(monkeypatch):
         session_id=uuid4(),
         user_id="user-1",
         project_description="Convert garage to bakery.",
-        input_address="123 Main St",
+        input_address="123 Oak St",
         normalized_address="123 Main St, Blacksburg, VA",
         district="mixed-use-core",
         jurisdiction_id="blacksburg-va",
@@ -514,6 +514,8 @@ def test_admin_analysis_preserves_project_owner(monkeypatch):
     analysis = store.get_analysis(project.project_id)
     assert analysis is not None
     assert analysis.user_id == "user-1"
+    # Typed on Oak St, matched on Main St: the saved result says so.
+    assert "123 Oak St" in analysis.result.warnings[0]
 
 
 def test_daily_project_limit_returns_429(monkeypatch):
