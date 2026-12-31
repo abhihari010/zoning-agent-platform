@@ -303,7 +303,8 @@ def test_new_building_review_is_listed_with_the_permits_whoever_decided() -> Non
         result = _natural_area_answer(decision, permits=own_words)
         assert result.permits_override == ["City Planning Commission review unless exempt (Sec. 105-02 and 105-021)", "Building permit"]
         assert result.compliance.permit_path == "city_planning_commission_review"
-    assert _natural_area_answer("restricted", permits=own_words).permits_override == list(own_words)
+    # A use the district does not allow has no permit to list.
+    assert _natural_area_answer("restricted", permits=own_words).permits_override == []
 
 
 def test_new_building_review_asks_when_the_project_does_not_say() -> None:

@@ -245,7 +245,16 @@ class ZoningOrchestrator:
         # The score counts sources and details, so it is only a ceiling on the model's own certainty.
         if compliance.confidence is not None:
             confidence = min(confidence, compliance.confidence)
-        if decision == "unknown":
+        validation_source_store = (
+            retrieval_source_store
+            if retrieval_provider.name in {"source_registry", "hybrid_local"}
+            else None
+        )
+        validation = CitationTool(validation_source_store).validate(
+            citations=citations,
+            jurisdiction_id=jurisdiction_id,
+        )
+        if decision == "unknown" or validation.confidence_adjustment != "none":
             confidence = min(confidence, 0.3)
         confidence = round(confidence, 2)
         if compliance.compliance:
@@ -312,15 +321,6 @@ class ZoningOrchestrator:
             stage_reports[0].status = "needs_clarification"
             stage_reports[0].headline = "One answer about new construction can change this zoning call."
 
-        validation_source_store = (
-            retrieval_source_store
-            if retrieval_provider.name in {"source_registry", "hybrid_local"}
-            else None
-        )
-        validation = CitationTool(validation_source_store).validate(
-            citations=citations,
-            jurisdiction_id=jurisdiction_id,
-        )
         if not validation.valid or not citations:
             recorder.record(
                 "citation_validation",
@@ -338,6 +338,8 @@ class ZoningOrchestrator:
                 {"citation_coverage": validation.citation_coverage},
             )
         warnings.extend(validation.warnings)
+        if citations and not validation.valid:
+            warnings.append("Some of the sources behind this answer could not be confirmed for this jurisdiction, so its confidence was lowered.")
 
         if confidence < 0.6 or not citations or district == "unknown":
             if status != "needs_clarification":

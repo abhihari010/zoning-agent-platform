@@ -16,6 +16,15 @@ logger = logging.getLogger(__name__)
 
 RULE_CONFIDENCE = 0.6  # "Moderate" on the page
 
+# How the app's own notes to the model open. Only the app may write them.
+_APP_NOTE = re.compile(r"(?:found by word match|note on the use lists above|another district's list, not)[^\n\]]*", re.IGNORECASE)
+_BRACKETS = str.maketrans("[]［］【】", "()()()")
+
+
+def _user_text(text: str) -> str:
+    """The user's words without anything that reads as the app's own notes, which are all in square brackets."""
+    return _APP_NOTE.sub("", text.replace("’", "'")).translate(_BRACKETS)
+
 
 def _mark_accessory(text: str, code: str | None) -> str:
     """``[CG = C]`` -> ``[CG = C, accessory use only]`` on the rows above the excerpt's first heading.
@@ -156,7 +165,7 @@ class ComplianceTool:
         try:
             provider_output = analysis_provider.generate_analysis(
                 AnalysisProviderRequest(
-                    project_description=context.combined_description,
+                    project_description=_user_text(context.combined_description),
                     district=district,
                     citation_excerpts=_excerpts_for_analysis(citations, district_code),
                     missing_fields=missing_details,
@@ -197,6 +206,9 @@ class ComplianceTool:
         )
         compliance = _validate_compliance_citations(compliance, citations)
         decision = provider_output.decision
+        if decision == "restricted":
+            # No permit allows a use the district does not; the checklist says to ask the planning office.
+            compliance = compliance.model_copy(update={"required_permits": []})
         confidence = provider_output.confidence
         others = [c for c in citations if c.metadata.get("other_district_list")]
         if decision == "unknown" and district_code and others:
@@ -416,6 +428,5 @@ def _permit_path_from_decision(decision: DecisionType) -> str:
         return "by-right"
     if decision == "conditional":
         return "special_use_permit"
-    if decision == "restricted":
-        return "variance"
+    # No path for "restricted": many places do not grant a variance for a use.
     return "unknown"

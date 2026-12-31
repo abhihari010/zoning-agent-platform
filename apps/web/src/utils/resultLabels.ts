@@ -4,11 +4,11 @@ import type { Decision, StageStatus } from "../types/app";
 export function decisionLabel(decision: Decision): string {
   switch (decision) {
     case "likely_allowed":
-      return "Allowed";
+      return "Likely allowed";
     case "conditional":
       return "Conditional";
     case "restricted":
-      return "Not Allowed";
+      return "Likely not allowed";
     default:
       return "Unknown";
   }
