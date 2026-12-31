@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.tools.address_tool import AddressTool
+from app.tools.address_tool import AddressTool, street_warning
 
 
 def test_normalize_known_address() -> None:
@@ -96,3 +96,41 @@ def test_other_ways_to_write_the_same_house_number_are_accepted(monkeypatch) -> 
     ):
         _google(monkeypatch, _found(number=number))
         assert AddressTool().normalize(typed).confidence == 0.9
+
+
+@pytest.mark.parametrize(
+    ("typed", "matched", "same"),
+    [
+        ("1250 N Main St, Salem", "1250 S Main St, Salem, VA 24153, USA", False),
+        ("1250 Main St NW, Salem", "1250 Main St SE, Salem, VA 24153, USA", False),
+        ("1250 Oak St, Salem", "1250 Elm St, Salem, VA 24153, USA", False),
+        ("1250 Old Main St, Salem", "1250 Main St, Salem, VA 24153, USA", False),
+        ("1250 Main St, Salem", "1250 Old Main St, Salem, VA 24153, USA", False),
+        ("100 5th St, New York", "100 5th Ave, New York, NY 10011, USA", False),
+        ("100 Ave N, Brooklyn", "100 Avenue S, Brooklyn, NY 11223, USA", False),
+        ("1250 main street salem va", "1250 Main St, Salem, VA 24153, USA", True),
+        ("1250 Main, Salem", "1250 S Main St, Salem, VA 24153, USA", True),
+        ("1250 Main Salem VA", "1250 Main St, Salem, VA 24153, USA", True),
+        ("1250 South Main Street, Salem", "1250 S Main St #4, Salem, VA 24153, USA", True),
+        ("Unit 5, 1250 S. Main St, Salem", "1250 S Main St, Salem, VA 24153, USA", True),
+        ("12B Oak St, Salem", "12 Oak St, Salem, VA 24153, USA", True),
+        ("12 1/2 Oak St, Salem", "12 Oak St, Salem, VA 24153, USA", True),
+        ("350 Fifth Avenue, New York", "Empire State Building, 350 5th Ave, New York, NY 10118, USA", True),
+        ("3706 30th St, Queens", "37-06 30th St, Long Island City, NY 11101, USA", True),
+        ("400 US Hwy 460, Salem", "400 US-460, Salem, VA 24153, USA", True),
+        ("12 St. Paul's St, Salem", "12 St Pauls St, Salem, VA 24153, USA", True),
+        ("1 Avenue of the Americas, New York", "1 6th Ave, New York, NY 10013, USA", False),
+        ("100 Main St North Chesterfield VA", "100 Main St, North Chesterfield, VA 23235, USA", True),
+        ("5 Court Square, Salem", "5 Court Sq, Salem, VA 24153, USA", True),
+        ("5 Old Court Rd, Salem", "5 Old Court Rd, Salem, VA 24153, USA", True),
+        ("Salem, VA", "Salem, VA, USA", True),
+    ],
+)
+def test_a_match_on_another_street_is_pointed_out(typed, matched, same) -> None:
+    assert street_warning(typed, matched) == [] if same else matched in street_warning(typed, matched)[0]
+
+
+def test_an_accepted_address_on_another_street_carries_the_warning(monkeypatch) -> None:
+    _google(monkeypatch, _found())
+    result = AddressTool().normalize("1250 N Main St, Blacksburg")
+    assert result.confidence == 0.9 and "1250 S Main St" in result.warnings[0]

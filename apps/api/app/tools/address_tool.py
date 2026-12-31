@@ -53,12 +53,13 @@ class AddressTool:
             return AddressResult(normalized_address=cleaned, confidence=0.0, warnings=[problem])
 
         location = found["geometry"]["location"]
+        matched = str(found.get("formatted_address") or cleaned)
         return AddressResult(
-            normalized_address=str(found.get("formatted_address") or cleaned),
+            normalized_address=matched,
             lat=float(location["lat"]),
             lng=float(location["lng"]),
             confidence=0.9,
-            warnings=[],
+            warnings=street_warning(cleaned, matched),
             place_id=place_id or found.get("place_id"),
             address_components=found.get("address_components") or [],
         )
@@ -99,6 +100,69 @@ def _same_house_number(typed: str, found: str, in_new_york: bool) -> bool:
         if high and one.isdigit() and min(len(low), len(high)) >= 3 and int(low) <= int(one) <= int(high):
             return True
     return False
+
+
+_DIRECTIONS = {"north": "n", "south": "s", "east": "e", "west": "w", "northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw"}
+_STREET_TYPES = {
+    "street": "st", "avenue": "ave", "av": "ave", "road": "rd", "drive": "dr", "lane": "ln", "court": "ct", "place": "pl",
+    "boulevard": "blvd", "parkway": "pkwy", "circle": "cir", "terrace": "ter", "square": "sq", "trail": "trl", "plaza": "plz",
+    "turnpike": "tpke", "crossing": "xing", "cove": "cv", "point": "pt", "ridge": "rdg", "way": "way", "pike": "pike",
+}  # fmt: skip
+_SAME_WORD = {
+    **_DIRECTIONS, **_STREET_TYPES, "mount": "mt", "fort": "ft", "saint": "st", "first": "1", "second": "2", "third": "3",
+    "fourth": "4", "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8", "ninth": "9", "tenth": "10",
+}  # fmt: skip
+# "US-460", "US Hwy 460" and "Route 460" are one road.
+_ROAD_WORDS = {"us", "state", "route", "rte", "rt", "sr", "hwy", "highway", "va", "jr"}
+
+
+def _street_words(text: str) -> list[str]:
+    words = re.findall(r"[a-z0-9]+|,", re.sub(r"['’.]", "", text.lower()).replace("mlk", "martin luther king"))
+    words = [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", _SAME_WORD.get(word, word)) for word in words]
+    return [word for word in words if word not in _ROAD_WORDS]
+
+
+def street_warning(typed: str, matched: str) -> list[str]:
+    """A warning when the matched address is on another street than the one typed.
+
+    Google answers "1250 N Main St" with 1250 S Main St when only that one exists. It is a
+    warning and not a refusal, because a typo or a renamed road looks the same from here.
+    """
+    street = re.search(r"(?:^|, )(\d[\w-]*) ([^,#]+)", matched)
+    if not street:
+        return []
+    in_new_york = ", NY" in matched
+    number = next((m for m in re.finditer(r"\d+(?:-\d+)?(?!\d|[a-z]{2})", typed.lower()) if _same_house_number(m[0], street[1], in_new_york)), None)
+    if not number:
+        return []
+    # "12B Oak St" and "12 1/2 Oak St" are on Oak St.
+    after = _street_words(re.sub(r"^(?:-?[a-z]\b| 1/2\b)", "", typed[number.end():], flags=re.IGNORECASE))
+    directions = set(_DIRECTIONS.values())
+    found = _street_words(street[2])
+    name = [word for word in found if word not in directions]
+    # Where the typed name ends is only known from the matched one: "Main St Salem" has no comma.
+    said, end = [], 0
+    while end < len(after) and len(said) < len(name) and after[end] != ",":
+        if after[end] not in directions:
+            said.append(after[end])
+        end += 1
+    types = set(_STREET_TYPES.values())
+    if said != name:
+        # "1250 Main, Salem" leaves the type out; "1250 Main Ave" names another street.
+        short = name[:-1] if len(name) > 1 and name[-1] in types else name
+        if said[: len(short)] != short or (len(said) > len(short) and said[len(short)] in types):
+            return [_street_text(typed, matched)]
+    stated = {word for word in after[:end] if word in directions}
+    if end < len(after) and after[end] in directions and after[end] not in _street_words(matched):
+        stated.add(after[end])
+    return [_street_text(typed, matched)] if stated - set(found) else []
+
+
+def _street_text(typed: str, matched: str) -> str:
+    return (
+        f'You entered "{typed}", and the closest match on the map is {matched}. '
+        "Check that this is the right property, because zoning can change from one street to the next."
+    )
 
 
 def _fixture_address(cleaned: str) -> AddressResult | None:
