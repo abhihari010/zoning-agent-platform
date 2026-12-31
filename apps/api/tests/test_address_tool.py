@@ -124,6 +124,17 @@ def test_other_ways_to_write_the_same_house_number_are_accepted(monkeypatch) -> 
         ("5 Court Square, Salem", "5 Court Sq, Salem, VA 24153, USA", True),
         ("5 Old Court Rd, Salem", "5 Old Court Rd, Salem, VA 24153, USA", True),
         ("Salem, VA", "Salem, VA, USA", True),
+        ("100 Oak Hill Ln, Salem, VA", "100 Oak Ln, Salem, VA 24153, USA", False),
+        ("100 Church Hill Rd Salem VA", "100 Church St, Salem, VA 24153, USA", False),
+        ("100 Oak Run, Salem", "100 Oak Rd, Salem, VA 24153, USA", False),
+        ("100 42nd St, New York", "100 W 42nd St, New York, NY 10036, USA", False),
+        ("100 West 42nd Street, New York", "100 W 42nd St, New York, NY 10036, USA", True),
+        ("400 Highway 96, Franklin, TN", "400 TN-96, Franklin, TN 37064, USA", True),
+        ("400 County Road 5, Salem", "400 Co Rd 5, Salem, VA 24153, USA", True),
+        ("5 MLK Blvd, Salem", "5 Dr Martin Luther King Jr Blvd, Salem, VA 24153, USA", True),
+        ("5 Eleventh St, Salem", "5 11th St, Salem, VA 24153, USA", True),
+        ("Suite 100, 100 Main St, Salem", "100 Main St, Salem, VA 24153, USA", True),
+        ("100 Main apt 4 Salem VA 24153", "100 Main St, Salem, VA 24153, USA", True),
     ],
 )
 def test_a_match_on_another_street_is_pointed_out(typed, matched, same) -> None:

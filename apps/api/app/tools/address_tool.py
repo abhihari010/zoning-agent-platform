@@ -106,18 +106,22 @@ _DIRECTIONS = {"north": "n", "south": "s", "east": "e", "west": "w", "northeast"
 _STREET_TYPES = {
     "street": "st", "avenue": "ave", "av": "ave", "road": "rd", "drive": "dr", "lane": "ln", "court": "ct", "place": "pl",
     "boulevard": "blvd", "parkway": "pkwy", "circle": "cir", "terrace": "ter", "square": "sq", "trail": "trl", "plaza": "plz",
-    "turnpike": "tpke", "crossing": "xing", "cove": "cv", "point": "pt", "ridge": "rdg", "way": "way", "pike": "pike",
+    "turnpike": "tpke", "crossing": "xing", "cove": "cv", "point": "pt", "ridge": "rdg", "alley": "aly", "expressway": "expy", "way": "way", "pike": "pike",
 }  # fmt: skip
 _SAME_WORD = {
     **_DIRECTIONS, **_STREET_TYPES, "mount": "mt", "fort": "ft", "saint": "st", "first": "1", "second": "2", "third": "3",
     "fourth": "4", "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8", "ninth": "9", "tenth": "10",
+    "eleventh": "11", "twelfth": "12", "county": "co",
 }  # fmt: skip
 # "US-460", "US Hwy 460" and "Route 460" are one road.
 _ROAD_WORDS = {"us", "state", "route", "rte", "rt", "sr", "hwy", "highway", "va", "jr"}
+_STATE_ROUTE = re.compile(r"\b(?:tn|ny|ca)[ -](?=\d)|\b[a-z]{2}-(?=\d)")  # "TN-96" is Highway 96
+_UNIT = re.compile(r"\b(?:suite|ste|apt|unit)\b\.? *#? *(?:\w*\d\w*|[a-z])\b|# *\w+", re.IGNORECASE)
 
 
 def _street_words(text: str) -> list[str]:
-    words = re.findall(r"[a-z0-9]+|,", re.sub(r"['’.]", "", text.lower()).replace("mlk", "martin luther king"))
+    text = re.sub(r"['’.]", "", text.lower()).replace("mlk", "martin luther king").replace("dr martin", "martin")
+    words = re.findall(r"[a-z0-9]+|,", _STATE_ROUTE.sub("", text))
     words = [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", _SAME_WORD.get(word, word)) for word in words]
     return [word for word in words if word not in _ROAD_WORDS]
 
@@ -132,11 +136,12 @@ def street_warning(typed: str, matched: str) -> list[str]:
     if not street:
         return []
     in_new_york = ", NY" in matched
-    number = next((m for m in re.finditer(r"\d+(?:-\d+)?(?!\d|[a-z]{2})", typed.lower()) if _same_house_number(m[0], street[1], in_new_york)), None)
+    address = _UNIT.sub("", typed)
+    number = next((m for m in re.finditer(r"\d+(?:-\d+)?(?!\d|[a-z]{2})", address.lower()) if _same_house_number(m[0], street[1], in_new_york)), None)
     if not number:
         return []
     # "12B Oak St" and "12 1/2 Oak St" are on Oak St.
-    after = _street_words(re.sub(r"^(?:-?[a-z]\b| 1/2\b)", "", typed[number.end():], flags=re.IGNORECASE))
+    after = _street_words(re.sub(r"^(?:-?[a-z]\b| 1/2\b)", "", address[number.end():], flags=re.IGNORECASE))
     directions = set(_DIRECTIONS.values())
     found = _street_words(street[2])
     name = [word for word in found if word not in directions]
@@ -146,16 +151,17 @@ def street_warning(typed: str, matched: str) -> list[str]:
         if after[end] not in directions:
             said.append(after[end])
         end += 1
-    types = set(_STREET_TYPES.values())
     if said != name:
-        # "1250 Main, Salem" leaves the type out; "1250 Main Ave" names another street.
-        short = name[:-1] if len(name) > 1 and name[-1] in types else name
-        if said[: len(short)] != short or (len(said) > len(short) and said[len(short)] in types):
+        # "1250 Main Salem" leaves the type out, so the city comes next. "1250 Main Hill Rd" is another street.
+        short = name[:-1] if len(name) > 1 and name[-1] in _STREET_TYPES.values() else name
+        if said[: len(short)] != short or not set(said[len(short) :]) <= set(_street_words(matched[street.end() :])):
             return [_street_text(typed, matched)]
     stated = {word for word in after[:end] if word in directions}
     if end < len(after) and after[end] in directions and after[end] not in _street_words(matched):
         stated.add(after[end])
-    return [_street_text(typed, matched)] if stated - set(found) else []
+    # Manhattan has a 100 E 42nd St and a 100 W 42nd St, so leaving the side out is a guess too.
+    guessed = in_new_york and name[:1] and name[0].isdigit() and not stated and directions & set(found)
+    return [_street_text(typed, matched)] if guessed or stated - set(found) else []
 
 
 def _street_text(typed: str, matched: str) -> str:
