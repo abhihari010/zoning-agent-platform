@@ -67,8 +67,6 @@ def _permit_path_from_decision(decision: str) -> str:
         return "by-right"
     if decision == "conditional":
         return "special_use_permit"
-    if decision == "restricted":
-        return "variance"
     return "unknown"
 
 
@@ -77,6 +75,4 @@ def _required_permits_from_decision(decision: str) -> list[str]:
         return ["Zoning review", "Building permit", "Health department approval"]
     if decision == "likely_allowed":
         return ["Zoning permit"]
-    if decision == "restricted":
-        return ["Variance or rezoning review"]
     return []
