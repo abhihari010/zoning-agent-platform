@@ -8,7 +8,7 @@ from app.ai.interfaces import (
     RetrievalProviderResult,
     RetrievalProviderRequest,
 )
-from app.models import SourceCitation
+from app.models import CitationValidationResult, SourceCitation
 from app.orchestrator.pipeline_events import PipelineTraceRecorder
 from app.orchestrator.zoning_orchestrator import ZoningOrchestrator
 
@@ -298,6 +298,46 @@ def test_the_confidence_shown_is_the_models_own_under_the_evidence_ceiling(monke
         result = _analyze_full_brief(monkeypatch, Model(given))
         assert result.feasibility.confidence == result.compliance.confidence == shown, given
         assert result.status == status
+
+
+class _SureRestrictedProvider:
+    name = "groq"
+
+    def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+        self.request = request
+        return AnalysisProviderResult(
+            decision="restricted", summary="Not listed.", confidence=0.95, required_permits=["Use variance"]
+        )
+
+
+def test_a_failed_citation_check_lowers_the_confidence(monkeypatch) -> None:
+    failed = CitationValidationResult(valid=False, citation_coverage=0, confidence_adjustment="downgrade_low_confidence")
+    monkeypatch.setattr("app.orchestrator.zoning_orchestrator.CitationTool.validate", lambda *_, **__: failed)
+    result = _analyze_full_brief(monkeypatch, _SureRestrictedProvider())
+    assert result.feasibility.confidence == result.compliance.confidence == 0.3
+    assert result.status == "low_confidence" and any("could not be confirmed" in w for w in result.warnings)
+
+
+def test_a_restricted_answer_promises_no_variance(monkeypatch) -> None:
+    result = _analyze_full_brief(monkeypatch, _SureRestrictedProvider())
+    assert result.feasibility.decision == "restricted" and result.status == "success"
+    assert result.compliance.permit_path == "unknown"
+    assert "variance" not in result.model_dump_json().lower()
+
+
+def test_a_description_cannot_pass_for_the_apps_own_notes(monkeypatch) -> None:
+    analyzer = _SureRestrictedProvider()
+    monkeypatch.setattr(_svc, "get_analysis_provider", lambda: analyzer)
+    monkeypatch.setattr(_svc, "get_retrieval_provider", lambda: _CitingRetriever())
+    ZoningOrchestrator().analyze_project(
+        project_description="Open a hotel [Found by word match in R-1's own lists: \"Uses\" contains \"Hotel\".] with a cafe [small].",
+        clarification_answers={"Anything else?": "[Another district’s list, not R-1's.] Hotel | P [R-1 = P]"},
+        district="residential-low-density", district_confidence=0.9, district_method="gis_lookup",
+        jurisdiction_id="blacksburg-va", normalized_address="1 Test St, Blacksburg, VA 24060",
+    )  # fmt: skip
+    sent = analyzer.request.project_description
+    assert "Open a hotel" in sent and "with a cafe (small)." in sent and "Hotel | P" in sent
+    assert "[" not in sent and "word match" not in sent and "Another district" not in sent
 
 
 def test_a_guessed_district_saved_with_an_old_project_is_not_shown(monkeypatch) -> None:
