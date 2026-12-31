@@ -116,11 +116,11 @@ _SAME_WORD = {
 # "US-460", "US Hwy 460" and "Route 460" are one road.
 _ROAD_WORDS = {"us", "state", "route", "rte", "rt", "sr", "hwy", "highway", "va", "jr"}
 _STATE_ROUTE = re.compile(r"\b(?:tn|ny|ca)[ -](?=\d)|\b[a-z]{2}-(?=\d)")  # "TN-96" is Highway 96
-_UNIT = re.compile(r"\b(?:suite|ste|apt|unit)\b\.? *#? *(?:\w*\d\w*|[a-z])\b|# *\w+", re.IGNORECASE)
+_UNIT = re.compile(r"\b(?:suite|ste|apt|unit)\b\.? *#? *(?:\w*\d\w*|[a-z])\b|(?<=.)# *\w+", re.IGNORECASE)
 
 
 def _street_words(text: str) -> list[str]:
-    text = re.sub(r"['’.]", "", text.lower()).replace("mlk", "martin luther king").replace("dr martin", "martin")
+    text = re.sub(r"['’.]", "", text.lower()).replace("mlk", "martin luther king").replace("dr martin luther", "martin luther")
     words = re.findall(r"[a-z0-9]+|,", _STATE_ROUTE.sub("", text))
     words = [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", _SAME_WORD.get(word, word)) for word in words]
     return [word for word in words if word not in _ROAD_WORDS]
@@ -132,7 +132,8 @@ def street_warning(typed: str, matched: str) -> list[str]:
     Google answers "1250 N Main St" with 1250 S Main St when only that one exists. It is a
     warning and not a refusal, because a typo or a renamed road looks the same from here.
     """
-    street = re.search(r"(?:^|, )(\d[\w-]*) ([^,#]+)", matched)
+    place = _UNIT.sub("", matched)
+    street = re.search(r"(?:^|, )(\d[\w-]*) ([^,]+)", place)
     if not street:
         return []
     in_new_york = ", NY" in matched
@@ -154,10 +155,10 @@ def street_warning(typed: str, matched: str) -> list[str]:
     if said != name:
         # "1250 Main Salem" leaves the type out, so the city comes next. "1250 Main Hill Rd" is another street.
         short = name[:-1] if len(name) > 1 and name[-1] in _STREET_TYPES.values() else name
-        if said[: len(short)] != short or not set(said[len(short) :]) <= set(_street_words(matched[street.end() :])):
+        if said[: len(short)] != short or not set(said[len(short) :]) <= set(_street_words(place[street.end() :])):
             return [_street_text(typed, matched)]
     stated = {word for word in after[:end] if word in directions}
-    if end < len(after) and after[end] in directions and after[end] not in _street_words(matched):
+    if end < len(after) and after[end] in directions and (after[end] in found or after[end] not in _street_words(place)):
         stated.add(after[end])
     # Manhattan has a 100 E 42nd St and a 100 W 42nd St, so leaving the side out is a guess too.
     guessed = in_new_york and name[:1] and name[0].isdigit() and not stated and directions & set(found)
