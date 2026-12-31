@@ -94,4 +94,6 @@ Key invariant: if retrieval returns no citations, the orchestrator must return `
 
 ## gstack
 
-Use `/browse` from gstack for all web browsing tasks. Never use `mcp__claude-in-chrome__*` tools.
+`/browse` from gstack handles most web browsing. The `mcp__claude-in-chrome__*` tools are
+also fine to use, and are the better choice when a task needs the signed-in browser profile
+(e.g. verifying the deployed app).
