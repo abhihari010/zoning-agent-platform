@@ -790,6 +790,7 @@ export function App() {
         ) : workspace === "saved" ? (
           recordProjectId ? (
             <ReviewRecordPage
+              key={recordProjectId}
               projectId={recordProjectId}
               projects={projects}
               projectsLoading={projectsLoading}

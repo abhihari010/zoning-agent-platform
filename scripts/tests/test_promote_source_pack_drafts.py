@@ -429,6 +429,15 @@ class TestUpdateExistingEntry:
         assert matches[0]["coverage_status"] == "source_indexed"
         assert matches[0]["supported"] is False
 
+    def test_a_public_city_is_refused_and_nothing_is_written(self, tmp_path):
+        live = {"jurisdiction_id": "testcity-va", "name": "Test, VA", "coverage_status": "public_supported"}
+        jfile = _make_jurisdictions_file(tmp_path, [live])
+        _make_draft(tmp_path, _MUNICIPALITY_JUR)
+        before = {path: path.read_bytes() for path in tmp_path.rglob("*.json")}
+        with pytest.raises(ValueError, match="already public"):
+            _do_promote(tmp_path, "testcity-va", jurisdictions_file=jfile)
+        assert {path: path.read_bytes() for path in tmp_path.rglob("*.json")} == before
+
     def test_other_entries_untouched(self, tmp_path):
         """Entries for other jurisdiction_ids are preserved unchanged."""
         other_entry = {

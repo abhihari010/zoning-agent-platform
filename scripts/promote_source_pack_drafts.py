@@ -315,7 +315,6 @@ def promote_draft(
     state_slug = (jur.get("state") or "").lower() or draft_path.parent.parent.name
 
     pack_out_path = source_packs_dir / state_slug / jid / "manifest.json"
-    _write_json(pack_out_path, curated_pack)
     n_sources = len(curated_pack["sources"])
 
     # --- 4. Build jurisdictions.json entry ---
@@ -350,6 +349,10 @@ def promote_draft(
             existing_idx = i
             break
 
+    if existing_idx is not None and jurisdictions_list[existing_idx].get("coverage_status") == "public_supported":
+        # The draft's entry would take the city offline and drop its curated fields.
+        raise ValueError(f"{jid} is already public; update its pack with refresh_source_pack.py")
+
     if existing_idx is not None:
         jurisdictions_list[existing_idx] = jur_entry
         jurisdiction_action = "updated"
@@ -363,6 +366,7 @@ def promote_draft(
     else:
         out_data = jurisdictions_list
 
+    _write_json(pack_out_path, curated_pack)  # after every check above, so a refusal changes nothing
     _write_json(jurisdictions_file, out_data)
 
     return {

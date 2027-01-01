@@ -100,8 +100,9 @@ export function SourceEditorForm({
           Districts
           <input
             className="field font-mono"
-            value={sourceForm.districts.join(", ")}
-            onChange={(event) =>
+            key={sourceForm.districts.join()}
+            defaultValue={sourceForm.districts.join(", ")}
+            onBlur={(event) =>
               setSourceForm((current) => ({
                 ...current,
                 districts: parseTagList(event.target.value),
@@ -113,8 +114,9 @@ export function SourceEditorForm({
           Uses
           <input
             className="field"
-            value={sourceForm.uses.join(", ")}
-            onChange={(event) =>
+            key={sourceForm.uses.join()}
+            defaultValue={sourceForm.uses.join(", ")}
+            onBlur={(event) =>
               setSourceForm((current) => ({
                 ...current,
                 uses: parseTagList(event.target.value),

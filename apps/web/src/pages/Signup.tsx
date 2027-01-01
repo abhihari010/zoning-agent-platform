@@ -7,7 +7,8 @@ import { EASE } from "../lib/motion";
 import { scorePassword, STRENGTH } from "../lib/password";
 
 function safeNext(next: string | null): string {
-  if (next && next.startsWith("/") && !next.startsWith("//")) {
+  // Browsers drop tabs and newlines and read "\\" as "/", so "/\t/host" is another site.
+  if (next && /^\/(?![/\\])[^\t\r\n]*$/.test(next)) {
     return next;
   }
   return "/review";

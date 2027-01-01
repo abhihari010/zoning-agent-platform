@@ -37,6 +37,10 @@ try {
     git -C $wt add apps/api/app/data/source_packs
     git -C $wt commit -q -m "data(sources): scheduled rescrape $stamp"
     git -C $wt push -q -u origin $branch
+    if ($LASTEXITCODE -ne 0) {
+        $keepBranch = $true
+        throw "The push failed. The work is kept on the local branch $branch."
+    }
     $body = (Get-Content "$wt\rescrape-summary.md" -Raw) + "`nRescraped by ``scripts/local_weekly_rescrape.ps1`` and merged with ``refresh_source_pack.py`` (URL-matched, curation kept, ``jurisdictions.json`` untouched). Merging fires Production Reindex."
     Set-Content -Path "$wt\pr-body.md" -Value $body -Encoding utf8
     gh pr create --repo abhihari010/zoning-agent-platform --base main --head $branch --title "data(sources): scheduled rescrape $stamp" --body-file "$wt\pr-body.md"
@@ -51,7 +55,7 @@ catch {
 finally {
     Set-Location $repo
     if (Test-Path $wt) { git -C $repo worktree remove --force $wt }
-    if ($branch) { git -C $repo branch -q -D $branch }  # pushed already; keep local refs clean
+    if ($branch -and -not $keepBranch) { git -C $repo branch -q -D $branch }  # pushed already; keep local refs clean
     Stop-Transcript | Out-Null
 }
 
