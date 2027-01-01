@@ -134,10 +134,22 @@ export function ProjectIntakePanel({
             onKeyDown={onAddressKeyDown}
             placeholder="123 Main St, Blacksburg, VA"
             autoComplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={suggestions.length > 0}
+            aria-controls="address-suggestions"
+            aria-activedescendant={
+              suggestions.length > 0 && activeSuggestionIndex >= 0
+                ? `address-suggestion-${activeSuggestionIndex}`
+                : undefined
+            }
           />
           <AnimatePresence>
             {suggestions.length > 0 && (
               <motion.ul
+                id="address-suggestions"
+                role="listbox"
+                aria-label="Address suggestions"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -145,9 +157,13 @@ export function ProjectIntakePanel({
                 className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-sm border border-rule-strong bg-sheet shadow-raised"
               >
                 {suggestions.map((option, index) => (
-                  <li key={`${option}-${index}`} className="border-b border-rule last:border-b-0">
+                  <li key={`${option}-${index}`} role="presentation" className="border-b border-rule last:border-b-0">
                     <button
                       type="button"
+                      id={`address-suggestion-${index}`}
+                      role="option"
+                      aria-selected={index === activeSuggestionIndex}
+                      tabIndex={-1}
                       onMouseDown={(event) => {
                         event.preventDefault();
                         onSelectSuggestion(option);
@@ -221,17 +237,8 @@ export function ProjectIntakePanel({
               disabled={!canSubmit || busy}
               className="btn-primary flex-1 py-3 text-[15px] transition-[transform,background-color,border-color,color,filter,opacity] duration-med"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={busy ? "busy" : "idle"}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  {busy ? "Reviewing…" : "Run feasibility review"}
-                </motion.span>
-              </AnimatePresence>
+              {/* No exit animation: a run that ended during one left "Reviewing…" on the button. */}
+              {busy ? "Reviewing…" : "Run feasibility review"}
             </button>
             {!busy && (
               <button type="button" onClick={onReset} className="btn-quiet py-3">

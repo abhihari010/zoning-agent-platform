@@ -246,7 +246,7 @@ export function App() {
   useEffect(() => {
     const seeded = searchParams.get("address");
     if (seeded) {
-      setAddress(seeded);
+      selectSuggestion(seeded); // as if picked, so the list does not open by itself
       const nextParams = new URLSearchParams(searchParams);
       nextParams.delete("address");
       setSearchParams(nextParams, { replace: true });
