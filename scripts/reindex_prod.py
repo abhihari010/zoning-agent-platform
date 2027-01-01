@@ -187,7 +187,15 @@ def main() -> int:
         existing_ids = vector_store.existing_chunk_ids()
         _log(f"{len(existing_ids)} chunks already in Qdrant; they will be skipped.")
 
-    pending = [chunk for chunk in chunks if chunk.chunk_id not in existing_ids]
+    # An id covers the source's text, not how it was cut or titled, so a chunking or title
+    # change keeps the id. Embed those again, or the vector describes other text.
+    stored_text = {chunk.chunk_id: chunk.chunk_text for chunk in store.list_source_chunks()}
+    pending = [
+        chunk
+        for chunk in chunks
+        if chunk.chunk_id not in existing_ids or stored_text.get(chunk.chunk_id, chunk.chunk_text) != chunk.chunk_text
+    ]
+    del stored_text
     _log(f"{len(pending)} chunks need embedding.")
 
     if not pending:

@@ -1137,3 +1137,19 @@ def test_zoning_code_survives_intake_to_analyze(monkeypatch):
 
     assert response.status_code == 200, response.text
     assert seen["zoning_code"] == "R-1"
+
+
+def test_a_reindex_whose_embedding_failed_keeps_the_old_text(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.routers import api
+
+    pruned = []
+    monkeypatch.setattr(api.store, "prune_source_chunks", lambda keep: pruned.append(keep))
+    monkeypatch.setattr(api, "get_settings", lambda: SimpleNamespace(vector_provider="qdrant", auth_provider="disabled"))
+    monkeypatch.setattr(api, "get_embedding_provider", lambda _settings: None)
+    for warnings in (["quota"], []):
+        result = api.VectorIndexSyncResult(provider="qdrant", collection="c", ready=True, count=1, warnings=warnings)
+        monkeypatch.setattr(api, "sync_vector_index", lambda *_a, result=result, **_k: result)
+        api.reindex_sources(full_rebuild=False)
+        assert len(pruned) == (0 if warnings else 1)

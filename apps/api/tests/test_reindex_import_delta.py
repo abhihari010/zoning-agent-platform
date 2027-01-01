@@ -59,6 +59,7 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
     from types import SimpleNamespace
 
     calls: list[str] = []
+    stored: list = []
     vectors = SimpleNamespace(
         existing_chunk_ids=set,
         upsert_chunks=lambda *_: calls.append("vectors"),
@@ -69,6 +70,7 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
     db = SimpleNamespace(
         upsert_jurisdiction=lambda _record: None,
         list_sources=lambda: [source],
+        list_source_chunks=lambda: stored,
         replace_source_chunks=lambda _chunks: calls.append("text"),
     )
     embedder = SimpleNamespace(embed=lambda request: SimpleNamespace(embeddings=[[0.1]] * len(request.texts)))
@@ -87,6 +89,15 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
 
     assert reindex_prod.main() == 0
     assert list(dict.fromkeys(calls)) == ["vectors", "text", "prune"]
+
+    # Every id is in the index already: only a chunk whose text moved is embedded again.
+    chunks = build_source_chunks([source])
+    stored[:] = [chunks[0].model_copy(update={"chunk_text": "cut elsewhere"}), *chunks[1:]]
+    vectors.existing_chunk_ids = lambda: {chunk.chunk_id for chunk in chunks}
+    embedded: list[str] = []
+    vectors.upsert_chunks = lambda batch, _vectors: embedded.extend(chunk.chunk_id for chunk in batch)
+    assert reindex_prod.main() == 0
+    assert embedded == [chunks[0].chunk_id]
 
     embedder.embed = lambda request: SimpleNamespace(embeddings=[])
     calls.clear()
