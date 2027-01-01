@@ -1,5 +1,5 @@
 import type { CoverageStatus, IntakeResponse, SourceIndexStatus } from "../api";
-import type { Decision, StageStatus } from "../types/app";
+import type { Decision } from "../types/app";
 
 export function decisionLabel(decision: Decision): string {
   switch (decision) {
@@ -27,22 +27,6 @@ export function decisionTone(decision: Decision): string {
   }
 }
 
-export function statusTone(status: StageStatus, isActive: boolean): string {
-  if (isActive) {
-    return "border-spruce/40 bg-spruce-wash";
-  }
-  if (status === "completed") {
-    return "border-verdict-ok/25 bg-verdict-okwash/60";
-  }
-  if (status === "warning") {
-    return "border-verdict-hold/25 bg-verdict-holdwash/60";
-  }
-  if (status === "needs_clarification") {
-    return "border-verdict-hold/25 bg-verdict-holdwash/60";
-  }
-  return "border-rule bg-sheet";
-}
-
 export function confidenceLabel(confidence: number): string {
   if (confidence >= 0.75) {
     return "Strong";
@@ -51,26 +35,6 @@ export function confidenceLabel(confidence: number): string {
     return "Moderate";
   }
   return "Needs review";
-}
-
-export function confidenceTone(confidence: number, citationCount: number): string {
-  if (citationCount === 0 || confidence < 0.6) {
-    return "border-verdict-stop/25 bg-verdict-stopwash text-verdict-stop";
-  }
-  if (confidence < 0.75) {
-    return "border-verdict-hold/25 bg-verdict-holdwash text-verdict-hold";
-  }
-  return "border-verdict-ok/25 bg-verdict-okwash text-verdict-ok";
-}
-
-export function evidenceTone(citationCount: number): string {
-  if (citationCount === 0) {
-    return "border-verdict-stop/25 bg-verdict-stopwash text-verdict-stop";
-  }
-  if (citationCount < 2) {
-    return "border-verdict-hold/25 bg-verdict-holdwash text-verdict-hold";
-  }
-  return "border-verdict-ok/25 bg-verdict-okwash text-verdict-ok";
 }
 
 export function evidenceLabel(citationCount: number): string {
@@ -126,19 +90,6 @@ export function coverageTone(status?: CoverageStatus | null): string {
     return "tag-hold";
   }
   return "tag-neutral";
-}
-
-export function readinessTone(indexStatus: SourceIndexStatus | null): string {
-  if (!indexStatus) {
-    return "border-rule bg-well text-ink-soft";
-  }
-  if (indexStatus.indexReady) {
-    return "border-verdict-ok/25 bg-verdict-okwash text-verdict-ok";
-  }
-  if (indexStatus.hasIndex) {
-    return "border-verdict-hold/25 bg-verdict-holdwash text-verdict-hold";
-  }
-  return "border-verdict-stop/25 bg-verdict-stopwash text-verdict-stop";
 }
 
 export function readinessLabel(indexStatus: SourceIndexStatus | null): string {

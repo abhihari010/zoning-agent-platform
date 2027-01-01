@@ -107,13 +107,6 @@ def require_user(request: Request) -> AuthContext:
     raise HTTPException(status_code=401, detail="Authentication required.")
 
 
-def require_admin(request: Request) -> AuthContext:
-    auth = get_request_auth(request)
-    if auth.is_admin:
-        return auth
-    raise HTTPException(status_code=403, detail="Admin access required.")
-
-
 def _extract_bearer_token(request: Request) -> str:
     header = request.headers.get("Authorization", "").strip()
     prefix = "Bearer "

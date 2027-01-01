@@ -253,6 +253,32 @@ def test_a_charged_re_run_that_fails_keeps_the_earlier_review(monkeypatch):
     assert store.get_analysis(project.project_id).result.status == "success"
 
 
+def test_a_run_that_fails_after_midnight_is_refunded_to_the_day_it_was_charged(monkeypatch):
+    from datetime import datetime, timezone
+
+    _enable_auth(monkeypatch)
+    project = _seed_project()
+    now = [datetime(2026, 5, 1, 23, 59, tzinfo=timezone.utc)]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now[0]
+
+    monkeypatch.setattr("app.routers.api.datetime", Clock)
+    days: list = []
+    monkeypatch.setattr(store, "reserve_usage", lambda _kind, _user, day, _limit: days.append(day) or True)
+    monkeypatch.setattr(store, "release_usage", lambda _kind, _user, day: days.append(day))
+
+    def run(**_):
+        now[0] = datetime(2026, 5, 2, 0, 1, tzinfo=timezone.utc)
+        return _full_result().model_copy(update={"analysis_unavailable": True})
+
+    monkeypatch.setattr("app.routers.api.analyze_project", run)
+    assert _analyze(TestClient(app), project).status_code == 200
+    assert len(days) == 2 and days[0] == days[1]
+
+
 def test_a_project_that_could_not_be_saved_is_not_charged(monkeypatch):
     _enable_auth(monkeypatch)
     released: list = []

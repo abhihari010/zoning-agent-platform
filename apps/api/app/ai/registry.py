@@ -10,7 +10,7 @@ from app.ai.hybrid_local_retriever import HybridLocalRetrievalProvider
 from app.ai.interfaces import AnalysisProvider, EmbeddingProvider, RetrievalProvider
 from app.ai.local_model_provider import LocalModelAnalysisProvider
 from app.ai.openai_compatible import OpenAICompatibleAnalysisProvider
-from app.ai.openai_provider import OpenAIAnalysisProvider, OpenAIEmbeddingProvider
+from app.ai.openai_provider import OpenAIEmbeddingProvider
 from app.ai.source_registry_retriever import SourceRegistryRetrievalProvider
 from app.settings import Settings, get_settings
 
@@ -38,7 +38,13 @@ def _build_named_analysis_provider(name: str, settings: Settings) -> AnalysisPro
     OpenRouter fallback with no API key configured), so callers can skip it.
     """
     if name == "openai":
-        return OpenAIAnalysisProvider()
+        return OpenAICompatibleAnalysisProvider(
+            name="openai",
+            base_url=settings.openai_base_url,
+            api_key=settings.openai_api_key,
+            model=settings.openai_model,
+            timeout=settings.openai_timeout_seconds,
+        )
     if name == "groq":
         return GroqAnalysisProvider()
     if name == "local":

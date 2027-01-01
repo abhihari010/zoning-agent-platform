@@ -33,24 +33,3 @@ export function LegalFooter({
     </footer>
   );
 }
-
-export function LegalLinks({
-  onSelectPage,
-}: {
-  onSelectPage: (page: Exclude<LegalPage, null>) => void;
-}) {
-  return (
-    <div className="mt-5 flex flex-wrap gap-4">
-      {PAGES.map((page) => (
-        <button
-          key={page.key}
-          type="button"
-          onClick={() => onSelectPage(page.key)}
-          className="text-[13px] font-medium text-ink-soft transition-colors duration-150 ease-out hover:text-ink"
-        >
-          {page.label}
-        </button>
-      ))}
-    </div>
-  );
-}

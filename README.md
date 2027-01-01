@@ -2,7 +2,7 @@
 
 Ask in plain English whether a project is likely allowed at a property, and get an answer backed by the local zoning ordinance.
 
-**Try it: [zoning-agent-platform.vercel.app](https://zoning-agent-platform.vercel.app)**
+**Try it: [zoningreview.vercel.app](https://zoningreview.vercel.app)**
 
 ## What it does
 
@@ -25,16 +25,18 @@ flowchart TD
     C -- no sources found --> U["Unknown: ask the planning office"]
 ```
 
-If the AI model is unavailable, backup models are tried, then a rule-based check that adds a warning.
+If the AI model is unavailable, backup models are tried. If they all fail, the answer is "unknown" and the review is not charged.
 
 The free tier shows the verdict and warnings. Pro adds the citations, detailed findings and permit checklist.
 
 ## Coverage
 
-51 jurisdictions in two states:
+70 jurisdictions in four states:
 
-- **Virginia (39):** Albemarle County, Alexandria, Arlington County, Blacksburg, Charlottesville, Chesapeake, Christiansburg, Culpeper County, Danville, Fairfax County, Falls Church, Fredericksburg, Hampton, Hanover County, Harrisonburg, Henrico County, Loudoun County, Lynchburg, Manassas, Montgomery County, Newport News, Norfolk, Portsmouth, Prince George County, Prince William County, Richmond, Roanoke, Roanoke County, Rockingham County, Salem, Spotsylvania County, Stafford County, Staunton, Suffolk, Virginia Beach, Waynesboro, Williamsburg, Winchester, York County
-- **Tennessee (12):** Brentwood, Chattanooga, Clarksville, Franklin, Germantown, Johnson City, Kingsport, Knoxville, Mt. Juliet, Nashville-Davidson County (Metro), Nolensville, Springfield
+- **Virginia (53):** Albemarle County, Alexandria, Arlington County, Bedford County, Blacksburg, Botetourt County, Bristol, Campbell County, Charlottesville, Chesapeake, Chesterfield County, Christiansburg, City of Fairfax, Culpeper County, Danville, Fairfax County, Falls Church, Fauquier County, Fredericksburg, Hampton, Hanover County, Harrisonburg, Henrico County, Herndon, Hopewell, Isle of Wight County, James City County, Loudoun County, Lynchburg, Manassas, Montgomery County, New Kent County, Newport News, Norfolk, Petersburg, Portsmouth, Powhatan County, Prince George County, Prince William County, Richmond, Roanoke, Roanoke County, Rockingham County, Salem, Spotsylvania County, Stafford County, Staunton, Suffolk, Virginia Beach, Waynesboro, Williamsburg, Winchester, York County
+- **Tennessee (15):** Brentwood, Chattanooga, Clarksville, Collierville, Columbia, Franklin, Germantown, Johnson City, Kingsport, Knoxville, Mt. Juliet, Nashville-Davidson County (Metro), Nolensville, Spring Hill, Springfield
+- **California (1):** San Diego
+- **New York (1):** New York City
 
 ## Why you can check the answers
 
