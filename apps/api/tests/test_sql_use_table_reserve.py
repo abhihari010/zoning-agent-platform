@@ -1097,6 +1097,8 @@ def test_hamptons_pdf_use_table_answers_everyday_projects() -> None:
         ("A", "R-22", "1-family detached dwelling", "P*"),
         ("A", "C-1", "retail sales, general (A)", "P"),
         ("A", "C-1", "restaurant 2", "ZA*"),
+        ("A", "M-1", "appliances, food", "P"),
+        ("A", "M-2", "paint, paper, plastic]", "P"),
         ("B", "DT-3", "restaurant 1", "blank"),
         ("B", "RT-1", "restaurant 1", "P*"),
     ):
