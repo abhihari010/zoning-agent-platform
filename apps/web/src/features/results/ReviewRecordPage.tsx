@@ -167,6 +167,25 @@ export function ReviewRecordPage({
     }
   }
 
+  // At the daily limit the project is saved and the review is refused.
+  const neverRan = error === "Analysis not found" && Boolean(summary);
+
+  async function onRunSaved() {
+    try {
+      setContinuing(true);
+      setContinueError("");
+      setResult(await analyzeProject(projectId));
+      setError(null);
+      onRefresh();
+    } catch (runError) {
+      setContinueError(
+        runError instanceof Error ? runError.message : "Failed to run this review.",
+      );
+    } finally {
+      setContinuing(false);
+    }
+  }
+
   function downloadChecklist() {
     if (!result) {
       return;
@@ -207,7 +226,42 @@ export function ReviewRecordPage({
     return (
       <section className="enter enter-1 mx-auto max-w-[760px]">
         <div className="sheet p-6">
-          <p className="text-sm leading-6 text-ink-soft">{error}</p>
+          <p className="text-sm leading-6 text-ink-soft">
+            {neverRan
+              ? "This project was saved, but its review never ran."
+              : error}
+          </p>
+          {neverRan && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  void onRunSaved();
+                }}
+                disabled={continuing}
+                className="btn-primary mr-2 mt-4 px-3 py-1.5 text-sm"
+              >
+                {continuing ? "Reviewing…" : "Run this review"}
+              </button>
+              {authMode === "supabase" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void onDelete();
+                  }}
+                  disabled={deleting || continuing}
+                  className="btn-danger mr-2 mt-4 px-3 py-1.5 text-sm"
+                >
+                  {deleting ? "Deleting review…" : "Delete review"}
+                </button>
+              )}
+            </>
+          )}
+          {neverRan && continueError && (
+            <p role="alert" className="mt-3 text-sm leading-6 text-verdict-stop">
+              {continueError}
+            </p>
+          )}
           <button
             type="button"
             onClick={() => navigate("/reviews")}
