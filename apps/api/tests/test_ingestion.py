@@ -364,3 +364,32 @@ def test_source_text_hash_changes_when_only_line_structure_differs():
         return build_source_chunks([entry])[0].source_text_hash
 
     assert hash_of("A | P | \nB | | P") != hash_of("A | P | B | | P")
+
+
+def test_second_table_of_the_same_width_gets_its_own_header():
+    # Manassas: only a one-cell title parts the residential table from the commercial one, and
+    # an R-1 parcel was told a restaurant is permitted, from B-2's column.
+    from app.ai.use_table import resolve_use_column
+
+    filler = [f"Use number {i} | | P | | |" for i in range(12)]
+    text = "\n".join([
+        "| A-1 | R-1 | R-2 | R-2-S |", *filler, "Restaurant | | | | |",
+        "TABLE 2 |", "Use Type | Zoning Districts | |", "| I-A | B-2 1 | B-3.5 | B-4 |",
+        "COMMERCIAL |", *filler, "Restaurant | | P | | P |",
+    ])
+    last = _chunk_text(text, max_chars=200)[-1]
+
+    assert last.startswith("| I-A | B-2 1 | B-3.5 | B-4 |")
+    assert "[B2 = P]" in resolve_use_column(last, "B2").split("\n")[-1]
+    assert "[B3.5 = blank]" in resolve_use_column(last, "B3.5").split("\n")[-1]
+    assert "R1 =" not in resolve_use_column(last, "R1")
+
+
+def test_a_row_of_footnoted_marks_is_not_a_header():
+    # Fairfax marks uses "P1 | P2 | P3"; the rows under them keep their district names.
+    header = "| R-1 | R-2 | R-3 |"
+    rows = ["Hotel or Motel | P1 | P2 | P3 |", *[f"Use number {i} | P | | P |" for i in range(20)]]
+    chunks = _chunk_text("\n".join([header, *rows]), max_chars=200)
+
+    assert len(chunks) > 1
+    assert all(chunk.startswith(header) for chunk in chunks)
