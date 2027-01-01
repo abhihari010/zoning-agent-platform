@@ -17,14 +17,19 @@ def sections_not_in_sources(answer: str, sources: str) -> list[str]:
     A subsection or parent of one that is there counts as there: "4.2.3.C" and "4.2" for "4.2.3".
     """
     sources = sources.translate(_DASHES)
-    missing = []
-    for number in dict.fromkeys(m.rstrip(".:-") for m in _SECTION.findall(answer.translate(_DASHES))):
-        part = number
+
+    def there(part: str) -> bool:
         while part and not re.search(rf"(?<![\w.-]){re.escape(part)}(?!\w)", sources, re.IGNORECASE):
             # Drop a lettered tail or its digit, never the section number itself.
             shorter = re.sub(r"(?:[.:-]?[A-Za-z]|(?<=[A-Za-z])[.:-]\d+)$", "", part)
             part = shorter if shorter != part else ""
-        if not part:
+        return bool(part)
+
+    missing = []
+    for number in dict.fromkeys(m.rstrip(".:-") for m in _SECTION.findall(answer.translate(_DASHES))):
+        # "4.2-4.5" can be two sections, or one where the city numbers them that way ("35.2-42.3").
+        ends = re.fullmatch(r"(\d+\.[\w.]+)-(\d+\.[\w.]+)", number)
+        if not there(number) and not (ends and all(map(there, ends.groups()))):
             missing.append(number)
     return missing
 

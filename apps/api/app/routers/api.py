@@ -64,7 +64,7 @@ from app.auth import AuthContext, get_request_auth, require_user
 from app.services import analyze_project, ensure_seed_sources, normalize_address, suggest_addresses
 from app.startup import readiness_health
 from app.storage import store
-from app.tools.address_tool import street_warning
+from app.tools.address_tool import is_match_warning, street_warning
 
 logger = logging.getLogger(__name__)
 
@@ -241,6 +241,7 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
         latitude=address_result.latitude,
         longitude=address_result.longitude,
         legal_ack_at=_legal_ack_at,
+        address_warnings=[warning for warning in address_result.warnings if is_match_warning(warning)],
     )
     try:
         store.create_project(project)
@@ -353,7 +354,10 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             ),
         )
         # Said again here so that it stays with the saved result.
-        warnings = [*street_warning(project.input_address or "", project.normalized_address), *result.warnings]
+        match_warnings = project.address_warnings
+        if match_warnings is None:
+            match_warnings = street_warning(project.input_address or "", project.normalized_address)
+        warnings = [*match_warnings, *result.warnings]
         result = result.model_copy(
             update={"free_follow_up": resuming_clarification, "clarification_answers": answers, "warnings": warnings}
         )

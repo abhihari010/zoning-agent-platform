@@ -209,6 +209,10 @@ def place_warning(typed: str, matched: str, components: list[dict[str, Any]]) ->
     return [_place_text(typed, matched)]
 
 
+def is_match_warning(warning: str) -> bool:
+    return warning.startswith('You entered "')
+
+
 def _place_text(typed: str, matched: str) -> str:
     return (
         f'You entered "{typed}", and the closest match on the map is {matched}. '
