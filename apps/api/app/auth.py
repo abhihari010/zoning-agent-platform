@@ -4,13 +4,14 @@ import base64
 import hashlib
 import hmac
 import json
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Literal
 
 import jwt as pyjwt
 from jwt import PyJWKClient
-from jwt.exceptions import PyJWKClientConnectionError
+from jwt.exceptions import PyJWKClientConnectionError, PyJWKClientError
 from fastapi import HTTPException, Request
 
 from app.models import UserRecord
@@ -19,6 +20,23 @@ from app.storage import store
 
 # Per-project JWKS client cache (ES256 / asymmetric Supabase tokens)
 _jwks_clients: dict[str, PyJWKClient] = {}
+
+
+class _JWKSClient(PyJWKClient):
+    """Fetches the keys again for an unknown key id at most every 30 seconds.
+
+    Anyone can send a made-up key id, and each one cost a fetch from Supabase.
+    """
+
+    _next_refresh = 0.0
+
+    def get_signing_keys(self, refresh: bool = False):
+        if refresh:
+            now = time.monotonic()
+            refresh = now >= self._next_refresh
+            if refresh:
+                self._next_refresh = now + 30
+        return super().get_signing_keys(refresh)
 
 
 AuthMode = Literal["disabled", "supabase"]
@@ -132,6 +150,8 @@ def _decode_supabase_jwt(token: str, settings: Settings) -> dict[str, Any]:
         header = json.loads(_base64url_decode(parts[0]))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=403, detail="Invalid JWT header.") from exc
+    if not isinstance(header, dict):
+        raise HTTPException(status_code=403, detail="Invalid JWT header.")
 
     alg = header.get("alg")
     if alg == "HS256":
@@ -175,7 +195,7 @@ def _decode_es256_jwt(token: str, project_url: str, anon_key: str = "") -> dict[
     if project_url not in _jwks_clients:
         jwks_url = f"{project_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
         headers = {"apikey": anon_key} if anon_key else {}
-        _jwks_clients[project_url] = PyJWKClient(jwks_url, cache_keys=True, headers=headers)
+        _jwks_clients[project_url] = _JWKSClient(jwks_url, cache_keys=True, headers=headers)
     try:
         signing_key = _jwks_clients[project_url].get_signing_key_from_jwt(token)
         return pyjwt.decode(
@@ -186,6 +206,8 @@ def _decode_es256_jwt(token: str, project_url: str, anon_key: str = "") -> dict[
         )
     except PyJWKClientConnectionError as exc:
         raise HTTPException(status_code=503, detail=f"JWKS endpoint unreachable: {exc}")
+    except (PyJWKClientError, TypeError) as exc:  # TypeError: a key id that is a list
+        raise HTTPException(status_code=401, detail="JWT signing key is not recognized.") from exc
     except pyjwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="JWT is expired.")
     except pyjwt.InvalidTokenError as exc:

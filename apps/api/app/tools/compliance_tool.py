@@ -326,7 +326,7 @@ def _legacy_compliance_result(
                 category="general",
                 status=_finding_status_from_decision(decision),
                 summary=summary,
-                citation_ids=citation_ids[:3],
+                citation_ids=[],  # the model named none, and the first three would be a guess
                 confidence=confidence,
             )
         ],

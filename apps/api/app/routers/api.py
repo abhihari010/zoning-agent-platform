@@ -66,7 +66,7 @@ from app.auth import AuthContext, get_request_auth, require_user
 from app.services import analyze_project, ensure_seed_sources, normalize_address, suggest_addresses
 from app.startup import readiness_health
 from app.storage import store
-from app.tools.address_tool import street_warning
+from app.tools.address_tool import is_match_warning, street_warning
 
 logger = logging.getLogger(__name__)
 
@@ -243,6 +243,7 @@ def intake_project(payload: IntakeRequest, request: Request) -> IntakeResponse:
         latitude=address_result.latitude,
         longitude=address_result.longitude,
         legal_ack_at=_legal_ack_at,
+        address_warnings=[warning for warning in address_result.warnings if is_match_warning(warning)],
     )
     try:
         store.create_project(project)
@@ -381,7 +382,10 @@ def _run_analysis(project: ProjectRecord, payload: AnalyzeRequest, auth: AuthCon
             ),
         )
         # Said again here so that it stays with the saved result.
-        warnings = [*street_warning(project.input_address or "", project.normalized_address), *result.warnings]
+        match_warnings = project.address_warnings
+        if match_warnings is None:
+            match_warnings = street_warning(project.input_address or "", project.normalized_address)
+        warnings = [*match_warnings, *result.warnings]
         result = result.model_copy(
             update={"free_follow_up": resuming_clarification, "clarification_answers": answers, "warnings": warnings}
         )
@@ -501,7 +505,11 @@ def get_trace(project_id: UUID, request: Request):
     return {"events": store.get_audit_events(project_id)}
 
 
-@router.get("/ingestion/sources", response_model=SourceRegistryListResponse)
+@router.get(
+    "/ingestion/sources",
+    response_model=SourceRegistryListResponse,
+    dependencies=[Depends(require_admin_access)],
+)
 def list_sources(
     limit: int = Query(default=100, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
@@ -520,12 +528,32 @@ def list_sources(
     )
 
 
-@router.get("/ingestion/sources/{source_id}", response_model=SourceRegistryEntry)
+@router.get(
+    "/ingestion/sources/{source_id}",
+    response_model=SourceRegistryEntry,
+    dependencies=[Depends(require_admin_access)],
+)
 def get_source(source_id: str) -> SourceRegistryEntry:
     source = store.get_source(source_id)
     if source is None:
         raise HTTPException(status_code=404, detail=f"Source '{source_id}' not found.")
     return source
+
+
+def _keep_unsent_fields(sent: SourceRegistryEntry) -> SourceRegistryEntry:
+    """The stored source with the sent fields changed: the editor sends no full text or metadata."""
+    stored = store.get_source(sent.source_id)
+    if stored is None:
+        return sent
+    derived = {"content_hash", "source_version"}
+    kept = stored.model_dump(exclude=derived)
+    if stored.full_text == stored.excerpt:
+        del kept["full_text"]  # it was only ever the excerpt, so it follows the new one
+    changes = sent.model_dump(include=sent.model_fields_set - {"content_hash"})
+    merged = SourceRegistryEntry.model_validate({**kept, **changes})
+    if "source_version" not in sent.model_fields_set and merged.content_hash == stored.content_hash:
+        merged.source_version = stored.source_version
+    return merged
 
 
 @router.post(
@@ -534,7 +562,7 @@ def get_source(source_id: str) -> SourceRegistryEntry:
     dependencies=[Depends(require_admin_access)],
 )
 def upsert_source(payload: SourceRegistryUpsertRequest) -> SourceRegistryListResponse:
-    store.upsert_source(payload.source)
+    store.upsert_source(_keep_unsent_fields(payload.source))
     invalidate_all_caches()
     limit = 100
     return SourceRegistryListResponse(
@@ -545,7 +573,11 @@ def upsert_source(payload: SourceRegistryUpsertRequest) -> SourceRegistryListRes
     )
 
 
-@router.get("/ingestion/status", response_model=SourceIndexStatusResponse)
+@router.get(
+    "/ingestion/status",
+    response_model=SourceIndexStatusResponse,
+    dependencies=[Depends(require_admin_access)],
+)
 def ingestion_status() -> SourceIndexStatusResponse:
     readiness = ensure_source_index_ready()
     settings = get_settings()

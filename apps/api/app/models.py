@@ -155,10 +155,12 @@ class SourceRegistryEntry(BaseModel):
         body = " ".join((self.full_text or self.excerpt).split())
         if not self.full_text:
             self.full_text = self.excerpt
+            self.model_fields_set.discard("full_text")  # filled in, not sent
         if body:
             self.content_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
         if self.content_hash and not self.source_version:
             self.source_version = self.content_hash[:16]
+            self.model_fields_set.discard("source_version")
         return self
 
 
@@ -460,6 +462,8 @@ class ProjectRecord(BaseModel):
     longitude: float | None = None
     status: Literal["created", "analyzed"] = "created"
     legal_ack_at: datetime | None = None
+    # Shown again with the result; None on projects saved before this was kept.
+    address_warnings: list[str] | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

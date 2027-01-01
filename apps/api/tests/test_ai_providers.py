@@ -947,3 +947,53 @@ def test_the_prompt_asks_for_confidence_on_the_shared_scale() -> None:
     from app.ai.openai_provider import CONFIDENCE_INSTRUCTIONS
 
     assert "confidence (number)" in ANALYSIS_SYSTEM_PROMPT and ANALYSIS_SYSTEM_PROMPT.endswith(CONFIDENCE_INSTRUCTIONS)
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_a_result_with_a_hit_whose_text_is_missing_is_not_cached(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, missing: bool
+) -> None:
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("VECTOR_PROVIDER", "qdrant")
+    monkeypatch.setenv("QDRANT_URL", "http://localhost:6333")
+    monkeypatch.setenv("CACHE_ENABLED", "true")
+    source_store = SQLiteStore(tmp_path / "sources.sqlite3")
+    source_store.upsert_source(
+        SourceRegistryEntry(
+            source_id="coffee-rule",
+            title="Coffee Rule",
+            excerpt="Coffee shops require parking review.",
+            section_ref="Sec 10.2",
+            jurisdiction_id="blacksburg-va",
+            districts=["mixed-use-core"],
+            uses=["food_service"],
+        )
+    )
+    chunks = build_source_chunks(source_store.list_sources())
+    source_store.replace_source_chunks(chunks)
+    hits = [SimpleNamespace(chunk_id=chunks[0].chunk_id, score=0.9)]
+    if missing:
+        hits.append(SimpleNamespace(chunk_id="stored-after-the-vectors", score=0.9))
+    monkeypatch.setattr("app.rag.vector_store.QdrantVectorStore.query", lambda *args, **kwargs: hits)
+    cached = []
+    monkeypatch.setattr(
+        "app.cache.get_cache",
+        lambda: SimpleNamespace(
+            get=lambda *_: None,
+            put=lambda *_args, **_kwargs: cached.append(1),
+            invalidate_namespaces=lambda *_: None,
+        ),
+    )
+
+    result = HybridLocalRetrievalProvider(source_store, embedding_provider=LocalHashEmbeddingProvider()).retrieve(
+        RetrievalProviderRequest(
+            district="mixed-use-core",
+            inferred_use="food_service",
+            project_description="coffee shop",
+            jurisdiction_id="blacksburg-va",
+        )
+    )
+
+    assert result.citations
+    assert len(cached) == (0 if missing else 1)

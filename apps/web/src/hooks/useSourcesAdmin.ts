@@ -24,11 +24,13 @@ const SOURCES_PAGE_SIZE = 100;
 export function useSourcesAdmin({
   canLoadPrivateData,
   canUseAdminTools,
+  onAdminPage,
   authSession,
   onWorkspaceChange,
 }: {
   canLoadPrivateData: boolean;
   canUseAdminTools: boolean;
+  onAdminPage: boolean;
   authSession: Session | null;
   onWorkspaceChange: (workspace: Workspace) => void;
 }) {
@@ -92,7 +94,7 @@ export function useSourcesAdmin({
   }, [canLoadPrivateData, canUseAdminTools, authSession, adminAccessKey]);
 
   useEffect(() => {
-    if (!canLoadPrivateData) {
+    if (!canLoadPrivateData || !canUseAdminTools || !onAdminPage) {
       return;
     }
 
@@ -127,7 +129,7 @@ export function useSourcesAdmin({
     return () => {
       cancelled = true;
     };
-  }, [canLoadPrivateData, authSession]);
+  }, [canLoadPrivateData, canUseAdminTools, onAdminPage, authSession, adminAccessKey]);
 
   async function refreshSources(message?: string) {
     const [nextSources, nextIndexStatus] = await Promise.all([
@@ -184,7 +186,7 @@ export function useSourcesAdmin({
     clearAdminAccessKey();
     setStoredAdminAccessKey("");
     setAdminAccessInput("");
-    setAdminAccessMessage("Source admin key cleared. Source status and catalog remain visible.");
+    setAdminAccessMessage("Source admin key cleared.");
   }
 
   async function onSaveSource() {

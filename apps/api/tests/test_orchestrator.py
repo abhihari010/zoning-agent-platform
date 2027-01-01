@@ -412,3 +412,29 @@ def test_natural_area_review_waits_for_the_answer_about_new_construction(monkeyp
     assert "Please provide operating hours." in bare.follow_up_questions
     assert not any("construction scope" in q for q in bare.follow_up_questions)
     assert "construction scope" not in " ".join(run("Open a sit-down restaurant with sixty seats for dinner guests.", reply="No").follow_up_questions)
+
+
+def test_an_invented_section_number_is_pointed_out(monkeypatch) -> None:
+    class Inventor(_SureRestrictedProvider):
+        def generate_analysis(self, request: AnalysisProviderRequest) -> AnalysisProviderResult:
+            return AnalysisProviderResult(
+                decision="likely_allowed", summary="Allowed by right under Sec. 99-999.", confidence=0.95, required_permits=[]
+            )
+
+    result = _analyze_full_brief(monkeypatch, Inventor())
+    assert result.feasibility.confidence == 0.3 and not result.citation_validation.valid
+    assert any("99-999" in warning for warning in result.warnings)
+    assert not any("could not be confirmed" in warning for warning in result.warnings)
+
+
+def test_sections_the_sources_do_contain_are_not_flagged() -> None:
+    from app.tools.citation_tool import sections_not_in_sources
+
+    sources = "Sec. 130-241. - Use tables.\n§ 4.2.3 Uses\nC. Accessory\nSection 30-447.11"
+    # The model writes non-breaking hyphens and spaces.
+    assert sections_not_in_sources("Sec.\u202f130\u2011241(b), §4.2.3.C.2 and Section 4.2", sources) == []
+    assert sections_not_in_sources("§ 130-24 and Section 30-447.1", sources) == ["130-24", "30-447.1"]
+    assert sections_not_in_sources("Sections 4.2\u20134.5", "Sec. 4.2 and Sec. 4.5") == []
+    assert sections_not_in_sources("Sections 130-241\u2013130-243", "Sec. 130-241. Sec. 130-243.") == []
+    assert sections_not_in_sources("Sections 130-241\u2013130-249", "Sec. 130-241.") == ["130-241-130-249"]
+    assert sections_not_in_sources("Sec. 35.2-42.9", "Sec. 35.2-42.3") == ["35.2-42.9"]

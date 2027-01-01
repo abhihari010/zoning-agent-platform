@@ -197,6 +197,7 @@ export function App() {
   } = useSourcesAdmin({
     canLoadPrivateData,
     canUseAdminTools,
+    onAdminPage: workspace === "admin",
     authSession,
     onWorkspaceChange: setWorkspace,
   });
@@ -788,6 +789,7 @@ export function App() {
         ) : workspace === "saved" ? (
           recordProjectId ? (
             <ReviewRecordPage
+              key={recordProjectId}
               projectId={recordProjectId}
               projects={projects}
               projectsLoading={projectsLoading}

@@ -93,6 +93,8 @@ _DIMENSIONAL_VALUE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# A reindex is under way: the answer may lack a section, so it is not cached.
+_HITS_WITHOUT_TEXT = "vector hits without stored text"
 _CACHE_NAMESPACE = "retrieval"
 
 
@@ -222,7 +224,9 @@ class HybridLocalRetrievalProvider:
         # Cache store
         # ------------------------------------------------------------------ #
         # A fallback is weaker, and would outlive the outage in the cache.
-        degraded = result.diagnostics is not None and result.diagnostics.fallback_used
+        degraded = result.diagnostics is not None and (
+            result.diagnostics.fallback_used or result.diagnostics.fallback_reason == _HITS_WITHOUT_TEXT
+        )
         if cache_key and settings.cache_enabled and result.citations and not degraded:
             try:
                 from app.cache import get_cache
@@ -425,7 +429,7 @@ class HybridLocalRetrievalProvider:
             vector_hit_count=len(vector_hits),
             vector_provider=settings.vector_provider,
             fallback_used=False,
-            fallback_reason=None,
+            fallback_reason=_HITS_WITHOUT_TEXT if any(h.chunk_id not in chunk_by_id for h in vector_hits) else None,
             elapsed_ms=(time.monotonic() - start) * 1000,
         )
         top = _diversify_ranked(ranked)

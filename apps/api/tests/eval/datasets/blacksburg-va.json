@@ -213,5 +213,22 @@
       "min_confidence": 0.0,
       "should_abstain": false
     }
+  },
+  {
+    "id": "blacksburg-va-residential-auto-repair-prohibited",
+    "address": "810 Ellett Rd, Blacksburg, VA 24060",
+    "project_description": "Open a commercial motor vehicle repair shop serving the public on this residential lot, with two employees, weekday hours, in a new detached service garage.",
+    "jurisdiction_id": "blacksburg-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 3041"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.tools.address_tool import AddressTool, street_warning
+from app.tools.address_tool import AddressTool, place_warning, street_warning
 
 
 def test_normalize_known_address() -> None:
@@ -153,3 +153,33 @@ def test_an_accepted_address_on_another_street_carries_the_warning(monkeypatch) 
     _google(monkeypatch, _found())
     result = AddressTool().normalize("1250 N Main St, Blacksburg")
     assert result.confidence == 0.9 and "1250 S Main St" in result.warnings[0]
+
+
+_DANVILLE = [{"long_name": "Danville", "types": ["locality", "political"]}]
+
+
+@pytest.mark.parametrize(
+    ("typed", "matched", "places", "same"),
+    [
+        ("100 Main St, Abingdon, VA 24210", "100 Main St, Danville, VA 24541, USA", _DANVILLE, False),
+        ("100 Main St Abingdon VA", "100 Main St, Danville, VA 24541, USA", _DANVILLE, False),
+        ("100 Main St Danville VA", "100 Main St, Danville, VA 24541, USA", _DANVILLE, True),
+        ("100 Main St, Danville, SC", "100 Main St, Danville, VA 24541, USA", _DANVILLE, False),
+        # The same ZIP: Belle Meade's mail says Nashville.
+        ("1 Oak St, Belle Meade, TN 37205", "1 Oak St, Nashville, TN 37205, USA", [], True),
+        ("1 A St, Fairfax, VA", "1 A St, Vienna, VA 22180, USA", [{"long_name": "Fairfax County", "types": ["administrative_area_level_2"]}], True),
+        ("37-06 30th Ave, Queens, NY", "37-06 30th Ave, Astoria, NY 11103, USA", [{"long_name": "Queens", "types": ["sublocality"]}], True),
+        ("10 Oak St, Mount Juliet, TN", "10 Oak St, Mt. Juliet, TN 37122, USA", [], True),
+        # The "Ct" is a street and not Connecticut.
+        ("100 Main Ct, Danville", "100 Main Ct, Danville, VA 24541, USA", _DANVILLE, True),
+    ],
+)
+def test_a_match_in_another_town_is_pointed_out(typed, matched, places, same) -> None:
+    warnings = place_warning(typed, matched, places)
+    assert warnings == [] if same else matched in warnings[0]
+
+
+def test_the_built_in_address_is_only_blacksburg_virginia(monkeypatch) -> None:
+    sent = _google(monkeypatch, _found("250", state="SC"))
+    AddressTool().normalize("250 S Main St, Blacksburg, SC 29702")
+    assert sent

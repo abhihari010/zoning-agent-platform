@@ -16,11 +16,11 @@ on:
       max_packs:
         description: "Packs to rescrape this run (oldest first)."
         type: number
-        default: 4
+        default: 8
       min_age_days:
         description: "Rescrape packs whose oldest text is at least this old."
         type: number
-        default: 60
+        default: 45
       max_sections:
         description: "Smoke test: scrape only N sections per pack and open no PR. Leave blank for a real run."
         type: string
@@ -54,8 +54,8 @@ jobs:
         continue-on-error: true # still open a PR for the packs that did refresh
         run: >-
           python scripts/rescrape_due_packs.py
-          --max-packs ${{ inputs.max_packs || 4 }}
-          --min-age-days ${{ inputs.min_age_days || 60 }}
+          --max-packs ${{ inputs.max_packs || 8 }}
+          --min-age-days ${{ inputs.min_age_days || 45 }}
           ${{ inputs.max_sections && format('--max-sections {0}', inputs.max_sections) || '' }}
           --summary rescrape-summary.md
 

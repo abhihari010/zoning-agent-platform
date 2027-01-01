@@ -434,3 +434,20 @@ def test_section_ref_normalization_absorbs_marker_and_trailing_period():
     # Distinct sections stay distinct.
     assert _normalize_section_ref("24-3305.") != _normalize_section_ref("24-3306.")
     assert _normalize_section_ref(None) == ""
+
+
+def test_one_prohibited_use_called_allowed_fails_the_gate(tmp_path: Path) -> None:
+    allowed = _SYNTHVILLE_SCENARIOS[0]
+    prohibited = allowed.model_copy(
+        update={"id": "prohibited", "expect": ScenarioExpect(decision_in=["restricted"], must_cite_section_refs=[], min_confidence=0.0)}
+    )
+    good = _make_result("likely_allowed", 0.88, citations=[_synthville_citation()])
+    scorecard = run_eval(
+        [allowed] * 9 + [prohibited],
+        _SYNTHVILLE_JURISDICTION,
+        orchestrator=_MockOrchestrator([good] * 10),
+        source_store=_synthville_store(tmp_path),
+        output_dir=tmp_path / "reports",
+    )
+    assert scorecard.decision_accuracy == 0.9
+    assert scorecard.gate_failures == ["prohibited_as_allowed 1 of 1 > 0"]
