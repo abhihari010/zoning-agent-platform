@@ -3,7 +3,9 @@ from __future__ import annotations
 import hashlib
 import logging
 import secrets
+from contextlib import contextmanager
 from datetime import datetime, time, timezone
+from threading import Lock
 from uuid import UUID, uuid4
 
 import httpx
@@ -294,6 +296,31 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         raise HTTPException(status_code=400, detail="Path project_id must match payload project_id")
 
     project = require_project_access(project_id, auth)
+    with _one_run(project_id):
+        return _run_analysis(project, payload, auth)
+
+
+# ponytail: one API process; a second one needs a row in the database instead.
+_running: set[UUID] = set()
+_running_lock = Lock()
+
+
+@contextmanager
+def _one_run(project_id: UUID):
+    """The browser gives up before a slow run ends, and a second run would be charged."""
+    with _running_lock:
+        if project_id in _running:
+            raise HTTPException(status_code=409, detail="This review is still running. Check again in a minute.")
+        _running.add(project_id)
+    try:
+        yield
+    finally:
+        with _running_lock:
+            _running.discard(project_id)
+
+
+def _run_analysis(project: ProjectRecord, payload: AnalyzeRequest, auth: AuthContext):
+    project_id = project.project_id
     tier = resolve_tier(auth)
     # One delivered verdict, one slot. A needs_clarification result is a
     # question, not a product, and the answer to it re-enters this same

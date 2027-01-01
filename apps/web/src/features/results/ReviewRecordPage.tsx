@@ -174,7 +174,14 @@ export function ReviewRecordPage({
     try {
       setContinuing(true);
       setContinueError("");
-      setResult(await analyzeProject(projectId));
+      // It may have finished since this page loaded, and another run would be charged.
+      const finished = await fetchProjectResult(projectId).catch((loadError) => {
+        if (loadError instanceof Error && loadError.message === "Analysis not found") {
+          return null;
+        }
+        throw loadError;
+      });
+      setResult(finished ?? (await analyzeProject(projectId)));
       setError(null);
       onRefresh();
     } catch (runError) {
@@ -228,7 +235,7 @@ export function ReviewRecordPage({
         <div className="sheet p-6">
           <p className="text-sm leading-6 text-ink-soft">
             {neverRan
-              ? "This project was saved, but its review never ran."
+              ? "This project was saved, but it has no finished review. If you started one a few minutes ago, it may still be running."
               : error}
           </p>
           {neverRan && (
