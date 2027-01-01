@@ -64,11 +64,11 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
         existing_chunk_ids=set,
         upsert_chunks=lambda *_: calls.append("vectors"),
         delete_missing_chunk_ids=lambda _ids: calls.append("prune") or 0,
-        count=lambda: 1,
+        count=lambda: 10_000,
     )
     source = import_source_packs()[0]
     db = SimpleNamespace(
-        upsert_jurisdiction=lambda _record: None,
+        upsert_jurisdiction=lambda _record: calls.append("public"),
         list_sources=lambda: [source],
         list_source_chunks=lambda: stored,
         replace_source_chunks=lambda _chunks: calls.append("text"),
@@ -88,7 +88,7 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
     monkeypatch.setattr("sys.argv", ["reindex_prod", "--skip-import"])
 
     assert reindex_prod.main() == 0
-    assert list(dict.fromkeys(calls)) == ["vectors", "text", "prune"]
+    assert list(dict.fromkeys(calls)) == ["vectors", "text", "prune", "public"]
 
     # Every id is in the index already: only a chunk whose text moved is embedded again.
     chunks = build_source_chunks([source])
@@ -102,4 +102,33 @@ def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> 
     embedder.embed = lambda request: SimpleNamespace(embeddings=[])
     calls.clear()
     assert reindex_prod.main() == 1
+    assert calls == []
+
+    # Batch mode: one failed row must not throw away the vectors that were paid for.
+    from app.ai import gemini_batch_embedding
+
+    monkeypatch.setattr(
+        reindex_prod,
+        "get_settings",
+        lambda: SimpleNamespace(
+            embedding_provider="gemini",
+            vector_provider="qdrant",
+            rag_provider="hybrid_local",
+            gemini_embedding_model="m",
+            gemini_api_key="k",
+            gemini_embedding_dimensions=None,
+        ),
+    )
+    monkeypatch.setattr("sys.argv", ["reindex_prod", "--skip-import", "--batch"])
+    vectors.existing_chunk_ids = set
+    embedded.clear()
+    batch_source = import_source_packs()[1]
+    db.list_sources = lambda: [source, batch_source]
+    wanted = [chunk.chunk_id for chunk in build_source_chunks([source, batch_source])]
+    assert len(wanted) > 1
+    monkeypatch.setattr(
+        gemini_batch_embedding, "run_batch_embedding", lambda rows, **_: {row.chunk_id: [0.1] for row in rows[1:]}
+    )
+    assert reindex_prod.main() == 1
+    assert embedded == wanted[1:]
     assert calls == []

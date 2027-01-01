@@ -308,12 +308,6 @@ export function useSourcesAdmin({
     }
   }
 
-  function resetSourceState() {
-    setSourceMessage("");
-    setSources([]);
-    setIndexStatus(null);
-  }
-
   return {
     sources,
     sourcesTotal,
@@ -344,6 +338,5 @@ export function useSourcesAdmin({
     onImportDocuments,
     onImportSourcePacks,
     loadSourceIntoForm,
-    resetSourceState,
   };
 }

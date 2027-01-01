@@ -77,12 +77,12 @@ def test_production_settings_accept_required_public_beta_configuration(
     monkeypatch.setenv("SUPABASE_PROJECT_URL", "https://example.supabase.co")
     monkeypatch.setenv("SUPABASE_JWT_SECRET", "jwt-secret")
     monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "maps-key")
-    monkeypatch.setenv("CORS_ALLOW_ORIGINS", "https://zoning-agent-platform.vercel.app")
+    monkeypatch.setenv("CORS_ALLOW_ORIGINS", "https://zoningreview.vercel.app")
 
     settings = get_settings()
 
     assert settings.app_env == "production"
-    assert settings.cors_allow_origins == ("https://zoning-agent-platform.vercel.app",)
+    assert settings.cors_allow_origins == ("https://zoningreview.vercel.app",)
 
 
 def test_settings_accepts_local_ai_provider(monkeypatch: pytest.MonkeyPatch) -> None:

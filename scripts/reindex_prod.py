@@ -131,7 +131,7 @@ def main() -> int:
     ensure_seed_sources()
     _log(f"  seed check done in {time.monotonic() - seed_started:0.0f}s")
 
-    # Sync jurisdiction records from the curated data file. The request-time
+    # Read here, written at the end of the run. The request-time
     # seed_jurisdictions_if_empty() only runs when the table is empty, so a prod
     # DB that was seeded earlier never picks up newly added/promoted jurisdictions
     # (e.g. the VA breadth cities). Without this, their sources get indexed but
@@ -146,9 +146,6 @@ def main() -> int:
              "was not found. Install the API editable (pip install -e apps/api) so the "
              "repo data files are importable. Aborting.")
         raise SystemExit(3)
-    for payload in juris_payloads:
-        store.upsert_jurisdiction(JurisdictionRecord.model_validate(payload))
-    _log(f"synced {len(juris_payloads)} jurisdiction records from the data file into the DB.")
 
     if not args.skip_import:
         entries = import_source_packs()
@@ -214,15 +211,17 @@ def main() -> int:
             log=_log,
         )
         missing = [chunk for chunk in pending if chunk.chunk_id not in vectors]
-        if missing:
-            _log(f"ERROR: batch returned no vector for {len(missing)} chunks. Re-run to resume.")
-            return 1
+        # Keep the vectors that were paid for, or one bad row means paying for all of them again.
+        pending = [chunk for chunk in pending if chunk.chunk_id in vectors]
         embedded = 0
         for start in range(0, len(pending), args.slice):
             batch = pending[start : start + args.slice]
             vector_store.upsert_chunks(batch, [vectors[chunk.chunk_id] for chunk in batch])
             embedded += len(batch)
             _log(f"  upserted {embedded}/{len(pending)} embedded chunks")
+        if missing:
+            _log(f"ERROR: batch returned no vector for {len(missing)} chunks. Re-run to embed those.")
+            return 1
     else:
         provider = get_embedding_provider(settings)
         embedded = 0
@@ -232,7 +231,7 @@ def main() -> int:
             embeddings = provider.embed(
                 EmbeddingProviderRequest(texts=[chunk.chunk_text for chunk in batch])
             ).embeddings
-            if not embeddings or any(not embedding for embedding in embeddings):
+            if len(embeddings) != len(batch) or any(not embedding for embedding in embeddings):
                 _log("ERROR: embedding provider returned empty vectors. Stopping; re-run to resume.")
                 return 1
             vector_store.upsert_chunks(batch, embeddings)
@@ -246,7 +245,15 @@ def main() -> int:
     pruned = vector_store.delete_missing_chunk_ids({chunk.chunk_id for chunk in chunks})
     count = vector_store.count()
     _log(f"pruned {pruned} stale points. Qdrant now holds {count} points.")
-    _log("DONE" if count >= len(chunks) else f"WARNING: count {count} < chunks {len(chunks)}")
+    if count < len(chunks):
+        _log(f"ERROR: count {count} < chunks {len(chunks)}. Re-run to embed the rest.")
+        return 1
+
+    # Last, so that a new city is not public before its text can be searched.
+    for payload in juris_payloads:
+        store.upsert_jurisdiction(JurisdictionRecord.model_validate(payload))
+    _log(f"synced {len(juris_payloads)} jurisdiction records from the data file into the DB.")
+    _log("DONE")
     return 0
 
 

@@ -109,7 +109,7 @@ def _parse_json(text: str) -> Any:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Check deployed public-beta configuration.")
     parser.add_argument("--api-url", default="https://zoning-agent-api.onrender.com")
-    parser.add_argument("--web-origin", default="https://zoning-agent-platform.vercel.app")
+    parser.add_argument("--web-origin", default="https://zoningreview.vercel.app")
     return parser.parse_args(argv)
 
 

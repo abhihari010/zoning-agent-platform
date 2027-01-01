@@ -20,7 +20,7 @@ VALID_EMBEDDING_PROVIDERS: set[str] = {"none", "local", "openai", "gemini"}
 VALID_VECTOR_PROVIDERS: set[str] = {"none", "qdrant"}
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "app.sqlite3"
-PRODUCTION_FRONTEND_ORIGIN = "https://zoning-agent-platform.vercel.app"
+PRODUCTION_FRONTEND_ORIGIN = "https://zoningreview.vercel.app"
 
 
 class ConfigurationError(RuntimeError):
