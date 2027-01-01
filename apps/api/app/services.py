@@ -261,23 +261,6 @@ def extract_intent(project_description: str) -> IntentExtraction:
     )
 
 
-def retrieve_zoning_context(
-    district: str,
-    inferred_use: str,
-    project_description: str = "",
-    jurisdiction_id: str | None = None,
-) -> list[SourceCitation]:
-    result = get_retrieval_provider().retrieve(
-        RetrievalProviderRequest(
-            district=district,
-            inferred_use=inferred_use,
-            project_description=project_description,
-            jurisdiction_id=jurisdiction_id,
-        )
-    )
-    return result.citations
-
-
 def _confidence_score(missing_fields: list[str], citations: list[SourceCitation]) -> float:
     base = 0.82
     coverage_penalty = min(0.35, 0.07 * len(missing_fields))

@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import secrets
-from datetime import datetime, time, timezone
+from datetime import date, datetime, time, timezone
 from uuid import UUID, uuid4
 
 import httpx
@@ -128,10 +128,10 @@ def reserve_daily_usage(event_type: str, limit: int, auth: AuthContext) -> None:
         raise HTTPException(status_code=429, detail=f"Daily {event_type} limit reached.")
 
 
-def release_daily_usage(event_type: str, auth: AuthContext) -> None:
-    """Give a unit back when the user got nothing for it."""
+def release_daily_usage(event_type: str, auth: AuthContext, usage_date: date | None = None) -> None:
+    """Give a unit back when the user got nothing for it. A run can end the day after it was charged."""
     if auth.user_id:
-        store.release_usage(event_type, auth.user_id, datetime.now(timezone.utc).date())
+        store.release_usage(event_type, auth.user_id, usage_date or datetime.now(timezone.utc).date())
 
 
 def _address_service_error(exc: Exception) -> HTTPException:
@@ -314,13 +314,14 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         and not prior.result.free_follow_up
     )
     answers = dict(payload.clarification_answers)
-    if prior is not None and prior.result.status == "needs_clarification":
+    if prior is not None:
         answers = {**prior.result.clarification_answers, **answers}
 
     def claim_follow_up(claimed: bool) -> None:
         used = prior.result.model_copy(update={"free_follow_up": claimed})
         store.save_analysis(prior.model_copy(update={"result": used}))
 
+    charged_on = datetime.now(timezone.utc).date()
     if resuming_clarification:
         # Before the run, or several sent at once would all be free.
         claim_follow_up(True)
@@ -363,7 +364,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
         if resuming_clarification:
             claim_follow_up(False)
         else:
-            release_daily_usage("analysis", auth)
+            release_daily_usage("analysis", auth, charged_on)
         raise
     if result.analysis_unavailable:
         if resuming_clarification:
@@ -371,7 +372,7 @@ def analyze(project_id: UUID, payload: AnalyzeRequest, request: Request):
             # shown, and giving it back would make a follow-up that always fails a free review.
             claim_follow_up(False)
         else:
-            release_daily_usage("analysis", auth)
+            release_daily_usage("analysis", auth, charged_on)
     store.audit(f"analysis.completed.{result.status}", str(project_id), user_id=auth.user_id)
     return gate_result_for_tier(result, tier)
 

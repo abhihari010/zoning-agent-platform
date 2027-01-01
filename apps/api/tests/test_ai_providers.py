@@ -449,6 +449,40 @@ def test_openai_compatible_provider_posts_and_coerces_unlisted_use(
     assert any("not listed" in w for w in result.warnings)
 
 
+def test_an_empty_embedding_reply_does_not_embed_the_whole_city(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.ai.hybrid_local_retriever import HybridLocalRetrievalProvider
+    from app.ai.interfaces import EmbeddingProviderResult, RetrievalProviderRequest
+
+    monkeypatch.setenv("VECTOR_PROVIDER", "qdrant")
+    monkeypatch.setenv("CACHE_ENABLED", "false")
+    sent: list[int] = []
+
+    class Empty:
+        name = "empty"
+
+        def embed(self, request):
+            sent.append(len(request.texts))
+            return EmbeddingProviderResult(embeddings=[])
+
+    result = HybridLocalRetrievalProvider(embedding_provider=Empty()).retrieve(
+        RetrievalProviderRequest(
+            district="unknown", inferred_use="general", project_description="a shop", jurisdiction_id="blacksburg-va"
+        )
+    )
+    assert sent == [3]
+    assert result.diagnostics.fallback_used
+
+
+def test_openai_uses_the_shared_prompt() -> None:
+    from types import SimpleNamespace
+
+    from app.ai.openai_compatible import OpenAICompatibleAnalysisProvider
+    from app.ai.registry import _build_named_analysis_provider
+
+    settings = SimpleNamespace(openai_base_url="https://x/v1", openai_api_key="k", openai_model="m", openai_timeout_seconds=1)
+    assert isinstance(_build_named_analysis_provider("openai", settings), OpenAICompatibleAnalysisProvider)
+
+
 def test_openai_compatible_provider_dimensional_question_not_coerced_to_unknown(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

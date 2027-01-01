@@ -194,7 +194,6 @@ export function App() {
     onImportDocuments,
     onImportSourcePacks,
     loadSourceIntoForm,
-    resetSourceState,
   } = useSourcesAdmin({
     canLoadPrivateData,
     canUseAdminTools,

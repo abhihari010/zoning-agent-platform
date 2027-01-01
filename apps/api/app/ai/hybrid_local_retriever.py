@@ -352,11 +352,10 @@ class HybridLocalRetrievalProvider:
                 quick=True,
             )
         ).embeddings
-        if not emb_resp:
-            return None
-        query_embedding = emb_resp[0]
+        query_embedding = emb_resp[0] if emb_resp else []
         if not query_embedding:
-            return None
+            # Caught by retrieve(): keyword search, without embedding every chunk of the city.
+            raise RuntimeError("the embedding provider returned no vector")
         permit_embedding = emb_resp[1] if len(emb_resp) > 1 else None
         district_embedding = emb_resp[2] if len(emb_resp) > 2 else None
 

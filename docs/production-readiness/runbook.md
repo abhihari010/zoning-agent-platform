@@ -4,7 +4,7 @@ Last updated: June 1, 2026
 
 ## Architecture
 
-- Frontend: Vercel project `zoning-agent-platform` at `https://zoning-agent-platform.vercel.app`.
+- Frontend: Vercel project `zoning-agent-platform` at `https://zoningreview.vercel.app`.
 - Backend: Render web service `zoning-agent-api` at `https://zoning-agent-api.onrender.com`.
 - Database: Supabase free Postgres for public beta through `DATABASE_URL`.
 - Retrieval: `hybrid_local` RAG over a **Qdrant** vector index (`VECTOR_PROVIDER=qdrant`), embeddings via **Gemini**, analysis via **Groq**. SQL source chunks remain the rebuildable source of truth; Qdrant is reindexed from them via the offline retag script.
@@ -33,7 +33,7 @@ Render production:
 - `SUPABASE_PROJECT_URL=<Supabase project URL>`
 - `SUPABASE_JWT_SECRET=<Supabase JWT secret>`
 - `GOOGLE_MAPS_API_KEY=<restricted Google Maps key>`
-- `CORS_ALLOW_ORIGINS=https://zoning-agent-platform.vercel.app`
+- `CORS_ALLOW_ORIGINS=https://zoningreview.vercel.app`
 - `AI_PROVIDER=groq`
 - `GROQ_API_KEY=<Groq key>`
 - `AI_PROVIDER_FALLBACKS=cerebras,openrouter` with `CEREBRAS_API_KEY` / `OPENROUTER_API_KEY` — keeps Groq from being a single point of failure. A fallback with no key is skipped, so the chain degrades to plain Groq rather than breaking.
@@ -80,7 +80,7 @@ python scripts\check_source_freshness.py --max-age-days 90
 9. Run config smoke:
 
 ```powershell
-python scripts\check_production_config.py --api-url https://zoning-agent-api.onrender.com --web-origin https://zoning-agent-platform.vercel.app
+python scripts\check_production_config.py --api-url https://zoning-agent-api.onrender.com --web-origin https://zoningreview.vercel.app
 ```
 
 10. Run authenticated API smoke with a dedicated Supabase smoke user:
@@ -96,7 +96,7 @@ python scripts\smoke_public_api.py
 11. Run browser smoke:
 
 ```powershell
-$env:WEB_BASE_URL="https://zoning-agent-platform.vercel.app"
+$env:WEB_BASE_URL="https://zoningreview.vercel.app"
 $env:E2E_MODE="live"
 npm run test:e2e
 ```
