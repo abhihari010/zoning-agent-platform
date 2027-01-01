@@ -618,7 +618,7 @@ def reindex_sources(
     store.prune_source_chunks(all_chunk_ids)
     if vector_result is not None:
         vector_result = sync_vector_index(
-            [], embedding_provider, settings, prune=True, prune_keep_ids=all_chunk_ids
+            [], embedding_provider, settings, prune=not vector_warnings, prune_keep_ids=all_chunk_ids
         )
         vector_warnings.extend(vector_result.warnings)
 

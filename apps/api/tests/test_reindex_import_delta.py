@@ -53,3 +53,42 @@ def test_a_source_dropped_from_its_pack_is_no_longer_retrievable(tmp_path: Path)
     left = {entry.source_id for entry in everything[1:]}
     assert {s.source_id for s in store.list_sources()} == left
     assert {c.source_id for c in store.list_source_chunks()} == left
+
+
+def test_new_vectors_are_stored_before_the_text_that_needs_them(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    calls: list[str] = []
+    vectors = SimpleNamespace(
+        existing_chunk_ids=set,
+        upsert_chunks=lambda *_: calls.append("vectors"),
+        delete_missing_chunk_ids=lambda _ids: calls.append("prune") or 0,
+        count=lambda: 1,
+    )
+    source = import_source_packs()[0]
+    db = SimpleNamespace(
+        upsert_jurisdiction=lambda _record: None,
+        list_sources=lambda: [source],
+        replace_source_chunks=lambda _chunks: calls.append("text"),
+    )
+    embedder = SimpleNamespace(embed=lambda request: SimpleNamespace(embeddings=[[0.1]] * len(request.texts)))
+    monkeypatch.setattr(reindex_prod, "store", db)
+    monkeypatch.setattr(reindex_prod, "ensure_seed_sources", lambda: None)
+    monkeypatch.setattr(reindex_prod, "QdrantVectorStore", lambda **_: vectors)
+    monkeypatch.setattr(reindex_prod, "get_embedding_provider", lambda _settings: embedder)
+    monkeypatch.setattr(
+        reindex_prod,
+        "get_settings",
+        lambda: SimpleNamespace(
+            embedding_provider="gemini", vector_provider="qdrant", rag_provider="hybrid_local", gemini_embedding_model="m"
+        ),
+    )
+    monkeypatch.setattr("sys.argv", ["reindex_prod", "--skip-import"])
+
+    assert reindex_prod.main() == 0
+    assert list(dict.fromkeys(calls)) == ["vectors", "text", "prune"]
+
+    embedder.embed = lambda request: SimpleNamespace(embeddings=[])
+    calls.clear()
+    assert reindex_prod.main() == 1
+    assert calls == []

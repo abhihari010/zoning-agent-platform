@@ -2,6 +2,9 @@ import os
 
 import pytest
 
+# Before any import of the app: a repo-root .env can name the production search index.
+os.environ["VECTOR_PROVIDER"] = "none"
+
 
 @pytest.fixture(autouse=True, scope="session")
 def _disable_parcel_gis_by_default():

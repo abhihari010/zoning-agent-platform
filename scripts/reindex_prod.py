@@ -176,7 +176,6 @@ def main() -> int:
     build_started = time.monotonic()
     sources = store.list_sources()
     chunks = build_source_chunks(sources)
-    store.replace_source_chunks(chunks)
     _log(f"built {len(chunks)} chunks from {len(sources)} sources in {time.monotonic() - build_started:0.0f}s.")
 
     vector_store = QdrantVectorStore(settings=settings)
@@ -233,6 +232,9 @@ def main() -> int:
             elapsed = time.monotonic() - started
             _log(f"  embedded {embedded}/{len(pending)} (+{len(batch)})  {elapsed:0.0f}s elapsed")
 
+    # New vectors first, then the text, then the prune. Text first hid every changed section
+    # from search until its vector arrived, which takes hours in batch mode.
+    store.replace_source_chunks(chunks)
     pruned = vector_store.delete_missing_chunk_ids({chunk.chunk_id for chunk in chunks})
     count = vector_store.count()
     _log(f"pruned {pruned} stale points. Qdrant now holds {count} points.")
