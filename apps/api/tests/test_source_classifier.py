@@ -277,3 +277,11 @@ def test_blacksburg_pack_import_enriches_scraped_sections_additively() -> None:
     assert "food-service" in entries["blacksburg-va-sec-4555"].uses
     assert entries["blacksburg-va-sec-2103"].districts == ["unknown"]
     assert entries["blacksburg-va-sec-2103"].uses == ["general"]
+
+
+def test_lynchburg_sections_carry_their_own_district_code():
+    # "ARTICLE IV. - BASE ZONING DISTRICTS" gave all 59 of them the code "BASE" (#527).
+    tags = {s.section_ref: (s.districts, s.uses) for s in import_source_packs() if s.jurisdiction_id == "lynchburg-va"}
+    assert tags["Sec. 35.2-42.2"] == (["residential-low-density", "R-2"], ["general", "principal_uses"])
+    assert tags["Sec. 35.2-44.2"][0] == ["residential-low-density", "R-4"]
+    assert not any("BASE" in districts for districts, _ in tags.values())

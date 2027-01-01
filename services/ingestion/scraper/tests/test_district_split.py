@@ -123,3 +123,22 @@ def test_titles_take_the_district_from_the_division_above_them():
     assert name_districts([sr])[0].heading == "B. - Permitted Uses. - S-R, SUBURBAN RESIDENTIAL DISTRICT"
     with pytest.raises(ValueError):
         name_districts([general])
+
+
+def test_titles_take_the_district_from_the_sections_beside_them():
+    def section(ref: str, topic: str) -> SectionRecord:
+        return SectionRecord(
+            section_ref=ref, heading=f"{ref}. - {topic}", text="Text.", url="https://x/",
+            breadcrumb=["ARTICLE IV. - BASE ZONING DISTRICTS"],
+        )
+
+    records = [
+        section("Sec. 35.2-42.1", "R-2 District purpose."),
+        section("Sec. 35.2-42.2", "Authorized uses."),
+        section("Sec. 35.2-59.1", "Purpose."),
+        # No subsection number, so nothing ties these two together.
+        section("Sec. 114-251", "M-1 District purpose."),
+        section("Sec. 114-252", "Findings of fact."),
+    ]
+    changed = [new.heading for old, new in zip(records, name_districts(records)) if old != new]
+    assert changed == ["Sec. 35.2-42.2. - Authorized uses. - R-2 District"]
