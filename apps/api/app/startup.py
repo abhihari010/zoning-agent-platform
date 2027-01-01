@@ -49,7 +49,8 @@ def prepare_source_index_for_startup() -> StartupReadiness:
     try:
         readiness = ensure_source_index_ready()
         chunks = store.list_source_chunks()
-        vector_result = sync_vector_index(chunks, get_embedding_provider(settings), settings)
+        # Never prune here: a small local database pointed at the shared index would empty it.
+        vector_result = sync_vector_index(chunks, get_embedding_provider(settings), settings, prune=False)
         warnings = [*readiness.warnings, *vector_result.warnings]
         status = "ready" if readiness.index_ready else "warning"
         _safe_audit(

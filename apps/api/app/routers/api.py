@@ -615,10 +615,12 @@ def reindex_sources(
 
     # Both prunes run once, after every page is durably written, so a chunk
     # belonging to a later page is never mistaken for a stale one.
-    store.prune_source_chunks(all_chunk_ids)
+    # If embedding failed, the old text stays too: an old vector without its text finds nothing.
+    if settings.vector_provider == "none" or not vector_warnings:
+        store.prune_source_chunks(all_chunk_ids)
     if vector_result is not None:
         vector_result = sync_vector_index(
-            [], embedding_provider, settings, prune=True, prune_keep_ids=all_chunk_ids
+            [], embedding_provider, settings, prune=not vector_warnings, prune_keep_ids=all_chunk_ids
         )
         vector_warnings.extend(vector_result.warnings)
 
