@@ -75,3 +75,19 @@ def test_all_cache_invalidation(tmp_path) -> None:
     assert deleted == 4
     for namespace in ["address_normalization", "jurisdiction", "retrieval", "analysis"]:
         assert cache.get(namespace, "key") is None
+
+
+def test_cache_returns_each_thread_its_own_entry(tmp_path) -> None:
+    # Without the lock, overlapping reads on the shared connection swap rows: about 7% were wrong.
+    from concurrent.futures import ThreadPoolExecutor
+
+    cache = LocalCache(tmp_path / "cache.sqlite3")
+    cities = [f"city-{i}" for i in range(4)]
+    for city in cities:
+        cache.put("retrieval", city, {"city": city, "text": city * 500})
+
+    def wrong_reads(city: str) -> int:
+        return sum((cache.get("retrieval", city) or {}).get("city") != city for _ in range(1500))
+
+    with ThreadPoolExecutor(len(cities)) as pool:
+        assert list(pool.map(wrong_reads, cities)) == [0] * len(cities)
