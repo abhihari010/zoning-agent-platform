@@ -137,3 +137,12 @@ def test_health_answers_in_time_while_the_database_is_busy(monkeypatch) -> None:
     finally:
         busy.set()
     startup._counting.result(timeout=10)
+
+    def stuck() -> int:
+        raise RuntimeError("canceling statement due to statement timeout")
+
+    # A failed count is not a count: judged against 0 chunks, a gutted index would look ready.
+    monkeypatch.setattr(startup, "store", SimpleNamespace(get_source_count=stuck, get_source_chunk_count=stuck))
+    assert startup.liveness_health()["chunk_count"] == 7
+    monkeypatch.setattr(startup, "_COUNTS_KEPT_SECONDS", 0)
+    assert startup.liveness_health()["vector_index_ready"] is False

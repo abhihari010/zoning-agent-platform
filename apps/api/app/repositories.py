@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Protocol
 from uuid import UUID
 
-from sqlalchemy import delete, desc, func, insert, or_, select, text, update
+from sqlalchemy import case, delete, desc, func, insert, or_, select, text, update
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.database import (
@@ -514,7 +514,10 @@ class SQLAlchemyStore:
         seen = {"email": user.email, "role": user.role, "last_seen_at": user.last_seen_at}
         if user.disabled_at is not None:
             seen["disabled_at"] = user.disabled_at
-        known = update(users).where(users.c.user_id == user.user_id).values(**seen)
+        known = update(users).where(users.c.user_id == user.user_id).values(
+            # A request that began before the account was deleted must not write the address back.
+            **{**seen, "email": case((users.c.disabled_at.is_(None), user.email), else_=users.c.email)}
+        )
         try:
             with self.engine.begin() as connection:
                 result = connection.execute(known)
@@ -624,6 +627,7 @@ class SQLAlchemyStore:
                     .values(
                         email=None,
                         role="user",
+                        subscription_tier="free",  # billing was stopped; signing in again must not bring Pro back
                         last_seen_at=now,
                         disabled_at=now,
                     )

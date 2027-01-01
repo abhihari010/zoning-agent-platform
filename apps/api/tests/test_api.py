@@ -473,7 +473,12 @@ def test_a_deleted_account_starts_afresh_only_after_a_new_sign_in(monkeypatch):
     old = _auth_headers("user-1", amr=[{"method": "password", "timestamp": signed_in}])
     assert client.get("/api/v1/me", headers=old).status_code == 200
     assert store.reserve_usage("analysis", "user-1", today, 1)
+    store.set_subscription_tier("user-1", "pro")
     assert client.delete("/api/v1/me/data", headers=old).status_code == 200
+
+    # A request that was under way during the deletion does not bring the address back.
+    store.upsert_user(UserRecord(user_id="user-1", email="user@example.com"))
+    assert store.get_user("user-1").email is None
 
     renewed = [{"method": "password", "timestamp": signed_in}, {"method": "token_refresh", "timestamp": signed_in + 900}]
     for headers in (old, _auth_headers("user-1"), _auth_headers("user-1", amr=renewed)):
@@ -482,6 +487,7 @@ def test_a_deleted_account_starts_afresh_only_after_a_new_sign_in(monkeypatch):
     new = _auth_headers("user-1", amr=[{"method": "password", "timestamp": signed_in + 900}])
     assert client.get("/api/v1/me", headers=new).status_code == 200
     assert store.get_user("user-1").disabled_at is None
+    assert store.get_user("user-1").subscription_tier == "free"
     assert not store.reserve_usage("analysis", "user-1", today, 1)  # no new free reviews today
 
     # An account that we closed keeps its email, and a new sign-in does not open it.
