@@ -198,6 +198,7 @@ export function App() {
   } = useSourcesAdmin({
     canLoadPrivateData,
     canUseAdminTools,
+    onAdminPage: workspace === "admin",
     authSession,
     onWorkspaceChange: setWorkspace,
   });

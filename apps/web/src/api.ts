@@ -831,7 +831,7 @@ export async function listSources(
   const query = search.toString();
   const response = await request(
     `${API_BASE}/ingestion/sources${query ? `?${query}` : ""}`,
-    { headers: requestHeaders() },
+    { headers: requestHeaders({}, { includeAdminAccess: true }) },
   );
   if (!response.ok) {
     throw new Error(await parseError(response, "Failed to load sources"));
@@ -867,7 +867,7 @@ export async function listSources(
 export async function getSource(sourceId: string): Promise<SourceRegistryEntry> {
   const response = await request(
     `${API_BASE}/ingestion/sources/${encodeURIComponent(sourceId)}`,
-    { headers: requestHeaders() },
+    { headers: requestHeaders({}, { includeAdminAccess: true }) },
   );
   if (!response.ok) {
     throw new Error(await parseError(response, "Failed to load source"));
@@ -877,7 +877,7 @@ export async function getSource(sourceId: string): Promise<SourceRegistryEntry> 
 
 export async function fetchSourceIndexStatus(): Promise<SourceIndexStatus> {
   const response = await request(`${API_BASE}/ingestion/status`, {
-    headers: requestHeaders(),
+    headers: requestHeaders({}, { includeAdminAccess: true }),
   });
   if (!response.ok) {
     throw new Error(
