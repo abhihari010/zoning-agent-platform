@@ -1261,3 +1261,19 @@ def test_requests_are_logged(caplog):
     TestClient(app).get("/health")
     assert any("request.completed" in record.getMessage() for record in caplog.records)
     assert logging.getLogger("zoning_agent.api").handlers
+
+
+def test_a_reindex_whose_embedding_failed_keeps_the_old_text(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.routers import api
+
+    pruned = []
+    monkeypatch.setattr(api.store, "prune_source_chunks", lambda keep: pruned.append(keep))
+    monkeypatch.setattr(api, "get_settings", lambda: SimpleNamespace(vector_provider="qdrant", auth_provider="disabled"))
+    monkeypatch.setattr(api, "get_embedding_provider", lambda _settings: None)
+    for warnings in (["quota"], []):
+        result = api.VectorIndexSyncResult(provider="qdrant", collection="c", ready=True, count=1, warnings=warnings)
+        monkeypatch.setattr(api, "sync_vector_index", lambda *_a, result=result, **_k: result)
+        api.reindex_sources(full_rebuild=False)
+        assert len(pruned) == (0 if warnings else 1)

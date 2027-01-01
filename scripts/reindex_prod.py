@@ -176,7 +176,6 @@ def main() -> int:
     build_started = time.monotonic()
     sources = store.list_sources()
     chunks = build_source_chunks(sources)
-    store.replace_source_chunks(chunks)
     _log(f"built {len(chunks)} chunks from {len(sources)} sources in {time.monotonic() - build_started:0.0f}s.")
 
     vector_store = QdrantVectorStore(settings=settings)
@@ -188,7 +187,15 @@ def main() -> int:
         existing_ids = vector_store.existing_chunk_ids()
         _log(f"{len(existing_ids)} chunks already in Qdrant; they will be skipped.")
 
-    pending = [chunk for chunk in chunks if chunk.chunk_id not in existing_ids]
+    # An id covers the source's text, not how it was cut or titled, so a chunking or title
+    # change keeps the id. Embed those again, or the vector describes other text.
+    stored_text = {chunk.chunk_id: chunk.chunk_text for chunk in store.list_source_chunks()}
+    pending = [
+        chunk
+        for chunk in chunks
+        if chunk.chunk_id not in existing_ids or stored_text.get(chunk.chunk_id, chunk.chunk_text) != chunk.chunk_text
+    ]
+    del stored_text
     _log(f"{len(pending)} chunks need embedding.")
 
     if not pending:
@@ -233,6 +240,9 @@ def main() -> int:
             elapsed = time.monotonic() - started
             _log(f"  embedded {embedded}/{len(pending)} (+{len(batch)})  {elapsed:0.0f}s elapsed")
 
+    # New vectors first, then the text, then the prune. Text first hid every changed section
+    # from search until its vector arrived, which takes hours in batch mode.
+    store.replace_source_chunks(chunks)
     pruned = vector_store.delete_missing_chunk_ids({chunk.chunk_id for chunk in chunks})
     count = vector_store.count()
     _log(f"pruned {pruned} stale points. Qdrant now holds {count} points.")

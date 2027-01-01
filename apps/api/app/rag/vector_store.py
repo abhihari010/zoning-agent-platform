@@ -490,8 +490,9 @@ def sync_vector_index(
         # A paged reindex passes prune=False for each page (the other pages'
         # ids are not in `chunks`, so pruning per page would delete work the
         # run is still doing) and makes one final call with prune_keep_ids set
-        # to every id in the corpus.
-        if prune:
+        # to every id in the corpus. After a failure the old vectors stay: their
+        # replacements were never stored.
+        if prune and not warnings:
             store.delete_missing_chunk_ids(
                 prune_keep_ids
                 if prune_keep_ids is not None

@@ -836,3 +836,42 @@ def test_vector_index_readiness_falls_back_to_non_empty_without_an_expected_coun
     # Callers that do not know the chunk count keep the old behaviour.
     assert _status_with_count(monkeypatch, 31, None).ready is True
     assert _status_with_count(monkeypatch, 0, None).ready is False
+
+
+def _sync_with(fake_client: FakeQdrantClient, run):
+    original_init = QdrantVectorStore.__init__
+
+    def patched_init(self, **kwargs):
+        original_init(self, **kwargs)
+        self._client = fake_client
+
+    QdrantVectorStore.__init__ = patched_init  # type: ignore[method-assign]
+    try:
+        return run()
+    finally:
+        QdrantVectorStore.__init__ = original_init  # type: ignore[method-assign]
+
+
+def test_failed_embedding_deletes_no_old_vectors() -> None:
+    client, settings, chunks = FakeQdrantClient(), _make_settings(), _make_chunks(5)
+    _sync_with(client, lambda: sync_vector_index(chunks[:3], FakeEmbeddingProvider(), settings=settings))
+
+    failing = FakeEmbeddingProvider(fail_on_batch=1)
+    _sync_with(client, lambda: sync_vector_index(chunks[3:], failing, settings=settings))
+
+    assert _make_sync_store(client, settings).existing_chunk_ids() == {c.chunk_id for c in chunks[:3]}
+
+
+def test_startup_never_deletes_vectors_it_does_not_know(monkeypatch) -> None:
+    # A developer's small database pointed at the shared index emptied it.
+    from app import startup
+
+    client, settings, chunks = FakeQdrantClient(), _make_settings(), _make_chunks(5)
+    _sync_with(client, lambda: sync_vector_index(chunks, FakeEmbeddingProvider(), settings=settings))
+    monkeypatch.setattr(startup, "get_settings", lambda: settings)
+    monkeypatch.setattr(startup, "get_embedding_provider", lambda _settings: FakeEmbeddingProvider())
+    monkeypatch.setattr(startup.store, "list_source_chunks", lambda: chunks[:1])
+
+    _sync_with(client, startup.prepare_source_index_for_startup)
+
+    assert {c.chunk_id for c in chunks} <= _make_sync_store(client, settings).existing_chunk_ids()

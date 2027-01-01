@@ -11,8 +11,10 @@ when the associated version string changes.
 """
 from __future__ import annotations
 
+import functools
 import json
 import sqlite3
+import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -37,8 +39,20 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _locked(method):
+    """One thread at a time: two reads at once on a shared connection swap rows,
+    which served one city's ordinance to another (#516)."""
+
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+
+    return wrapper
+
+
 class LocalCache:
-    """Thread-safe (single-writer) SQLite-backed cache.
+    """Thread-safe SQLite-backed cache: one connection behind one lock.
 
     Parameters
     ----------
@@ -58,12 +72,14 @@ class LocalCache:
 
         self._path = str(db_path)
         self._conn: sqlite3.Connection | None = None
+        self._lock = threading.Lock()
         self._init_db()
 
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
 
+    @_locked
     def get(self, namespace: str, key: str) -> Any | None:
         """Return cached value or ``None`` when missing / expired."""
         conn = self._connection()
@@ -87,6 +103,7 @@ class LocalCache:
         except Exception:
             return None
 
+    @_locked
     def put(
         self,
         namespace: str,
@@ -113,6 +130,7 @@ class LocalCache:
         )
         conn.commit()
 
+    @_locked
     def invalidate(self, namespace: str, key: str | None = None) -> int:
         """Delete one entry (if *key* given) or all entries in *namespace*.
 
@@ -132,6 +150,7 @@ class LocalCache:
         conn.commit()
         return cur.rowcount
 
+    @_locked
     def invalidate_by_version(self, namespace: str, current_version: str) -> int:
         """Delete all entries in *namespace* whose stored version != *current_version*.
 
@@ -153,6 +172,7 @@ class LocalCache:
             total += self.invalidate(ns)
         return total
 
+    @_locked
     def close(self) -> None:
         if self._conn is not None:
             self._conn.close()
