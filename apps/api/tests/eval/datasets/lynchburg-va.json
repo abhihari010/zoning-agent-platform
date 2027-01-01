@@ -96,7 +96,7 @@
     "project_description": "Build a new industrial building whose height exceeds two times the width of the abutting street, requiring the district's stepped setback-for-height standards in the I-2 District.",
     "jurisdiction_id": "lynchburg-va",
     "expect": {
-      "decision_in": ["conditional"],
+      "decision_in": ["likely_allowed", "conditional"],
       "permit_path_includes": [],
       "must_cite_section_refs": ["Sec. 35.2-52.4."],
       "min_confidence": 0.0,

@@ -641,11 +641,17 @@ def _ensure_use_table_rows(
             ]
             existing = {chunk.chunk_id for _, chunk in top}
             augmented = list(top)
-            for item in [*rows[:reserve], *keys]:
+            kinds = _manufacturing_rows(request, own)
+            for item in [*rows[:reserve], *keys, *kinds]:
                 if item[1].chunk_id not in existing:
                     augmented.append(item)
                     existing.add(item[1].chunk_id)
-            return augmented
+            by_kind = {chunk.chunk_id for _, chunk in kinds}
+            return [
+                (score, chunk.model_copy(update={"metadata": {**chunk.metadata, "manufacturing_by_kind": True}}))
+                if chunk.chunk_id in by_kind else (score, chunk)
+                for score, chunk in augmented
+            ]
         # No table: each district lists its uses as prose, and the lists differ by a few
         # words. Vector search returned Stafford's B-1 and SC lists for a B-2 parcel, and
         # any list counted as present, so the model never saw B-2's. A use missing from a
@@ -672,6 +678,40 @@ def _ensure_use_table_rows(
         existing.add(chunk.chunk_id)
         need -= 1
     return augmented
+
+
+_MANUFACTURING = re.compile(r"\bmanufactur(?!ed\b)", re.IGNORECASE)
+_GENERAL_MANUFACTURING = re.compile(
+    r"(?:(?:light|medium|heavy|general|limited|custom|industrial)\W+(?:and |or )?)*manufacturing\b(?:\W+(?:light|medium|heavy|general|limited|custom)\b.*)?",
+    re.IGNORECASE,
+)
+
+
+def _manufacturing_rows(
+    request: "RetrievalProviderRequest", own: list[tuple[float, "SourceChunk"]], limit: int = 4
+) -> list[tuple[float, "SourceChunk"]]:
+    """The parts of the district's own use table that allow manufacturing kind by kind.
+
+    Lynchburg's I-2 has no "manufacturing" row, only ten kinds of it over four parts of its
+    table. Shown one or two of them, the model called a factory an unlisted use (#539).
+    ponytail: manufacturing only; the other broad words (retail, office) have rows of their own.
+    """
+    if not _MANUFACTURING.search(request.project_description):
+        return []
+    found: dict[str, int] = {}
+    named = 0
+    for _, chunk in own:
+        rows = [line for line in chunk.chunk_text.splitlines() if "|" in line and _MANUFACTURING.search(line)]
+        if not rows or _fold(request.district_code or "") not in _title_districts(chunk):
+            continue
+        names = [cells[0].strip() for row in rows if (cells := _row_cells(row))]
+        if any(_GENERAL_MANUFACTURING.fullmatch(name) for name in names):
+            return []  # the table has a row for it
+        named += sum(bool(_MANUFACTURING.search(name)) for name in names)
+        found[chunk.chunk_id] = sum(len(_MANUFACTURING.findall(row)) for row in rows)
+    kinds = sorted((i for i in own if i[1].chunk_id in found), key=lambda i: found[i[1].chunk_id], reverse=True)
+    # B-5 rents out "equipment for uses such as manufacturing" and makes nothing.
+    return kinds[:limit] if named > 1 else []
 
 
 def _ensure_special_district_rules(
