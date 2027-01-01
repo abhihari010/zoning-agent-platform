@@ -104,7 +104,7 @@ def main() -> int:
         gone = [line.split(": ", 1)[1] for line in merged.stdout.splitlines() if line.startswith("  kept_unscraped: ")]
         if gone:
             # Still citable, with their old date: repealed or renamed, so a person has to look.
-            result += f"; **{len(gone)} no longer published, remove if repealed:** {', '.join(gone)}"
+            result += f"; **{len(gone)} not found in this scrape, remove if repealed:** {', '.join(gone)}"
         lines.append(f"| {rel} | {oldest} | {result} |")
 
     summary = "| pack | oldest text | result |\n|---|---|---|\n" + "\n".join(lines) if lines else "Nothing due."

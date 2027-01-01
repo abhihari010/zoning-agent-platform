@@ -16,7 +16,7 @@ on:
       max_packs:
         description: "Packs to rescrape this run (oldest first)."
         type: number
-        default: 4
+        default: 8
       min_age_days:
         description: "Rescrape packs whose oldest text is at least this old."
         type: number
