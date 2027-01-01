@@ -59,7 +59,7 @@ class AddressTool:
             lat=float(location["lat"]),
             lng=float(location["lng"]),
             confidence=0.9,
-            warnings=street_warning(cleaned, matched),
+            warnings=place_warning(cleaned, matched, found.get("address_components") or []) or street_warning(cleaned, matched),
             place_id=place_id or found.get("place_id"),
             address_components=found.get("address_components") or [],
         )
@@ -109,7 +109,7 @@ _STREET_TYPES = {
     "turnpike": "tpke", "crossing": "xing", "cove": "cv", "point": "pt", "ridge": "rdg", "alley": "aly", "expressway": "expy", "way": "way", "pike": "pike",
 }  # fmt: skip
 _SAME_WORD = {
-    **_DIRECTIONS, **_STREET_TYPES, "mount": "mt", "fort": "ft", "saint": "st", "first": "1", "second": "2", "third": "3",
+    **_DIRECTIONS, **_STREET_TYPES, "mount": "mt", "mountain": "mtn", "fort": "ft", "saint": "st", "first": "1", "second": "2", "third": "3",
     "fourth": "4", "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8", "ninth": "9", "tenth": "10",
     "eleventh": "11", "twelfth": "12", "county": "co",
 }  # fmt: skip
@@ -165,6 +165,57 @@ def street_warning(typed: str, matched: str) -> list[str]:
     return [_street_text(typed, matched)] if guessed or stated - set(found) else []
 
 
+_STATES = set(
+    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
+)
+_STATE = re.compile(r"[,\s]([A-Za-z]{2})\.?(?=,?\s+\d{5}\b|\s*,|\s*$)")
+_ZIP = re.compile(r"(?<=[\s,])\d{5}\b")
+_PLACE_TYPES = {"locality", "sublocality", "neighborhood", "postal_town", "administrative_area_level_2", "administrative_area_level_3"}
+
+
+def _typed_state(text: str) -> str:
+    """The state named after a comma or before a ZIP: the "Ct" of "100 Main Ct" is a street."""
+    comma = text.find(",")
+    found = [
+        m[1].upper()
+        for m in _STATE.finditer(text)
+        if m[1].upper() in _STATES and (m.start() >= comma >= 0 or re.match(r"\.?,?\s+\d{5}", text[m.end(1):]))
+    ]
+    return found[-1] if found else ""
+
+
+def place_warning(typed: str, matched: str, components: list[dict[str, Any]]) -> list[str]:
+    """A warning when the matched address is in another state or town than the one typed.
+
+    Google can answer "100 Main St, Abingdon" with Danville's Main Street, which another
+    ordinance governs. The same ZIP is the same place: Belle Meade's mail says Nashville.
+    """
+    state = _typed_state(typed)
+    if state and state != _typed_state(matched):
+        return [_place_text(typed, matched)]
+    zips = _ZIP.findall(typed)
+    if zips and zips[-1] in _ZIP.findall(matched):
+        return []
+    # What follows the street. Without a comma, where the street ends is not known.
+    place = typed.partition(",")[2] or typed
+    town = re.sub(r"[^a-z ]", " ", re.sub(rf"\b{state}\b" if state else r"$^", " ", place, flags=re.IGNORECASE).lower()).split()
+    town = [word for word in town if word not in ("usa", "us", "united", "states")]
+    names = [matched.split(",")[-3]] if matched.count(",") >= 3 else []
+    names += [str(c.get("long_name", "")) for c in components if _PLACE_TYPES & set(c.get("types") or [])]
+    said = " ".join(_SAME_WORD.get(word, word) for word in town)
+    known = [" ".join(_SAME_WORD.get(word, word) for word in re.sub(r"[^a-z ]", " ", name.lower()).split()) for name in names]
+    if not town or not any(known) or any(name and re.search(rf"\b{re.escape(re.sub(r' (?:co|city)$', '', name))}\b", said) for name in known):
+        return []
+    return [_place_text(typed, matched)]
+
+
+def _place_text(typed: str, matched: str) -> str:
+    return (
+        f'You entered "{typed}", and the closest match on the map is {matched}. '
+        "Check that this is the right town, because each one has its own zoning rules."
+    )
+
+
 def _street_text(typed: str, matched: str) -> str:
     return (
         f'You entered "{typed}", and the closest match on the map is {matched}. '
@@ -174,7 +225,7 @@ def _street_text(typed: str, matched: str) -> str:
 
 def _fixture_address(cleaned: str) -> AddressResult | None:
     normalized = cleaned.lower().replace(",", " ")
-    if normalized.startswith("250 s main st") and "blacksburg" in normalized:
+    if normalized.startswith("250 s main st") and "blacksburg" in normalized and _typed_state(cleaned) in ("", "VA"):
         return AddressResult(
             normalized_address="250 S Main St, Blacksburg, VA 24060, USA",
             lat=37.2296,

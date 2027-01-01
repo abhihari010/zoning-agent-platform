@@ -1,8 +1,32 @@
 from __future__ import annotations
 
+import re
+
 from app.models import CitationValidationResult, SourceCitation, SourceRegistryEntry
 from app.jurisdictions import source_applies_to_jurisdiction
 from app.repositories import StoreRepository
+
+
+_SECTION = re.compile(r"(?:§+|\bsec(?:tion|tions|s)?\b\.?)\s*(\d[\w.:-]*)", re.IGNORECASE)
+_DASHES = str.maketrans("\u2010\u2011\u2012\u2013\u2212", "-----")
+
+
+def sections_not_in_sources(answer: str, sources: str) -> list[str]:
+    """Section numbers the answer names that no retrieved source contains.
+
+    A subsection or parent of one that is there counts as there: "4.2.3.C" and "4.2" for "4.2.3".
+    """
+    sources = sources.translate(_DASHES)
+    missing = []
+    for number in dict.fromkeys(m.rstrip(".:-") for m in _SECTION.findall(answer.translate(_DASHES))):
+        part = number
+        while part and not re.search(rf"(?<![\w.-]){re.escape(part)}(?!\w)", sources, re.IGNORECASE):
+            # Drop a lettered tail or its digit, never the section number itself.
+            shorter = re.sub(r"(?:[.:-]?[A-Za-z]|(?<=[A-Za-z])[.:-]\d+)$", "", part)
+            part = shorter if shorter != part else ""
+        if not part:
+            missing.append(number)
+    return missing
 
 
 class CitationTool:
@@ -14,6 +38,8 @@ class CitationTool:
         *,
         citations: list[SourceCitation],
         jurisdiction_id: str | None,
+        answer: str = "",
+        evidence: str = "",
     ) -> CitationValidationResult:
         warnings: list[str] = []
         unsupported_claims: list[str] = []
@@ -49,6 +75,10 @@ class CitationTool:
                 )
             if not citation.effective_date:
                 warnings.append(f"{citation.source_id} is missing an effective date.")
+
+        sources = "\n".join([evidence, *(f"{c.section_ref} {c.title}\n{c.excerpt}" for c in citations)])
+        for number in sections_not_in_sources(answer, sources) if citations else []:
+            unsupported_claims.append(f"The answer names section {number}, which is not in the sources we found.")
 
         invalid_ids = list(dict.fromkeys(invalid_ids))
         unsupported_claims = list(dict.fromkeys(unsupported_claims))

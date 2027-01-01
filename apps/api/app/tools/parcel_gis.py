@@ -138,7 +138,14 @@ def _lookup_cached(
     if provider == "stored_map":
         attributes = _query_stored_map(config, lat, lng)
     else:
-        attributes = _query_arcgis(config, lat, lng, timeout_seconds)
+        found = _query_arcgis_all(config, lat, lng, timeout_seconds)
+        field = str(config.get("zoning_field", "ZONING"))
+        codes = {code for each in found if (code := str(each.get(field) or "").strip())}
+        if len(codes) > 1:
+            # Which one governs is not knowable here, so no district beats the first one listed.
+            logger.warning("%s: %s districts overlap at one point: %s", jurisdiction_id, len(codes), sorted(codes))
+            return None
+        attributes = found[0] if found else None
     # New York City draws two more maps over its districts (#466). If either fails,
     # no answer beats the base district's.
     special, overlay = (

@@ -93,7 +93,9 @@ export function TrustIndicatorBar({ result }: { result: AnalyzeResponse }) {
         value={`${citationCount} cited excerpt${citationCount === 1 ? "" : "s"}`}
         note={
           result.citationValidation
-            ? `${percent(result.citationValidation.citationCoverage)} validation coverage`
+            ? result.citationValidation.valid
+              ? "Sources checked"
+              : "Sources not confirmed"
             : "Validation pending"
         }
         ready={citationReady}
