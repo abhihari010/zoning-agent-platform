@@ -12,10 +12,16 @@ export function buildChecklistDownload(
     "",
     `Project: ${projectContext.trim()}`,
     `Address: ${intake?.normalizedAddress ?? "Not available"}`,
-    `District: ${intake?.district ?? "Unknown"}`,
+    `District: ${result.trustIndicators?.zoningCode ?? intake?.district ?? "Unknown"}`,
     `Verdict: ${decisionLabel(result.feasibility.decision)}`,
     `Confidence: ${(result.feasibility.confidence * 100).toFixed(0)}%`,
     "",
+    ...(result.status === "needs_clarification"
+      ? ["THIS REVIEW IS NOT FINISHED. The answer can change once its questions are answered.", ""]
+      : []),
+    ...(result.warnings.length > 0
+      ? ["Check before relying on this", ...result.warnings.map((warning) => `- ${warning}`), ""]
+      : []),
     "Summary",
     result.feasibility.summary,
     "",

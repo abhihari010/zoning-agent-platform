@@ -174,8 +174,15 @@ export function useSupabaseAuth({
 
   async function signOut() {
     if (supabase) {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        // Offline or a Supabase fault: it then keeps the session, and this could be a shared computer.
+        const project = new URL(supabaseConfig.url).hostname.split(".")[0];
+        window.localStorage.removeItem(`sb-${project}-auth-token`);
+      }
     }
+    lastAccessTokenRef.current = null;
+    setAuthSession(null);
     setAuthToken("");
     setCurrentUser(null);
     onAuthStateReset();

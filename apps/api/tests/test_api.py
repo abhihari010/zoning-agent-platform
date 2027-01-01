@@ -1069,6 +1069,49 @@ def test_burst_limit_prefix_matches_analyze_path(monkeypatch):
     assert fourth_response.status_code == 429
 
 
+def test_a_second_run_of_the_same_review_is_refused_while_one_is_running(monkeypatch):
+    from app.routers import api
+
+    _enable_auth(monkeypatch)
+    from app import services
+
+    monkeypatch.setattr(
+        "app.routers.api.normalize_address",
+        lambda _: services.AddressNormalizationResult(
+            normalized_address="100 Main St, Danville, VA 24541, USA",
+            district="unknown",
+            place_id=None,
+            latitude=36.6,
+            longitude=-79.4,
+            is_valid=True,
+            warnings=[],
+            jurisdiction_id="danville-va",
+            jurisdiction_name="Danville, VA",
+            coverage_status="public_supported",
+        ),
+    )
+    client = TestClient(app)
+    headers = _auth_headers("user-1")
+    payload = {**_intake_payload(), "address": "100 Main St, Abingdon, VA"}
+    project_id = client.post("/api/v1/projects/intake", headers=headers, json=payload).json()["project_id"]
+    body = {"project_id": project_id, "clarification_answers": {}}
+    real, second = api.analyze_project, []
+
+    def slow(**kwargs):
+        second.append(client.post(f"/api/v1/projects/{project_id}/analyze", headers=headers, json=body))
+        return real(**kwargs)
+
+    monkeypatch.setattr(api, "analyze_project", slow)
+    reserved = []
+    monkeypatch.setattr(api, "reserve_daily_usage", lambda kind, *_: reserved.append(kind))
+
+    first = client.post(f"/api/v1/projects/{project_id}/analyze", headers=headers, json=body)
+    assert first.status_code == 200, first.text
+    assert second[0].status_code == 409
+    assert reserved == ["analysis"]
+    assert not api._running
+
+
 def test_zoning_code_survives_intake_to_analyze(monkeypatch):
     """The parcel's own code must reach the orchestrator, not just the coarse family.
 
