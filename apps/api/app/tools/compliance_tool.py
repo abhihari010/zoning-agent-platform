@@ -85,6 +85,13 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
         return excerpts
     # Goes last too: attached to the list itself, it was right 6 times in 20, last 16 in 16 (#457).
     found = _word_match_note(citations, code)
+    if any(citation.metadata.get("manufacturing_by_kind") for citation in citations):
+        found.append(
+            f"[Note: {code}'s own use table lists manufacturing by what is made, in the rows above, with no single row "
+            f"for it. A project that does not name its product is covered by those rows, not unlisted: decide the status "
+            f"they share ('likely_allowed' when each is permitted) and ask in follow_up_questions what it will make. "
+            f"A project that names a product goes by the row for that product; if no row covers it, neither does this note.]"
+        )
     if not others:
         return [*excerpts, *found]
     return [

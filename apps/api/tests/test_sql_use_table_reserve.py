@@ -1037,3 +1037,42 @@ def test_special_district_parcel_reads_base_lists_and_its_own_rules() -> None:
 
     assert refs(inside) == ["Sec. 32. Uses allowed - C-1", "Sec. 81-13", "Sec. 81-14"]
     assert refs("C-1") == ["Sec. 32. Uses allowed - C-1"]
+
+
+def test_manufacturing_listed_by_product_reaches_the_model_whole() -> None:
+    """#539: Lynchburg's I-2 allows ten kinds of manufacturing but has no row called that, and the
+    model, shown one or two of them, called a factory an unlisted use."""
+    from app.ai.hybrid_local_retriever import _ensure_use_table_rows
+    from app.models import SourceCitation
+    from app.tools.compliance_tool import _excerpts_for_analysis
+
+    def part(number: int, rows: str) -> SourceChunk:
+        text = f"Land Use | Description | Approval Type |\n{rows}"
+        return _chunk(f"i2-{number}", text, "Authorized uses. - I-2 District", ["general", "principal_uses"], ["industrial-zone", "I-2"])
+
+    table = [
+        part(1, "Food and beverages | Ice manufacturing; dairies | P |\nTobacco manufacturing | | P |"),
+        part(2, "Chemicals; primary metal manufacturing | Manufactures plastics | P |"),
+        part(3, "Signs | Manufacturing of signs | P |"),
+        part(4, "Office and warehousing | Storage of goods | P |"),
+    ]
+
+    def sent(description: str, parts: list[SourceChunk]) -> list[str]:
+        request = RetrievalProviderRequest(
+            district="industrial-zone", inferred_use="general", project_description=description,
+            jurisdiction_id="testville", district_code="I-2",
+        )  # fmt: skip
+        top = _ensure_use_table_rows([], [(1.0, c) for c in parts], request=request)
+        return _excerpts_for_analysis(
+            [SourceCitation(source_id=c.source_id, title=c.title, excerpt=c.chunk_text, section_ref="1", metadata=c.metadata) for _, c in top], "I-2"
+        )
+
+    factory = sent("Open a manufacturing plant with an office.", table)
+    assert all(any(name in text for text in factory) for name in ("Tobacco", "Chemicals", "Signs"))
+    assert factory[-1].startswith("[Note: I-2's own use table lists manufacturing by what is made")
+    assert "lists manufacturing by" not in sent("Open a warehouse with an office.", table)[-1]
+    rental = part(6, "Equipment rental | Machinery for uses such as manufacturing | P |")
+    assert "lists manufacturing by" not in sent("Open a manufacturing plant.", [rental, table[2], table[3]])[-1]
+    # A table with a row for it needs no help.
+    general = part(5, "Light manufacturing | | C |")
+    assert "lists manufacturing by" not in sent("Open a manufacturing plant.", [*table, general])[-1]
