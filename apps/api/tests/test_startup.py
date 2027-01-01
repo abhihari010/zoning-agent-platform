@@ -97,3 +97,43 @@ def test_liveness_health_uses_last_startup_snapshot(monkeypatch) -> None:
     assert health["status"] == "ok"
     assert health["source_index_ready"] is True
     assert health["source_count"] == 3
+
+
+def test_health_answers_in_time_while_the_database_is_busy(monkeypatch) -> None:
+    import threading
+    import time
+    from types import SimpleNamespace
+
+    busy = threading.Event()
+    busy.set()
+
+    def count() -> int:
+        busy.wait(20)
+        return 7
+
+    monkeypatch.setattr(startup, "store", SimpleNamespace(get_source_count=count, get_source_chunk_count=count))
+    monkeypatch.setattr(startup, "_COUNT_WAIT_SECONDS", 0.5)
+    monkeypatch.setattr(startup, "_last_counts", None)
+    monkeypatch.setattr(startup, "_LAST_STARTUP_READINESS", None)
+    monkeypatch.setenv("STARTUP_REINDEX_ENABLED", "false")
+    busy.clear()
+    try:
+        started = time.monotonic()
+        assert startup.prepare_source_index_for_startup().chunk_count == 0
+        assert startup.liveness_health()["source_index_ready"] is False
+        assert time.monotonic() - started < 5
+    finally:
+        busy.set()
+    startup._counting.result(timeout=10)
+
+    # The boot could not count, but the next check can.
+    health = startup.liveness_health()
+    assert health["source_index_ready"] is True and health["chunk_count"] == 7
+
+    busy.clear()
+    try:
+        health = startup.liveness_health()
+        assert health["chunk_count"] == 7 and "last known" in health["warnings"][-1]
+    finally:
+        busy.set()
+    startup._counting.result(timeout=10)

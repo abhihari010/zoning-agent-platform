@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
+import time
+from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as FutureTimeout
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 
 from app.ai.registry import get_embedding_provider
 from app.ai.source_registry_retriever import ensure_source_index_ready
-from app.rag.vector_store import get_vector_index_status, sync_vector_index
+from app.rag.vector_store import VectorIndexStatus, get_vector_index_status, sync_vector_index
 from app.settings import get_settings
 from app.storage import store
 
@@ -32,8 +34,7 @@ def prepare_source_index_for_startup() -> StartupReadiness:
     global _LAST_STARTUP_READINESS
     settings = get_settings()
     if not settings.startup_reindex_enabled:
-        source_count, chunk_count = _safe_source_counts()
-        vector_status = get_vector_index_status(settings, expected_chunk_count=chunk_count)
+        source_count, chunk_count, vector_status = _index_counts()
         _LAST_STARTUP_READINESS = StartupReadiness(
             status="skipped",
             source_count=source_count,
@@ -97,13 +98,14 @@ def prepare_source_index_for_startup() -> StartupReadiness:
 
 def liveness_health() -> dict[str, object]:
     readiness = _LAST_STARTUP_READINESS
-    source_count, chunk_count = _safe_source_counts()
-    live_vector = get_vector_index_status(expected_chunk_count=chunk_count)
+    source_count, chunk_count, live_vector = _index_counts()
     if readiness:
+        # A start during a slow spell could not count yet, so its snapshot alone is not the answer.
+        source_ready = readiness.source_index_ready or chunk_count > 0
         return {
-            "status": "ok" if readiness.source_index_ready else readiness.status,
+            "status": "ok" if source_ready else readiness.status,
             "checked_at": datetime.now(timezone.utc).isoformat(),
-            "source_index_ready": readiness.source_index_ready,
+            "source_index_ready": source_ready,
             "source_count": source_count or readiness.source_count,
             "chunk_count": chunk_count or readiness.chunk_count,
             "vector_provider": live_vector.provider,
@@ -113,7 +115,7 @@ def liveness_health() -> dict[str, object]:
             "vector_count": live_vector.count,
             "warnings": [*readiness.warnings, *live_vector.warnings],
         }
-    vector_status = get_vector_index_status(expected_chunk_count=chunk_count)
+    vector_status = live_vector
     return {
         "status": "ok" if chunk_count > 0 else "warning",
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -163,6 +165,39 @@ def _safe_audit(stage: str, project_id: str, details: dict) -> None:
         store.audit(stage, project_id, details)
     except Exception:
         return
+
+
+# Render restarts the API when /health takes over 5 seconds, and a reindex keeps the database
+# busy enough for that. So the counts get a short time, then the last known ones are used.
+_COUNT_WAIT_SECONDS = 2.0
+_COUNTS_KEPT_SECONDS = 900.0  # then /health says not ready, and the uptime check alerts
+_counter = ThreadPoolExecutor(max_workers=1, thread_name_prefix="index-counts")
+_counting: Future | None = None
+_last_counts: tuple[float, tuple[int, int, VectorIndexStatus]] | None = None
+
+
+def _count_index() -> tuple[int, int, VectorIndexStatus]:
+    global _last_counts
+    source_count, chunk_count = _safe_source_counts()
+    counts = (source_count, chunk_count, get_vector_index_status(expected_chunk_count=chunk_count))
+    _last_counts = (time.monotonic(), counts)
+    return counts
+
+
+def _index_counts() -> tuple[int, int, VectorIndexStatus]:
+    global _counting
+    running = _counting
+    if running is None or running.done():
+        running = _counting = _counter.submit(_count_index)
+    try:
+        return running.result(timeout=_COUNT_WAIT_SECONDS)
+    except FutureTimeout:
+        slow = "The index counts are slow to load."
+        if _last_counts and time.monotonic() - _last_counts[0] < _COUNTS_KEPT_SECONDS:
+            sources, chunks, vector = _last_counts[1]
+            return sources, chunks, replace(vector, warnings=[*vector.warnings, f"{slow} These are the last known ones."])
+        provider = get_settings().vector_provider
+        return 0, 0, VectorIndexStatus(provider=provider, collection=None, ready=False, count=0, warnings=[slow])
 
 
 def _safe_source_counts() -> tuple[int, int]:
