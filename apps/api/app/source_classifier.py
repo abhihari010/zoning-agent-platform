@@ -56,7 +56,7 @@ _CODE_SHAPE = re.compile(r"^[A-Z0-9][A-Z0-9\-./]{0,7}$")
 # counts as a code when it carries a digit or a separator, or is very short.
 _NOT_A_CODE = {"USE", "USES", "THE", "AND", "FOR", "ALL", "ANY", "NEW", "LOT",
                "LOTS", "MAP", "MAPS", "AREA", "PART", "PLAN", "SIGN", "SIGNS",
-               "LOW", "HIGH", "OLD", "ONE", "TWO", "MID", "SUB", "NON"}
+               "BASE", "SITE", "LAND", "WITH", "NOT", "LOW", "HIGH", "OLD", "ONE", "TWO", "MID", "SUB", "NON"}
 
 
 def _with_district_code(

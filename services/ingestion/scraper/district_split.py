@@ -101,19 +101,45 @@ def split_by_part(record: SectionRecord) -> list[SectionRecord]:
     return pieces
 
 
+# "R-2 District purpose", "SC District boundaries"
+_NAMED = re.compile(r"\b([A-Z]{1,3}-[A-Z0-9]+|[A-Z]{2,3}) District\b", re.IGNORECASE)
+
+
+def _group(record: SectionRecord) -> str:
+    """"Sec. 35.2-42" for "Sec. 35.2-42.1."; "" for "Sec. 114-251", which has no subsection."""
+    group = record.section_ref.rstrip(".").rpartition(".")[0]
+    return group if re.search(r"\d$", group) else ""
+
+
+def _codes_by_group(records: list[SectionRecord]) -> dict[str, set[str]]:
+    groups: dict[str, set[str]] = {}
+    for record in records:
+        found = {code for code in _NAMED.findall(record.heading) if code == code.upper()}
+        groups.setdefault(_group(record), set()).update(found)
+    return groups
+
+
 def name_districts(records: list[SectionRecord]) -> list[SectionRecord]:
     """Append the district to headings that leave it to the division above them.
 
     Spotsylvania (#304) titles every list just "Permitted uses." under "DIVISION 17. -
     COMMERCIAL 1 (C-1) DISTRICT". Ingestion stamps the heading on each chunk, so the
     later pieces of a long list never said whose they were.
+
+    Lynchburg (#527) has no such division: "35.2-42.2 Authorized uses." follows
+    "35.2-42.1 R-2 District purpose.", so the sections beside it give the name.
     """
+    groups = _codes_by_group(records)
     named = []
     for record in records:
         parent = record.breadcrumb[-1] if record.breadcrumb else ""
         name = re.sub(r"^(?:DIVISION|ARTICLE|PART)\s+[\w.]+[\s:-]+", "", parent, flags=re.IGNORECASE).strip()
         if re.search(r"\bDISTRICT\b", name, re.IGNORECASE) and name.lower() not in record.heading.lower():
             record = replace(record, heading=f"{record.heading.strip()} - {name}")
+        elif _group(record) and not re.search(r"\bDISTRICT\b", name, re.IGNORECASE):
+            codes = groups[_group(record)]
+            if len(codes) == 1 and not _NAMED.search(record.heading):
+                record = replace(record, heading=f"{record.heading.strip()} - {next(iter(codes))} District")
         named.append(record)
     if named == records:
         raise ValueError("no section sits directly under a district heading")
