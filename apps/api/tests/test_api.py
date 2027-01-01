@@ -5,6 +5,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,7 +14,7 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from app.models import AnalyzeResult, Checklist, Feasibility, ProjectRecord, UserRecord
+from app.models import AnalyzeResult, Checklist, Feasibility, ProjectRecord, SourceRegistryEntry, UserRecord
 from app.main import app, _throttle_windows
 from app.storage import store
 
@@ -233,8 +234,8 @@ def test_admin_access_key_protects_source_write_routes(monkeypatch):
         headers={**user_headers, "X-Admin-Access-Key": "admin-key"},
     )
 
-    assert status_response.status_code == 200
-    assert list_response.status_code == 200
+    assert status_response.status_code == 401
+    assert list_response.status_code == 401
     assert missing_admin_response.status_code == 401
     assert wrong_admin_response.status_code == 403
     assert accepted_response.status_code == 200
@@ -1137,3 +1138,112 @@ def test_zoning_code_survives_intake_to_analyze(monkeypatch):
 
     assert response.status_code == 200, response.text
     assert seen["zoning_code"] == "R-1"
+
+
+def test_source_pages_are_admin_only(monkeypatch):
+    _enable_auth(monkeypatch)
+    client = TestClient(app)
+
+    for path in ("status", "sources", "sources/parking-code-2.9"):
+        response = client.get(f"/api/v1/ingestion/{path}", headers=_auth_headers("user-1"))
+        assert response.status_code == 403, path
+
+
+def test_saving_a_title_keeps_the_full_text_and_metadata():
+    client = TestClient(app)
+    long_text = "The full ordinance text. " * 200
+    stored = store.upsert_source(
+        SourceRegistryEntry(
+            source_id="keep-full-text",
+            title="Old title",
+            excerpt="Short excerpt of it.",
+            section_ref="Sec 1",
+            jurisdiction_id="blacksburg-va",
+            source_type="use_table",
+            full_text=long_text,
+            metadata={"source_pack": "blacksburg-va"},
+        )
+    )
+
+    # What the admin page sends: no full text, type or metadata.
+    source = {"source_id": "keep-full-text", "title": "New title", "excerpt": "Short excerpt of it.", "section_ref": "Sec 1"}
+    assert client.post("/api/v1/ingestion/sources", json={"source": source}).status_code == 200
+
+    saved = store.get_source("keep-full-text")
+    assert saved.title == "New title"
+    assert (saved.full_text, saved.metadata, saved.source_type) == (long_text, {"source_pack": "blacksburg-va"}, "use_table")
+    assert (saved.content_hash, saved.source_version) == (stored.content_hash, stored.source_version)
+
+
+def _es256_token(kid: str) -> str:
+    import jwt as pyjwt
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    return pyjwt.encode({"sub": "x"}, ec.generate_private_key(ec.SECP256R1()), algorithm="ES256", headers={"kid": kid})
+
+
+def test_made_up_signing_keys_are_rejected_and_throttled(monkeypatch):
+    from app import auth, main
+
+    _enable_auth(monkeypatch)
+    monkeypatch.setenv("SUPABASE_PROJECT_URL", "https://keys.example.supabase.co")
+    monkeypatch.setattr(auth, "_jwks_clients", {})
+    monkeypatch.setattr(main, "_throttle_windows", main.defaultdict(main.deque))
+    fetches = []
+    known = {"keys": [{"kty": "EC", "crv": "P-256", "kid": "real", "use": "sig",
+                       "x": "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
+                       "y": "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"}]}
+
+    def fetch(self):
+        fetches.append(1)
+        self.jwk_set_cache.put(known)
+        return known
+
+    monkeypatch.setattr(auth.PyJWKClient, "fetch_data", fetch)
+    client = TestClient(app)
+
+    codes = [
+        client.get("/api/v1/me", headers={"Authorization": f"Bearer {_es256_token(f'fake-{i}')}"}).status_code
+        for i in range(62)
+    ]
+
+    assert codes == [401] * 60 + [429] * 2
+    assert len(fetches) == 2
+
+
+def test_a_jwt_header_that_is_not_an_object_is_rejected(monkeypatch):
+    _enable_auth(monkeypatch)
+    response = TestClient(app).get("/api/v1/me", headers={"Authorization": "Bearer W10.W10.W10"})
+    assert response.status_code == 403
+
+
+def test_a_slow_sign_in_does_not_hold_up_other_requests(monkeypatch):
+    import asyncio
+    import threading
+
+    import httpx
+    from app import main
+
+    _enable_auth(monkeypatch)
+    release = threading.Event()
+    monkeypatch.setattr(main, "authenticate_request", lambda *_: release.wait(5) and None)
+    monkeypatch.setattr(main, "liveness_health", lambda: {"status": "ok"})
+
+    async def run() -> bool:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            slow = asyncio.create_task(client.get("/api/v1/me"))
+            await asyncio.sleep(0.1)
+            await client.get("/health")
+            health_came_first = not slow.done()
+            release.set()
+            await slow
+            return health_came_first
+
+    assert asyncio.run(run())
+
+
+def test_requests_are_logged(caplog):
+    # No caplog.set_level: uvicorn leaves the root logger at WARNING too, and nothing was written.
+    TestClient(app).get("/health")
+    assert any("request.completed" in record.getMessage() for record in caplog.records)
+    assert logging.getLogger("zoning_agent.api").handlers

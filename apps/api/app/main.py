@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -70,6 +71,9 @@ from app.startup import liveness_health, prepare_source_index_for_startup, readi
 PUBLIC_API_PATHS = {"/api/v1/jurisdictions/coverage", "/api/v1/billing/webhook"}
 THROTTLED_PUBLIC_PATHS = {"/api/v1/address/suggest", "/api/v1/jurisdictions/coverage"}
 logger = logging.getLogger("zoning_agent.api")
+# This logger only: at INFO, httpx writes whole URLs, and Google's carry the API key.
+logger.setLevel(logging.INFO)
+logger.addHandler(logging.StreamHandler())
 _throttle_windows: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -116,7 +120,8 @@ async def enforce_api_auth(request: Request, call_next):
         and request.method != "OPTIONS"
     ):
         try:
-            auth = authenticate_request(request, settings)
+            # In a thread: it reads the database and can fetch keys, and here it would hold up every request.
+            auth = await run_in_threadpool(authenticate_request, request, settings)
         except HTTPException as exc:
             _log_event("auth.rejected", request, status_code=exc.status_code)
             throttle_response = _throttle_response(request, scope="auth-failure", limit=60)

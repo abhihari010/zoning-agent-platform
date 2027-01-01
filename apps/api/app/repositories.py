@@ -8,7 +8,7 @@ from typing import Any, Protocol
 from uuid import UUID
 
 from sqlalchemy import delete, desc, func, insert, or_, select, text, update
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.database import (
     analyses,
@@ -512,9 +512,10 @@ class SQLAlchemyStore:
         seen = {"email": user.email, "role": user.role, "last_seen_at": user.last_seen_at}
         if user.disabled_at is not None:
             seen["disabled_at"] = user.disabled_at
+        known = update(users).where(users.c.user_id == user.user_id).values(**seen)
         try:
             with self.engine.begin() as connection:
-                result = connection.execute(update(users).where(users.c.user_id == user.user_id).values(**seen))
+                result = connection.execute(known)
                 if result.rowcount == 0:
                     connection.execute(
                         insert(users).values(
@@ -525,6 +526,10 @@ class SQLAlchemyStore:
                             **{"disabled_at": None, **seen},
                         )
                     )
+        except IntegrityError:
+            # A new user's first two requests can arrive together; the other one added the row.
+            with self.engine.begin() as connection:
+                connection.execute(known)
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(f"Could not save user {user.user_id}: {exc}") from exc
         return self.get_user(user.user_id) or user

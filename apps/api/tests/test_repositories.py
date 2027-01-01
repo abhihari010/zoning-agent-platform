@@ -320,3 +320,13 @@ def test_chunk_tags_expose_a_retag_that_stopped_after_the_sources_write(tmp_path
     # Step 3 lands: the corpus is genuinely in sync and the delta goes quiet.
     repository.upsert_source_chunks(build_source_chunks([retagged]))
     assert repository.get_source_chunk_tags() == {entry.source_id: {fresh}}
+
+
+def test_two_first_requests_of_a_new_user_both_succeed(tmp_path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    store = SQLAlchemyStore(tmp_path / "users.sqlite3")
+    with ThreadPoolExecutor(8) as pool:
+        for i in range(20):
+            user = UserRecord(user_id=f"new-{i}", email="new@example.com", role="user")
+            assert {u.user_id for u in pool.map(lambda _: store.upsert_user(user), range(8))} == {user.user_id}
