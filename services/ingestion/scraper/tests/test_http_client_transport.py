@@ -121,3 +121,17 @@ def test_missing_curl_cffi_raises_clear_install_hint(monkeypatch):
     config = HttpClientConfig(impersonate="chrome", request_delay=0)
     with pytest.raises(ImportError, match="pip install curl_cffi"):
         PoliteHttpClient(config)
+
+
+def test_a_page_kept_from_an_earlier_scrape_is_fetched_again(tmp_path):
+    """The scrape is dated today, so an old copy would pass repealed text off as current."""
+    import os
+    import time
+
+    with PoliteHttpClient(HttpClientConfig(request_delay=0, cache_dir=tmp_path)) as client:
+        path = client._cache_path("https://x.test/a", ".cache")
+        path.write_text("kept", encoding="utf-8")
+        assert client._read_cache(path) == "kept"
+        two_days_ago = time.time() - 2 * 24 * 3600
+        os.utime(path, (two_days_ago, two_days_ago))
+        assert client._read_cache(path) is None

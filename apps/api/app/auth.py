@@ -49,6 +49,7 @@ class AuthContext:
     email: str | None = None
     role: Role = "anonymous"
     auth_mode: AuthMode = "disabled"
+    signed_in_at: float = 0.0
 
     @property
     def is_authenticated(self) -> bool:
@@ -96,7 +97,7 @@ def authenticate_bearer_token(token: str, settings: Settings | None = None) -> A
 
     email = str(payload.get("email") or "").strip().lower() or None
     role = _role_from_payload(payload, email, resolved)
-    return AuthContext(user_id=subject, email=email, role=role, auth_mode="supabase")
+    return AuthContext(user_id=subject, signed_in_at=_signed_in_at(payload), email=email, role=role, auth_mode="supabase")
 
 
 def require_user(request: Request) -> AuthContext:
@@ -120,7 +121,13 @@ def _persist_user(auth: AuthContext) -> None:
     now = datetime.now(timezone.utc)
     existing = store.get_user(auth.user_id)
     if existing and existing.disabled_at:
-        raise HTTPException(status_code=403, detail="User account is disabled.")
+        # Deleting an account clears its email; one that we disabled keeps it, and stays shut.
+        # The login itself outlives a deletion, so signing in again starts an empty account.
+        # An old session, such as another open tab, does not.
+        deleted = existing.email is None
+        if not deleted or auth.signed_in_at <= existing.disabled_at.timestamp():
+            raise HTTPException(status_code=403, detail="User account is disabled.")
+        store.reopen_user(auth.user_id)
 
     store.upsert_user(
         UserRecord(
@@ -131,6 +138,19 @@ def _persist_user(auth: AuthContext) -> None:
             last_seen_at=now,
         )
     )
+
+
+def _signed_in_at(payload: dict[str, Any]) -> float:
+    """When the person last signed in. Unlike ``iat`` it does not move when a session is renewed."""
+    claims = payload.get("amr")
+    times = [
+        float(claim["timestamp"])
+        for claim in (claims if isinstance(claims, list) else [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("timestamp"), (int, float))
+        and claim.get("method") != "token_refresh"
+    ]
+    return max(times, default=0.0)
 
 
 def _role_from_payload(payload: dict[str, Any], email: str | None, settings: Settings) -> Literal["user", "admin"]:

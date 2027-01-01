@@ -176,9 +176,14 @@ _counting: Future | None = None
 _last_counts: tuple[float, tuple[int, int, VectorIndexStatus]] | None = None
 
 
-def _count_index() -> tuple[int, int, VectorIndexStatus]:
+def _count_index() -> tuple[int, int, VectorIndexStatus] | None:
     global _last_counts
-    source_count, chunk_count = _safe_source_counts()
+    try:
+        source_count, chunk_count = store.get_source_count(), store.get_source_chunk_count()
+    except Exception as exc:
+        # Not kept: with nothing to compare against, a gutted index would pass as ready.
+        logger.warning("Could not count the sources: %s", type(exc).__name__)
+        return None
     counts = (source_count, chunk_count, get_vector_index_status(expected_chunk_count=chunk_count))
     _last_counts = (time.monotonic(), counts)
     return counts
@@ -190,14 +195,17 @@ def _index_counts() -> tuple[int, int, VectorIndexStatus]:
     if running is None or running.done():
         running = _counting = _counter.submit(_count_index)
     try:
-        return running.result(timeout=_COUNT_WAIT_SECONDS)
+        counts = running.result(timeout=_COUNT_WAIT_SECONDS)
     except FutureTimeout:
-        slow = "The index counts are slow to load."
+        counts = None
+    if counts is None:
+        slow = "The index counts could not be loaded in time."
         if _last_counts and time.monotonic() - _last_counts[0] < _COUNTS_KEPT_SECONDS:
             sources, chunks, vector = _last_counts[1]
             return sources, chunks, replace(vector, warnings=[*vector.warnings, f"{slow} These are the last known ones."])
         provider = get_settings().vector_provider
         return 0, 0, VectorIndexStatus(provider=provider, collection=None, ready=False, count=0, warnings=[slow])
+    return counts
 
 
 def _safe_source_counts() -> tuple[int, int]:

@@ -44,6 +44,14 @@ DEFAULT_USER_AGENT = (
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 
+# A scrape is dated today, so a page kept from an earlier one would pass old text off as new.
+_CACHE_SECONDS = 24 * 3600
+
+
+def _is_fresh(path: Path | None) -> bool:
+    return path is not None and path.exists() and time.time() - path.stat().st_mtime < _CACHE_SECONDS
+
+
 class FetchBlockedError(RuntimeError):
     """Raised when a host appears to block automated access.
 
@@ -159,7 +167,7 @@ class PoliteHttpClient:
         return self.config.cache_dir / f"{digest}{suffix}"
 
     def _read_cache(self, path: Path | None) -> str | None:
-        if path is not None and path.exists():
+        if _is_fresh(path):
             return path.read_text(encoding="utf-8")
         return None
 
@@ -193,7 +201,7 @@ class PoliteHttpClient:
     def get_bytes(self, url: str, *, cache_suffix: str = ".bin") -> bytes:
         """GET ``url`` returning the raw body (a PDF), using the on-disk cache first."""
         cache_path = self._cache_path(url, cache_suffix)
-        if cache_path is not None and cache_path.exists():
+        if _is_fresh(cache_path):
             return cache_path.read_bytes()
         data = self._get_with_retries(url).content
         if cache_path is not None:
