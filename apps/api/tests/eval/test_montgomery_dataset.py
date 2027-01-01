@@ -37,7 +37,7 @@ from app.models import SourceRegistryEntry
 from tests.eval.runner import load_dataset, run_eval
 
 _JURISDICTION = "montgomery-county-va"
-_EXPECTED_SCENARIO_COUNT = 12
+_EXPECTED_SCENARIO_COUNT = 13
 
 # Section refs as they actually appear in the corpus chunks — sourced from
 # the source_packs manifest (montgomery-county-va/manifest.json), which sets
@@ -69,6 +69,7 @@ _EXPECTED_SCENARIO_SECTIONS = {
     "montgomery-county-va-gb-max-height": ["Sec. 10-28"],
     "montgomery-county-va-cb-max-height": ["Sec. 10-29"],
     "montgomery-county-va-m1-min-setback": ["Sec. 10-30"],
+    "montgomery-county-va-residential-auto-repair-prohibited": ["Sec. 10-24"],
 }
 
 
@@ -77,13 +78,13 @@ _EXPECTED_SCENARIO_SECTIONS = {
 # ---------------------------------------------------------------------------
 
 
-def test_dataset_parses_and_has_twelve_scenarios() -> None:
+def test_dataset_parses_and_has_every_scenario() -> None:
     scenarios = load_dataset(_JURISDICTION)
     assert len(scenarios) == _EXPECTED_SCENARIO_COUNT
 
 
 def test_every_scenario_is_positive_dimensional() -> None:
-    """All 12 are positive/dimensional scenarios (not abstention scenarios)."""
+    """Twelve dimensional scenarios and one prohibited use; none expects an abstention."""
     scenarios = load_dataset(_JURISDICTION)
     for s in scenarios:
         assert s.jurisdiction_id == _JURISDICTION, s.id

@@ -154,5 +154,22 @@
       "min_confidence": 0.0,
       "should_abstain": true
     }
+  },
+  {
+    "id": "albemarle-county-va-residential-auto-repair-prohibited",
+    "address": "130 Darden Blvd, Charlottesville, VA 22903",
+    "project_description": "Open a commercial motor vehicle repair shop serving the public on this residential lot, with two employees, weekday hours, in a new detached service garage.",
+    "jurisdiction_id": "albemarle-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 13.2.1"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
