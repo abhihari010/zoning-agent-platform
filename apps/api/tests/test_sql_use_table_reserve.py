@@ -1076,3 +1076,31 @@ def test_manufacturing_listed_by_product_reaches_the_model_whole() -> None:
     # A table with a row for it needs no help.
     general = part(5, "Light manufacturing | | C |")
     assert "lists manufacturing by" not in sent("Open a manufacturing plant.", [*table, general])[-1]
+
+
+def test_hamptons_pdf_use_table_answers_everyday_projects() -> None:
+    """Hampton publishes its use table only as a PDF, read into the pack by hand (#542)."""
+    import json
+    from pathlib import Path
+
+    from app.ai.use_table import resolve_use_column
+
+    pack = Path(__file__).parents[1] / "app/data/source_packs/va/hampton-va/manifest.json"
+    parts = {
+        source["section_ref"][-1]: source["full_text"]
+        for source in json.loads(pack.read_text(encoding="utf-8"))["sources"]
+        if source["section_ref"].startswith("Sec. 3-2, Part")
+    }
+    for part, code, row, mark in (
+        ("A", "R-22", "freight containers", "blank"),
+        ("A", "M-1", "freight containers", "P*"),
+        ("A", "R-22", "1-family detached dwelling", "P*"),
+        ("A", "C-1", "retail sales, general (A)", "P"),
+        ("A", "C-1", "restaurant 2", "ZA*"),
+        ("A", "M-1", "appliances, food", "P"),
+        ("A", "M-2", "paint, paper, plastic]", "P"),
+        ("B", "DT-3", "restaurant 1", "blank"),
+        ("B", "RT-1", "restaurant 1", "P*"),
+    ):
+        lines = resolve_use_column(parts[part], code).split("\n")
+        assert any(row in line and line.endswith(f"[{code} = {mark}]") for line in lines), (code, row)
