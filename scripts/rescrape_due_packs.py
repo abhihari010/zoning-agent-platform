@@ -8,7 +8,7 @@ For each due pack, oldest first: re-run the Municode scraper from the pack's own
 Only ``municode`` packs (25 of 33 live) are automated. The other fetchers each
 need per-city flags that no manifest records, so those stay manual.
 
-    python scripts/rescrape_due_packs.py [--min-age-days 60] [--max-packs 4] [--summary out.md]
+    python scripts/rescrape_due_packs.py [--min-age-days 45] [--max-packs 8] [--summary out.md]
 """
 from __future__ import annotations
 
@@ -75,8 +75,8 @@ def scrape_args(manifest: Path, provenance: dict, output_root: Path, max_section
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--min-age-days", type=int, default=60)
-    parser.add_argument("--max-packs", type=int, default=4, help="Keeps one run under ~1 h and one PR reviewable.")
+    parser.add_argument("--min-age-days", type=int, default=45)
+    parser.add_argument("--max-packs", type=int, default=8, help="With a weekly run, fewer let packs expire (#529).")
     parser.add_argument("--max-sections", type=int, default=None, help="Smoke test: scrape only N sections, merge nothing.")
     parser.add_argument("--output-root", type=Path, default=REPO_ROOT / ".tmp" / "rescrape_drafts")
     parser.add_argument("--summary", type=Path, default=None, help="Write a markdown summary here (PR body).")
@@ -101,6 +101,10 @@ def main() -> int:
         )
         print(merged.stdout + merged.stderr)
         result = "refreshed" if merged.returncode == 0 else f"**merge failed** (exit {merged.returncode})"
+        gone = [line.split(": ", 1)[1] for line in merged.stdout.splitlines() if line.startswith("  kept_unscraped: ")]
+        if gone:
+            # Still citable, with their old date: repealed or renamed, so a person has to look.
+            result += f"; **{len(gone)} no longer published, remove if repealed:** {', '.join(gone)}"
         lines.append(f"| {rel} | {oldest} | {result} |")
 
     summary = "| pack | oldest text | result |\n|---|---|---|\n" + "\n".join(lines) if lines else "Nothing due."

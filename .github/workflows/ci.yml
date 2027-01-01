@@ -11,6 +11,7 @@ jobs:
   backend:
     name: Backend pytest
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/api
@@ -23,10 +24,14 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install ".[dev]"
       - name: Run pytest
         run: mkdir -p ../../.tmp && pytest -q --basetemp ../../.tmp/pytest-ci
+      - name: Run the script and scraper tests
+        working-directory: .
+        run: python -m pytest -q scripts/tests && python -m pytest -q services/ingestion
 
   source-quality:
     name: Source quality
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,6 +49,7 @@ jobs:
   web:
     name: Web build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,6 +66,7 @@ jobs:
   browser-smoke:
     name: Browser fixture smoke
     runs-on: ubuntu-24.04  # ponytail: Playwright has no chromium build for ubuntu-26.04 yet; unpin when it does
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -90,6 +97,7 @@ jobs:
   eval-gate:
     name: Eval retrieval gate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/api
@@ -113,7 +121,12 @@ jobs:
   hygiene:
     name: Hygiene
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Whitespace check
-        run: git diff --check
+        if: github.event_name == 'pull_request'
+        # Scraped ordinance text keeps whatever spacing the city published.
+        run: git diff --check "origin/${{ github.base_ref }}...HEAD" -- . ':!apps/api/app/data'

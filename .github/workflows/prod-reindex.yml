@@ -142,9 +142,11 @@ jobs:
       - name: Resolve changed jurisdictions
         if: steps.guard.outputs.configured == 'true'
         id: changed
+        env:
+          FORCE_JURISDICTIONS: ${{ inputs.force_jurisdictions }}
         run: |
-          if [ -n "${{ inputs.force_jurisdictions }}" ]; then
-            ids="${{ inputs.force_jurisdictions }}"
+          if [ -n "$FORCE_JURISDICTIONS" ]; then
+            ids="$FORCE_JURISDICTIONS"
           elif [ "${{ github.event_name }}" = "push" ]; then
             ids=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} --                     'apps/api/app/data/source_packs/**' 2>/dev/null                   | cut -d/ -f7 | sort -u | paste -sd, - || true)
           else
@@ -161,8 +163,9 @@ jobs:
       - name: Retag district/use payloads (apply)
         if: steps.guard.outputs.configured == 'true'
         working-directory: apps/api
+        env:
+          ids: ${{ steps.changed.outputs.ids }}
         run: |
-          ids="${{ steps.changed.outputs.ids }}"
           if [ -n "$ids" ]; then
             python ../../scripts/update_source_classification.py --force --jurisdiction "$ids"
           else
