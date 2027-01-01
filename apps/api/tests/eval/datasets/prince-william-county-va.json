@@ -154,5 +154,22 @@
       "min_confidence": 0.0,
       "should_abstain": true
     }
+  },
+  {
+    "id": "prince-william-county-va-residential-auto-repair-prohibited",
+    "address": "3020 Jenny Ln, Woodbridge, VA 22192",
+    "project_description": "Open a commercial motor vehicle repair shop serving the public on this residential lot, with two employees, weekday hours, in a new detached service garage.",
+    "jurisdiction_id": "prince-william-county-va",
+    "expect": {
+      "decision_in": [
+        "restricted"
+      ],
+      "permit_path_includes": [],
+      "must_cite_section_refs": [
+        "Sec. 32-300.02"
+      ],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]
