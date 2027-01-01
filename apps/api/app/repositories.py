@@ -992,9 +992,15 @@ class SQLAlchemyStore:
             return None
         return SourceRegistryEntry.model_validate(_coerce_payload(row.payload_json))
 
+    def _limit_statement(self, connection) -> None:
+        """A stuck count would hold the one thread that /health counts with."""
+        if not is_sqlite_url(self.database_url):
+            connection.exec_driver_sql("SET LOCAL statement_timeout = '60s'")
+
     def get_source_count(self) -> int:
         try:
             with self.engine.connect() as connection:
+                self._limit_statement(connection)
                 count = connection.execute(
                     select(func.count()).select_from(sources)
                 ).scalar_one()
@@ -1245,6 +1251,7 @@ class SQLAlchemyStore:
     def get_source_chunk_count(self) -> int:
         try:
             with self.engine.connect() as connection:
+                self._limit_statement(connection)
                 count = connection.execute(
                     select(func.count()).select_from(source_chunks)
                 ).scalar_one()

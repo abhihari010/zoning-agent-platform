@@ -170,7 +170,7 @@ def _safe_audit(stage: str, project_id: str, details: dict) -> None:
 # Render restarts the API when /health takes over 5 seconds, and a reindex keeps the database
 # busy enough for that. So the counts get a short time, then the last known ones are used.
 _COUNT_WAIT_SECONDS = 2.0
-_COUNTS_KEPT_SECONDS = 3600.0
+_COUNTS_KEPT_SECONDS = 900.0  # then /health says not ready, and the uptime check alerts
 _counter = ThreadPoolExecutor(max_workers=1, thread_name_prefix="index-counts")
 _counting: Future | None = None
 _last_counts: tuple[float, tuple[int, int, VectorIndexStatus]] | None = None
