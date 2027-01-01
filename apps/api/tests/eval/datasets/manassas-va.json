@@ -154,5 +154,31 @@
       "min_confidence": 0.0,
       "should_abstain": true
     }
+  },
+  {
+    "id": "manassas-va-r1-restaurant-restricted",
+    "address": "8600 Fort Dr, Manassas, VA 20110",
+    "project_description": "Open a restaurant with 40 indoor seats in the existing building. Hours 11am to 9pm daily, 8 employees, interior renovation only, no exterior construction.",
+    "jurisdiction_id": "manassas-va",
+    "expect": {
+      "decision_in": ["restricted"],
+      "permit_path_includes": [],
+      "must_cite_section_refs": ["Sec. 130-241"],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
+  },
+  {
+    "id": "manassas-va-b4-restaurant-permitted",
+    "address": "10023 Dumfries Rd, Manassas, VA 20110",
+    "project_description": "Open a restaurant with 40 indoor seats in the existing building. Hours 11am to 9pm daily, 8 employees, interior renovation only, no exterior construction.",
+    "jurisdiction_id": "manassas-va",
+    "expect": {
+      "decision_in": ["likely_allowed"],
+      "permit_path_includes": [],
+      "must_cite_section_refs": ["Sec. 130-241"],
+      "min_confidence": 0.0,
+      "should_abstain": false
+    }
   }
 ]

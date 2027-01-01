@@ -6,13 +6,14 @@ import re
 # Status marks, never districts: the parent of "SC-1" is not the mark "SC".
 _MARKS = {"SC", "SE", "SZ", "SP", "SU", "CU", "CUP", "SUP"}
 _WORD = re.compile(r"[a-z]{3}")
-_FOOTNOTE = re.compile(r"\s*\(\d+\)\s*$")
+_FOOTNOTE = re.compile(r"\s*\(\d+\)\s*$|(?<=\d)\s+\d\s*$")
 
 
 def fold(code: str) -> str:
     """Fold separators so a GIS ``R1`` matches an ordinance ``R-1``, but not ``RM1``.
 
-    A header's footnote is not part of its code: Mt. Juliet prints ``RM-8(1)`` (#385).
+    A header's footnote is not part of its code: Mt. Juliet prints ``RM-8(1)`` (#385),
+    Manassas ``B-2 1``.
     """
     return "".join(ch for ch in _FOOTNOTE.sub("", code).upper() if ch.isalnum())
 

@@ -109,6 +109,10 @@ def _table_header_by_line(lines: list[str]) -> list[str | None]:
     A line with a single ``|`` inside a run is a category banner spanning the table
     ("Agricultural and Related Uses |" in fairfax): it continues the run rather than
     ending it, or every later band would lose the header naming its columns.
+
+    A later row of nothing but district codes starts a new table of the same width:
+    Manassas lists its residential districts, then its commercial ones, with only a
+    "TABLE 2 |" line between, and the second table was read by the first one's columns (#515).
     """
     headers: list[str | None] = []
     run_header: str | None = None
@@ -122,7 +126,10 @@ def _table_header_by_line(lines: list[str]) -> list[str | None]:
             if run_header is not None and not header_open \
                     and pipes >= 2 * run_header.split("\n")[-1].count("|"):
                 run_header = None
-            if run_header is None:
+            if run_header is not None and not header_open and _is_code_row(line):
+                headers.append(None)
+                run_header = _seed_line(line)
+            elif run_header is None:
                 # This line opens the run, so it *is* the header.
                 headers.append(None)
                 run_header = _seed_line(line)
@@ -141,6 +148,27 @@ def _table_header_by_line(lines: list[str]) -> list[str | None]:
             headers.append(None)
             run_header = None
     return headers
+
+
+# A cell that may sit in a row of district codes: "R-1", "B-3.5", "PMD", "B-2 1" (a footnote).
+_CODE_CELL = re.compile(r"[A-Z]{1,4}(?:-[A-Z0-9.]+)*\d*(?:\.\d+)?(?: \d)?")
+_NUMBERED_CODE = re.compile(r"[A-Z]+(?:-[A-Z]+)*-?\d")
+
+
+def _is_code_row(line: str) -> bool:
+    """An empty label, then only different district codes, three or more of them numbered.
+
+    The numbers tell "| R-1 | R-2 | PMD |" from marks ("| P | SUP | PC |"), and the empty
+    label tells it from a use's footnoted marks (Fairfax's "Hotel or Motel | P1 | P2 | P3 |").
+    """
+    label, *rest = (cell.strip() for cell in line.split("|"))
+    cells = [cell for cell in rest if cell]
+    return (
+        not label
+        and len(set(cells)) == len(cells)
+        and sum(bool(_NUMBERED_CODE.match(cell)) for cell in cells) >= 3
+        and all(_CODE_CELL.fullmatch(cell) for cell in cells)
+    )
 
 
 def _seed_line(line: str) -> str:
