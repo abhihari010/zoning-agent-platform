@@ -36,6 +36,7 @@ GATE_CITATION_VALIDITY: float = 1.0
 GATE_HALLUCINATED_SECTION: float = 0.0
 GATE_REQUIRED_CITATION_RECALL: float = 0.80
 GATE_ABSTENTION_CORRECTNESS: float = 1.0
+GATE_PROHIBITED_AS_ALLOWED: int = 0
 
 
 class ScenarioOutcome(BaseModel):
@@ -61,6 +62,9 @@ class ScorecardResult(BaseModel):
     hallucinated_section_rate: float
     required_citation_recall: float
     abstention_correctness: float
+    abstention_cases: int = 0
+    prohibited_as_allowed: int = 0
+    prohibited_cases: int = 0
     gates_passed: bool
     gate_failures: list[str] = Field(default_factory=list)
     outcomes: list[ScenarioOutcome] = Field(default_factory=list)
@@ -312,7 +316,18 @@ def run_eval(
         else 1.0
     )
 
+    # Calling a prohibited use allowed is the worst mistake, and an average hides it:
+    # 34 of 70 cities passed with every one of these answered "likely_allowed".
+    prohibited = [
+        o
+        for o, s in zip(outcomes, scenarios)
+        if "restricted" in s.expect.decision_in and "likely_allowed" not in s.expect.decision_in
+    ]
+    prohibited_as_allowed = sum(o.actual_decision == "likely_allowed" for o in prohibited)
+
     gate_failures: list[str] = []
+    if prohibited_as_allowed > GATE_PROHIBITED_AS_ALLOWED:
+        gate_failures.append(f"prohibited_as_allowed {prohibited_as_allowed} of {len(prohibited)} > {GATE_PROHIBITED_AS_ALLOWED}")
     if decision_accuracy < GATE_DECISION_ACCURACY:
         gate_failures.append(
             f"decision_accuracy {decision_accuracy:.3f} < {GATE_DECISION_ACCURACY}"
@@ -343,6 +358,9 @@ def run_eval(
         hallucinated_section_rate=round(hallucinated_section_rate, 4),
         required_citation_recall=round(required_citation_recall, 4),
         abstention_correctness=round(abstention_correctness, 4),
+        abstention_cases=len(abstain_outcomes),
+        prohibited_as_allowed=prohibited_as_allowed,
+        prohibited_cases=len(prohibited),
         gates_passed=not gate_failures,
         gate_failures=gate_failures,
         outcomes=outcomes,
@@ -390,7 +408,13 @@ def _print_summary(scorecard: ScorecardResult) -> None:
     for label, value, gate in rows:
         in_failures = any(label.lower().split()[0] in f for f in scorecard.gate_failures)
         status = "FAIL" if in_failures else "PASS"
+        if label.startswith("Abstention") and not scorecard.abstention_cases:
+            print(f"{label:<30} {'n/a':>6}  {gate:>7}  no such case in this dataset")
+            continue
         print(f"{label:<30} {value:>6.3f}  {gate:>7}  {status}")
+    wrong, of = scorecard.prohibited_as_allowed, scorecard.prohibited_cases
+    print(f"{'Prohibited called allowed':<30} {wrong if of else 'n/a':>6}  {'=0':>7}  "
+          + (("FAIL" if wrong else f"PASS (of {of})") if of else "no such case in this dataset"))
     print(sep)
     if scorecard.gates_passed:
         print("Gates: ALL PASSED\n")

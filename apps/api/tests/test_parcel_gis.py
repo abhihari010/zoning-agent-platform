@@ -607,3 +607,18 @@ def test_a_town_the_countys_own_map_marks_is_outside_it(monkeypatch, county, fie
     monkeypatch.setattr(parcel_gis.httpx, "get", fake_get)
     found = parcel_gis.lookup(county, 39.1157, -77.5636)
     assert found is not None and found.outside_jurisdiction
+
+
+def test_two_districts_at_one_point_give_no_district(monkeypatch):
+    def features(*codes):
+        return {"features": [{"attributes": {"ZONING": code}} for code in codes]}
+
+    config = {"url": "https://gis.test/0", "zoning_field": "ZONING", "district_categories": {"CC": "mixed-use-core"}}
+    monkeypatch.setattr(parcel_gis, "load_gis_sources", lambda: {"test-va": config})
+
+    _stub_get(monkeypatch, features("CC", "W-1"))
+    assert parcel_gis.lookup("test-va", 1.0, 1.0) is None
+    # Stacked parcels in one district are not a conflict.
+    _stub_get(monkeypatch, features("CC", "CC"))
+    assert parcel_gis.lookup("test-va", 2.0, 2.0).zoning_code == "CC"
+    monkeypatch.undo()

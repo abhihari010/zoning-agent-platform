@@ -1018,6 +1018,41 @@ def _intake_payload() -> dict:
     }
 
 
+def test_the_wrong_town_warning_stays_with_the_saved_result(monkeypatch):
+    from app.tools.address_tool import place_warning
+
+    warning = place_warning("100 Main St, Abingdon, VA", "100 Main St, Danville, VA 24541, USA", [])
+    assert warning
+    _enable_auth(monkeypatch)
+    from app import services
+
+    monkeypatch.setattr(
+        "app.routers.api.normalize_address",
+        lambda _: services.AddressNormalizationResult(
+            normalized_address="100 Main St, Danville, VA 24541, USA",
+            district="unknown",
+            place_id=None,
+            latitude=36.6,
+            longitude=-79.4,
+            is_valid=True,
+            warnings=[*warning, "The district is not known."],
+            jurisdiction_id="danville-va",
+            jurisdiction_name="Danville, VA",
+            coverage_status="public_supported",
+        ),
+    )
+    client = TestClient(app)
+    headers = _auth_headers("user-1")
+    payload = {**_intake_payload(), "address": "100 Main St, Abingdon, VA"}
+    project_id = client.post("/api/v1/projects/intake", headers=headers, json=payload).json()["project_id"]
+    body = {"project_id": project_id, "clarification_answers": {}}
+    result = client.post(f"/api/v1/projects/{project_id}/analyze", headers=headers, json=body).json()
+    saved = client.get(f"/api/v1/projects/{project_id}/result", headers=headers).json()
+    for shown in (result, saved):
+        assert shown["warnings"].count(warning[0]) == 1
+        assert "The district is not known." not in shown["warnings"]
+
+
 def test_burst_limit_throttles_intake_after_limit(monkeypatch):
     monkeypatch.setenv("BURST_LLM_LIMIT_PER_MIN", "3")
     client = TestClient(app)

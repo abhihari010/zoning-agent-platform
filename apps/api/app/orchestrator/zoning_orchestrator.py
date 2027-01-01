@@ -253,6 +253,8 @@ class ZoningOrchestrator:
         validation = CitationTool(validation_source_store).validate(
             citations=citations,
             jurisdiction_id=jurisdiction_id,
+            answer="\n".join([compliance.summary, *(f.summary for f in compliance.compliance.findings)] if compliance.compliance else [compliance.summary]),
+            evidence="\n".join(chunk.chunk_text for chunk in context.evidence_chunks),
         )
         if decision == "unknown" or validation.confidence_adjustment != "none":
             confidence = min(confidence, 0.3)
@@ -338,7 +340,9 @@ class ZoningOrchestrator:
                 {"citation_coverage": validation.citation_coverage},
             )
         warnings.extend(validation.warnings)
-        if citations and not validation.valid:
+        named = [claim for claim in validation.unsupported_claims if claim.startswith("The answer names section")]
+        warnings.extend(named)
+        if citations and not validation.valid and (not named or len(named) < len(validation.unsupported_claims)):
             warnings.append("Some of the sources behind this answer could not be confirmed for this jurisdiction, so its confidence was lowered.")
 
         if confidence < 0.6 or not citations or district == "unknown":

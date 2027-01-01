@@ -462,6 +462,8 @@ class ProjectRecord(BaseModel):
     longitude: float | None = None
     status: Literal["created", "analyzed"] = "created"
     legal_ack_at: datetime | None = None
+    # Shown again with the result; None on projects saved before this was kept.
+    address_warnings: list[str] | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

@@ -363,14 +363,11 @@ function CitationValidationNote({
 }) {
   return (
     <div className="rounded-sm border border-rule bg-well/60 p-4">
-      <p className="text-xs font-medium text-ink-faint">Citation validation</p>
-      <p className="tabular mt-1 font-mono text-sm font-medium text-ink">
-        {(validation.citationCoverage * 100).toFixed(0)}% coverage
-      </p>
+      <p className="text-xs font-medium text-ink-faint">Citation check</p>
       <p className="mt-1 text-xs leading-5 text-ink-soft">
         {validation.valid
-          ? "All returned citations passed validation checks."
-          : "Unsupported or invalid citation references were found."}
+          ? "Every source is in our registry, and the answer names no section outside them."
+          : "Part of this answer could not be matched to our sources."}
       </p>
       {validation.unsupportedClaims.length > 0 && (
         <ul className="mt-1.5 space-y-1 text-xs leading-5 text-verdict-hold">
