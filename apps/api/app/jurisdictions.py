@@ -10,6 +10,7 @@ from typing import Any
 
 JURISDICTIONS_PATH = Path(__file__).resolve().parent / "data" / "jurisdictions.json"
 GOLDEN_SCENARIOS_PATH = Path(__file__).resolve().parents[1] / "tests" / "golden" / "scenarios.json"
+EVAL_DATASETS_DIR = Path(__file__).resolve().parents[1] / "tests" / "eval" / "datasets"
 
 
 @dataclass(frozen=True)
@@ -322,6 +323,7 @@ def validate_public_support_candidate(
     *,
     source_store: Any,
     golden_scenarios_path: Path = GOLDEN_SCENARIOS_PATH,
+    eval_datasets_dir: Path = EVAL_DATASETS_DIR,
 ) -> PublicSupportValidationResult:
     jurisdiction = source_store.get_jurisdiction(jurisdiction_id)
     if jurisdiction is None:
@@ -386,6 +388,8 @@ def validate_public_support_candidate(
 
     scenario_gate = _golden_scenario_gate_for_jurisdiction(jurisdiction_id, golden_scenarios_path)
     if not scenario_gate["scenario_ids"]:
+        scenario_gate = _eval_dataset_gate(jurisdiction_id, eval_datasets_dir)
+    if not scenario_gate["scenario_ids"]:
         errors.append("At least one golden QA scenario must exist for the jurisdiction.")
     elif not scenario_gate["supported_scenario_ids"]:
         errors.append(
@@ -400,6 +404,16 @@ def validate_public_support_candidate(
         errors=tuple(dict.fromkeys(errors)),
         warnings=tuple(warnings),
     )
+
+
+def _eval_dataset_gate(jurisdiction_id: str, folder: Path) -> dict[str, list[str]]:
+    """Newer places have an eval dataset, run against the real providers, instead of golden scenarios."""
+    path = folder / f"{jurisdiction_id}.json"
+    scenarios = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    return {
+        "scenario_ids": [item["id"] for item in scenarios],
+        "supported_scenario_ids": [item["id"] for item in scenarios if item["expect"]["must_cite_section_refs"]],
+    }
 
 
 def _golden_scenario_gate_for_jurisdiction(jurisdiction_id: str, path: Path) -> dict[str, list[str]]:

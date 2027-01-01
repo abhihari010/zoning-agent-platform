@@ -52,6 +52,7 @@ def _jwt(
     role: str | None = "authenticated",
     app_metadata: dict | None = None,
     user_metadata: dict | None = None,
+    amr: list | None = None,
 ) -> str:
     header = {"alg": alg, "typ": "JWT"}
     payload = {
@@ -65,6 +66,8 @@ def _jwt(
         payload["iss"] = iss
     if role is not None:
         payload["role"] = role
+    if amr is not None:
+        payload["amr"] = amr
     if app_metadata is not None:
         payload["app_metadata"] = app_metadata
     if user_metadata is not None:
@@ -460,6 +463,31 @@ def test_authenticated_user_can_delete_account_data(monkeypatch):
     assert response.json()["deleted_projects"] == 1
     assert store.get_project(project.project_id) is None
     assert store.get_user("user-1").disabled_at is not None
+
+
+def test_a_deleted_account_starts_afresh_only_after_a_new_sign_in(monkeypatch):
+    _enable_auth(monkeypatch)
+    client = TestClient(app)
+    today = datetime.now(timezone.utc).date()
+    signed_in = int(time.time()) - 60
+    old = _auth_headers("user-1", amr=[{"method": "password", "timestamp": signed_in}])
+    assert client.get("/api/v1/me", headers=old).status_code == 200
+    assert store.reserve_usage("analysis", "user-1", today, 1)
+    assert client.delete("/api/v1/me/data", headers=old).status_code == 200
+
+    renewed = [{"method": "password", "timestamp": signed_in}, {"method": "token_refresh", "timestamp": signed_in + 900}]
+    for headers in (old, _auth_headers("user-1"), _auth_headers("user-1", amr=renewed)):
+        assert client.get("/api/v1/me", headers=headers).status_code == 403
+
+    new = _auth_headers("user-1", amr=[{"method": "password", "timestamp": signed_in + 900}])
+    assert client.get("/api/v1/me", headers=new).status_code == 200
+    assert store.get_user("user-1").disabled_at is None
+    assert not store.reserve_usage("analysis", "user-1", today, 1)  # no new free reviews today
+
+    # An account that we closed keeps its email, and a new sign-in does not open it.
+    store.upsert_user(UserRecord(user_id="user-2", email="user@example.com", disabled_at=datetime.now(timezone.utc)))
+    banned = _auth_headers("user-2", amr=[{"method": "password", "timestamp": signed_in + 900}])
+    assert client.get("/api/v1/me", headers=banned).status_code == 403
 
 
 def test_every_response_includes_request_id(monkeypatch):

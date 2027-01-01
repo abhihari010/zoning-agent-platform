@@ -159,7 +159,12 @@ def test_public_support_candidate_guard_reports_missing_gates(tmp_path) -> None:
         "christiansburg-va",
         source_store=repository,
         golden_scenarios_path=tmp_path / "missing-scenarios.json",
+        eval_datasets_dir=tmp_path,
     )
+    with_dataset = validate_public_support_candidate(
+        "christiansburg-va", source_store=repository, golden_scenarios_path=tmp_path / "missing-scenarios.json"
+    )
+    assert not any("golden QA scenario" in error for error in with_dataset.errors)
 
     assert result.eligible is False
     assert "Planning contact" in result.errors[0]

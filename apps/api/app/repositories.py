@@ -97,6 +97,8 @@ class StoreRepository(Protocol):
 
     def delete_user_data(self, user_id: str) -> int: ...
 
+    def reopen_user(self, user_id: str) -> None: ...
+
     def record_usage(self, event_type: str, user_id: str | None = None) -> None: ...
 
     def reserve_usage(self, event_type: str, user_id: str, usage_date: date, limit: int) -> bool: ...
@@ -609,7 +611,12 @@ class SQLAlchemyStore:
                 connection.execute(delete(feedback).where(feedback.c.user_id == user_id))
                 connection.execute(delete(audit_events).where(audit_events.c.user_id == user_id))
                 connection.execute(delete(usage_events).where(usage_events.c.user_id == user_id))
-                connection.execute(delete(usage_counters).where(usage_counters.c.user_id == user_id))
+                # Today's count stays, or deleting and signing in again would give new free reviews.
+                connection.execute(
+                    delete(usage_counters).where(
+                        usage_counters.c.user_id == user_id, usage_counters.c.usage_date < now.date()
+                    )
+                )
                 connection.execute(delete(jurisdiction_requests).where(jurisdiction_requests.c.user_id == user_id))
                 connection.execute(
                     update(users)
@@ -624,6 +631,13 @@ class SQLAlchemyStore:
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(f"Could not delete user data for {user_id}: {exc}") from exc
         return deleted_projects
+
+    def reopen_user(self, user_id: str) -> None:
+        try:
+            with self.engine.begin() as connection:
+                connection.execute(update(users).where(users.c.user_id == user_id).values(disabled_at=None))
+        except SQLAlchemyError as exc:
+            raise DatabaseStorageError(f"Could not reopen user {user_id}: {exc}") from exc
 
     def record_usage(self, event_type: str, user_id: str | None = None) -> None:
         try:
@@ -1335,9 +1349,10 @@ def _make_filter_csv(values: list[str]) -> str:
 
 
 def _coerce_datetime(value: Any) -> datetime:
-    if isinstance(value, datetime):
-        return value
-    return datetime.fromisoformat(str(value))
+    if not isinstance(value, datetime):
+        value = datetime.fromisoformat(str(value))
+    # SQLite drops the timezone; everything is written in UTC.
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
 def _coerce_payload(value: Any) -> Any:
