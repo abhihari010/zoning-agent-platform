@@ -88,9 +88,10 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     if any(citation.metadata.get("manufacturing_by_kind") for citation in citations):
         found.append(
             f"[Note: {code}'s own use table lists manufacturing by what is made, in the rows above, with no single row "
-            f"for it. A project that does not name its product is covered by those rows, not unlisted: decide the status "
+            f"for it. A proposed factory or plant that does not name its product is covered by those rows, not unlisted: decide the status "
             f"they share ('likely_allowed' when each is permitted) and ask in follow_up_questions what it will make. "
-            f"A project that names a product goes by the row for that product; if no row covers it, neither does this note.]"
+            f"One that names a product goes by the row for that product; if no row covers it, neither does this note. "
+            f"This note says nothing about any other use, such as homes, a shop or a junkyard.]"
         )
     if not others:
         return [*excerpts, *found]
