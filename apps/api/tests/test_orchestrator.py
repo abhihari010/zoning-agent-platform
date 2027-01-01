@@ -435,4 +435,6 @@ def test_sections_the_sources_do_contain_are_not_flagged() -> None:
     assert sections_not_in_sources("Sec.\u202f130\u2011241(b), §4.2.3.C.2 and Section 4.2", sources) == []
     assert sections_not_in_sources("§ 130-24 and Section 30-447.1", sources) == ["130-24", "30-447.1"]
     assert sections_not_in_sources("Sections 4.2\u20134.5", "Sec. 4.2 and Sec. 4.5") == []
+    assert sections_not_in_sources("Sections 130-241\u2013130-243", "Sec. 130-241. Sec. 130-243.") == []
+    assert sections_not_in_sources("Sections 130-241\u2013130-249", "Sec. 130-241.") == ["130-241-130-249"]
     assert sections_not_in_sources("Sec. 35.2-42.9", "Sec. 35.2-42.3") == ["35.2-42.9"]

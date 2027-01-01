@@ -27,9 +27,12 @@ def sections_not_in_sources(answer: str, sources: str) -> list[str]:
 
     missing = []
     for number in dict.fromkeys(m.rstrip(".:-") for m in _SECTION.findall(answer.translate(_DASHES))):
-        # "4.2-4.5" can be two sections, or one where the city numbers them that way ("35.2-42.3").
-        ends = re.fullmatch(r"(\d+\.[\w.]+)-(\d+\.[\w.]+)", number)
-        if not there(number) and not (ends and all(map(there, ends.groups()))):
+        # A range of two sections: "4.2-4.5", or "130-241-130-243" where numbers hold a hyphen.
+        # "130-24" alone is one section, and "24" would be found as an ordinary number.
+        parts = number.split("-")
+        ends = ["-".join(parts[: len(parts) // 2]), "-".join(parts[len(parts) // 2 :])]
+        is_range = len(parts) == 4 or (len(parts) == 2 and all("." in end for end in ends))
+        if not there(number) and not (is_range and all(map(there, ends))):
             missing.append(number)
     return missing
 
