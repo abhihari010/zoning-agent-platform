@@ -213,7 +213,7 @@ def _decode_es256_jwt(token: str, project_url: str, anon_key: str = "") -> dict[
         )
     except PyJWKClientConnectionError as exc:
         raise HTTPException(status_code=503, detail=f"JWKS endpoint unreachable: {exc}")
-    except PyJWKClientError as exc:
+    except (PyJWKClientError, TypeError) as exc:  # TypeError: a key id that is a list
         raise HTTPException(status_code=401, detail="JWT signing key is not recognized.") from exc
     except pyjwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="JWT is expired.")

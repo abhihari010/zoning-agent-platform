@@ -1211,6 +1211,20 @@ def test_made_up_signing_keys_are_rejected_and_throttled(monkeypatch):
     assert len(fetches) == 2
 
 
+def test_a_signing_key_id_that_is_a_list_is_rejected(monkeypatch):
+    import base64
+
+    from app import auth
+
+    _enable_auth(monkeypatch)
+    monkeypatch.setenv("SUPABASE_PROJECT_URL", "https://keys.example.supabase.co")
+    monkeypatch.setattr(auth, "_jwks_clients", {})
+    header = base64.urlsafe_b64encode(b'{"alg":"ES256","typ":"JWT","kid":["a"]}').decode().rstrip("=")
+    token = f"{header}.{base64.urlsafe_b64encode(b'{}').decode().rstrip('=')}.AAAA"
+    response = TestClient(app).get("/api/v1/me", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code in (401, 403)
+
+
 def test_a_jwt_header_that_is_not_an_object_is_rejected(monkeypatch):
     _enable_auth(monkeypatch)
     response = TestClient(app).get("/api/v1/me", headers={"Authorization": "Bearer W10.W10.W10"})
