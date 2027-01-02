@@ -832,6 +832,8 @@ def _ensure_use_named_elsewhere(
     for word in wanted & _ORDINANCE_NAMES.keys():
         # "30 rental units" is not SC-1's "rental and leasing services" (#383).
         wanted = (wanted - {"rental"}) | _ORDINANCE_NAMES[word]
+    if "motor" in wanted:
+        wanted = wanted | {"auto", "automobile"}  # Richmond: "Auto, truck, ... service, storage and general repair" (#548)
     df = Counter(word for found in lines.values() for line in found for word in wanted & line)
     # The line must add a word the parcel's lists never use, and fit better than their best:
     # B-5's "Hotels, motels, and extended stay facilities" already answers a hotel, however
@@ -842,11 +844,28 @@ def _ensure_use_named_elsewhere(
     def fit(chunk: "SourceChunk") -> float:
         return max((_label_score(wanted, line, df) for line in lines[chunk.chunk_id] if missing & line), default=0.0)
 
+    def names_the_use(chunk: "SourceChunk") -> bool:
+        """One shared word proves little ("diesel engines" for a data center with diesel generators),
+        unless it is the whole name: "Hotels", "Dwelling, single-family" (#548)."""
+        asked = wanted | {"multi", "multiple"} if wanted & {"multi", "multiple"} else wanted
+        for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
+            line = re.sub(r"^\W*(?:\d[\w.-]*|[a-z]{1,2})[.)]?\s+(?=\S)", "", line)  # "3. Funeral homes", "6.1B-2-1.34 Restaurant"
+            found = asked & {_stem(t) for t in _tokens(line)}
+            if not missing & found:
+                continue
+            if len(found - _NOT_A_USE - {"two"}) > 1 or ("family" in found and found & {"single", "two", "multi", "multiple"}):
+                return True
+            for name in re.split(r"[,/:|]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
+                words = {_stem(t) for t in _tokens(name)}
+                if words <= asked and words - _NOT_A_USE - {"two"}:
+                    return True
+        return False
+
     best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
     for chunk in sorted((c for c in lists if _title_names_district(c) and fit(c) > covered), key=fit, reverse=True):
         best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
     picked = {
-        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True}})
+        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True, "names_use": names_the_use(c)}})
         for c in list(best.values())[:limit]
     }
     existing = {chunk.chunk_id for _, chunk in top}
@@ -1220,7 +1239,9 @@ _TITLE_PREFIX_PATTERN = re.compile(r"^\[[^\]]*\]\s*")
 def _project_words(request: RetrievalProviderRequest) -> set[str]:
     # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
     # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
-    words = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
+    # "two employees" is no "Two-family dwelling" either (#548).
+    text = re.sub(r"(?i)\btwo (?=employees)", "", request.project_description)
+    words = {_stem(t) for t in _tokens(text) if len(t) >= 3 and not t[0].isdigit()}
     return words - (_LOGISTICS_WORDS - {"two", "room"})
 
 

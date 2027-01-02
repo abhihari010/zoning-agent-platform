@@ -972,6 +972,9 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
     assert result.decision == "restricted" and result.compliance.feasibility != "unknown"
     assert "3.L.B" in result.summary
     assert result.confidence == 0.6  # the model's 0.1 was for "unknown"; no reader confirmed this one
+    # A stray shared word is not enough (#548).
+    weak = other.model_copy(update={"metadata": {"other_district_list": True, "names_use": False}})
+    assert ComplianceTool().analyze(context, Model("unknown"), [own, weak]).decision == "unknown"
     # Left alone: an answer that isn't unknown, no other district's list, or no trusted district code.
     assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
     assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"
@@ -1104,3 +1107,39 @@ def test_hamptons_pdf_use_table_answers_everyday_projects() -> None:
     ):
         lines = resolve_use_column(parts[part], code).split("\n")
         assert any(row in line and line.endswith(f"[{code} = {mark}]") for line in lines), (code, row)
+
+
+def test_only_words_that_name_the_use_count_toward_another_districts_list():
+    """Richmond (#548): "two employees" matched "Two-family dwellings", and "diesel generators" a diesel engine shop."""
+    from app.ai.hybrid_local_retriever import _ensure_use_named_elsewhere
+
+    def use_list(code: str, text: str) -> SourceChunk:
+        chunk = _chunk(code, f"[Uses - {code} DISTRICT] {text}", code, ["general", "principal_uses"])
+        return chunk.model_copy(update={"districts": [code], "title": f"Uses - {code} DISTRICT"})
+
+    lists = [
+        use_list("R-1", "Single-family detached dwellings"),
+        use_list("R-6", "Two-family dwellings"),
+        use_list("R-8", "Dwelling, multiple-family"),
+        use_list("B-2", "13. Hotels and motels."),
+        use_list("B-4", "6.1B-2-1.34 Restaurant."),
+        use_list("R-T", "Dwelling, townhouse | — | P | P |"),
+        use_list("M-1", "Repair and servicing of diesel engines"),
+        use_list("B-3", "Auto, truck and boat sales, rental, service and general repair"),
+    ]
+
+    def found(text: str, code: str = "R-1") -> dict[str, bool]:
+        request = replace(_request(), project_description=text, district_code=code)
+        return {c.chunk_id: c.metadata["names_use"] for _, c in _ensure_use_named_elsewhere([], lists, request)}
+
+    assert found("Build a data center with diesel generators") == {"M-1": False}
+    repair = found("Open a motor vehicle repair shop. Two employees.")
+    assert repair["B-3"] and "R-6" not in repair
+    # One word, or words too general alone, can still be the whole name.
+    assert found("Open a hotel")["B-2"]
+    assert found("Open a restaurant with 60 seats")["B-4"]
+    assert found("Build 20 townhouses")["R-T"]
+    assert found("Construct a multi-family building", "B-3")["R-8"]  # "multiple-family"
+    assert found("Build a 30-unit apartment building", "B-3")["R-8"]
+    assert found("Build a single-family house", "B-3")["R-1"]
+    assert found("Build a duplex", "B-3")["R-6"]

@@ -819,9 +819,17 @@
         "R-73": "residential-low-density",
         "R-8": "residential-low-density",
         "R-MH": "residential-low-density",
+        "RF-1": "mixed-use-core",
+        "RF-2": "mixed-use-core",
+        "RO-1": "residential-low-density",
+        "RO-2": "residential-low-density",
+        "RO-3": "mixed-use-core",
+        "RP": "mixed-use-core",
+        "TOD-1": "mixed-use-core",
         "UB": "commercial-employment",
         "UB-2": "commercial-employment"
-      }
+      },
+      "curated": true
     },
     "salem-va": {
       "provider": "arcgis",

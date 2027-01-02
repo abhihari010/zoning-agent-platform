@@ -218,7 +218,9 @@ class ComplianceTool:
             # No permit allows a use the district does not; the checklist says to ask the planning office.
             compliance = compliance.model_copy(update={"required_permits": []})
         confidence = provider_output.confidence
-        others = [c for c in citations if c.metadata.get("other_district_list")]
+        others = [
+            c for c in citations if c.metadata.get("other_district_list") and c.metadata.get("names_use", True)
+        ]
         if decision == "unknown" and district_code and others:
             # Retrieval adds another district's list only when the parcel's own lists don't
             # name the use and that list does, so the ordinance covers the use but not here.
