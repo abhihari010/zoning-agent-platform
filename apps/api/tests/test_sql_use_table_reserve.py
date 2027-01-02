@@ -1169,7 +1169,7 @@ def test_a_long_line_names_the_use_when_it_starts_with_it():
 
 def test_the_definition_after_a_chunks_title_names_its_row():
     # Every stored chunk opens with its section's title, which hid Henrico's "Retail sales establishment" (#556).
-    # Two names on one chunk take one of the two places: Bedford's car repairs had pushed out shoe repair.
+    # Two names on one chunk take one of the places: Bedford's car repairs had pushed out shoe repair.
     from app.ai.hybrid_local_retriever import _ensure_defined_use_row
 
     tagged = ["general", "principal_uses"]
@@ -1227,3 +1227,15 @@ def test_a_vet_clinic_gets_the_animal_care_row_after_two_other_clinics():
     )
     top = _ensure_defined_use_row([], [(4.0, row) for row in rows], [definitions], request)
     assert "Animal care facility" in {chunk.chunk_id for _, chunk in top}
+
+
+def test_a_short_vehicle_line_names_the_use_only_with_its_own_word():
+    from app.ai.hybrid_local_retriever import _note_lines_naming_the_use
+
+    def noted(line: str, project: str) -> list[str]:
+        own = _chunk("own", line, "Sec. 1", ["principal_uses"]).model_copy(update={"districts": ["B-3"]})
+        request = replace(_request(), project_description=project, district_code="B-3")
+        return _note_lines_naming_the_use([(1.0, own)], [own], request)[0][1].metadata.get("lines_naming_use", [])
+
+    assert noted("Car or Truck Wash", "Open a car wash") == ["Car or Truck Wash"]
+    assert noted("Automobile, truck and bicycle assembly.", "Open an auto repair shop") == []

@@ -942,8 +942,10 @@ def _note_lines_naming_the_use(
                 line = f"{line[:100].rsplit(' ', 1)[0]} ..." + (f" | {cells[-1].strip()[:40]}" if len(cells) > 1 else "")
             for name in names:
                 words = stems(name)
-                # "Automobile, truck, trailer ... assembly" is no repair shop (#556).
-                if words and words <= wanted and words - _NOT_A_USE and not words <= _VEHICLE_WORDS:
+                # "Automobile, truck, trailer ... assembly" is no repair shop, but "Car or Truck Wash" is a car wash (#556).
+                if words <= _VEHICLE_WORDS and not stems(line) & wanted - _VEHICLE_WORDS:
+                    continue
+                if words and words <= wanted and words - _NOT_A_USE:
                     found[line] = found.get(line, set()) | words
                 # One phrase, not two words: "Multiple Dwelling Units" is no single-family house (#463).
                 elif words == {"single", "dwelling", "unit"} and {"single", "family"} <= wanted:
