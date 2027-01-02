@@ -111,7 +111,12 @@ jobs:
         # path. Installed unconditionally rather than behind `inputs.batch` --
         # one small dep on every run beats a workflow expression that silently
         # yields an ImportError deep into a dispatched batch run.
-        run: python -m pip install --upgrade pip && python -m pip install -e "apps/api[batch]"
+        env: # a package's install code has no use for these
+          DATABASE_URL: ""
+          QDRANT_URL: ""
+          QDRANT_API_KEY: ""
+          GEMINI_API_KEY: ""
+        run: python -m pip install --upgrade pip && python -m pip install -c apps/api/constraints.txt -e "apps/api[batch]"
 
       - name: Reindex (import packs + sync jurisdictions + embed new chunks)
         if: steps.guard.outputs.configured == 'true' && inputs.retag_only != true
