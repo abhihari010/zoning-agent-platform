@@ -388,6 +388,42 @@
       "url": "https://portal.henrico.gov/mapping/rest/services/Layers/Zoning/MapServer/0",
       "attribution": "Henrico County, VA zoning service",
       "zoning_field": "ZONE_NAME",
+      "use_table_marks": {
+        "R": "allowed by right",
+        "C": "needs a Conditional Use Permit",
+        "P": "needs a Provisional Use Permit",
+        "A": "allowed only if the approved PD Master Plan lists it",
+        "T": "needs a Temporary Use Permit",
+        "—": "prohibited"
+      },
+      "map_note": "Henrico County's zoning map adds a C to the district, as in B-2C, where a rezoning came with conditions (Sec. 24-3603). This answer does not check them. Ask the county whether any apply to this property.",
+      "ordinance_codes": {
+        "A-1C": "A-1",
+        "B-1C": "B-1",
+        "B-2C": "B-2",
+        "B-3C": "B-3",
+        "M-1C": "M-1",
+        "M-2C": "M-2",
+        "M-3C": "M-3",
+        "O-1C": "O-1",
+        "O-2C": "O-2",
+        "O-3C": "O-3",
+        "O/SC": "O/S",
+        "R-0C": "R-0",
+        "R-1AC": "R-1A",
+        "R-1C": "R-1",
+        "R-2AC": "R-2A",
+        "R-2C": "R-2",
+        "R-3AC": "R-3A",
+        "R-3C": "R-3",
+        "R-4AC": "R-4A",
+        "R-4C": "R-4",
+        "R-5AC": "R-5A",
+        "R-5BC": "R-5B",
+        "R-5C": "R-5",
+        "R-6C": "R-6",
+        "RTHC": "RTH"
+      },
       "district_categories": {
         "A-1": "agricultural",
         "A-1C": "agricultural",
@@ -1675,6 +1711,13 @@
       "url": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Planning_ProdA/FeatureServer/34",
       "attribution": "Chesterfield County, VA GIS zoning layer",
       "zoning_field": "ZoningDistrict",
+      "use_table_marks": {
+        "P": "permitted by right",
+        "R": "permitted by right if it meets the use restrictions in Article 3",
+        "C": "conditional use",
+        "S": "special exception",
+        "blank": "not permitted"
+      },
       "map_note": "Chesterfield County rezoned the whole county on January 1, 2026. Conditions from an older rezoning or use permit still apply, and a property zoned C-5, I-1, I-2 or I-3 before then can keep many of its former uses until January 1, 2031 (Sec. 19.2-72 and 19.2-73). Confirm the property's zoning history with the county.",
       "district_categories": {
         "A": "agricultural",
@@ -1840,6 +1883,11 @@
       "url": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/3",
       "attribution": "Bedford County, VA GIS zoning layer",
       "zoning_field": "ZONING",
+      "use_table_marks": {
+        "R": "allowed by right",
+        "S": "needs a special use permit",
+        "blank": "not permitted"
+      },
       "outside_boundary": {
         "url": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataReference/MapServer/3",
         "name_field": "CITY_NAME",

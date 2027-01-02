@@ -622,3 +622,32 @@ def test_two_districts_at_one_point_give_no_district(monkeypatch):
     _stub_get(monkeypatch, features("CC", "CC"))
     assert parcel_gis.lookup("test-va", 2.0, 2.0).zoning_code == "CC"
     monkeypatch.undo()
+
+
+def test_henrico_conditional_codes_use_their_base_district():
+    # Sec. 24-3603: the map writes a base district rezoned with conditions as "R-6C" (#556).
+    from app.tools.parcel_gis import load_gis_sources, map_note, ordinance_code
+
+    assert ordinance_code("henrico-county-va", "B-2C") == "B-2"
+    assert ordinance_code("henrico-county-va", "R-2AC") == "R-2A"
+    assert ordinance_code("henrico-county-va", "B-2") == "B-2"
+    codes = load_gis_sources()["henrico-county-va"]["ordinance_codes"]
+    assert codes and all(code == f"{base}C" for code, base in codes.items())
+    assert "conditions" in map_note("henrico-county-va")
+
+
+def test_use_table_marks_are_put_in_words():
+    # Henrico's "R" (by right) was read as "restricted", and its "P" needs a permit (Sec. 24-4202, #556).
+    from app.tools.compliance_tool import _mark_in_words
+    from app.tools.parcel_gis import use_table_marks
+
+    marks = use_table_marks("henrico-county-va")
+    text = "Restaurant | [B-3 = R]\nBar | [B-3 = R/P]\nKennel | [B-3 = X]\nFarm | [B-3 = —]"
+    assert _mark_in_words(text, "B-3", marks).split("\n") == [
+        "Restaurant | [B-3 = R, allowed by right]",
+        "Bar | [B-3 = R/P, allowed by right or needs a Provisional Use Permit]",
+        "Kennel | [B-3 = X]",
+        "Farm | [B-3 = —, prohibited]",
+    ]
+    assert _mark_in_words("Inn | [AR = S*]", "AR", use_table_marks("bedford-county-va")) == "Inn | [AR = S*, needs a special use permit]"
+    assert use_table_marks("fairfax-county-va") == {} and _mark_in_words(text, "B-3", {}) == text

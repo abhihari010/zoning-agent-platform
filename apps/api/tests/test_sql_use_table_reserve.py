@@ -1165,3 +1165,41 @@ def test_a_long_line_names_the_use_when_it_starts_with_it():
     request = replace(_request(), project_description="Open a restaurant", district_code="I-1")
     marked = _note_lines_naming_the_use([(1.0, own)], [own], request)[0][1]
     assert marked.metadata["lines_naming_use"][0].endswith("... | C")
+
+
+def test_the_definition_after_a_chunks_title_names_its_row():
+    # Every stored chunk opens with its section's title, which hid Henrico's "Retail sales establishment" (#556).
+    # Two names on one chunk take one of the two places: Bedford's car repairs had pushed out shoe repair.
+    from app.ai.hybrid_local_retriever import _ensure_defined_use_row
+
+    tagged = ["general", "principal_uses"]
+    rows = [
+        _chunk("cars", "Use | B-1 | B-2 |\nCar repair, major | | R |\nCar repair, minor | | R |", "4205", tagged),
+        _chunk("shoes", "Use | B-1 | B-2 |\nConsumer repair | | R |", "4205", tagged),
+        _chunk("other", "Use | B-1 | B-2 |\nAirport | | |", "4205", tagged),
+    ]
+    definitions = [
+        _chunk("d1", "[Sec. 8405. - Uses.] Consumer repair. A shop for the repair of watches and much else that people own at home.", "8405", ["general", "use_definitions"]),
+        _chunk("d2", "[Sec. 8405. - Uses.] Car repair, major. The repair of engines.\nCar repair, minor. The repair of tires.\nAirport. Land for aircraft to take off and land on.", "8405", ["general", "use_definitions"]),
+    ]
+    request = RetrievalProviderRequest(
+        district="x", inferred_use="general", project_description="Open a repair business.", jurisdiction_id="testville", district_code="B-2"
+    )
+
+    top = _ensure_defined_use_row([], [(4.0, row) for row in rows], definitions, request)
+
+    assert {chunk.chunk_id for _, chunk in top} == {"cars", "shoes"}
+
+
+def test_auto_repair_finds_the_automotive_row():
+    from app.ai.hybrid_local_retriever import _table_row_fit
+
+    rows = [
+        _chunk(name, f"Use | B-1 | B-3 |\n{label} | | R |", "4205", ["general", "principal_uses"])
+        for name, label in (("auto", "Automotive repair"), ("any", "Repair establishment"), ("wash", "Auto detailing"))
+    ]
+    request = RetrievalProviderRequest(
+        district="x", inferred_use="general", project_description="Open an auto repair shop.", jurisdiction_id="testville", district_code="B-3"
+    )
+    fit = _table_row_fit(request, rows)
+    assert fit(rows[0]) > max(fit(rows[1]), fit(rows[2]))

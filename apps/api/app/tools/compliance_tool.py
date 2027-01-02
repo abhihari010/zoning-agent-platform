@@ -40,6 +40,15 @@ def _mark_accessory(text: str, code: str | None) -> str:
     return "\n".join(lines)
 
 
+def _mark_in_words(text: str, code: str | None, meanings: dict[str, str]) -> str:
+    """``[B-3 = R]`` -> ``[B-3 = R, allowed by right]``; a mark with no known meaning stays as it is."""
+    def worded(match: re.Match) -> str:
+        words = [meanings.get(mark.strip(" *")) for mark in match[1].split("/")]
+        return match[0] if None in words else f"[{code} = {match[1]}, {' or '.join(words)}]"
+
+    return re.sub(rf"\[{re.escape(code)} = ([^\]]+)\]$", worded, text, flags=re.MULTILINE) if code and meanings else text
+
+
 _SQUARES_KEY = re.compile(r"■([^■□—|\n]+)□([^■□—|\n]+)—([^■□—|\n]+)")
 _OTHER_THAN_TITLE = re.compile(r"\bUses other than ([^.]+)\.")
 
@@ -50,7 +59,10 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     The rule goes last: attached to the list itself, the model passed over it and read
     S-R's site plan rule for non-residential uses as a path to approval.
     """
-    excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
+    excerpts = [
+        _mark_in_words(resolve_use_column(citation.excerpt, code), code, parcel_gis.use_table_marks(citation.jurisdiction_id))
+        for citation in citations
+    ]
     if key := next((m for text in excerpts if (m := _SQUARES_KEY.search(text))), None):
         # The model reads "■" as "□", and told a T5 theater allowed by right to seek approval (#383).
         meanings = {mark: f"= {mark}, {meaning.strip().lower()}]" for mark, meaning in zip("■□—", key.groups())}
