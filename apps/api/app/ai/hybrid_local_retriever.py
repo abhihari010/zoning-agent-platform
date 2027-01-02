@@ -832,6 +832,8 @@ def _ensure_use_named_elsewhere(
     for word in wanted & _ORDINANCE_NAMES.keys():
         # "30 rental units" is not SC-1's "rental and leasing services" (#383).
         wanted = (wanted - {"rental"}) | _ORDINANCE_NAMES[word]
+    if "motor" in wanted:
+        wanted = wanted | {"auto", "automobile"}  # Richmond: "Auto, truck, ... service, storage and general repair" (#548)
     df = Counter(word for found in lines.values() for line in found for word in wanted & line)
     # The line must add a word the parcel's lists never use, and fit better than their best:
     # B-5's "Hotels, motels, and extended stay facilities" already answers a hotel, however
@@ -842,11 +844,15 @@ def _ensure_use_named_elsewhere(
     def fit(chunk: "SourceChunk") -> float:
         return max((_label_score(wanted, line, df) for line in lines[chunk.chunk_id] if missing & line), default=0.0)
 
+    def shared(chunk: "SourceChunk") -> int:
+        line = max((x for x in lines[chunk.chunk_id] if missing & x), key=lambda x: _label_score(wanted, x, df))
+        return len((wanted & line) - _NOT_A_USE - {"two"})
+
     best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
     for chunk in sorted((c for c in lists if _title_names_district(c) and fit(c) > covered), key=fit, reverse=True):
         best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
     picked = {
-        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True}})
+        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True, "shared_words": shared(c)}})
         for c in list(best.values())[:limit]
     }
     existing = {chunk.chunk_id for _, chunk in top}
@@ -1220,7 +1226,9 @@ _TITLE_PREFIX_PATTERN = re.compile(r"^\[[^\]]*\]\s*")
 def _project_words(request: RetrievalProviderRequest) -> set[str]:
     # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
     # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
-    words = {_stem(t) for t in _tokens(request.project_description) if len(t) >= 3 and not t[0].isdigit()}
+    # "two employees" is no "Two-family dwelling" either (#548).
+    text = re.sub(r"\btwo (?=employees)", "", request.project_description)
+    words = {_stem(t) for t in _tokens(text) if len(t) >= 3 and not t[0].isdigit()}
     return words - (_LOGISTICS_WORDS - {"two", "room"})
 
 

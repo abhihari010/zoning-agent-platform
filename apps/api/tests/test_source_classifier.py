@@ -285,3 +285,14 @@ def test_lynchburg_sections_carry_their_own_district_code():
     assert tags["Sec. 35.2-42.2"] == (["residential-low-density", "R-2"], ["general", "principal_uses"])
     assert tags["Sec. 35.2-44.2"][0] == ["residential-low-density", "R-4"]
     assert not any("BASE" in districts for districts, _ in tags.values())
+
+
+def test_richmond_sections_name_their_district_and_every_use_list_is_tagged():
+    # Bare "Permitted principal uses." titles let R-8's list pass for R-1's (#548).
+    packs = [s for s in import_source_packs() if s.jurisdiction_id == "richmond-va"]
+    tags = {s.section_ref: (s.title, s.districts, s.uses) for s in packs}
+    title, districts, uses = tags["Sec. 30-438.1"]
+    assert title.endswith("B-3 GENERAL BUSINESS DISTRICT") and districts == ["commercial-employment", "B-3"]
+    assert "principal_uses" in uses
+    for ref, code in {"30-457.2": "TOD-1", "30-433.11": "UB-2", "30-447.11": "RF-2", "30-448.1": "CM", "30-430.1": "HO"}.items():
+        assert code in tags[f"Sec. {ref}"][1] and "principal_uses" in tags[f"Sec. {ref}"][2]
