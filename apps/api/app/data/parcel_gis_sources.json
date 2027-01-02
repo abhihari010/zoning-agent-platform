@@ -1722,8 +1722,7 @@
         "P": "permitted by right",
         "R": "permitted by right if it meets the use restrictions in Article 3",
         "C": "conditional use",
-        "S": "special exception",
-        "blank": "not permitted"
+        "S": "special exception"
       },
       "map_note": "Chesterfield County rezoned the whole county on January 1, 2026. Conditions from an older rezoning or use permit still apply, and a property zoned C-5, I-1, I-2 or I-3 before then can keep many of its former uses until January 1, 2031 (Sec. 19.2-72 and 19.2-73). Confirm the property's zoning history with the county.",
       "district_categories": {
@@ -1892,6 +1891,9 @@
       "zoning_field": "ZONING",
       "use_table_marks": {
         "R": "allowed by right",
+        "PRD:R": "by right, but the Planning Commission may have to approve it",
+        "PCD:R": "by right, but the Planning Commission may have to approve it",
+        "PID:R": "by right, but the Planning Commission may have to approve it",
         "S": "needs a special use permit",
         "blank": "not permitted"
       },

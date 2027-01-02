@@ -894,7 +894,8 @@ _DESCRIBED_USE = re.compile(r"^([^\n|:;.]{3,80}?) - [A-Z][^\n]{40,}$", re.MULTIL
 
 _EXCLUDES = re.compile(r"\b(?:other than|except(?:ing)?|excluding|but not)\b([^.]*)")
 # "Auto, truck, ... sales" and "Dwellings, both detached and attached" don't say which use.
-_TOO_GENERAL_ALONE = _NOT_A_USE | {"auto", "automobile", "car", "dwelling", "motor", "truck", "unit", "vehicle"}
+_VEHICLE_WORDS = {"automobile", "car", "motor", "truck", "vehicle"}
+_TOO_GENERAL_ALONE = _NOT_A_USE | _VEHICLE_WORDS | {"dwelling", "unit"}
 
 
 def _note_lines_naming_the_use(
@@ -941,7 +942,8 @@ def _note_lines_naming_the_use(
                 line = f"{line[:100].rsplit(' ', 1)[0]} ..." + (f" | {cells[-1].strip()[:40]}" if len(cells) > 1 else "")
             for name in names:
                 words = stems(name)
-                if words and words <= wanted and words - _NOT_A_USE:
+                # "Automobile, truck, trailer ... assembly" is no repair shop (#556).
+                if words and words <= wanted and words - _NOT_A_USE and not words <= _VEHICLE_WORDS:
                     found[line] = found.get(line, set()) | words
                 # One phrase, not two words: "Multiple Dwelling Units" is no single-family house (#463).
                 elif words == {"single", "dwelling", "unit"} and {"single", "family"} <= wanted:
@@ -1449,7 +1451,7 @@ def _ensure_defined_use_row(
     kind = project - set(words("business floor retail sales service shop store"))
     picked: set[str] = set()
     for rank, name in enumerate(sorted(entries, key=score, reverse=True)):
-        if score(name) <= 0 or len(picked) == 2:
+        if score(name) <= 0 or len(picked) == 3:  # Knoxville's animal care is third for a vet clinic (#556)
             break
         rows = [item for item in tables if any(name <= label for label in labels[item[1].chunk_id])]
         row = max(rows, key=lambda item: _column_fit(item[1], request.district_code))

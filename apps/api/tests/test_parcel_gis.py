@@ -650,6 +650,7 @@ def test_use_table_marks_are_put_in_words():
         "Farm | [B-3 = —, prohibited]",
     ]
     assert _mark_in_words("Inn | [AR = S*]", "AR", use_table_marks("bedford-county-va")) == "Inn | [AR = S*, needs a special use permit]"
+    assert "Planning Commission" in _mark_in_words("Inn | [PRD = R*]", "PRD", use_table_marks("bedford-county-va"))
     assert use_table_marks("fairfax-county-va") == {} and _mark_in_words(text, "B-3", {}) == text
 
 

@@ -1203,3 +1203,25 @@ def test_auto_repair_finds_the_automotive_row():
     )
     fit = _table_row_fit(request, rows)
     assert fit(rows[0]) > max(fit(rows[1]), fit(rows[2]))
+
+
+def test_a_vet_clinic_gets_the_animal_care_row_after_two_other_clinics():
+    # Knoxville: "Medical/dental clinic" and "drug treatment clinic" share more words (#556).
+    from app.ai.hybrid_local_retriever import _ensure_defined_use_row
+
+    names = ["Medical clinic", "Drug treatment clinic", "Animal care facility", "Airport"]
+    rows = [_chunk(name, f"Use | B-1 | B-2 |\n{name} | | P |", "9.2", ["general", "principal_uses"]) for name in names]
+    definitions = _chunk(
+        "defs",
+        "Medical clinic. A clinic, or any other clinic for people who are ill.\n"
+        "Drug treatment clinic. A clinic, or any other clinic that treats people.\n"
+        "Animal care facility. An establishment for the care of household animals, such as a veterinary clinic or a grooming salon.\n"
+        "Airport. Land where aircraft take off and land each day.\n",
+        "2.3",
+        ["general", "use_definitions"],
+    )
+    request = RetrievalProviderRequest(
+        district="x", inferred_use="general", project_description="Open a clinic for animals.", jurisdiction_id="testville", district_code="B-2"
+    )
+    top = _ensure_defined_use_row([], [(4.0, row) for row in rows], [definitions], request)
+    assert "Animal care facility" in {chunk.chunk_id for _, chunk in top}
