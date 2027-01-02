@@ -159,6 +159,8 @@ def _post_with_retry(
             return response.json()
         except httpx.TimeoutException as exc:
             last_exc = exc
+            if timeout > max_retry_wait:
+                break  # a person already waited that long: try the next provider (#550)
     raise RuntimeError(
         f"OpenAI request failed after {attempt + 1} attempts: {last_exc}"
     ) from last_exc

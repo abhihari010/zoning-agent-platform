@@ -371,3 +371,52 @@ def test_details_already_given_are_not_asked_for_again() -> None:
     other = "growing from 10 to 20 seats, a 1-hour fire wall, a 1:12 ramp and staff parking"
     assert extract_intent(scope + other).missing_fields == ["operating hours", "number of employees"]
     assert extract_intent(scope + "on 1200 square feet at 45 Main St").missing_fields == ["operating hours", "number of employees"]
+
+
+def test_a_provider_that_times_out_is_not_tried_twice_while_a_person_waits(monkeypatch) -> None:
+    """Three dead providers and search took about 198 seconds; the web app gives up at 180 (#550)."""
+    from app.ai import openai_provider
+
+    calls: list[float] = []
+
+    def dead(*_, timeout, **__):
+        calls.append(timeout)
+        raise httpx.ReadTimeout("slow")
+
+    monkeypatch.setattr(openai_provider.httpx, "post", dead)
+    monkeypatch.setattr(openai_provider.time, "sleep", lambda _: None)
+    for wait, tries in ((openai_provider.QUICK_RETRY_WAIT, 1), (60.0, 2)):
+        calls.clear()
+        with pytest.raises(RuntimeError, match=f"after {tries} attempts"):
+            openai_provider._post_with_retry("https://x.test", {}, {}, 20.0, max_attempts=2, max_retry_wait=wait)
+        assert len(calls) == tries
+
+
+@pytest.mark.parametrize(
+    ("text", "use"),
+    [
+        ("Convert a former restaurant into a daycare.", "general"),
+        ("Turn our old pizza restaurant into an art studio.", "general"),
+        ("Convert the restaurant into offices.", "general"),
+        ("Open a barber shop next to the cafe.", "general"),
+        ("Convert an old 2,000 square foot restaurant into a daycare.", "general"),
+        ("Change the restaurant to a daycare.", "general"),
+        ("Open a shop beside Joe's restaurant.", "general"),
+        ("Convert a house into a restaurant.", "food-service"),
+        ("Reopen a closed restaurant.", "food-service"),
+        ("Change our restaurant to open until 2am.", "food-service"),
+        ("Convert the cafe to a larger one.", "food-service"),
+        ("Open an old fashioned bakery.", "food-business"),
+        ("Reopen a cafe in a former restaurant.", "food-service"),
+        ("Open a restaurant near the park.", "food-service"),
+        ("Expand our existing restaurant.", "food-service"),
+        ("Convert my garage into a bakery.", "home-based-food-business"),
+    ],
+)
+def test_a_neighbor_or_an_old_use_is_not_the_project(text: str, use: str) -> None:
+    from app import services
+    from app.orchestrator.pipeline_context import PipelineContext
+    from app.tools.intake_tool import _intent_result
+
+    context = PipelineContext(project_description=text, combined_description=text, district="unknown")
+    assert _intent_result(context, services).inferred_use == use

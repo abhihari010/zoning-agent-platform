@@ -30,10 +30,13 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Check production config
+        env:
+          API_URL: ${{ inputs.api_url }}
+          WEB_URL: ${{ inputs.web_url }}
         run: >
           python scripts/check_production_config.py
-          --api-url "${{ inputs.api_url }}"
-          --web-origin "${{ inputs.web_url }}"
+          --api-url "$API_URL"
+          --web-origin "$WEB_URL"
       - name: API smoke
         env:
           PUBLIC_BASE_API_URL: ${{ inputs.api_url }}

@@ -13,6 +13,9 @@ COPY app ./app
 
 RUN pip install --upgrade pip && pip install ".[monitoring]"
 
+RUN useradd --create-home app && chown -R app /app
+USER app
+
 ENV PORT=7860
 EXPOSE 7860
 

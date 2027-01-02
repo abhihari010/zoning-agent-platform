@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import threading
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Protocol
 from uuid import UUID
@@ -716,7 +716,7 @@ class SQLAlchemyStore:
         """Give back one reserved unit, for a run that delivered nothing."""
         try:
             with self.engine.begin() as connection:
-                connection.execute(
+                released = connection.execute(
                     update(usage_counters)
                     .where(
                         usage_counters.c.user_id == user_id,
@@ -726,6 +726,20 @@ class SQLAlchemyStore:
                     )
                     .values(usage_count=usage_counters.c.usage_count - 1)
                 )
+                if released.rowcount:
+                    # The admin usage page counts these rows.
+                    start = datetime.combine(usage_date, time.min, tzinfo=timezone.utc)
+                    latest = (
+                        select(func.max(usage_events.c.id))
+                        .where(
+                            usage_events.c.user_id == user_id,
+                            usage_events.c.event_type == event_type,
+                            usage_events.c.created_at >= start,
+                            usage_events.c.created_at < start + timedelta(days=1),
+                        )
+                        .scalar_subquery()
+                    )
+                    connection.execute(delete(usage_events).where(usage_events.c.id == latest))
         except SQLAlchemyError as exc:
             raise DatabaseStorageError(f"Could not release usage event {event_type}: {exc}") from exc
 

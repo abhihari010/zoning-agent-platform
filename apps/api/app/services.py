@@ -220,22 +220,38 @@ _HOURS = re.compile(
 _STAFF = re.compile(r"\b(?:employees?|staff|workers?)\b(?! parking)|\bteam of \d")
 
 
+_FOOD = r"(?:coffee shop|coffee house|cafe|restaurant|bakery)\b"
+# The old use or the neighbor, not the project: "convert a former restaurant into a daycare",
+# "a barber shop next to the cafe" (#550).
+_NOT_THE_PROJECT = re.compile(
+    rf"\b(?:former|formerly|previously|next (?:door )?to|beside|near|above|behind|across from)"
+    rf" (?:an? |the )?(?:[\w'’-]+ )?{_FOOD}"
+    rf"|\b(?:convert|converting|turn|turning|change|changing) (?:[\w'’,-]+ ){{0,6}}?{_FOOD}"
+    r"(?= (?:into|to an? (?!larger|bigger|better|new))\b)"
+)
+
+
+def without_other_uses(lower: str) -> str:
+    return _NOT_THE_PROJECT.sub("", lower)
+
+
 def extract_intent(project_description: str) -> IntentExtraction:
     lower = project_description.lower()
+    uses = without_other_uses(lower)
     missing_fields: list[str] = []
     inferred_use = "general"
     user_intent = "review whether the proposed project is allowed on the property"
     project_category = "general-project"
 
-    if "garage" in lower and "bakery" in lower:
+    if "garage" in uses and "bakery" in uses:
         inferred_use = "home-based-food-business"
         user_intent = "open a bakery from an attached garage conversion"
         project_category = "home-business"
-    elif "bakery" in lower:
+    elif "bakery" in uses:
         inferred_use = "food-business"
         user_intent = "open a bakery on the property"
         project_category = "business-opening"
-    elif "restaurant" in lower or "cafe" in lower:
+    elif "restaurant" in uses or "cafe" in uses:
         inferred_use = "food-service"
         user_intent = "open a food service business on the property"
         project_category = "business-opening"

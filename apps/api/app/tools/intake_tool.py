@@ -96,7 +96,7 @@ class IntakeTool:
 def _intent_result(context: PipelineContext, service_helpers) -> IntakeResult:
     legacy_intent = service_helpers.extract_intent(context.combined_description)
     lower = context.combined_description.lower()
-    inferred_use = _inferred_use(lower, legacy_intent.inferred_use)
+    inferred_use = _inferred_use(service_helpers.without_other_uses(lower), legacy_intent.inferred_use)
     possible_triggers = _possible_triggers(lower)
     missing_details = list(legacy_intent.missing_fields)
     confidence = "low" if len(missing_details) >= 3 else ("medium" if missing_details else "high")

@@ -52,11 +52,15 @@ jobs:
       - name: Rescrape
         id: rescrape
         continue-on-error: true # still open a PR for the packs that did refresh
+        env:
+          MAX_PACKS: ${{ inputs.max_packs || 8 }}
+          MIN_AGE_DAYS: ${{ inputs.min_age_days || 45 }}
+          MAX_SECTIONS: ${{ inputs.max_sections }}
         run: >-
           python scripts/rescrape_due_packs.py
-          --max-packs ${{ inputs.max_packs || 8 }}
-          --min-age-days ${{ inputs.min_age_days || 45 }}
-          ${{ inputs.max_sections && format('--max-sections {0}', inputs.max_sections) || '' }}
+          --max-packs "$MAX_PACKS"
+          --min-age-days "$MIN_AGE_DAYS"
+          ${MAX_SECTIONS:+--max-sections "$MAX_SECTIONS"}
           --summary rescrape-summary.md
 
       - name: Open a PR

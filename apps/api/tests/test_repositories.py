@@ -144,6 +144,8 @@ def test_repository_round_trips_current_storage_operations(tmp_path, case_name: 
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is True
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is False
     repository.release_usage("project", "user-1", usage_date)
+    repository.release_usage("project", "user-2", usage_date)  # nothing reserved, nothing given back
+    assert repository.count_usage_since("project", project.created_at) == 1  # the admin page's count (#550)
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is True
     assert repository.reserve_usage("project", "user-1", usage_date, 2) is False
 
