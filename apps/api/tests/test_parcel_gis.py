@@ -651,3 +651,12 @@ def test_use_table_marks_are_put_in_words():
     ]
     assert _mark_in_words("Inn | [AR = S*]", "AR", use_table_marks("bedford-county-va")) == "Inn | [AR = S*, needs a special use permit]"
     assert use_table_marks("fairfax-county-va") == {} and _mark_in_words(text, "B-3", {}) == text
+
+
+def test_loudoun_transition_subdistricts_use_their_districts_column():
+    # Sec. 2.03.01: TR-3UBF/LF and TR-3LBR are subdistricts of TR-3; Table 3.02.03 has one TR-3 column (#558).
+    from app.tools.parcel_gis import ordinance_code
+
+    assert ordinance_code("loudoun-county-va", "TR3UBF") == "TR-3"
+    assert ordinance_code("loudoun-county-va", "TR1LF") == "TR-1"
+    assert ordinance_code("loudoun-county-va", "TR10") == "TR10"

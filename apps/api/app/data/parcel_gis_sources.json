@@ -490,6 +490,13 @@
       "url": "https://logis.loudoun.gov/gis/rest/services/COL/Zoning/MapServer/3",
       "attribution": "Loudoun County, VA zoning service",
       "zoning_field": "ZO_ZONE",
+      "ordinance_codes": {
+        "TR1LF": "TR-1",
+        "TR1UBF": "TR-1",
+        "TR3LBR": "TR-3",
+        "TR3LF": "TR-3",
+        "TR3UBF": "TR-3"
+      },
       "outside_jurisdiction_codes": [
         "TOWNS"
       ],
