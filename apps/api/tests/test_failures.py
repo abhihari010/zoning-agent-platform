@@ -390,3 +390,26 @@ def test_a_provider_that_times_out_is_not_tried_twice_while_a_person_waits(monke
         with pytest.raises(RuntimeError, match=f"after {tries} attempts"):
             openai_provider._post_with_retry("https://x.test", {}, {}, 20.0, max_attempts=2, max_retry_wait=wait)
         assert len(calls) == tries
+
+
+@pytest.mark.parametrize(
+    ("text", "use"),
+    [
+        ("Convert a former restaurant into a daycare.", "general"),
+        ("Turn our old pizza restaurant into an art studio.", "general"),
+        ("Convert the restaurant into offices.", "general"),
+        ("Open a barber shop next to the cafe.", "general"),
+        ("Convert a house into a restaurant.", "food-service"),
+        ("Reopen a cafe in a former restaurant.", "food-service"),
+        ("Open a restaurant near the park.", "food-service"),
+        ("Expand our existing restaurant.", "food-service"),
+        ("Convert my garage into a bakery.", "home-based-food-business"),
+    ],
+)
+def test_a_neighbor_or_an_old_use_is_not_the_project(text: str, use: str) -> None:
+    from app import services
+    from app.orchestrator.pipeline_context import PipelineContext
+    from app.tools.intake_tool import _intent_result
+
+    context = PipelineContext(project_description=text, combined_description=text, district="unknown")
+    assert _intent_result(context, services).inferred_use == use
