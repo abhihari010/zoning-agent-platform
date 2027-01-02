@@ -920,10 +920,15 @@ def _note_lines_naming_the_use(
         found: dict[str, set[str]] = {}
         for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
             line = _DESCRIBED_USE.sub(r"\1", line.strip())
+            long = len(line) > 120
             # A heading ends in a colon, and a long sentence is a standard, not a name.
-            if not line or line.endswith(":") or len(line) > 120:
+            if not line or (line.endswith(":") and not long):
                 continue
-            for name in re.split(r"[,/]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
+            names = re.split(r"[,/]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line))
+            if long:
+                # Unless it starts with the name: "Restaurants, tearooms, ... Such establishments may ..." (#552).
+                names, line = re.split(r"[,(|]", line)[:1], f"{line[:100].rsplit(' ', 1)[0]} ..."
+            for name in names:
                 words = stems(name)
                 if words and words <= wanted and words - _NOT_A_USE:
                     found[line] = found.get(line, set()) | words

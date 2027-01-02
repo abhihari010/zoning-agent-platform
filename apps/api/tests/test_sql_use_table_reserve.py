@@ -1143,3 +1143,18 @@ def test_only_words_that_name_the_use_count_toward_another_districts_list():
     assert found("Build a 30-unit apartment building", "B-3")["R-8"]
     assert found("Build a single-family house", "B-3")["R-1"]
     assert found("Build a duplex", "B-3")["R-6"]
+
+
+def test_a_long_line_names_the_use_when_it_starts_with_it():
+    """Richmond TOD-1 lists restaurants, but live answers overlooked the line 2 times in 5 (#552)."""
+    from app.ai.hybrid_local_retriever import _note_lines_naming_the_use
+
+    conditions = "Such establishments may include areas outside an enclosed building, provided that a deck or patio is 100 feet from any dwelling."
+
+    def noted(line: str) -> list[str]:
+        own = _chunk("own", f"{line} {conditions}", "Sec. 1", ["principal_uses"]).model_copy(update={"districts": ["TOD-1"]})
+        request = replace(_request(), project_description="Open a restaurant", district_code="TOD-1")
+        return _note_lines_naming_the_use([(1.0, own)], [own], request)[0][1].metadata.get("lines_naming_use", [])
+
+    assert noted("Restaurants, tearooms, cafes and similar establishments.")[0].startswith("Restaurants, tearooms")
+    assert noted("Parking areas serving restaurants, cafes and shops.") == []
