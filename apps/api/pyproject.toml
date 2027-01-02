@@ -14,7 +14,7 @@ dependencies = [
   "psycopg[binary]>=3.2.0",
   "qdrant-client>=1.12.0",
   "openai>=1.57.0",
-  "PyJWT[crypto]>=2.8.0",
+  "PyJWT[crypto]>=2.8.0,<3",  # 3 rejects the raw key auth.py passes, which would lock everyone out
   "stripe>=11.0.0"
 ]
 
