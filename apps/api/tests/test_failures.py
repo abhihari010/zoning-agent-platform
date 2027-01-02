@@ -371,3 +371,22 @@ def test_details_already_given_are_not_asked_for_again() -> None:
     other = "growing from 10 to 20 seats, a 1-hour fire wall, a 1:12 ramp and staff parking"
     assert extract_intent(scope + other).missing_fields == ["operating hours", "number of employees"]
     assert extract_intent(scope + "on 1200 square feet at 45 Main St").missing_fields == ["operating hours", "number of employees"]
+
+
+def test_a_provider_that_times_out_is_not_tried_twice_while_a_person_waits(monkeypatch) -> None:
+    """Three dead providers and search took about 198 seconds; the web app gives up at 180 (#550)."""
+    from app.ai import openai_provider
+
+    calls: list[float] = []
+
+    def dead(*_, timeout, **__):
+        calls.append(timeout)
+        raise httpx.ReadTimeout("slow")
+
+    monkeypatch.setattr(openai_provider.httpx, "post", dead)
+    monkeypatch.setattr(openai_provider.time, "sleep", lambda _: None)
+    for wait, tries in ((openai_provider.QUICK_RETRY_WAIT, 1), (60.0, 2)):
+        calls.clear()
+        with pytest.raises(RuntimeError, match=f"after {tries} attempts"):
+            openai_provider._post_with_retry("https://x.test", {}, {}, 20.0, max_attempts=2, max_retry_wait=wait)
+        assert len(calls) == tries
