@@ -844,15 +844,26 @@ def _ensure_use_named_elsewhere(
     def fit(chunk: "SourceChunk") -> float:
         return max((_label_score(wanted, line, df) for line in lines[chunk.chunk_id] if missing & line), default=0.0)
 
-    def shared(chunk: "SourceChunk") -> int:
-        line = max((x for x in lines[chunk.chunk_id] if missing & x), key=lambda x: _label_score(wanted, x, df))
-        return len((wanted & line) - _NOT_A_USE - {"two"})
+    def names_the_use(chunk: "SourceChunk") -> bool:
+        """One shared word proves little ("diesel engines" for a data center with diesel generators),
+        unless it is the whole name: "Hotels", "Dwelling, single-family" (#548)."""
+        for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
+            found = wanted & {_stem(t) for t in _tokens(line)}
+            if not missing & found:
+                continue
+            if len(found - _NOT_A_USE - {"two"}) > 1 or ("family" in found and found & {"single", "two", "multi", "multiple"}):
+                return True
+            for name in re.split(r"[,/:]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
+                words = {_stem(t) for t in _tokens(name)}
+                if words <= wanted and words - _NOT_A_USE - {"two"}:
+                    return True
+        return False
 
     best: dict[str, "SourceChunk"] = {}  # one chunk per section, so two districts' lists
     for chunk in sorted((c for c in lists if _title_names_district(c) and fit(c) > covered), key=fit, reverse=True):
         best.setdefault(chunk.section_ref or chunk.chunk_id, chunk)
     picked = {
-        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True, "shared_words": shared(c)}})
+        c.chunk_id: c.model_copy(update={"metadata": {**c.metadata, "other_district_list": True, "names_use": names_the_use(c)}})
         for c in list(best.values())[:limit]
     }
     existing = {chunk.chunk_id for _, chunk in top}
@@ -1227,7 +1238,7 @@ def _project_words(request: RetrievalProviderRequest) -> set[str]:
     # "10 employees" in "a new building" is not a "Residence for Manager or Employee" or
     # "New Vehicle Storage". "two" and "room" stay: labels say "Two-Family", "guest rooms".
     # "two employees" is no "Two-family dwelling" either (#548).
-    text = re.sub(r"\btwo (?=employees)", "", request.project_description)
+    text = re.sub(r"(?i)\btwo (?=employees)", "", request.project_description)
     words = {_stem(t) for t in _tokens(text) if len(t) >= 3 and not t[0].isdigit()}
     return words - (_LOGISTICS_WORDS - {"two", "room"})
 

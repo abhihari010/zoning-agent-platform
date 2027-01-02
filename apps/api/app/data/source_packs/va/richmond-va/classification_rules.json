@@ -150,7 +150,7 @@
       "article_contains": "ARTICLE IV. - DISTRICT REGULATIONS",
       "division_contains": "DIVISION 15. - RO-3 RESIDENTIAL-OFFICE DISTRICT",
       "districts": [
-        "residential-low-density"
+        "mixed-use-core"
       ],
       "title_contains": "principal",
       "uses": [
@@ -526,7 +526,7 @@
       "article_contains": "ARTICLE IV. - DISTRICT REGULATIONS",
       "division_contains": "DIVISION 15. - RO-3 RESIDENTIAL-OFFICE DISTRICT",
       "districts": [
-        "residential-low-density"
+        "mixed-use-core"
       ],
       "uses": [
         "general"

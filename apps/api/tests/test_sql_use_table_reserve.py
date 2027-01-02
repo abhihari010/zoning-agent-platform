@@ -972,11 +972,9 @@ def test_unknown_with_another_districts_list_is_restricted() -> None:
     assert result.decision == "restricted" and result.compliance.feasibility != "unknown"
     assert "3.L.B" in result.summary
     assert result.confidence == 0.6  # the model's 0.1 was for "unknown"; no reader confirmed this one
-    # One shared word is not enough, unless the line names the use outright (#548).
-    weak = other.model_copy(update={"metadata": {"other_district_list": True, "shared_words": 1}})
+    # A stray shared word is not enough (#548).
+    weak = other.model_copy(update={"metadata": {"other_district_list": True, "names_use": False}})
     assert ComplianceTool().analyze(context, Model("unknown"), [own, weak]).decision == "unknown"
-    weak.metadata["named_only_here"] = {"words": ["repair"], "line": "Repair"}
-    assert ComplianceTool().analyze(context, Model("unknown"), [own, weak]).decision == "restricted"
     # Left alone: an answer that isn't unknown, no other district's list, or no trusted district code.
     assert ComplianceTool().analyze(context, Model("conditional"), [own, other]).decision == "conditional"
     assert ComplianceTool().analyze(context, Model("unknown"), [own]).decision == "unknown"
@@ -1122,14 +1120,21 @@ def test_only_words_that_name_the_use_count_toward_another_districts_list():
     lists = [
         use_list("R-1", "Single-family detached dwellings"),
         use_list("R-6", "Two-family dwellings"),
+        use_list("R-8", "Dwelling, multiple-family"),
+        use_list("B-2", "Hotels"),
         use_list("M-1", "Repair and servicing of diesel engines"),
         use_list("B-3", "Auto, truck and boat sales, rental, service and general repair"),
     ]
 
-    def found(text: str) -> dict[str, int]:
-        request = replace(_request(), project_description=text, district_code="R-1")
-        return {c.chunk_id: c.metadata["shared_words"] for _, c in _ensure_use_named_elsewhere([], lists, request)}
+    def found(text: str, code: str = "R-1") -> dict[str, bool]:
+        request = replace(_request(), project_description=text, district_code=code)
+        return {c.chunk_id: c.metadata["names_use"] for _, c in _ensure_use_named_elsewhere([], lists, request)}
 
-    assert found("Build a data center with diesel generators") == {"M-1": 1}
-    repair = found("Open a motor vehicle repair shop with two employees")
-    assert repair["B-3"] == 2 and "R-6" not in repair
+    assert found("Build a data center with diesel generators") == {"M-1": False}
+    repair = found("Open a motor vehicle repair shop. Two employees.")
+    assert repair["B-3"] and "R-6" not in repair
+    # One word, or words too general alone, can still be the whole name.
+    assert found("Open a hotel")["B-2"]
+    assert found("Build a 30-unit apartment building", "B-3")["R-8"]
+    assert found("Build a single-family house", "B-3")["R-1"]
+    assert found("Build a duplex", "B-3")["R-6"]

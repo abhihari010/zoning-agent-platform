@@ -218,12 +218,8 @@ class ComplianceTool:
             # No permit allows a use the district does not; the checklist says to ask the planning office.
             compliance = compliance.model_copy(update={"required_permits": []})
         confidence = provider_output.confidence
-        # One shared word proves little: "diesel engines" made a data center with diesel generators a
-        # listed use (#548). It counts only where the line names the use outright.
         others = [
-            c for c in citations
-            if c.metadata.get("other_district_list")
-            and (c.metadata.get("shared_words", 2) > 1 or c.metadata.get("named_only_here"))
+            c for c in citations if c.metadata.get("other_district_list") and c.metadata.get("names_use", True)
         ]
         if decision == "unknown" and district_code and others:
             # Retrieval adds another district's list only when the parcel's own lists don't

@@ -823,7 +823,7 @@
         "RF-2": "mixed-use-core",
         "RO-1": "residential-low-density",
         "RO-2": "residential-low-density",
-        "RO-3": "residential-low-density",
+        "RO-3": "mixed-use-core",
         "RP": "mixed-use-core",
         "TOD-1": "mixed-use-core",
         "UB": "commercial-employment",
