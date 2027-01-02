@@ -847,15 +847,17 @@ def _ensure_use_named_elsewhere(
     def names_the_use(chunk: "SourceChunk") -> bool:
         """One shared word proves little ("diesel engines" for a data center with diesel generators),
         unless it is the whole name: "Hotels", "Dwelling, single-family" (#548)."""
+        asked = wanted | {"multi", "multiple"} if wanted & {"multi", "multiple"} else wanted
         for line in re.split(r"[\n;]", _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)):
-            found = wanted & {_stem(t) for t in _tokens(line)}
+            line = re.sub(r"^\W*(?:\d[\w.-]*|[a-z]{1,2})[.)]?\s+(?=\S)", "", line)  # "3. Funeral homes", "6.1B-2-1.34 Restaurant"
+            found = asked & {_stem(t) for t in _tokens(line)}
             if not missing & found:
                 continue
             if len(found - _NOT_A_USE - {"two"}) > 1 or ("family" in found and found & {"single", "two", "multi", "multiple"}):
                 return True
-            for name in re.split(r"[,/:]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
+            for name in re.split(r"[,/:|]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line)):
                 words = {_stem(t) for t in _tokens(name)}
-                if words <= wanted and words - _NOT_A_USE - {"two"}:
+                if words <= asked and words - _NOT_A_USE - {"two"}:
                     return True
         return False
 

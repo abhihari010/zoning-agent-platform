@@ -1121,7 +1121,9 @@ def test_only_words_that_name_the_use_count_toward_another_districts_list():
         use_list("R-1", "Single-family detached dwellings"),
         use_list("R-6", "Two-family dwellings"),
         use_list("R-8", "Dwelling, multiple-family"),
-        use_list("B-2", "Hotels"),
+        use_list("B-2", "13. Hotels and motels."),
+        use_list("B-4", "6.1B-2-1.34 Restaurant."),
+        use_list("R-T", "Dwelling, townhouse | — | P | P |"),
         use_list("M-1", "Repair and servicing of diesel engines"),
         use_list("B-3", "Auto, truck and boat sales, rental, service and general repair"),
     ]
@@ -1135,6 +1137,9 @@ def test_only_words_that_name_the_use_count_toward_another_districts_list():
     assert repair["B-3"] and "R-6" not in repair
     # One word, or words too general alone, can still be the whole name.
     assert found("Open a hotel")["B-2"]
+    assert found("Open a restaurant with 60 seats")["B-4"]
+    assert found("Build 20 townhouses")["R-T"]
+    assert found("Construct a multi-family building", "B-3")["R-8"]  # "multiple-family"
     assert found("Build a 30-unit apartment building", "B-3")["R-8"]
     assert found("Build a single-family house", "B-3")["R-1"]
     assert found("Build a duplex", "B-3")["R-6"]
