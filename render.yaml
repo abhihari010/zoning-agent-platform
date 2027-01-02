@@ -9,7 +9,8 @@ services:
     dockerfilePath: Dockerfile
     dockerContext: .
     healthCheckPath: /health
-    autoDeploy: true
+    # Matches the dashboard: deploy only once every check on the commit passes.
+    autoDeployTrigger: checksPass
     envVars:
       # connectionString is the PRIVATE-network URL, so API<->DB traffic is not
       # egress for anyone to meter. That is the point of leaving Supabase
