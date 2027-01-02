@@ -213,7 +213,7 @@ export function ProjectIntakePanel({
             id="project-description"
             ref={descriptionRef}
             className="field min-h-[120px] resize-none overflow-hidden transition-[height,border-color,box-shadow] duration-med ease-inout"
-            maxLength={3500}
+            maxLength={3400} // with the answers below, at most the API's 4,000
             value={projectDescription}
             onChange={(event) => {
               onProjectDescriptionChange(event.target.value);
@@ -523,6 +523,7 @@ function ProjectDetailsDisclosure({
                     >
                       <input
                         className="field"
+                        maxLength={100}
                         value={facts.constructionScope}
                         onChange={(event) =>
                           onFactsChange((current) => ({
@@ -541,6 +542,7 @@ function ProjectDetailsDisclosure({
                 Operating hours
                 <input
                   className="field"
+                  maxLength={100}
                   value={facts.operatingHours}
                   onChange={(event) =>
                     onFactsChange((current) => ({
@@ -556,6 +558,7 @@ function ProjectDetailsDisclosure({
                 Parking and loading
                 <input
                   className="field"
+                  maxLength={100}
                   value={facts.parkingLoading}
                   onChange={(event) =>
                     onFactsChange((current) => ({
