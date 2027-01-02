@@ -1151,10 +1151,17 @@ def test_a_long_line_names_the_use_when_it_starts_with_it():
 
     conditions = "Such establishments may include areas outside an enclosed building, provided that a deck or patio is 100 feet from any dwelling."
 
-    def noted(line: str) -> list[str]:
+    def noted(line: str, project: str = "Open a restaurant") -> list[str]:
         own = _chunk("own", f"{line} {conditions}", "Sec. 1", ["principal_uses"]).model_copy(update={"districts": ["TOD-1"]})
-        request = replace(_request(), project_description="Open a restaurant", district_code="TOD-1")
+        request = replace(_request(), project_description=project, district_code="TOD-1")
         return _note_lines_naming_the_use([(1.0, own)], [own], request)[0][1].metadata.get("lines_naming_use", [])
 
     assert noted("Restaurants, tearooms, cafes and similar establishments.")[0].startswith("Restaurants, tearooms")
     assert noted("Parking areas serving restaurants, cafes and shops.") == []
+    assert noted("Hotels, but not motels.", "Build a motel or hotel") == []
+    assert noted("Dwelling units, other than a two-family dwelling.", "Build a two-family dwelling with two units") == []
+    assert noted("Car, motorcycle or RV dealer.", "Open a car wash") == []
+    own = _chunk("own", f"Restaurants, cafeterias | 2510 | {conditions} | C |", "Sec. 1", ["principal_uses"]).model_copy(update={"districts": ["I-1"]})
+    request = replace(_request(), project_description="Open a restaurant", district_code="I-1")
+    marked = _note_lines_naming_the_use([(1.0, own)], [own], request)[0][1]
+    assert marked.metadata["lines_naming_use"][0].endswith("... | C")

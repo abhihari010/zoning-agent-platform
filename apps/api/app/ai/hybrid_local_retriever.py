@@ -892,6 +892,11 @@ _REFERS_TO_A_LIST = re.compile(
 _DESCRIBED_USE = re.compile(r"^([^\n|:;.]{3,80}?) - [A-Z][^\n]{40,}$", re.MULTILINE)
 
 
+_EXCLUDES = re.compile(r"\b(?:other than|except(?:ing)?|excluding|but not)\b([^.]*)")
+# "Auto, truck, ... sales" and "Dwellings, both detached and attached" don't say which use.
+_TOO_GENERAL_ALONE = _NOT_A_USE | {"auto", "automobile", "car", "dwelling", "motor", "truck", "unit", "vehicle"}
+
+
 def _note_lines_naming_the_use(
     top: list[tuple[float, "SourceChunk"]],
     lists: list["SourceChunk"],
@@ -927,7 +932,13 @@ def _note_lines_naming_the_use(
             names = re.split(r"[,/]|\band\b|\bor\b", re.sub(r"\([^)]*\)", "", line))
             if long:
                 # Unless it starts with the name: "Restaurants, tearooms, ... Such establishments may ..." (#552).
-                names, line = re.split(r"[,(|]", line)[:1], f"{line[:100].rsplit(' ', 1)[0]} ..."
+                left_out = _EXCLUDES.search(line)
+                if left_out and stems(left_out[1]) & wanted:
+                    continue  # "Dwelling units, other than ... a two-family dwelling"
+                name, cells = re.split(r"[,(|]", line)[0], [cell for cell in line.split("|") if cell.strip()]
+                names = [] if stems(name) <= _TOO_GENERAL_ALONE else [name]
+                # A table row ends in the status: "Restaurants, cafeterias | 2510 | ... | C |".
+                line = f"{line[:100].rsplit(' ', 1)[0]} ..." + (f" | {cells[-1].strip()[:40]}" if len(cells) > 1 else "")
             for name in names:
                 words = stems(name)
                 if words and words <= wanted and words - _NOT_A_USE:
