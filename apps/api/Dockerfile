@@ -6,12 +6,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
+COPY pyproject.toml constraints.txt ./
 COPY alembic ./alembic
 COPY alembic.ini ./
 COPY app ./app
 
-RUN pip install --upgrade pip && pip install ".[monitoring]"
+RUN pip install --upgrade pip && pip install -c constraints.txt ".[monitoring]"
 
 RUN useradd --create-home app && chown -R app /app
 USER app
