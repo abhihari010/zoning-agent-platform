@@ -814,7 +814,7 @@ def create_checkout_session(request: Request):
     except AlreadySubscribedError as exc:
         raise HTTPException(
             status_code=409,
-            detail="You already have a Pro subscription. Refresh the page, and contact us if it still shows Free.",
+            detail="You already have a Pro subscription. Refresh the page, and email abhihari010@gmail.com if it still shows Free.",
         ) from exc
     except stripe.StripeError as exc:
         logger.exception("Stripe checkout failed")
