@@ -31,6 +31,7 @@
     {"title_contains": "D-AD: Downtown", "districts": ["mixed-use-core"], "uses": ["general"]},
     {"title_contains": "D-FN: Downtown", "districts": ["mixed-use-core"], "uses": ["general"]},
     {"title_contains": "D-SP: Downtown", "districts": ["mixed-use-core"], "uses": ["general"]},
+    {"title_contains": "Uses for the Special Purpose Districts", "districts": ["unknown"], "uses": ["general", "principal_uses"]},
     {"title_contains": "Uses for the Downtown Base", "districts": ["mixed-use-core"], "uses": ["general", "principal_uses"]},
     {"title_contains": "MW: Monarch Way", "districts": ["mixed-use-core"], "uses": ["general"]},
     {"title_contains": "TOD: Transit-Oriented", "districts": ["mixed-use-core"], "uses": ["general"]},

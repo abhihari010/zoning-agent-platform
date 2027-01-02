@@ -894,7 +894,8 @@ _DESCRIBED_USE = re.compile(r"^([^\n|:;.]{3,80}?) - [A-Z][^\n]{40,}$", re.MULTIL
 
 _EXCLUDES = re.compile(r"\b(?:other than|except(?:ing)?|excluding|but not)\b([^.]*)")
 # "Auto, truck, ... sales" and "Dwellings, both detached and attached" don't say which use.
-_TOO_GENERAL_ALONE = _NOT_A_USE | {"auto", "automobile", "car", "dwelling", "motor", "truck", "unit", "vehicle"}
+_VEHICLE_WORDS = {"automobile", "car", "motor", "truck", "vehicle"}
+_TOO_GENERAL_ALONE = _NOT_A_USE | _VEHICLE_WORDS | {"dwelling", "unit"}
 
 
 def _note_lines_naming_the_use(
@@ -941,6 +942,9 @@ def _note_lines_naming_the_use(
                 line = f"{line[:100].rsplit(' ', 1)[0]} ..." + (f" | {cells[-1].strip()[:40]}" if len(cells) > 1 else "")
             for name in names:
                 words = stems(name)
+                # "Automobile, truck, trailer ... assembly" is no repair shop, but "Car or Truck Wash" is a car wash (#556).
+                if words <= _VEHICLE_WORDS and not stems(line) & wanted - _VEHICLE_WORDS:
+                    continue
                 if words and words <= wanted and words - _NOT_A_USE:
                     found[line] = found.get(line, set()) | words
                 # One phrase, not two words: "Multiple Dwelling Units" is no single-family house (#463).
@@ -1225,9 +1229,11 @@ _TABLE_KEY_PATTERN = re.compile(
 )
 
 
-# Ordinances list the activity, projects name the building. Only these two: folding every
+# Ordinances list the activity, projects name the building. Only these: folding every
 # "-ing" would make parking a park and housing a house. "Theatre" is only a spelling.
 _ACTIVITY_WORDS = {"warehousing": "warehouse", "wholesaling": "wholesale", "theatre": "theater", "theatres": "theater"}
+# Henrico County has an "Automotive repair" row and an "Auto detailing" one (#556).
+_ACTIVITY_WORDS |= dict.fromkeys(("auto", "autos", "automotive"), "automobile")
 
 # What tables call an everyday business none of their rows names: Fauquier County's bank is
 # a "Financial institution" and its hair salon a "Barber/beauty shop". Collierville lists the
@@ -1309,6 +1315,9 @@ def _table_row_fit(request: RetrievalProviderRequest, chunks: list[SourceChunk],
         lines = (_row_cells(line) for line in chunk.chunk_text.splitlines() if line.count("|") >= 2)
         return [{_stem(t) for t in _tokens(" ".join(cells[:2]))} for cells in lines]
 
+    # Hampton's "vehicle repair, light" beside its "auto detailing"; not Norfolk's "Automobile repair" (#556).
+    if "automobile" in wanted and not any({"automobile"} < wanted & label for chunk in chunks for label in labels(chunk)):
+        wanted |= {"vehicle"}
     unlabelled = wanted - {word for chunk in chunks for label in labels(chunk) for word in label}
     definitions = [
         ({_stem(t) for t in _tokens(term) if len(t) >= 3}, {_stem(t) for t in _tokens(body)})
@@ -1382,8 +1391,10 @@ def _ensure_defined_use_row(
     }
     entries: dict[frozenset[str], Counter[str]] = {}
     for chunk in definitions:
+        # The title ahead of each chunk hid its first definition (#556).
+        text = _TITLE_PREFIX_PATTERN.sub("", chunk.chunk_text)
         for pattern in (_DEFINITION_PATTERN, _RUN_IN_DEFINITION_PATTERN):
-            for term, body in pattern.findall(chunk.chunk_text):
+            for term, body in pattern.findall(text):
                 name = frozenset(words(term))
                 if name and any(name <= label for rows in labels.values() for label in rows):
                     entries.setdefault(name, words(f"{term} {body}"))
@@ -1440,11 +1451,16 @@ def _ensure_defined_use_row(
     # "Sales floor" matched a liquor store, under a retail row that allows it, for a clothing
     # store listed under one that does not: a quoted listing must share more than a shop's words.
     kind = project - set(words("business floor retail sales service shop store"))
-    for name in sorted(entries, key=score, reverse=True)[:2]:
-        if score(name) <= 0:
+    picked: set[str] = set()
+    for rank, name in enumerate(sorted(entries, key=score, reverse=True)):
+        if score(name) <= 0 or len(picked) == 3:  # Knoxville's animal care is third for a vet clinic (#556)
             break
         rows = [item for item in tables if any(name <= label for label in labels[item[1].chunk_id])]
         row = max(rows, key=lambda item: _column_fit(item[1], request.district_code))
+        # Bedford County's two car repair rows share a chunk; shoe repair came third (#556).
+        if rank > 1 and row[1].chunk_id in picked:
+            continue
+        picked.add(row[1].chunk_id)
         if row[1].chunk_id not in existing:
             augmented.append(row)
             existing.add(row[1].chunk_id)

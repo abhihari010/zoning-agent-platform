@@ -330,6 +330,14 @@ def _crossings(ring: list[list[float]], lat: float, lng: float) -> int:
     )
 
 
+def use_table_marks(jurisdiction_id: str | None) -> dict[str, str]:
+    """What the use table's marks mean, from its own key, where the model misreads them (#556).
+
+    Henrico County's "R" is "by right", read as restricted; its "P" is a Provisional Use Permit.
+    """
+    return (load_gis_sources().get(jurisdiction_id or "") or {}).get("use_table_marks") or {}
+
+
 def ordinance_code(jurisdiction_id: str, zoning_code: str | None) -> str | None:
     """The ordinance's own spelling of a map code, where the two differ.
 

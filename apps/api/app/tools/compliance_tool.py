@@ -35,9 +35,20 @@ def _mark_accessory(text: str, code: str | None) -> str:
     for i, line in enumerate(lines):
         if line.count("|") and sum(bool(cell.strip()) for cell in line.split("|")) == 1:
             break
-        if line.endswith("]") and f"[{code} = " in line and not line.endswith("= blank]"):
+        if line.endswith("]") and f"[{code} = " in line and "= blank" not in line:
             lines[i] = f"{line[:-1]}, accessory use only]"
     return "\n".join(lines)
+
+
+def _mark_in_words(text: str, code: str | None, meanings: dict[str, str]) -> str:
+    """``[B-3 = R]`` -> ``[B-3 = R, allowed by right]``; a mark with no known meaning stays as it is."""
+    def worded(match: re.Match) -> str:
+        marks = [mark.strip(" *") for mark in match[1].split("/")]
+        # "PRD:R": a mark that means something else in one district (Bedford County, #556).
+        words = [meanings.get(f"{code}:{mark}", meanings.get(mark)) for mark in marks]
+        return match[0] if None in words else f"[{code} = {match[1]}, {' or '.join(words)}]"
+
+    return re.sub(rf"\[{re.escape(code)} = ([^\]]+)\]$", worded, text, flags=re.MULTILINE) if code and meanings else text
 
 
 _SQUARES_KEY = re.compile(r"■([^■□—|\n]+)□([^■□—|\n]+)—([^■□—|\n]+)")
@@ -50,7 +61,10 @@ def _excerpts_for_analysis(citations: list[SourceCitation], code: str | None) ->
     The rule goes last: attached to the list itself, the model passed over it and read
     S-R's site plan rule for non-residential uses as a path to approval.
     """
-    excerpts = [resolve_use_column(citation.excerpt, code) for citation in citations]
+    excerpts = [
+        _mark_in_words(resolve_use_column(citation.excerpt, code), code, parcel_gis.use_table_marks(citation.jurisdiction_id))
+        for citation in citations
+    ]
     if key := next((m for text in excerpts if (m := _SQUARES_KEY.search(text))), None):
         # The model reads "■" as "□", and told a T5 theater allowed by right to seek approval (#383).
         meanings = {mark: f"= {mark}, {meaning.strip().lower()}]" for mark, meaning in zip("■□—", key.groups())}
