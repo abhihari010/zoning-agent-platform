@@ -224,8 +224,10 @@ _FOOD = r"(?:coffee shop|coffee house|cafe|restaurant|bakery)\b"
 # The old use or the neighbor, not the project: "convert a former restaurant into a daycare",
 # "a barber shop next to the cafe" (#550).
 _NOT_THE_PROJECT = re.compile(
-    rf"\b(?:former|formerly|previously|vacant|closed|old|next (?:door )?to|beside|near|above|behind|across from)"
-    rf" (?:an? |the )?(?:[\w-]+ )?{_FOOD}|\b(?:convert|converting|turn|turning|change|changing) (?:an? |the |our |my )?(?:[\w-]+ ){{0,2}}{_FOOD}(?= (?:in)?to\b)"
+    rf"\b(?:former|formerly|previously|next (?:door )?to|beside|near|above|behind|across from)"
+    rf" (?:an? |the )?(?:[\w'’-]+ )?{_FOOD}"
+    rf"|\b(?:convert|converting|turn|turning|change|changing) (?:[\w'’,-]+ ){{0,6}}?{_FOOD}"
+    r"(?= (?:into|to an? (?!larger|bigger|better|new))\b)"
 )
 
 
